@@ -1,0 +1,9 @@
+# scripts/render.py bundles the offline lab, guide and example reports.
+/index.html linguist-generated
+/project-docs/index.html linguist-generated
+/demo/index.html linguist-generated
+/demo/*.json linguist-generated
+/demo/*.xml linguist-generated
+
+# The trace viewer bundles the measured examples for use without a server.
+/research/session_boundaries/evidence.js linguist-generated
