@@ -30,3 +30,5 @@ jobs:
           python -I -S -B research/session_boundaries/run.py --check
           python -I -S -B research/session_boundaries/export_view.py --check
           node --check research/session_boundaries/study.js
+      - name: Recompute the session results directly from the frozen fixtures
+        run: python -I -S -B research/session_boundaries/audit.py

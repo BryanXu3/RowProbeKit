@@ -23,6 +23,16 @@ python3 -I -S -B research/session_boundaries/test_study.py
 python3 -I -S -B research/session_boundaries/run.py --check
 ```
 
+### Independent check
+
+The [second implementation](audit.py) needs only Python, the two JSON inputs and the frozen handlers in [oscar_orders](../../integrations/oscar_orders). It groups compatible swaps by their shared request and remaining permission sequence, ranks orders by timestamp and calls the handlers directly. It imports neither the library nor the study code.
+
+```sh
+python3 -I -S -B research/session_boundaries/audit.py
+```
+
+The checker opens `results.json` only after it has recomputed all three buyer pairs and replayed both examples. A mismatch identifies the first differing field. This checks the enumeration and scoring. It shares the original fixtures and cannot establish that the fixtures represent live traffic.
+
 ### The first changed verdict
 
 For buyer A, order 1 is the latest, order 2 is the prior one. `F` permits a lookup and `D` blocks it. Both sessions below reach the blocked call `A2D` at step six. Swap only their final requests.

@@ -43,12 +43,13 @@ A correct reply cannot establish which rows were read. Origin checks need a trus
 
 Two suites exercise every ordered pair of eight requests exactly once. Each costs 82 calls per build per pass. Exchanging the last call of two sessions exposes a stale invoice that the first suite missed.
 
-[Compare the two traces](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/) · [Method and results](https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries)
+[Compare the two traces](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/) · [Method and results](https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries) · [Independent check](https://github.com/BryanXu3/RowProbeKit/blob/main/research/session_boundaries/audit.py)
 
 ```sh
 python3 -I -S -B scripts/verify.py
-# From a Git checkout, regenerate the session experiment.
+# From the main branch, run the study and a separate implementation.
 python3 -I -S -B research/session_boundaries/run.py --check
+python3 -I -S -B research/session_boundaries/audit.py
 ```
 
 ## Data and license
