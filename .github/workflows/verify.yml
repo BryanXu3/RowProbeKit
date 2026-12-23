@@ -32,3 +32,8 @@ jobs:
           node --check research/session_boundaries/study.js
       - name: Recompute the session results directly from the frozen fixtures
         run: python -I -S -B research/session_boundaries/audit.py
+      - name: Check the replay plans and the independent lower bound
+        run: |
+          python -I -S -B research/minimum_replay/test_minimum_replay.py
+          python -I -S -B research/minimum_replay/run.py --check
+          python -I -S -B research/minimum_replay/audit.py --deep

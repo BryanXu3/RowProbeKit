@@ -1,0 +1,145 @@
+{
+  "path": {
+    "at_exact_cost": {
+      "10": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 7
+      },
+      "11": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 10
+      },
+      "12": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 34
+      },
+      "13": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 86
+      },
+      "14": {
+        "detect_all": 1,
+        "detect_and_separate_all": 0,
+        "subsets": 180
+      },
+      "15": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 452
+      },
+      "16": {
+        "detect_all": 13,
+        "detect_and_separate_all": 0,
+        "subsets": 924
+      },
+      "17": {
+        "detect_all": 37,
+        "detect_and_separate_all": 0,
+        "subsets": 2014
+      },
+      "18": {
+        "detect_all": 139,
+        "detect_and_separate_all": 0,
+        "subsets": 4098
+      },
+      "19": {
+        "detect_all": 447,
+        "detect_and_separate_all": 0,
+        "subsets": 8210
+      },
+      "20": {
+        "detect_all": 1272,
+        "detect_and_separate_all": 0,
+        "subsets": 16121
+      },
+      "21": {
+        "detect_all": 3485,
+        "detect_and_separate_all": 0,
+        "subsets": 30784
+      },
+      "22": {
+        "detect_all": 8606,
+        "detect_and_separate_all": 28,
+        "subsets": 58007
+      },
+      "8": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 1
+      }
+    },
+    "bounds": {
+      "detect": {
+        "cheaper_representative_subsets": 138,
+        "minimum_calls": 14,
+        "successful_cheaper_subsets": 0,
+        "successful_minimum_subsets": 1
+      },
+      "diagnose": {
+        "cheaper_representative_subsets": 62921,
+        "minimum_calls": 22,
+        "successful_cheaper_subsets": 0,
+        "successful_minimum_subsets": 28
+      }
+    },
+    "matrix_rows": 63
+  },
+  "sha256": {
+    "catalog.json": "32ba69e884875a5264968933b38d2195774b9635683a0099576623dc906ee2b0",
+    "matrix.json": "145ed1612df32a6cdcfa64c83102da1aace2bee3e2291cfa685f15c5f0bb042e",
+    "results.json": "665ae4cb2d2fcee15579ac82ba0e41939138608b30f2cbaaaa1df25e637d9602",
+    "steps.json": "16df4a671b4e0be5203614a214f129add17f70ca1f32ab9ec79c8927f1e263e0"
+  },
+  "step": {
+    "at_exact_cost": {
+      "10": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 4
+      },
+      "11": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 10
+      },
+      "12": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 38
+      },
+      "13": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 134
+      },
+      "14": {
+        "detect_all": 36,
+        "detect_and_separate_all": 0,
+        "subsets": 350
+      },
+      "15": {
+        "detect_all": 73,
+        "detect_and_separate_all": 1,
+        "subsets": 900
+      },
+      "8": {
+        "detect_all": 0,
+        "detect_and_separate_all": 0,
+        "subsets": 1
+      }
+    },
+    "bounds": {
+      "step": {
+        "cheaper_representative_subsets": 537,
+        "minimum_calls": 15,
+        "successful_cheaper_subsets": 0,
+        "successful_minimum_subsets": 1
+      }
+    },
+    "matrix_rows": 514
+  }
+}

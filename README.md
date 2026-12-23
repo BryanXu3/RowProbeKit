@@ -12,6 +12,26 @@ A support agent looks up the latest invoice for customer A, then B. Both orders 
 
 The fixture selects 24 pairs with equal totals. For this particular cache and request order, comparing amounts flags **0 of 24** pairs. Checking the returned order ID flags **24 of 24**. [Rotate the buyers](https://bryanxu3.github.io/RowProbeKit/#view=shop&group=rotated&lang=en) to break the equal-total condition, or inspect the [sampling protocol](integrations/oscar_orders/PROTOCOL.md).
 
+## Once a failure is visible, which fault caused it?
+
+Nine deliberately faulty handlers share the same invoice interface. A test can catch every fault and still leave seven of them looking identical. Choose how much of a session the report retains.
+
+| Smallest plan under each objective | Calls | Faults caught | Pairs distinguished |
+| --- | ---: | ---: | ---: |
+| Detect all, one verdict per session | 14 | 9/9 | 15/36 |
+| Distinguish all, one verdict per session | 22 | 9/9 | 36/36 |
+| Distinguish all, keep every step | **15** | 9/9 | **36/36** |
+
+The search includes eight required cold controls and sessions of up to eight calls, with zero reset cost. An independent enumerator checks the lower bounds. Local Django Oscar replays verified each step in 4,590 calls. Designing for eight faults at a time caught the omitted fault only **5/9** times. These results apply to the injected handlers.
+
+[Compare two faults](https://bryanxu3.github.io/BryanXu3/?lang=en#minimum) · [Read the proof](research/minimum_replay/) · [Import a history report](research/minimum_replay/INPUT.md)
+
+```sh
+# From the main branch with Python 3.11+
+python3 -I -S -B research/minimum_replay/run.py
+python3 -I -S -B research/minimum_replay/audit.py --deep
+```
+
 ## Reproduce a cache regression
 
 Python 3.11 or later. The [SQLite example](examples/cached_orders.py) uses the standard library. Run each command from a checkout.

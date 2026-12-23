@@ -1,0 +1,1898 @@
+{
+  "budgets": {
+    "detect": [
+      {
+        "budget": 8,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 9,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 10,
+        "calls": 10,
+        "detected": 3,
+        "separated": 21,
+        "sessions": 9
+      },
+      {
+        "budget": 11,
+        "calls": 11,
+        "detected": 5,
+        "separated": 27,
+        "sessions": 9
+      },
+      {
+        "budget": 12,
+        "calls": 12,
+        "detected": 7,
+        "separated": 25,
+        "sessions": 9
+      },
+      {
+        "budget": 13,
+        "calls": 13,
+        "detected": 8,
+        "separated": 21,
+        "sessions": 9
+      },
+      {
+        "budget": 14,
+        "calls": 14,
+        "detected": 9,
+        "separated": 15,
+        "sessions": 9
+      }
+    ],
+    "diagnose": [
+      {
+        "budget": 8,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 9,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 10,
+        "calls": 10,
+        "detected": 3,
+        "separated": 21,
+        "sessions": 9
+      },
+      {
+        "budget": 11,
+        "calls": 11,
+        "detected": 5,
+        "separated": 27,
+        "sessions": 9
+      },
+      {
+        "budget": 12,
+        "calls": 12,
+        "detected": 7,
+        "separated": 25,
+        "sessions": 9
+      },
+      {
+        "budget": 13,
+        "calls": 13,
+        "detected": 8,
+        "separated": 21,
+        "sessions": 9
+      },
+      {
+        "budget": 14,
+        "calls": 14,
+        "detected": 9,
+        "separated": 15,
+        "sessions": 9
+      },
+      {
+        "budget": 15,
+        "calls": 14,
+        "detected": 9,
+        "separated": 15,
+        "sessions": 9
+      },
+      {
+        "budget": 16,
+        "calls": 16,
+        "detected": 9,
+        "separated": 26,
+        "sessions": 10
+      },
+      {
+        "budget": 17,
+        "calls": 17,
+        "detected": 9,
+        "separated": 31,
+        "sessions": 10
+      },
+      {
+        "budget": 18,
+        "calls": 17,
+        "detected": 9,
+        "separated": 31,
+        "sessions": 10
+      },
+      {
+        "budget": 19,
+        "calls": 19,
+        "detected": 9,
+        "separated": 34,
+        "sessions": 11
+      },
+      {
+        "budget": 20,
+        "calls": 20,
+        "detected": 9,
+        "separated": 35,
+        "sessions": 11
+      },
+      {
+        "budget": 21,
+        "calls": 20,
+        "detected": 9,
+        "separated": 35,
+        "sessions": 11
+      },
+      {
+        "budget": 22,
+        "calls": 22,
+        "detected": 9,
+        "separated": 36,
+        "sessions": 11
+      }
+    ],
+    "step": [
+      {
+        "budget": 8,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 9,
+        "calls": 8,
+        "detected": 2,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "budget": 10,
+        "calls": 10,
+        "detected": 3,
+        "separated": 21,
+        "sessions": 9
+      },
+      {
+        "budget": 11,
+        "calls": 11,
+        "detected": 5,
+        "separated": 29,
+        "sessions": 9
+      },
+      {
+        "budget": 12,
+        "calls": 12,
+        "detected": 7,
+        "separated": 33,
+        "sessions": 9
+      },
+      {
+        "budget": 13,
+        "calls": 13,
+        "detected": 8,
+        "separated": 35,
+        "sessions": 9
+      },
+      {
+        "budget": 14,
+        "calls": 14,
+        "detected": 9,
+        "separated": 34,
+        "sessions": 9
+      },
+      {
+        "budget": 15,
+        "calls": 15,
+        "detected": 9,
+        "separated": 36,
+        "sessions": 9
+      }
+    ]
+  },
+  "greedy": {
+    "detect": {
+      "same_cap": {
+        "calls": 12,
+        "detected": 7,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F",
+            "A1F"
+          ]
+        ],
+        "missed": [
+          "v05",
+          "v06"
+        ],
+        "separated": 25,
+        "sessions": 9
+      },
+      "unbounded": {
+        "calls": 17,
+        "detected": 9,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A1D",
+            "A2F",
+            "A1F",
+            "A1F"
+          ]
+        ],
+        "missed": [],
+        "separated": 31,
+        "sessions": 10
+      }
+    },
+    "diagnose": {
+      "same_cap": {
+        "calls": 20,
+        "detected": 8,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F"
+          ],
+          [
+            "A1F",
+            "A1D",
+            "A2F"
+          ],
+          [
+            "A1F",
+            "B1F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A2F",
+            "A1F"
+          ]
+        ],
+        "missed": [
+          "v06"
+        ],
+        "separated": 36,
+        "sessions": 12
+      },
+      "unbounded": {
+        "calls": 24,
+        "detected": 9,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F"
+          ],
+          [
+            "A1F",
+            "A1D",
+            "A2F"
+          ],
+          [
+            "A1F",
+            "B1F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A2F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A1F"
+          ]
+        ],
+        "missed": [],
+        "separated": 36,
+        "sessions": 13
+      }
+    },
+    "step": {
+      "same_cap": {
+        "calls": 15,
+        "detected": 8,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A1D",
+            "B1F"
+          ]
+        ],
+        "missed": [
+          "v06"
+        ],
+        "separated": 35,
+        "sessions": 10
+      },
+      "unbounded": {
+        "calls": 19,
+        "detected": 9,
+        "extra_paths": [
+          [
+            "A1F",
+            "A2F",
+            "B1F",
+            "A1F"
+          ],
+          [
+            "A1F",
+            "A1D",
+            "B1F"
+          ],
+          [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A1F"
+          ]
+        ],
+        "missed": [],
+        "separated": 36,
+        "sessions": 11
+      }
+    }
+  },
+  "horizons": {
+    "detect": [
+      {
+        "calls": 8,
+        "detected": 2,
+        "max_length": 1,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "calls": 14,
+        "detected": 5,
+        "max_length": 2,
+        "separated": 30,
+        "sessions": 11
+      },
+      {
+        "calls": 17,
+        "detected": 8,
+        "max_length": 3,
+        "separated": 33,
+        "sessions": 11
+      },
+      {
+        "calls": 18,
+        "detected": 9,
+        "max_length": 4,
+        "separated": 30,
+        "sessions": 11
+      },
+      {
+        "calls": 16,
+        "detected": 9,
+        "max_length": 5,
+        "separated": 26,
+        "sessions": 10
+      },
+      {
+        "calls": 14,
+        "detected": 9,
+        "max_length": 6,
+        "separated": 15,
+        "sessions": 9
+      },
+      {
+        "calls": 14,
+        "detected": 9,
+        "max_length": 7,
+        "separated": 15,
+        "sessions": 9
+      },
+      {
+        "calls": 14,
+        "detected": 9,
+        "max_length": 8,
+        "separated": 15,
+        "sessions": 9
+      }
+    ],
+    "diagnose": [
+      {
+        "calls": 8,
+        "detected": 2,
+        "max_length": 1,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "calls": 14,
+        "detected": 5,
+        "max_length": 2,
+        "separated": 30,
+        "sessions": 11
+      },
+      {
+        "calls": 20,
+        "detected": 8,
+        "max_length": 3,
+        "separated": 36,
+        "sessions": 12
+      },
+      {
+        "calls": 22,
+        "detected": 9,
+        "max_length": 4,
+        "separated": 36,
+        "sessions": 12
+      },
+      {
+        "calls": 22,
+        "detected": 9,
+        "max_length": 5,
+        "separated": 36,
+        "sessions": 11
+      },
+      {
+        "calls": 22,
+        "detected": 9,
+        "max_length": 6,
+        "separated": 36,
+        "sessions": 11
+      },
+      {
+        "calls": 22,
+        "detected": 9,
+        "max_length": 7,
+        "separated": 36,
+        "sessions": 11
+      },
+      {
+        "calls": 22,
+        "detected": 9,
+        "max_length": 8,
+        "separated": 36,
+        "sessions": 11
+      }
+    ],
+    "step": [
+      {
+        "calls": 8,
+        "detected": 2,
+        "max_length": 1,
+        "separated": 15,
+        "sessions": 8
+      },
+      {
+        "calls": 14,
+        "detected": 5,
+        "max_length": 2,
+        "separated": 30,
+        "sessions": 11
+      },
+      {
+        "calls": 19,
+        "detected": 8,
+        "max_length": 3,
+        "separated": 36,
+        "sessions": 12
+      },
+      {
+        "calls": 18,
+        "detected": 9,
+        "max_length": 4,
+        "separated": 36,
+        "sessions": 11
+      },
+      {
+        "calls": 17,
+        "detected": 9,
+        "max_length": 5,
+        "separated": 36,
+        "sessions": 10
+      },
+      {
+        "calls": 17,
+        "detected": 9,
+        "max_length": 6,
+        "separated": 36,
+        "sessions": 10
+      },
+      {
+        "calls": 15,
+        "detected": 9,
+        "max_length": 7,
+        "separated": 36,
+        "sessions": 9
+      },
+      {
+        "calls": 15,
+        "detected": 9,
+        "max_length": 8,
+        "separated": 36,
+        "sessions": 9
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "integrations/oscar_orders/frozen.json": "a091f2c7970ebfea2eff44ce0f2ea0b0d26aea6051a5b03066cf53c6c9c382a0",
+    "research/session_boundaries/design.py": "740d86359514f94bda1a0d641a76271abcfd66691cc44e2e516d9f22703f6a1a",
+    "research/session_boundaries/results.json": "6ffa00fd6c3f7403ad2e9d9162b2ce8acfb6da3f88a866d5a121d9c4ac080da5"
+  },
+  "native": {
+    "examples": {
+      "detect": {
+        "first_nonpass": {
+          "v01": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "B1F",
+            "step": 5
+          },
+          "v02": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 9,
+            "request": "A1F",
+            "step": 4
+          },
+          "v04": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v05": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v06": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 6
+          },
+          "v08": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v09": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v10": {
+            "actual": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 6
+          },
+          "v11": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 3,
+            "request": "A2F",
+            "step": 1
+          },
+          "v13": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 6
+          },
+          "v14": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A1F",
+            "step": 4
+          }
+        },
+        "path": {
+          "v01": "000000001",
+          "v02": "00000000?",
+          "v03": "000000000",
+          "v04": "101010101",
+          "v05": "000000001",
+          "v06": "000000001",
+          "v07": "000000000",
+          "v08": "000000001",
+          "v09": "?0?0?0?0?",
+          "v10": "000000001",
+          "v11": "001000101",
+          "v12": "000000000",
+          "v13": "000000001",
+          "v14": "000000001"
+        },
+        "step": {
+          "v01": "00000000000010",
+          "v02": "00000000000?0?",
+          "v03": "00000000000000",
+          "v04": "10101010101111",
+          "v05": "00000000001000",
+          "v06": "00000000000001",
+          "v07": "00000000000000",
+          "v08": "00000000001001",
+          "v09": "?0?0?0?0?0????",
+          "v10": "00000000000001",
+          "v11": "00100010001001",
+          "v12": "00000000000000",
+          "v13": "00000000000001",
+          "v14": "00000000000100"
+        }
+      },
+      "diagnose": {
+        "first_nonpass": {
+          "v01": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "B1F",
+            "step": 4
+          },
+          "v02": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 10,
+            "request": "A1F",
+            "step": 4
+          },
+          "v04": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v05": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v06": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 10,
+            "request": "A1F",
+            "step": 5
+          },
+          "v08": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v09": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v10": {
+            "actual": [
+              "ok",
+              48611,
+              "o00893"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 11,
+            "request": "A2F",
+            "step": 4
+          },
+          "v11": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 3,
+            "request": "A2F",
+            "step": 1
+          },
+          "v13": {
+            "actual": [
+              "ok",
+              48611,
+              "o00893"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "B1F",
+            "step": 4
+          },
+          "v14": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 10,
+            "request": "A1F",
+            "step": 4
+          }
+        },
+        "path": {
+          "v01": "00000000101",
+          "v02": "000000000??",
+          "v03": "00000000000",
+          "v04": "10101010111",
+          "v05": "00000000110",
+          "v06": "00000000010",
+          "v07": "00000000000",
+          "v08": "00000000111",
+          "v09": "?0?0?0?0???",
+          "v10": "00000000001",
+          "v11": "00100010111",
+          "v12": "00000000000",
+          "v13": "00000000100",
+          "v14": "00000000011"
+        },
+        "step": {
+          "v01": "0000000000010000000100",
+          "v02": "000000000000000??000??",
+          "v03": "0000000000000000000000",
+          "v04": "1010101010111011111111",
+          "v05": "0000000000100010000000",
+          "v06": "0000000000000000100000",
+          "v07": "0000000000000000000000",
+          "v08": "0000000000100010001010",
+          "v09": "?0?0?0?0?0???0????????",
+          "v10": "0000000000000000000010",
+          "v11": "0010001000100010001110",
+          "v12": "0000000000000000000000",
+          "v13": "0000000000010000000000",
+          "v14": "0000000000000001000001"
+        }
+      },
+      "step": {
+        "first_nonpass": {
+          "v01": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "B1F",
+            "step": 6
+          },
+          "v02": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 9,
+            "request": "A1F",
+            "step": 4
+          },
+          "v04": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v05": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v06": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 5
+          },
+          "v08": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 3
+          },
+          "v09": {
+            "actual": [
+              "ok",
+              7560,
+              null
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "?",
+            "path": 1,
+            "request": "A1F",
+            "step": 1
+          },
+          "v10": {
+            "actual": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A2F",
+            "step": 7
+          },
+          "v11": {
+            "actual": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "expected": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "outcome": "1",
+            "path": 3,
+            "request": "A2F",
+            "step": 1
+          },
+          "v13": {
+            "actual": [
+              "ok",
+              48611,
+              "o00893"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "B1F",
+            "step": 6
+          },
+          "v14": {
+            "actual": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "expected": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "outcome": "1",
+            "path": 9,
+            "request": "A1F",
+            "step": 4
+          }
+        },
+        "path": {
+          "v01": "000000001",
+          "v02": "00000000?",
+          "v03": "000000000",
+          "v04": "101010101",
+          "v05": "000000001",
+          "v06": "000000001",
+          "v07": "000000000",
+          "v08": "000000001",
+          "v09": "?0?0?0?0?",
+          "v10": "000000001",
+          "v11": "001000101",
+          "v12": "000000000",
+          "v13": "000000001",
+          "v14": "000000001"
+        },
+        "step": {
+          "v01": "000000000000010",
+          "v02": "00000000000??0?",
+          "v03": "000000000000000",
+          "v04": "101010101011111",
+          "v05": "000000000010000",
+          "v06": "000000000000100",
+          "v07": "000000000000000",
+          "v08": "000000000010101",
+          "v09": "?0?0?0?0?0?????",
+          "v10": "000000000000001",
+          "v11": "001000100010101",
+          "v12": "000000000000000",
+          "v13": "000000000000011",
+          "v14": "000000000001000"
+        }
+      }
+    },
+    "replays": {
+      "matched": {
+        "detect": {
+          "actual_calls": 420,
+          "events_sha256": "124f24cbc5ab3f4d7e779eca9a8fe3d4fd7bbd644356f6bd9a19e7d5e2d5679a"
+        },
+        "diagnose": {
+          "actual_calls": 660,
+          "events_sha256": "118317f3e4fdb2d94036d388fb04a98cfbe13e35aa504821dfdd843a15093589"
+        },
+        "step": {
+          "actual_calls": 450,
+          "events_sha256": "368431da6b20647a269dcbe932a0b2afc001bb05c53273491e1607dc3e84ecf1"
+        }
+      },
+      "regular": {
+        "detect": {
+          "actual_calls": 420,
+          "events_sha256": "4d7dcb833776e6ee78502277598e870bce24efe5c55c201660c50f90e2b02f06"
+        },
+        "diagnose": {
+          "actual_calls": 660,
+          "events_sha256": "1274f8ab3d9c15b284e6168dd7f9e14ae18fdef6f1db4f406508cd0645361c51"
+        },
+        "step": {
+          "actual_calls": 450,
+          "events_sha256": "b2fb07fe66be3990020c7842fcca373e5e93dc1c05a04aa94f155113ef88fd1d"
+        }
+      },
+      "rotated": {
+        "detect": {
+          "actual_calls": 420,
+          "events_sha256": "43333f3930d971e8ae950c199c9279a8a6bbab485b6d32628a4c0c73da5cd811"
+        },
+        "diagnose": {
+          "actual_calls": 660,
+          "events_sha256": "e280587cda8c9fb7769555f531082f744bb0ae66815a7104c04e6335f05995d0"
+        },
+        "step": {
+          "actual_calls": 450,
+          "events_sha256": "d7d324c32f0ec90b6adba962c0506c0748113306a24aa85fba70e2df69c5f4cc"
+        }
+      }
+    }
+  },
+  "omit_one_label": {
+    "detect": {
+      "held_out_detected": 5,
+      "held_out_detected_and_distinct": 2,
+      "trials": {
+        "v01": {
+          "calls": 14,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v05",
+            "v06",
+            "v08",
+            "v10",
+            "v13",
+            "v14"
+          ]
+        },
+        "v04": {
+          "calls": 14,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v05": {
+          "calls": 13,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v06": {
+          "calls": 13,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v08": {
+          "calls": 14,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v01",
+            "v05",
+            "v06",
+            "v10",
+            "v13",
+            "v14"
+          ]
+        },
+        "v10": {
+          "calls": 14,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v11": {
+          "calls": 14,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v13": {
+          "calls": 14,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v14": {
+          "calls": 14,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v01",
+            "v05",
+            "v06",
+            "v08",
+            "v10",
+            "v13"
+          ]
+        }
+      }
+    },
+    "diagnose": {
+      "held_out_detected": 6,
+      "held_out_detected_and_distinct": 2,
+      "trials": {
+        "v01": {
+          "calls": 20,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v13"
+          ]
+        },
+        "v04": {
+          "calls": 22,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v05": {
+          "calls": 20,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v06": {
+          "calls": 19,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v08": {
+          "calls": 21,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v01"
+          ]
+        },
+        "v10": {
+          "calls": 20,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v11": {
+          "calls": 22,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v13": {
+          "calls": 20,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v01"
+          ]
+        },
+        "v14": {
+          "calls": 20,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v06"
+          ]
+        }
+      }
+    },
+    "step": {
+      "held_out_detected": 7,
+      "held_out_detected_and_distinct": 3,
+      "trials": {
+        "v01": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v13"
+          ]
+        },
+        "v04": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v05": {
+          "calls": 14,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v06": {
+          "calls": 14,
+          "held_out_detected": false,
+          "indistinct_from": []
+        },
+        "v08": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v05"
+          ]
+        },
+        "v10": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v06"
+          ]
+        },
+        "v11": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": []
+        },
+        "v13": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": [
+            "v10"
+          ]
+        },
+        "v14": {
+          "calls": 15,
+          "held_out_detected": true,
+          "indistinct_from": []
+        }
+      }
+    }
+  },
+  "plans": {
+    "detect": {
+      "budget": null,
+      "calls": 14,
+      "complete": true,
+      "cost": 14,
+      "detected": 9,
+      "goal": "detect",
+      "level": "path",
+      "missed": [],
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "reset_cost": 0,
+      "reviews": [
+        "v02",
+        "v09"
+      ],
+      "separated": 15,
+      "sessions": 9,
+      "signatures": {
+        "v01": "000000001",
+        "v02": "00000000?",
+        "v03": "000000000",
+        "v04": "101010101",
+        "v05": "000000001",
+        "v06": "000000001",
+        "v07": "000000000",
+        "v08": "000000001",
+        "v09": "?0?0?0?0?",
+        "v10": "000000001",
+        "v11": "001000101",
+        "v12": "000000000",
+        "v13": "000000001",
+        "v14": "000000001"
+      },
+      "unresolved": [
+        [
+          "v01",
+          "v05"
+        ],
+        [
+          "v01",
+          "v06"
+        ],
+        [
+          "v01",
+          "v08"
+        ],
+        [
+          "v01",
+          "v10"
+        ],
+        [
+          "v01",
+          "v13"
+        ],
+        [
+          "v01",
+          "v14"
+        ],
+        [
+          "v05",
+          "v06"
+        ],
+        [
+          "v05",
+          "v08"
+        ],
+        [
+          "v05",
+          "v10"
+        ],
+        [
+          "v05",
+          "v13"
+        ],
+        [
+          "v05",
+          "v14"
+        ],
+        [
+          "v06",
+          "v08"
+        ],
+        [
+          "v06",
+          "v10"
+        ],
+        [
+          "v06",
+          "v13"
+        ],
+        [
+          "v06",
+          "v14"
+        ],
+        [
+          "v08",
+          "v10"
+        ],
+        [
+          "v08",
+          "v13"
+        ],
+        [
+          "v08",
+          "v14"
+        ],
+        [
+          "v10",
+          "v13"
+        ],
+        [
+          "v10",
+          "v14"
+        ],
+        [
+          "v13",
+          "v14"
+        ]
+      ]
+    },
+    "diagnose": {
+      "budget": null,
+      "calls": 22,
+      "complete": true,
+      "cost": 22,
+      "detected": 9,
+      "goal": "diagnose",
+      "level": "path",
+      "missed": [],
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "B1F"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A1F"
+        ],
+        [
+          "A1F",
+          "A2F",
+          "B2F",
+          "A2F",
+          "A1F"
+        ]
+      ],
+      "reset_cost": 0,
+      "reviews": [
+        "v02",
+        "v09"
+      ],
+      "separated": 36,
+      "sessions": 11,
+      "signatures": {
+        "v01": "00000000101",
+        "v02": "000000000??",
+        "v03": "00000000000",
+        "v04": "10101010111",
+        "v05": "00000000110",
+        "v06": "00000000010",
+        "v07": "00000000000",
+        "v08": "00000000111",
+        "v09": "?0?0?0?0???",
+        "v10": "00000000001",
+        "v11": "00100010111",
+        "v12": "00000000000",
+        "v13": "00000000100",
+        "v14": "00000000011"
+      },
+      "unresolved": []
+    },
+    "step": {
+      "budget": null,
+      "calls": 15,
+      "complete": true,
+      "cost": 15,
+      "detected": 9,
+      "goal": "diagnose",
+      "level": "step",
+      "missed": [],
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A2F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "reset_cost": 0,
+      "reviews": [
+        "v02",
+        "v09"
+      ],
+      "separated": 36,
+      "sessions": 9,
+      "signatures": {
+        "v01": "000000000000010",
+        "v02": "00000000000??0?",
+        "v03": "000000000000000",
+        "v04": "101010101011111",
+        "v05": "000000000010000",
+        "v06": "000000000000100",
+        "v07": "000000000000000",
+        "v08": "000000000010101",
+        "v09": "?0?0?0?0?0?????",
+        "v10": "000000000000001",
+        "v11": "001000100010101",
+        "v12": "000000000000000",
+        "v13": "000000000000011",
+        "v14": "000000000001000"
+      },
+      "unresolved": []
+    }
+  },
+  "same_shape_uniform": {
+    "detect": {
+      "detect_all": 336,
+      "detect_and_separate_all": 0,
+      "extra_lengths": [
+        6
+      ],
+      "suites": 262144
+    },
+    "diagnose": {
+      "detect_all": 3457398144,
+      "detect_and_separate_all": 132096,
+      "extra_lengths": [
+        4,
+        5,
+        5
+      ],
+      "suites": 2198956146688
+    },
+    "step": {
+      "detect_all": 12736,
+      "detect_and_separate_all": 248,
+      "extra_lengths": [
+        7
+      ],
+      "suites": 2097152
+    }
+  },
+  "short_check": {
+    "actual_calls_including_repeated_cold": 542160,
+    "batches": 3,
+    "capture_sha256": "a8f8458517012e40dc308ffe4bfcc53160ed9c011d7132887d56f6f59b62f585",
+    "group": "matched",
+    "pair": 1,
+    "passes": 2,
+    "raw_paths": 4680,
+    "versions_including_reference": 15
+  },
+  "static": {
+    "path": {
+      "isolated": {
+        "calls": 136,
+        "detected": 5,
+        "missed": [
+          "v05",
+          "v06",
+          "v10",
+          "v14"
+        ],
+        "separated": 30,
+        "sessions": 72
+      },
+      "original": {
+        "calls": 22,
+        "detected": 5,
+        "missed": [
+          "v05",
+          "v06",
+          "v13",
+          "v14"
+        ],
+        "separated": 30,
+        "sessions": 14
+      },
+      "packed": {
+        "all_detected_but_indistinct_example": {
+          "rotation": 1,
+          "seed": 2,
+          "unresolved": [
+            [
+              "v06",
+              "v14"
+            ]
+          ]
+        },
+        "calls_per_suite": 82,
+        "detected_then_separated": {
+          "6": {
+            "33": 3
+          },
+          "7": {
+            "34": 10,
+            "35": 179
+          },
+          "8": {
+            "35": 14,
+            "36": 144
+          },
+          "9": {
+            "33": 1,
+            "34": 4,
+            "35": 78,
+            "36": 79
+          }
+        },
+        "suites": 512
+      }
+    },
+    "step": {
+      "isolated": {
+        "calls": 136,
+        "detected": 5,
+        "missed": [
+          "v05",
+          "v06",
+          "v10",
+          "v14"
+        ],
+        "separated": 30,
+        "sessions": 72
+      },
+      "original": {
+        "calls": 22,
+        "detected": 5,
+        "missed": [
+          "v05",
+          "v06",
+          "v13",
+          "v14"
+        ],
+        "separated": 30,
+        "sessions": 14
+      },
+      "packed": {
+        "all_detected_but_indistinct_example": {
+          "rotation": 0,
+          "seed": 5,
+          "unresolved": [
+            [
+              "v06",
+              "v14"
+            ]
+          ]
+        },
+        "calls_per_suite": 82,
+        "detected_then_separated": {
+          "6": {
+            "33": 3
+          },
+          "7": {
+            "35": 189
+          },
+          "8": {
+            "35": 2,
+            "36": 156
+          },
+          "9": {
+            "35": 13,
+            "36": 149
+          }
+        },
+        "suites": 512
+      }
+    }
+  }
+}

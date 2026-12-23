@@ -12,6 +12,19 @@ RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地�
 
 离线使用时，解压[便携版](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)，直接打开 `index.html`。配套手册在 `project-docs/index.html`，可以从章节跳回对应实验。
 
+## 检出了九个故障，能区分是哪一个吗？
+
+给同一发票接口注入九种已知故障。只保留每个会话是否失败时，最少 14 次调用就能全部检出，但其中七个故障给出的判定序列完全相同。要区分全部 36 对故障，需要 22 次调用。如果失败后继续执行并保留每一步的判定，只需 15 次。
+
+这里固定八条必测冷启动，每个会话最多八步，重置成本为零。独立程序验证了成本下界，并在本地 Django Oscar 上通过 4,590 次调用逐步对照。每次拿掉一个故障重新设计检测方案，九次只命中五个被拿掉的故障。故障来自实验处理器，不能据此推断 Oscar 或未知故障的情况。
+
+[比较两个故障](https://bryanxu3.github.io/BryanXu3/?lang=zh#minimum) · [最优性验证](research/minimum_replay/) · [用自己的回放结果求解](research/minimum_replay/INPUT.md)
+
+```sh
+python3 -I -S -B research/minimum_replay/run.py
+python3 -I -S -B research/minimum_replay/audit.py --deep
+```
+
 ## 追踪两笔同额订单
 
 [同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [真实列表与列范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交与回滚](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [漏检分析](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)

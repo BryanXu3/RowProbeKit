@@ -1,0 +1,57 @@
+{
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "replays": {
+    "matched": {
+      "detect": {
+        "actual_calls": 420,
+        "events_sha256": "124f24cbc5ab3f4d7e779eca9a8fe3d4fd7bbd644356f6bd9a19e7d5e2d5679a",
+        "order_selects": 238
+      },
+      "diagnose": {
+        "actual_calls": 660,
+        "events_sha256": "118317f3e4fdb2d94036d388fb04a98cfbe13e35aa504821dfdd843a15093589",
+        "order_selects": 410
+      },
+      "step": {
+        "actual_calls": 450,
+        "events_sha256": "368431da6b20647a269dcbe932a0b2afc001bb05c53273491e1607dc3e84ecf1",
+        "order_selects": 256
+      }
+    },
+    "regular": {
+      "detect": {
+        "actual_calls": 420,
+        "events_sha256": "4d7dcb833776e6ee78502277598e870bce24efe5c55c201660c50f90e2b02f06",
+        "order_selects": 238
+      },
+      "diagnose": {
+        "actual_calls": 660,
+        "events_sha256": "1274f8ab3d9c15b284e6168dd7f9e14ae18fdef6f1db4f406508cd0645361c51",
+        "order_selects": 410
+      },
+      "step": {
+        "actual_calls": 450,
+        "events_sha256": "b2fb07fe66be3990020c7842fcca373e5e93dc1c05a04aa94f155113ef88fd1d",
+        "order_selects": 256
+      }
+    },
+    "rotated": {
+      "detect": {
+        "actual_calls": 420,
+        "events_sha256": "43333f3930d971e8ae950c199c9279a8a6bbab485b6d32628a4c0c73da5cd811",
+        "order_selects": 238
+      },
+      "diagnose": {
+        "actual_calls": 660,
+        "events_sha256": "e280587cda8c9fb7769555f531082f744bb0ae66815a7104c04e6335f05995d0",
+        "order_selects": 410
+      },
+      "step": {
+        "actual_calls": 450,
+        "events_sha256": "d7d324c32f0ec90b6adba962c0506c0748113306a24aa85fba70e2df69c5f4cc",
+        "order_selects": 256
+      }
+    }
+  }
+}
