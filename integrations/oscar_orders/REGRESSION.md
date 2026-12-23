@@ -14,8 +14,8 @@
 
 | 保留首轮后新增的 7 个位置 | 找到的已知错误 | 后来新增的发现 | 仍漏掉 | 候选 SELECT |
 | --- | ---: | --- | --- | ---: |
-| [默认追加](../../index.html#view=shop&page=plans&plan=extended&inspect=v05) | 6/9 | v14 | v05、v06、v13 | 61,152 |
-| [两条必测](../../index.html#view=shop&page=plans&plan=pinned&inspect=v13) | 8/9 | v05、v06、v14 | v13 | 60,928 |
+| [默认追加](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=extended&inspect=v05) | 6/9 | v14 | v05、v06、v13 | 61,152 |
+| [两条必测](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=pinned&inspect=v13) | 8/9 | v05、v06、v14 | v13 | 60,928 |
 
 每种方法 29 × 14 × 112 × 2 = 90,944 次候选调用，另有 6,496 次参考调用。三组分别计分均得到相同的版本数。正常版本 3 个全通过，缺证 2 个均复核。首轮的 5 个错误没有丢。两条必测是看过漏检才指定的。第四步的重复查询重现 v06，前面的“总览 → 详情 → 总览”也触发 v14。分组、调用和最早异常见[整份归档](regression.json)。
 

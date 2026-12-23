@@ -60,9 +60,9 @@ PYTHONPATH=src python3.11 -B -m unittest experiments.histories.test_study
 
 | 版本相同，计划不同 | 每版每轮计划调用 | 全部候选实际调用 | 基准实际调用 | 错误命中 | c09 结论 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [原清单](../../index.html#view=history&study=short&detail=1) | 36 | 1,062 | 72 | 7/8 | 通过 |
-| [只换预约号](../../index.html#view=history&study=ref&detail=1) | 60 | 1,766 | 120 | 7/8 | 通过 |
-| [只换办公室](../../index.html#view=history&study=office&detail=1) | 60 | 1,766 | 120 | 8/8 | 失败 |
+| [原清单](https://bryanxu3.github.io/RowProbeKit/#view=history&study=short&detail=1) | 36 | 1,062 | 72 | 7/8 | 通过 |
+| [只换预约号](https://bryanxu3.github.io/RowProbeKit/#view=history&study=ref&detail=1) | 60 | 1,766 | 120 | 7/8 | 通过 |
+| [只换办公室](https://bryanxu3.github.io/RowProbeKit/#view=history&study=office&detail=1) | 60 | 1,766 | 120 | 8/8 | 失败 |
 
 每组均检出 3/3 个证据缺口，4 个正常版本均通过。两组扩展分别比原计划多 704 次候选调用和 48 次基准调用。只有 `c08` 提前中断，原清单实际 54 次，扩展后各为 86 次。三组全量重跑合计 `1062 + 72 + 2 × (1766 + 120) = 4906` 次。这个补测验证了具体已知反例，不提供新的盲测得分。
 

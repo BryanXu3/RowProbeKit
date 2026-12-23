@@ -1,6 +1,6 @@
 # 把“只能取一单”改成“读完这一页”
 
-[本页与下一页](../../index.html#view=shop&page=reads&surface=list&contract=next_required) · [实际读取的字段](../../index.html#view=shop&page=reads&surface=fields) · [原生页面方案](PROTOCOL.md) · [明细字段方案](FIELDS.md)
+[本页与下一页](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=list&contract=next_required) · [实际读取的字段](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [原生页面方案](PROTOCOL.md) · [明细字段方案](FIELDS.md)
 
 问客服“最近一单多少钱”，系统只需要取一单。打开自己的历史订单列表，一次显示 20 笔很正常。如果两处沿用同一份规则，检查工具就会不断误报。这个案例从应用原本正确的行为开始，先明确应该允许什么，再考察新版本能否少取数据。
 
@@ -106,11 +106,11 @@ python -B -m integrations.oscar_page.fields --case batched --verify "$reports/sh
 python -B -m integrations.oscar_page.fields --case lean --json
 ```
 
-上述三次业务判定依次退出 1、1、0，第一条和第二条失败的原因都是取了 22 列。`--verify` 与[工作台](../../index.html#view=shop&page=reads&surface=fields&method=batched)导出的文件通用。文件缺失、被改动、方法不一致或本地查询不符合已知实验结构时返回 2。重跑比对可以检查重现性，不能证明外部文件的作者。报告不含明细、金额、用户标识或 Cookie。这是固定示例的检查入口，实际项目要接入自己的测试页与政策。
+上述三次业务判定依次退出 1、1、0，第一条和第二条失败的原因都是取了 22 列。`--verify` 与[工作台](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields&method=batched)导出的文件通用。文件缺失、被改动、方法不一致或本地查询不符合已知实验结构时返回 2。重跑比对可以检查重现性，不能证明外部文件的作者。报告不含明细、金额、用户标识或 Cookie。这是固定示例的检查入口，实际项目要接入自己的测试页与政策。
 
 ## 订单只显示总件数时，改在数据库按单求和
 
-[交互示例](../../index.html#view=shop&page=reads&surface=totals&aggregate=history) · [后续实验约定](ROLLUP.md) · [分组视图](rollup_urls.py) · [观察器](rollup_store.py) · [独立评分](rollup.py) · [计数](rollup.json) · [六轮计时](rollup_timing.json)
+[交互示例](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals&aggregate=history) · [后续实验约定](ROLLUP.md) · [分组视图](rollup_urls.py) · [观察器](rollup_store.py) · [独立评分](rollup.py) · [计数](rollup.json) · [六轮计时](rollup_timing.json)
 
 先由 Oscar 的历史订单视图筛选当前账户，应用分页后再把本页订单的主键交给明细查询。清除明细默认排序，按订单分组，累加每行数量。结果只带订单主键和总件数。把汇总值按主键放回轻量展示对象，再用原模板渲染。每笔实验发票都有明细。如果真实业务包含空订单，要先约定显示 0 还是隐藏，单独覆盖缺组。两条查询之间没有并发写入，此处也没有验证并发快照。
 

@@ -1,18 +1,20 @@
 # RowProbeKit
 
-[订单回放](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=zh) · [English](README.md)
+[订单回放](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=zh) · [会话对照实验](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count-zh) · [English](README.md)
 
 **查甲的订单，系统却取了乙的记录。两笔订单都是“已送达”，常规快照能看出来吗？**
 
 RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地回归测试库。它在不同数据快照和调用顺序下运行同一请求，核对回复、拒绝和记录来源。使用 SQLite 适配器还可确认应用实际收到了哪些行。核心只使用 Python 3.11+ 标准库。MCP 支持可选。
 
-[连续调用实验](index.html#view=history) · [离线阅读](project-docs/index.html#history) · [生成自己的测试](index.html#view=builder) · [示例报告](demo/index.html) · [开发与研究指南](project-docs/README.md) · [English](README.en.md)
+[连续调用实验](https://bryanxu3.github.io/RowProbeKit/#view=history) · [图文手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#history) · [生成自己的测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) · [示例报告](https://bryanxu3.github.io/RowProbeKit/demo/) · [开发与研究指南](project-docs/README.md) · [English guide](README.en.md)
 
-**版本 0.5.0**　[订单实测](index.html#view=shop) · [接入手册](project-docs/index.html#orders) · [查询验证](index.html#view=builder&mode=sqlite) · [同一查询的 MCP 复核](index.html#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
+**版本 0.5.0**　[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
 
-## 实际接入客服查单
+离线使用时，解压[便携版](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)，直接打开 `index.html`。配套手册在 `project-docs/index.html`，可以从章节跳回对应实验。
 
-[同额错单](index.html#view=shop) · [真实列表与列范围](index.html#view=shop&page=reads&surface=fields) · [缓存更新](index.html#view=shop&page=time) · [提交与回滚](index.html#view=shop&page=commit) · [漏检分析](index.html#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](index.html#view=shop&page=cost)
+## 追踪两笔同额订单
+
+[同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [真实列表与列范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交与回滚](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [漏检分析](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)
 
 客服先查 A，再查 B。两个订单都是 £75.60。只比较金额会通过，实际用的记录却仍然属于 A。切换“分开缓存”再核对来源，查看同一批查询下结论如何变化。
 
@@ -23,8 +25,8 @@ RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地�
 - **检测效果。** 9 个预置错误中，每步重置发现 2 个，保留状态的首轮和独立断言计划各 5 个。追加的自动方案在同样每轮 22 次调用时发现 6 个，44、88 次分别发现 7、8 个。看过结果后才穷举的[四步漏检](integrations/oscar_orders/REVISIT.md)单列。三个正常对照均通过。按各步的授权条件匹配后，44 次预算的自动方案落后于随机期望，见[分层对照](integrations/oscar_orders/CONDITIONAL.md)。
 - **实际代价。** 接已有查询的适配器 36 行，直接断言 40 行，均扣除空行与整行注释。两种实现由模型依据同一份约定分别生成，未提供候选代码。商店和数据整理另计。每组各 2,640 次调用，12 轮中位耗时分别为直接断言 160.12 ms，库合并两种判定 241.32 ms。给两者同样观测时判定一致。
 - **原生列表。** 用 Django 测试客户端预置登录态，176 人、181 页，核对实际 HTML、订单归属和 17,236 行明细。批量加载同页订单后再限制字段，两轮的明细查询从 1,852 次降到 362 次，每行从 22 列变成 3 列。订单、金额和件数一致。[可重跑的变更对照](integrations/oscar_page/README.md)单独测了接入开销和响应时间。
-- **[按单汇总](index.html#view=shop&page=reads&surface=totals&aggregate=history)。** 同样查询 362 次，把求和交给数据库后，应用收到 1,852 条汇总，省去原先传入 Python 的 34,472 条明细。另一个本地对照显示件数完全正确，两轮仍多收到了 224 条同一顾客其他页的汇总。
-- **独立取证。** 不信任页面上自报的来源时，观察 SQLite 实际取行与缓存命中。[本机 MCP 子进程](index.html#view=shop&page=cost&channel=stdio)和直调各 5,376 次，逐条一致。每种通道都有 992 次回复正确却取了范围外的订单，含预置错误与重复测试。
+- **[按单汇总](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals&aggregate=history)。** 同样查询 362 次，把求和交给数据库后，应用收到 1,852 条汇总，省去原先传入 Python 的 34,472 条明细。另一个本地对照显示件数完全正确，两轮仍多收到了 224 条同一顾客其他页的汇总。
+- **独立取证。** 不信任页面上自报的来源时，观察 SQLite 实际取行与缓存命中。[本机 MCP 子进程](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&channel=stdio)和直调各 5,376 次，逐条一致。每种通道都有 992 次回复正确却取了范围外的订单，含预置错误与重复测试。
 - **订单更新。** 在另外 2,581 位顾客的开票间隔上做条件回放，15 分钟缓存导致 162 人命中旧单。另用双线程执行真实事务，发现仅清缓存仍可能被旧请求写回。可对比失效检查、丢失通知与待发事件重试。这些条件由实验指定。
 
 只看结果可直接打开根目录 `index.html`。实际运行请用独立 Python 3.12 环境，在源码根目录执行。前两行仅供首次安装，最后一行会生成四份报告，输出位置见终端。核心库无需安装这些可选依赖。
@@ -46,11 +48,11 @@ PYTHONPATH=src .venv/bin/python -B -m integrations.oscar_page.fields --case lean
 
 ## 单独查询都对，连着查却串了单
 
-北区和南区的 R17 金额都是 4,200。先查北区，再查南区。候选把单号和视图用作缓存键，忘了租户。金额碰巧相同，第二次实际用的仍是第一条记录。打开[连续调用实验](index.html#view=history)，切换“回复与来源”，查看只比金额会漏掉什么。也能切换查看岗位变化、撤权、重复读取与证据缺失。
+北区和南区的 R17 金额都是 4,200。先查北区，再查南区。候选把单号和视图用作缓存键，忘了租户。金额碰巧相同，第二次实际用的仍是第一条记录。打开[连续调用实验](https://bryanxu3.github.io/RowProbeKit/#view=history)，切换“回复与来源”，查看只比金额会漏掉什么。也能切换查看岗位变化、撤权、重复读取与证据缺失。
 
 ![单独查询和连续查询的回复相同，第二张凭单却沿用了北区记录](site/preview.history.png)
 
-没有观察器时，试着[只改一张订单](index.html#view=history&scenario=values)。[标准库缓存示例](examples/cached_orders.py)的 SQL 已按租户过滤。把当前公司留在请求上下文里，9 条单步全部通过，但 27 条路径中有 8 条失败。将租户明确传给缓存函数后，27 条都通过。下面四行可以从源码根目录逐行运行，依次返回 **1、0、1、0**。
+没有观察器时，试着[只改一张订单](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=values)。[标准库缓存示例](examples/cached_orders.py)的 SQL 已按租户过滤。把当前公司留在请求上下文里，9 条单步全部通过，但 27 条路径中有 8 条失败。将租户明确传给缓存函数后，27 条都通过。下面四行可以从源码根目录逐行运行，依次返回 **1、0、1、0**。
 
 ```sh
 PYTHONPATH=src python3 -B examples/cached_orders.py
@@ -61,11 +63,11 @@ python3 -B run.py coverage history-shared/history.json --lang zh
 
 `history-shared/index.html` 是可单独打开的报告。展开“哪些顺序还没测”检查缺口。`coverage` 只列出测试范围。要接自己的工具，读[连续调用手册](project-docs/HISTORY.md)，或用 `python3 -B run.py init --history --out my-history` 生成包含两个工厂和独立预期的单元测试。
 
-**可以复核的证据**　[合成预约对照](experiments/histories/README.md)在相同 1,062 次候选调用下，每步清空状态发现 3/8 个错误版本，保留前序状态发现 7/8。另有 4 个正确版本全部通过。已知漏检后才设计的[办公室切换补测](index.html#view=history&study=office&detail=1)单独保留。还可以[把八步缩成三步](index.html#view=history&scenario=repeat)，或通过[进程内 MCP](integrations/history_mcp/README.md)重跑。所有结论限于给定样本和顺序。
+**可以复核的证据**　[合成预约对照](experiments/histories/README.md)在相同 1,062 次候选调用下，每步清空状态发现 3/8 个错误版本，保留前序状态发现 7/8。另有 4 个正确版本全部通过。已知漏检后才设计的[办公室切换补测](https://bryanxu3.github.io/RowProbeKit/#view=history&study=office&detail=1)单独保留。还可以[把八步缩成三步](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat)，或通过[进程内 MCP](integrations/history_mcp/README.md)重跑。所有结论限于给定样本和顺序。
 
 ## 看见一条没有出现在回复里的记录
 
-北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](index.html#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。
+北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。
 
 ![查询 Q3，实际收到 Q9 与 Q3，最终只回复 Q3 的状态](site/preview.query.png)
 
@@ -82,11 +84,11 @@ python3 -B run.py explain pickup-exact/report.json --lang zh
 
 | 你准备验证什么 | 建议从这里开始 |
 | --- | --- |
-| 两个租户有相同分区和单号，第一行恰好是目标 | [切换三种顺序，核对漏查与多取](index.html#view=report&sample=tenant-first&case=order-02&probe=base) · [业务状态变化](examples/tenants.edits.json) |
-| 省掉账号条件，正常查询仍全部通过 | [只换账号，构造不存在的请求](index.html#view=builder&mode=sqlite&omit=account&method=first&missing=1) · [完整枚举](experiments/omissions/README.md) |
-| 数据库里少了无关记录，原本可用的功能失效 | [移除其他行再测](index.html#view=builder&mode=sqlite&method=companion&presence=1) · [预约对照](experiments/dropin/README.md) |
+| 两个租户有相同分区和单号，第一行恰好是目标 | [切换三种顺序，核对漏查与多取](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=tenant-first&case=order-02&probe=base) · [业务状态变化](examples/tenants.edits.json) |
+| 省掉账号条件，正常查询仍全部通过 | [只换账号，构造不存在的请求](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&omit=account&method=first&missing=1) · [完整枚举](experiments/omissions/README.md) |
+| 数据库里少了无关记录，原本可用的功能失效 | [移除其他行再测](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&method=companion&presence=1) · [预约对照](experiments/dropin/README.md) |
 | 已有同步或异步 SQLite 业务函数 | [接入说明和边界](project-docs/HANDLERS.md) · [可运行示例](examples/sqlite_service.py) |
-| 工具升级或授权调整 | [发布复核](index.html#view=release) · [权限清单](index.html#view=access) · [样本检查](index.html#view=builder&mode=keys) |
+| 工具升级或授权调整 | [发布复核](https://bryanxu3.github.io/RowProbeKit/#view=release) · [权限清单](https://bryanxu3.github.io/RowProbeKit/#view=access) · [样本检查](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys) |
 
 观察范围是测试连接实际交给 Python 的结果行。内部扫描、其他连接和任意外部服务不在观察范围内。零行、缺少观测和没有发生调用分别记录。若没有足够证据支持通过，且未确认违规，工具会标为待复核。
 
@@ -120,9 +122,9 @@ PYTHONPATH=src python3 -B release-demo/generate.py
 
 用浏览器打开根目录的 `index.html`，无需登录或起服务。首页从 `pair-06` 开始，两笔订单状态相同。点 **只改乙**，甲的查询结果也变了。再选图表下的 **索引冲突**，点 **看查询**。这一次所有返回值都正确，只有查询选中行的记录能揭示错配。
 
-从实验台点 **查看回归报告** 会保留所选订单对和条件。要看另一组独立的合成订单实验，切换案例选 **订单查询**，或直接打开[默认报告](index.html#view=report)。依次看“多取一行”“权限撤回”“缺少行记录”。点标题旁的发布状态，分开查看允许查询、应当拒绝和选中行证据。切换修复版即可比较。两个实验的数据和计数各自独立。
+从实验台点 **查看回归报告** 会保留所选订单对和条件。要看另一组独立的合成订单实验，切换案例选 **订单查询**，或直接打开[默认报告](https://bryanxu3.github.io/RowProbeKit/#view=report)。依次看“多取一行”“权限撤回”“缺少行记录”。点标题旁的发布状态，分开查看允许查询、应当拒绝和选中行证据。切换修复版即可比较。两个实验的数据和计数各自独立。
 
-**切换案例** 还可查看[跨租户订单](index.html#view=report&sample=tenant-first&case=order-02&probe=base)、库存汇总、[权限预览](index.html#view=report&sample=roles-merged)、MCP 续借和 MCP 脱敏。也可以点 **打开报告**，把本工具生成的 `report.json` 拖进页面。文件在本地做结构、判定和汇总核对，页面刷新后恢复演示。导入框不接受契约和原始采集。
+**切换案例** 还可查看[跨租户订单](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=tenant-first&case=order-02&probe=base)、库存汇总、[权限预览](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=roles-merged)、MCP 续借和 MCP 脱敏。也可以点 **打开报告**，把本工具生成的 `report.json` 拖进页面。文件在本地做结构、判定和汇总核对，页面刷新后恢复演示。导入框不接受契约和原始采集。
 
 ## 五分钟跑起来
 
@@ -147,7 +149,7 @@ python3 -B run.py check rowprobe-demo/contract.json rowprobe-demo/v1.json rowpro
 
 ## 接入自己的查询
 
-**先用浏览器做一份。** 打开[生成测试](index.html#view=builder)，选一个字段类型，再选“取末行”或“按编号”。页面并排试算两个插入顺序。下载 `test_rowprobe.py` 到项目根目录，运行 `PYTHONPATH=src python3 -B test_rowprobe.py`。终端会打印新生成的报告地址。直接执行会把报告放入 `artifacts/` 的新子目录。普通 `unittest` 发现只做断言。下载的文件包含所填的值，请使用合成数据。
+**先用浏览器做一份。** 打开[生成测试](https://bryanxu3.github.io/RowProbeKit/#view=builder)，选一个字段类型，再选“取末行”或“按编号”。页面并排试算两个插入顺序。下载 `test_rowprobe.py` 到项目根目录，运行 `PYTHONPATH=src python3 -B test_rowprobe.py`。终端会打印新生成的报告地址。直接执行会把报告放入 `artifacts/` 的新子目录。普通 `unittest` 发现只做断言。下载的文件包含所填的值，请使用合成数据。
 
 **也可以从命令行开始。** 下面生成另一个可直接改的运单样例。
 

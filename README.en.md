@@ -4,13 +4,15 @@
 
 A small Python library for deterministic, read-only functions and agent tools. Give it controlled records and independent expectations. It edits the target and unrelated records separately, repeats every condition, and compares two builds. If the test harness can observe the selected rows, it can check those too. Python 3.11+, no mandatory dependencies.
 
-[Sequence lab](index.html#view=history&lang=en) · [Data lab](index.html#view=lab&lang=en) · [Build a test](index.html#view=builder&lang=en) · [Sample report](demo/index.html#lang=en) · [MCP example](integrations/mcp_sdk/README.md) · [中文](README.zh-CN.md)
+[Sequence lab](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Data lab](https://bryanxu3.github.io/RowProbeKit/#view=lab&lang=en) · [Build a test](https://bryanxu3.github.io/RowProbeKit/#view=builder&lang=en) · [Sample report](https://bryanxu3.github.io/RowProbeKit/demo/#lang=en) · [MCP example](integrations/mcp_sdk/README.md) · [中文](README.zh-CN.md)
 
-**Version 0.5.0** · [Retail replay](index.html#view=shop&lang=en) · [SQLite workbench](index.html#view=builder&mode=sqlite&lang=en) · [Matching MCP review](index.html#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
+**Version 0.5.0** · [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
+
+For offline use, extract the [portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) and open `index.html`. The accompanying guide in `project-docs/index.html` links to local examples.
 
 ## A support agent looks up two £75.60 orders
 
-A new customer asks for their latest invoice. The reply matches, but a rank-only cache serves the previous customer’s order. Switch between [amount and origin checks](index.html#view=shop&lang=en), then try [order updates](index.html#view=shop&page=time&lang=en), [overlapping reads and commits](index.html#view=shop&page=commit&lang=en), [detection](index.html#view=shop&page=plans&lang=en) and [cost](index.html#view=shop&page=cost&lang=en).
+A new customer asks for their latest invoice. The reply matches, but a rank-only cache serves the previous customer’s order. Switch between [amount and origin checks](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en), then try [order updates](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time&lang=en), [overlapping reads and commits](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit&lang=en), [detection](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&lang=en) and [cost](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&lang=en).
 
 ![A matching amount can mask a record from the previous customer.](site/preview.shop.en.png)
 
@@ -20,11 +22,11 @@ At 22 calls per pass, resetting the handler caught 2/9 faults, the two separatel
 
 A 36-line adapter wrapped an existing lookup. Direct assertions used 40 lines, excluding blanks and comment-only lines. Both implementations were model-generated from the same specification, with candidate code withheld. Both agreed on the same evidence. On 2,640 calls per method, the local 12-round medians were 160.12 ms for direct assertions and 241.32 ms for combined library scoring. Store setup and data preparation are separate. See the [measurements](integrations/oscar_orders/crossover.json) and [sampling protocol](integrations/oscar_orders/PROTOCOL.md).
 
-The [storefront comparison](index.html#view=shop&page=reads&surface=fields&lang=en) uses Django test sessions and the original template. It covers 181 pages with 926 orders and 17,236 line quantities. The original, batched and narrow versions displayed the same orders, counts and amounts. Batching reduced detail SELECTs from 1,852 to 362 in two passes. Selecting only the fields needed for counts reduced the columns per detail row from 22 to 3. The separate [Python scope check](src/rowprobekit/read_scope.py) accepts required and optional rows, so allowing a preload never forces it.
+The [storefront comparison](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields&lang=en) uses Django test sessions and the original template. It covers 181 pages with 926 orders and 17,236 line quantities. The original, batched and narrow versions displayed the same orders, counts and amounts. Batching reduced detail SELECTs from 1,852 to 362 in two passes. Selecting only the fields needed for counts reduced the columns per detail row from 22 to 3. The separate [Python scope check](src/rowprobekit/read_scope.py) accepts required and optional rows, so allowing a preload never forces it.
 
-The [grouped version](index.html#view=shop&page=reads&surface=totals&aggregate=history&lang=en) sums quantities per visible order. With the same 362 item queries, Python received 1,852 aggregate records in place of 34,472 detail rows. One local control displayed the right item counts but read 224 additional totals for other pages of the respective buyers. Another counted lines and showed an incorrect quantity on 913 of 926 invoices.
+The [grouped version](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals&aggregate=history&lang=en) sums quantities per visible order. With the same 362 item queries, Python received 1,852 aggregate records in place of 34,472 detail rows. One local control displayed the right item counts but read 224 additional totals for other pages of the respective buyers. Another counted lines and showed an incorrect quantity on 913 of 926 invoices.
 
-A [local MCP stdio process](index.html#view=shop&page=cost&channel=stdio&lang=en) and a direct harness agreed step by step on 5,376 calls each. In each run 992 calls fetched an out-of-scope order despite matching replies, including deliberate extra reads and refusals after reading. These are scripted calls with repeated variants. See [observed rows](integrations/oscar_reads/README.md) and [transport costs](integrations/oscar_stdio/README.md).
+A [local MCP stdio process](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&channel=stdio&lang=en) and a direct harness agreed step by step on 5,376 calls each. In each run 992 calls fetched an out-of-scope order despite matching replies, including deliberate extra reads and refusals after reading. These are scripted calls with repeated variants. See [observed rows](integrations/oscar_reads/README.md) and [transport costs](integrations/oscar_stdio/README.md).
 
 The browser replay works offline. To run the optional application, use Python 3.12 in an isolated environment from the source root. Installation needs a package index. The example needs no network once installed. The two sample commands exit 1 and 0 respectively.
 
@@ -41,11 +43,11 @@ Use `python -B -m integrations.oscar_commits --demo` for a local two-thread comm
 
 ## A cached reply can survive a change of tenant
 
-Two expense records have the same reference and total. A cache keyed by reference and view serves the first company's record to the second. The amount still looks right. In the [sequence lab](index.html#view=history&lang=en), compare reply-only checks with observed record IDs. Switch the account, role, access decision or warm-up length.
+Two expense records have the same reference and total. A cache keyed by reference and view serves the first company's record to the second. The amount still looks right. In the [sequence lab](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en), compare reply-only checks with observed record IDs. Switch the account, role, access decision or warm-up length.
 
 ![The second lookup displays the expected amount but reports the wrong record origin.](site/preview.history.en.png)
 
-If row identifiers are unavailable, [change one fixture value](index.html#view=history&scenario=values&lang=en) and repeat the same sequence. The [lru_cache example](examples/cached_orders.py) uses an exact SQL predicate. All nine cold controls pass, yet eight of 27 sequences fail. Making the tenant an explicit cache argument fixes all 27. Run each line separately from the source root. Expect **1, 0, 1, 0**.
+If row identifiers are unavailable, [change one fixture value](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=values&lang=en) and repeat the same sequence. The [lru_cache example](examples/cached_orders.py) uses an exact SQL predicate. All nine cold controls pass, yet eight of 27 sequences fail. Making the tenant an explicit cache argument fixes all 27. Run each line separately from the source root. Expect **1, 0, 1, 0**.
 
 ```sh
 PYTHONPATH=src python3 -B examples/cached_orders.py --lang en
@@ -56,7 +58,7 @@ python3 -B run.py coverage history-shared/history.json
 
 Open `history-shared/index.html` offline. Coverage lists planned and observed prefixes. It never changes a release verdict. Use `python3 -B run.py init --history --out my-history` to generate an editable unittest. Replace the plan and both factories, allocating fresh state per path. Use `HistoryTrial.capture_async` for async adapters. Keep generated tests, input files, and locks private. Report aliases must be safe to disclose.
 
-With 1,062 candidate calls per condition, the [synthetic reservation study](experiments/histories/README.md) found 3 of 8 faulty versions with a reset between calls and 7 of 8 when state survived within a sequence. Four correct controls passed. The [office-change follow-up](index.html#view=history&study=office&detail=1&lang=en) was designed after inspecting the miss. See also [a confirmed three-call reproduction](index.html#view=history&scenario=repeat&lang=en) and the [in-process MCP example](integrations/history_mcp/README.md). The counts apply only to these fixtures.
+With 1,062 candidate calls per condition, the [synthetic reservation study](experiments/histories/README.md) found 3 of 8 faulty versions with a reset between calls and 7 of 8 when state survived within a sequence. Four correct controls passed. The [office-change follow-up](https://bryanxu3.github.io/RowProbeKit/#view=history&study=office&detail=1&lang=en) was designed after inspecting the miss. See also [a confirmed three-call reproduction](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat&lang=en) and the [in-process MCP example](integrations/history_mcp/README.md). The counts apply only to these fixtures.
 
 ## See the row that never appeared in the reply
 
@@ -75,9 +77,9 @@ python3 -B run.py explain pickup-exact/report.json
 
 Open `pickup-wide/index.html` for both attempts. `explain` reads either a report or a release review, prints a Markdown brief and preserves the verdict. The browser replays measured results for the public examples. Your own fixtures stay local. Download the generated test and run it in Python to measure them.
 
-- [Two tenants share an order number](index.html#view=report&sample=tenant-first&case=order-02&probe=base&lang=en). Run `python3 -B run.py query examples/tenants.keys.json --edits examples/tenants.edits.json --method first --presence --no-match --rotate`. One of the three cyclic orders fails. Supply one legal output change for each row with `--edits` to keep domain values valid.
-- [Try a missing key](index.html#view=builder&mode=sqlite&omit=account&method=first&missing=1&lang=en) with `python3 -B run.py query --omit account --method first --no-match`. Without the last flag this example passes.
-- [Remove unrelated rows](index.html#view=builder&mode=sqlite&method=companion&presence=1&lang=en) with `python3 -B run.py query --method companion --presence`. Use this only when a valid lookup should be independent of its peers.
+- [Two tenants share an order number](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=tenant-first&case=order-02&probe=base&lang=en). Run `python3 -B run.py query examples/tenants.keys.json --edits examples/tenants.edits.json --method first --presence --no-match --rotate`. One of the three cyclic orders fails. Supply one legal output change for each row with `--edits` to keep domain values valid.
+- [Try a missing key](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&omit=account&method=first&missing=1&lang=en) with `python3 -B run.py query --omit account --method first --no-match`. Without the last flag this example passes.
+- [Remove unrelated rows](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&method=companion&presence=1&lang=en) with `python3 -B run.py query --method companion --presence`. Use this only when a valid lookup should be independent of its peers.
 - Run `python3 -B run.py init --sqlite --out my-check` to generate a private, editable test. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py` on macOS or Linux. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py --check-only` in CI to run exactly this file without writing reports. The initial test reproduces the extra row. Replace the candidate with your own read-only function. The test file embeds synthetic values.
 - For an existing handler, use `SQLiteTrial.compare` or `await trial.compare_async(...)`. The observer sees result rows delivered to Python by the injected connection. Internal scans and other connections remain out of scope. A missing observation cannot establish that zero rows were fetched.
 
@@ -85,7 +87,7 @@ To build a wheel from the checkout, run `python -m pip wheel --no-deps --wheel-d
 
 ## Review a tool change
 
-[Review a release](index.html#view=release&lang=en) · [Compare grants](index.html#view=access&lang=en) · [Find untested filters](index.html#view=builder&mode=keys&lang=en)
+[Review a release](https://bryanxu3.github.io/RowProbeKit/#view=release&lang=en) · [Compare grants](https://bryanxu3.github.io/RowProbeKit/#view=access&lang=en) · [Find untested filters](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys&lang=en)
 
 Run each line from the repository root with fresh directory names. See the [release guide](project-docs/RELEASE.md) for the full workflow and the [adoption experiment](experiments/adoption/README.md) for case design and missed defects.
 

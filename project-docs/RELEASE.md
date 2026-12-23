@@ -1,6 +1,6 @@
 # 如何复核一次只读工具升级
 
-[连续调用](HISTORY.md) · [发布复核](../index.html#view=release) · [权限清单](../index.html#view=access) · [样本检查](../index.html#view=builder&mode=keys&fixture=same_before) · [实验记录](../experiments/adoption/README.md)
+[连续调用](HISTORY.md) · [发布复核](https://bryanxu3.github.io/RowProbeKit/#view=release) · [权限清单](https://bryanxu3.github.io/RowProbeKit/#view=access) · [样本检查](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys&fixture=same_before) · [实验记录](../experiments/adoption/README.md)
 
 RowProbeKit 0.5.0 在本地运行。直接打开根目录 `index.html` 即可切换示例，不需要账号。下面的命令使用 Python 3.11 或以上版本，在解压后的源码根目录逐行运行，输出放在新目录。
 
@@ -27,7 +27,7 @@ python3 -B run.py replay "$d/plan.json" "$d/accepted.json" "$d/fixed.json" --out
 
 ## 具备服务端观测时，直接复核 MCP 工具
 
-[交互案例](../index.html#view=release&pickup=filter)保留了同一个取书工具的五个对照。表格每一行是一份完整的发布复核。先选“取回再过滤”，对照右侧的候选与基准，检查目标键、额外键和两轮回复。
+[交互案例](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter)保留了同一个取书工具的五个对照。表格每一行是一份完整的发布复核。先选“取回再过滤”，对照右侧的候选与基准，检查目标键、额外键和两轮回复。
 
 ![七组回复完全相同，其中六组取行超出事先约定](../site/preview.pickup.png)
 
@@ -71,7 +71,7 @@ python3 -B run.py explain starter/review/review.json --lang zh
 
 ## 怎样看出缺了什么测试
 
-在[样本检查](../index.html#view=builder&mode=keys&fixture=same_before)里只去掉取书号，比较“同值在前”和“同值在后”。北区 A 有两张单，遗漏取书号时，两张都匹配。先排哪张决定了取首行会不会出错。[完整对照](../experiments/adoption/README.md)记录了两种判断方法共同漏检的起点。
+在[样本检查](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys&fixture=same_before)里只去掉取书号，比较“同值在前”和“同值在后”。北区 A 有两张单，遗漏取书号时，两张都匹配。先排哪张决定了取首行会不会出错。[完整对照](../experiments/adoption/README.md)记录了两种判断方法共同漏检的起点。
 
 ![同账号第二张单排在前面，实际选中了另一行](../site/preview.keys.png)
 
@@ -86,9 +86,9 @@ python3 -B run.py access examples/scope/approved.zh.csv examples/scope/candidate
 
 ## 为什么完整覆盖仍会漏检
 
-**授权都关联过测试，为什么还会漏？** 在[运单边界对照](../index.html#view=release&fault=audit_region&phase=mapped)看同一个区域错误。7 条授权均有正向用例，仍缺少有效审计员访问西区的拒绝条件。补上这一次边界检查才发现错误。`coverage` 的关联是用例作者的声明，`require` 模式将未关联授权列为待复核，`report` 只给出计数。
+**授权都关联过测试，为什么还会漏？** 在[运单边界对照](https://bryanxu3.github.io/RowProbeKit/#view=release&fault=audit_region&phase=mapped)看同一个区域错误。7 条授权均有正向用例，仍缺少有效审计员访问西区的拒绝条件。补上这一次边界检查才发现错误。`coverage` 的关联是用例作者的声明，`require` 模式将未关联授权列为待复核，`report` 只给出计数。
 
-**请求被拒绝，如何判断工具有没有先取数据？** 在[拒绝时机](../index.html#view=release&release=late)切换三个版本。只有明确声明 `expect_no_rows: true` 的拒绝探针才要求空行证据。`denied(sources=[])` 满足这项要求，非空则失败，没有观测则复核。观察范围限于交给工具的业务行，不能据此推断物理扫描、缓存或所有副作用。
+**请求被拒绝，如何判断工具有没有先取数据？** 在[拒绝时机](https://bryanxu3.github.io/RowProbeKit/#view=release&release=late)切换三个版本。只有明确声明 `expect_no_rows: true` 的拒绝探针才要求空行证据。`denied(sources=[])` 满足这项要求，非空则失败，没有观测则复核。观察范围限于交给工具的业务行，不能据此推断物理扫描、缓存或所有副作用。
 
 [本地 MCP 实验](../integrations/dispatch_mcp/README.md)使用进程内 SDK。三组实验分别发起 288、456、128 次工具调用，包含基线、重复调用和重合条件。不得用调用总数代替独立缺陷数或企业检出率。接入时注意 [MCP 工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) 中工具列表与授权上下文的关系，两个版本须在可比条件下采集。
 

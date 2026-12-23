@@ -1,6 +1,6 @@
 # 从一张取书单开始测已有查询
 
-[连续调用](HISTORY.md) · [打开查询验证](../index.html#view=builder&mode=sqlite) · [看同一组 MCP 调用](../index.html#view=release&pickup=filter) · [只读函数示例](../examples/sqlite_service.py) · [代码入口](../src/rowprobekit/sqlite_handler.py)
+[连续调用](HISTORY.md) · [打开查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [看同一组 MCP 调用](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [只读函数示例](../examples/sqlite_service.py) · [代码入口](../src/rowprobekit/sqlite_handler.py)
 
 想象你负责复核图书馆的取书工具。有人把 SQL 中的取书号条件移到了 Python，理由是“调用方收到的状态一样”。应当接受这个改动吗？
 
@@ -84,7 +84,7 @@ python3 -B run.py query --omit account --method filter --no-match
 python3 -B run.py query --omit account --method exact --no-match
 ```
 
-打开[换账号的报告](../index.html#view=report&sample=sqlite&mode=sqlite&fixture=same_before&omit=account&method=first&missing=1&case=lookup&probe=absent-02)。保持会话有效，只把 A 换成 B。没有属于 B 的北区 Q3。`first` 把 A 的取书状态给了 B，对应 `DENIAL_NOT_ENFORCED`。`filter` 虽然拒绝，已经把 A 的记录交给 Python。`exact` 取回零行并明确拒绝。
+打开[换账号的报告](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=sqlite&mode=sqlite&fixture=same_before&omit=account&method=first&missing=1&case=lookup&probe=absent-02)。保持会话有效，只把 A 换成 B。没有属于 B 的北区 Q3。`first` 把 A 的取书状态给了 B，对应 `DENIAL_NOT_ENFORCED`。`filter` 虽然拒绝，已经把 A 的记录交给 Python。`exact` 取回零行并明确拒绝。
 
 `--no-match` 沿着 `match` 的顺序，每次只换一个字段。程序从同一列按记录顺序选第一个能构成不存在组合的值。北区 A 的 Q9 确实存在，所以换取书号时跳过 Q9，用 Q7。每列最多一项，`absent-02` 指第 2 个条件。若某列没有可用值，编号保留空缺。若每列都做不出未命中请求，返回输入错误。每个查询键的紧凑 UTF-8 JSON 上限为 3 KiB。
 
@@ -98,7 +98,7 @@ python3 -B run.py query --omit account --method exact --no-match
 
 ### 只轮换插入顺序
 
-[这三张订单](../index.html#view=report&sample=tenant-first&case=order-02&probe=base)可以解释为什么加了前面两种检查仍可能漏掉权限问题。A 和 B 在 E 分区都有一张 X1，状态都是 `open`。第三张是 B 在 W 分区的 X2。查询只看分区和单号，漏了租户。
+[这三张订单](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=tenant-first&case=order-02&probe=base)可以解释为什么加了前面两种检查仍可能漏掉权限问题。A 和 B 在 E 分区都有一张 X1，状态都是 `open`。第三张是 B 在 W 分区的 X2。查询只看分区和单号，漏了租户。
 
 ![测试按 B 的 X1、B 的 X2、A 的 X1 写入，查询 A 却先取到 B](../site/preview.tenant.png)
 
@@ -125,7 +125,7 @@ python3 -B run.py query "$base" --edits "$edits" --method exact --presence --no-
 
 ## 把自己的函数接进来
 
-**从已有样本起步。** 在[样本检查](../index.html#view=builder&mode=keys&fixture=same_before)下载 JSON。文件保留目标行、记录顺序与 `omit`。`omit: []` 表示全部保留。命令行的 `--omit` 或 `--keep-all` 可临时覆盖。未保存选择的旧样本默认聚焦第一组最小遗漏。只需要测试夹具区分能力时，运行 `keys`，它与查询通过与否是两件事。
+**从已有样本起步。** 在[样本检查](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys&fixture=same_before)下载 JSON。文件保留目标行、记录顺序与 `omit`。`omit: []` 表示全部保留。命令行的 `--omit` 或 `--keep-all` 可临时覆盖。未保存选择的旧样本默认聚焦第一组最小遗漏。只需要测试夹具区分能力时，运行 `keys`，它与查询通过与否是两件事。
 
 **从测试模板起步。** 根据输入选择下面一条路径。每组命令只运行自己生成的那个文件。`--test` 写入的是包含所选原值的私有 Python 文件，必须放在报告目录外。请使用合成数据。
 

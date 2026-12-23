@@ -1,6 +1,6 @@
 # 客服查单经过 MCP 子进程之后
 
-[对照页面](../../index.html#view=shop&page=cost&channel=stdio) · [运行前的约定](PROTOCOL.md) · [逐组结果](results.json) · [每轮和每次调用的计时](timing.json) · [实际取行](../oscar_reads/README.md)
+[对照页面](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&channel=stdio) · [运行前的约定](PROTOCOL.md) · [逐组结果](results.json) · [每轮和每次调用的计时](timing.json) · [实际取行](../oscar_reads/README.md)
 
 如果客户端只能看到“查询成功，£75.60”，服务端从哪一行取到了这个数？这里把同一批正常调用与预置异常交给两套独立的内存商店。一个在父进程内直调，另一个通过官方 Python SDK 和 [MCP stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#stdio) 调用。脚本结束后退出子进程，不留监听端口。
 

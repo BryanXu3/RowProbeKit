@@ -1,6 +1,6 @@
 # 连续查询为什么会串单
 
-[打开报销实验](../index.html#view=history) · [试着改订单数据](../index.html#view=history&scenario=values) · [三步复现](../index.html#view=history&scenario=repeat) · [查看 c09 报告](../index.html#view=history&detail=1&study=office) · [项目总览](README.md)
+[打开报销实验](https://bryanxu3.github.io/RowProbeKit/#view=history) · [试着改订单数据](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=values) · [三步复现](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat) · [查看 c09 报告](https://bryanxu3.github.io/RowProbeKit/#view=history&detail=1&study=office) · [项目总览](README.md)
 
 **先亲手做一遍。** 打开报销实验，观察第二次查询的两张凭单。把“回复与来源”切换成只看回复，观察判定变化。再切到“修复后”，重新打开来源核对。整个过程只需要浏览器。下文命令在解压后的项目根目录运行，使用 Python 3.11 或以上版本。每次导出用新目录。预设故障返回 1，表示检查发现了问题。
 
@@ -33,7 +33,7 @@ python3 -B run.py history --method safe --path north south --lang zh
 
 ## 同样是命中缓存，错误可能出现在哪一层
 
-[切换公司](../index.html#view=history&scenario=shared)让两条记录的值碰巧一样。[切换岗位](../index.html#view=history&scenario=projection)则让两次请求查同一条记录，但允许看到的字段不同。这两个例子放在一起，能分清“查的是谁”和“能给他看什么”。
+[切换公司](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=shared)让两条记录的值碰巧一样。[切换岗位](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=projection)则让两次请求查同一条记录，但允许看到的字段不同。这两个例子放在一起，能分清“查的是谁”和“能给他看什么”。
 
 | 调用顺序 | 可能漏掉的判断 | 如何识别 |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ python3 -B run.py history --method safe --path north south --lang zh
 
 ## 接口不给来源，怎样查
 
-打开[订单实验](../index.html#view=history&scenario=values)。甲和乙公司在 E 区都有 X1，初始状态都是 `open`。只能看到状态，无法直接确认记录来源。先查乙公司，再查甲公司。维持查询顺序，分三次准备数据。
+打开[订单实验](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=values)。甲和乙公司在 E 区都有 X1，初始状态都是 `open`。只能看到状态，无法直接确认记录来源。先查乙公司，再查甲公司。维持查询顺序，分三次准备数据。
 
 | 独立快照 | 乙的 X1 | 甲的 X1 | 甲应该收到 | 共享缓存版实际返回 |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ PYTHONPATH=src python3 -B examples/cached_orders.py --fixed --out history-explic
 
 数字可以手算。[SQLite 适配器](../src/rowprobekit/lookup_sequence.py)为每份快照分别安排三条单步、三条两步、三条三步。第一笔记为 F，目标笔记为 T，拒绝目标查询记为 D。两步是 FT、TF、TD，三步是 FFT、TTF、TTD。每份有 9 条路径、18 次调用。三份快照共 27 条路径，每版两轮是 `18 × 3 × 2 = 108` 次。两份改值快照各有四条跨公司顺序使结果不符，合计八条。
 
-也可以在[查询验证](../index.html#view=builder&mode=sqlite)中导入自己的合成样本。选好先查的记录、缓存策略后下载测试。脚本包含样本值，留在本地。使用 [keys-v1 样本](../examples/tenants.keys.json)与[替换表](../examples/tenants.edits.json)复算同一组条件的命令如下。
+也可以在[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)中导入自己的合成样本。选好先查的记录、缓存策略后下载测试。脚本包含样本值，留在本地。使用 [keys-v1 样本](../examples/tenants.keys.json)与[替换表](../examples/tenants.edits.json)复算同一组条件的命令如下。
 
 ```sh
 python3 -B run.py history --keys examples/tenants.keys.json --edits examples/tenants.edits.json --prime other_tenant --method shared --lang zh
@@ -208,7 +208,7 @@ python3 -B run.py history --method repeat --depth 3 --lang zh
 
 ## 从八步里留下真正必要的三步
 
-打开[重复后缓存](../index.html#view=history&scenario=repeat)。假设报障录像中有八次调用。第七次查南区才首次出错。先删掉出错后的第八步，再考虑前面的操作。按原顺序保留一部分调用，一条条从空实例重跑。不要把“第一次出错前有六步”直接理解成“前面六步都必要”。
+打开[重复后缓存](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat)。假设报障录像中有八次调用。第七次查南区才首次出错。先删掉出错后的第八步，再考虑前面的操作。按原顺序保留一部分调用，一条条从空实例重跑。不要把“第一次出错前有六步”直接理解成“前面六步都必要”。
 
 ```sh
 python3 -B run.py history --method repeat --path other north limited north other revoked south other --shrink --test test_history_short.py --out history-original --lang zh
@@ -243,7 +243,7 @@ PYTHONPATH=src python3 -B test_history_short.py --out history-focused --lang zh
 
 ### 一条事先漏掉、后来才补上的路径
 
-`c09` 在连续两次读同一预约之后才缓存。原计划有三步调用，也有多次读取，唯独没有“连续两次读同一笔，紧接着只换办公室”。在[同一版本的三份报告](../index.html#view=history&detail=1&study=office)之间切换，观察这一点。
+`c09` 在连续两次读同一预约之后才缓存。原计划有三步调用，也有多次读取，唯独没有“连续两次读同一笔，紧接着只换办公室”。在[同一版本的三份报告](https://bryanxu3.github.io/RowProbeKit/#view=history&detail=1&study=office)之间切换，观察这一点。
 
 ![同一个 c09 预约版本，原清单和只换编号均通过，换办公室暴露错误来源](../site/preview.followup.png)
 
@@ -347,4 +347,4 @@ PYTHONPATH=src python3 -B -m integrations.history_mcp --method shared --out hist
 
 可以交换 `north → limited` 的顺序，再比较来源和字段的变化。把馆藏示例的 `sources=[origin]` 改为缺证，观察待复核与明确失败的差异。
 
-[回到工作台](../index.html#view=history) · [继续学单次查询](PROJECT_GUIDE.md) · [看原始实验](../experiments/histories/README.md) · [结果复核](VERIFICATION.md)
+[回到工作台](https://bryanxu3.github.io/RowProbeKit/#view=history) · [继续学单次查询](PROJECT_GUIDE.md) · [看原始实验](../experiments/histories/README.md) · [结果复核](VERIFICATION.md)

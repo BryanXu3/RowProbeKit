@@ -1,6 +1,6 @@
 # 金额答得对，怎么证明用的是这张订单？
 
-[同额错单](../index.html#view=shop) · [独立取证](../index.html#view=shop&page=reads) · [明细字段](../index.html#view=shop&page=reads&surface=fields) · [订单汇总](../index.html#view=shop&page=reads&surface=totals) · [缓存更新](../index.html#view=shop&page=time) · [提交时序](../index.html#view=shop&page=commit) · [检测效果](../index.html#view=shop&page=plans) · [接入成本](../index.html#view=shop&page=cost)
+[同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [独立取证](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads) · [明细字段](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [订单汇总](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交时序](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [检测效果](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans) · [接入成本](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)
 
 一位客服在同一工作台里接待两位顾客。A 问最新一单多少钱，系统回答 £75.60。切到 B，回答还是 £75.60。独立账单显示两个人的最新订单确实都是这个数。只对金额，整条链路看起来一切正常。
 
@@ -12,7 +12,7 @@
 
 ## 先亲手做一次判定
 
-打开[第一对顾客](../index.html#view=shop&group=matched&mode=reply)，选择“只看金额”。此时检查通过。切到“核对来源”，两张凭单金额没有动，右下角订单编号却不同，结论变成失败。再选“分开缓存”，订单号也一致了。最后切回“共用缓存”，换成“换人对照”。这次只比金额也能发现错误。**代码没有变，数据能否暴露问题变了。**
+打开[第一对顾客](https://bryanxu3.github.io/RowProbeKit/#view=shop&group=matched&mode=reply)，选择“只看金额”。此时检查通过。切到“核对来源”，两张凭单金额没有动，右下角订单编号却不同，结论变成失败。再选“分开缓存”，订单号也一致了。最后切回“共用缓存”，换成“换人对照”。这次只比金额也能发现错误。**代码没有变，数据能否暴露问题变了。**
 
 网页展示本地应用已经执行过的结果。点击“导出报告”可取得所选顾客、候选和核对方式对应的 JSON。报告不含发票金额和原始顾客号。要重新查库，在源码根目录执行下面的命令。
 
@@ -93,7 +93,7 @@ raise ValueError("Unexpected invoice status")
 
 设想工单标题和金额由两个函数提供。标题从当前页面读取，已经切换到 B。金额从共用缓存拿，仍然取的是 A 的单。A、B 金额一样。**即使同时检查金额和页面编号，两项都能通过。** 这就是信任业务函数自报来源的局限。
 
-打开[独立取证](../index.html#view=shop&page=reads&group=matched&flow=mixed)。看右边第二步。A 先查，B 接着查，B 被拒绝一次，然后恢复。两轮各跑同样四步。第二步没有 SQL，数据库观察器无法解释成功回复从哪来，应留给复核。把成功命中的缓存条目也记下来，才看出拿的是 A 的单。换成“分开缓存”，SQL 仍有空白，合并观察却能证明用的是允许的记录。
+打开[独立取证](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&group=matched&flow=mixed)。看右边第二步。A 先查，B 接着查，B 被拒绝一次，然后恢复。两轮各跑同样四步。第二步没有 SQL，数据库观察器无法解释成功回复从哪来，应留给复核。把成功命中的缓存条目也记下来，才看出拿的是 A 的单。换成“分开缓存”，SQL 仍有空白，合并观察却能证明用的是允许的记录。
 
 | 同额组中的三种已知问题 | 看回复和页面编号 | 再去哪里查 |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ raise ValueError("Unexpected invoice status")
 
 ### 把这四步放进 MCP 子进程
 
-[本机 MCP 对照](../index.html#view=shop&page=cost&channel=stdio)用一个客户端和一个独立的本地服务进程。客户端只传一次性关联号。服务端按预定脚本绑定顾客与授权，返回状态和金额，同时把每步读取投影写入私有临时目录。结束时按序号和关联号一一匹配。少一行、重复、错序或与直调结果不同都会使复测失败。关联号用于把两份记录对上，不能充当身份凭证。
+[本机 MCP 对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&channel=stdio)用一个客户端和一个独立的本地服务进程。客户端只传一次性关联号。服务端按预定脚本绑定顾客与授权，返回状态和金额，同时把每步读取投影写入私有临时目录。结束时按序号和关联号一一匹配。少一行、重复、错序或与直调结果不同都会使复测失败。关联号用于把两份记录对上，不能充当身份凭证。
 
 两种方式各跑 5,376 次，全部回复和读取投影逐步一致。每种方式中，回复不符 352 次，取到范围外订单 1,344 次。多出的 **992 次**分别是多取一单 672 次、查完才拒绝 224 次和同额串单 96 次。另外 672 次只投影了金额，无法核对订单编号，保留复核。这里按同一通道计一次，包含两轮重复与六种刻意安排的实现。这个比例取决于脚本，不代表真实客户的风险。
 
@@ -115,7 +115,7 @@ raise ValueError("Unexpected invoice status")
 
 客服工具只查一单，用户自己打开“我的订单”却应当能看到整页。先给 176 位测试顾客分别建立预置登录态，通过 [Django 测试客户端](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.Client.force_login) 走原生路由、中间件、视图和模板。共 181 页，5 人有第二页。每页独立重跑两次，逐页核对 HTML 的订单编号、详情链接、金额、顺序及翻页。再看订单游标实际取回的行。所有页面都符合独立账单。测试客户端用 `force_login` 预置身份，没有测试密码登录、外部身份系统或真实浏览器加载。
 
-在[原生列表](../index.html#view=shop&page=reads&surface=list&contract=next_required)切换规则。若把“只准取最新一单”照搬到所有首页，176 个首页都会报错，因为抽样本来就要求每人至少有两单。若产品允许提前加载下一页，却写成下一页也必须读，没提前加载的那五个首页同样会报错。
+在[原生列表](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=list&contract=next_required)切换规则。若把“只准取最新一单”照搬到所有首页，176 个首页都会报错，因为抽样本来就要求每人至少有两单。若产品允许提前加载下一页，却写成下一页也必须读，没提前加载的那五个首页同样会报错。
 
 **先写清必须读什么，再写最多能读什么。** 每轮成功时，要满足“必读记录集合 ⊆ 观察到的记录集合 ⊆ 允许读取的集合”。下面第一轮只读本页的两条记录。第二轮多预取了下一页的一条，仍在允许范围内。
 
@@ -131,11 +131,11 @@ assert gate["verdict"] == "pass"
 assert check_read_scope(calls, required=["o10", "o11"])["verdict"] == "fail"
 ```
 
-这段演示只判断范围，金额、顺序和重复项须单独核对。两轮不能互相补齐。拒绝时明确声明 `required=[]` 与 `deny=True`。没有观察器或身份未知时留给复核，已经看见范围外的记录则失败。另加的[主动预取](../index.html#view=shop&page=reads&surface=list&contract=load_optional)会真实加载这五人的下一页。两轮多 10 次页面请求，144 次 SELECT，取到 24 条额外订单。要求只读当前页时五个流程全部失败，允许紧邻下一页时全部通过。这里的预取是自己加的测试流程。
+这段演示只判断范围，金额、顺序和重复项须单独核对。两轮不能互相补齐。拒绝时明确声明 `required=[]` 与 `deny=True`。没有观察器或身份未知时留给复核，已经看见范围外的记录则失败。另加的[主动预取](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=list&contract=load_optional)会真实加载这五人的下一页。两轮多 10 次页面请求，144 次 SELECT，取到 24 条额外订单。要求只读当前页时五个流程全部失败，允许紧邻下一页时全部通过。这里的预取是自己加的测试流程。
 
 ### 同一页显示件数，要读多少字段
 
-[切换三种查询](../index.html#view=shop&page=reads&surface=fields&method=original)。从原表取回这 926 张发票对应的 17,236 行商品件数，共 216,916 件。每单保留重复出现的数量。金额仍来自发票抬头，明细价格与品名只用占位值。三个本地页面使用相同模板，呈现的订单、件数、金额、链接和顺序一致。
+[切换三种查询](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields&method=original)。从原表取回这 926 张发票对应的 17,236 行商品件数，共 216,916 件。每单保留重复出现的数量。金额仍来自发票抬头，明细价格与品名只用占位值。三个本地页面使用相同模板，呈现的订单、件数、金额、链接和顺序一致。
 
 | 方法 | 明细 SELECT | 每行取多少列 | 交给应用的明细单元格 | 另测 40 次请求 |
 | --- | ---: | ---: | ---: | ---: |
@@ -151,9 +151,9 @@ assert check_read_scope(calls, required=["o10", "o11"])["verdict"] == "fail"
 
 ### 三列通过之后，能不能连明细都不取？
 
-对一张只有两行的发票，第一行买了 2 件，第二行买了 48 件。要显示的是商品总件数。点击[订单汇总](../index.html#view=shop&page=reads&surface=totals&aggregate=count)，先选“按行计数”。页面显示 2 件，因为 `COUNT(id)` 统计有几条明细记录。再选“本页求和”，`SUM(quantity)` 才得到 50 件。这个例子取自重新编号的 `o00220`。两个数字都来自实际页面，选它做说明是因为两行就能看出区别。
+对一张只有两行的发票，第一行买了 2 件，第二行买了 48 件。要显示的是商品总件数。点击[订单汇总](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals&aggregate=count)，先选“按行计数”。页面显示 2 件，因为 `COUNT(id)` 统计有几条明细记录。再选“本页求和”，`SUM(quantity)` 才得到 50 件。这个例子取自重新编号的 `o00220`。两个数字都来自实际页面，选它做说明是因为两行就能看出区别。
 
-切到[全部订单求和](../index.html#view=shop&page=reads&surface=totals&aggregate=history)。这次 50 件算对了。首页只展示 20 笔订单，数据库却交给应用 22 个汇总，多出的两个来自这位顾客的第二页。三种做法的 SQL 次数完全一样，分别检查屏幕和游标才看得出差异。
+切到[全部订单求和](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=totals&aggregate=history)。这次 50 件算对了。首页只展示 20 笔订单，数据库却交给应用 22 个汇总，多出的两个来自这位顾客的第二页。三种做法的 SQL 次数完全一样，分别检查屏幕和游标才看得出差异。
 
 ![前 20 个格子是本页订单，橙色的两个来自次页。尽管件数算对了，读取范围仍然不符合“只读本页”的约定。](../site/preview.totals.png)
 
@@ -178,7 +178,7 @@ grouped = lines.order_by().values("order_id").annotate(units=Sum("quantity"))
 
 ## 同样的预算，究竟多发现了什么
 
-在[检测效果](../index.html#view=shop&page=plans)里先选常规抽样。`A1F` 表示顾客 A、最新一笔、允许查询。`B2D` 表示顾客 B、上一笔、应当拒绝。两个人、两个顺位、两种授权，一共八个单步。每条连续路径从空状态起步，路径中间可保留缓存。每条都独立重复两轮，避免把偶然状态当成稳定证据。
+在[检测效果](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans)里先选常规抽样。`A1F` 表示顾客 A、最新一笔、允许查询。`B2D` 表示顾客 B、上一笔、应当拒绝。两个人、两个顺位、两种授权，一共八个单步。每条连续路径从空状态起步，路径中间可保留缓存。每条都独立重复两轮，避免把偶然状态当成稳定证据。
 
 首轮先固定输入和标签。应用查询、候选版本、初始计划和直接断言分别由模型生成。计划设计时只提供业务接口，未提供故障触发条件。14 个候选里有 9 个事先植入自有适配器的错误、3 个行为正常的对照、2 个缺少来源证据的对照。每组内任一确定错误就标记该版本失败，其次是缺证复核。分母始终是候选版本数。已知结果后追加的自动选路单独列出。
 
@@ -201,7 +201,7 @@ grouped = lines.order_by().values("order_id").annotate(units=Sum("quantity"))
 
 ### 漏检为什么出现在第四步
 
-选[自动 88 次里的 v06](../index.html#view=shop&page=plans&plan=88&inspect=v06)。这个版本用一个列表维护最近访问的顺位，用另一个列表存订单。命中旧条目时只重排了第一个列表。设“新”代表最新订单，“旧”代表上一笔。
+选[自动 88 次里的 v06](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06)。这个版本用一个列表维护最近访问的顺位，用另一个列表存订单。命中旧条目时只重排了第一个列表。设“新”代表最新订单，“旧”代表上一笔。
 
 | 顾客 A 操作 | 操作后顺位列表 | 操作后订单列表 | 本次答复 |
 | --- | --- | --- | --- |
@@ -212,7 +212,7 @@ grouped = lines.order_by().values("order_id").annotate(units=Sum("quantity"))
 
 [追加复测](../integrations/oscar_orders/REVISIT.md)在常规组第一对枚举长度 1 至 4 的全部 4,680 种顺序。最多三步的 584 条都正常，四步的 4,096 条里只有 8 条暴露问题。把末步改成查上一笔也会错。固定表里的路径复测整个常规组，仅金额抓到 63/64，核对来源抓到 64/64。这里的同额发生在**同一顾客的前后两笔**，和刻意挑选两位不同顾客的同额组是两回事。补测用来解释和固定修复用例，原始 8/9 仍然保留。
 
-[两条必测](../index.html#view=shop&page=plans&plan=pinned&inspect=v13)保留首轮 22 次查询，再放入 `A1F → A1D → B1F` 和 `A1F → A2F → A1F → A1F`。一条专门查拒绝后恢复，另一条复现刚才的第四步错误。总共每版每轮 29 次。相同预算下，自动补空余位置能找到 6/9，指定两条已知路径是 8/9。这是看过错误后做的回归维护。它能保住已知问题，不能用来评价发现陌生错误的本事。
+[两条必测](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=pinned&inspect=v13)保留首轮 22 次查询，再放入 `A1F → A1D → B1F` 和 `A1F → A2F → A1F → A1F`。一条专门查拒绝后恢复，另一条复现刚才的第四步错误。总共每版每轮 29 次。相同预算下，自动补空余位置能找到 6/9，指定两条已知路径是 8/9。这是看过错误后做的回归维护。它能保住已知问题，不能用来评价发现陌生错误的本事。
 
 这个 8/9 漏的是 `v13`，与自动 88 次的漏检不同。试着先查 A 的上一单，再查 B 的最新一单。顾客和顺位同时改变，才发现 B 的顺位还停在 A 的上一笔。单例增加 `--require-path A2F B1F` 后每轮为 31 次，业务判定由通过变失败。[复现记录](../integrations/oscar_orders/REGRESSION.md)保留了原分数。
 
@@ -230,7 +230,7 @@ grouped = lines.order_by().values("order_id").annotate(units=Sum("quantity"))
 | 44 | 6.000 | 6.719 | −0.719 |
 | 88 | 8.063 | 7.426 | +0.637 |
 
-44 次时自动选择反而落后。以 `v05` 为例，拒绝之后回到同一个人的同一笔订单，旧面板刚好正确。换另一位顾客再恢复，才知道它没有刷新。64 种自动排列中只有一种检出 v05，同授权的随机方案平均检出概率约 89.06%。该概率由一对顾客的 4,680 条路径分层计算，属于数学期望。切换[随机对照](../index.html#view=shop&page=plans&plan=44&inspect=v05)，或读[组合数推导](../integrations/oscar_orders/CONDITIONAL.md)。由此不能宣称选路器总能胜过随机。
+44 次时自动选择反而落后。以 `v05` 为例，拒绝之后回到同一个人的同一笔订单，旧面板刚好正确。换另一位顾客再恢复，才知道它没有刷新。64 种自动排列中只有一种检出 v05，同授权的随机方案平均检出概率约 89.06%。该概率由一对顾客的 4,680 条路径分层计算，属于数学期望。切换[随机对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=44&inspect=v05)，或读[组合数推导](../integrations/oscar_orders/CONDITIONAL.md)。由此不能宣称选路器总能胜过随机。
 
 因此 `schedule` 默认先保留旧路径，再分配剩余预算。按 22 → 44 → 88 追加，两次扩展在这 64 种排列中都没有丢掉旧发现。只有明确加 `--replace` 才重新设计全部多步路径。下面两行只预览，第一行是随包的报销例子，第二行是同额配对格式样本。
 
@@ -243,7 +243,7 @@ python3 -B run.py pairs examples/reply-pool.json --lang zh
 
 ## 顾客没换，为什么订单也会错
 
-静态实验里的 `v12` 按顾客与顺位分开缓存。现在同一个人又买了一笔，查询键还是“他、最新一笔”，正确答案已经变了。[缓存更新页](../index.html#view=shop&page=time)只改变订单可见时刻与过期策略。时间取真实的开票间隔，查询时刻由实验设定。假定上一笔开票时问一次，新单开出时又问一次，业务契约要求第二次立即得到新单。
+静态实验里的 `v12` 按顾客与顺位分开缓存。现在同一个人又买了一笔，查询键还是“他、最新一笔”，正确答案已经变了。[缓存更新页](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time)只改变订单可见时刻与过期策略。时间取真实的开票间隔，查询时刻由实验设定。假定上一笔开票时问一次，新单开出时又问一次，业务契约要求第二次立即得到新单。
 
 用 [cachetools 的 TTLCache](https://cachetools.readthedocs.io/en/stable/#cachetools.TTLCache) 和实验时钟。TTL 是一条缓存允许保留的时间。设两张票间隔为 d 分钟，上一笔在第 0 分钟被缓存，缓存寿命 15 分钟。若 d 是 12，第 12 分钟仍会复用旧值。若 d 正好是 15，该条已经过期。只和这个公式对照还不够，实际程序也通过 Oscar 查询和缓存逐次回放。
 
@@ -263,7 +263,7 @@ python3 -B run.py pairs examples/reply-pool.json --lang zh
 
 ## 提交后明明清理过，旧单为什么还能回来
 
-前一轮用时间上界模拟两个可见快照。这次运行[真实提交与回滚实验](../index.html#view=shop&page=commit)。在一个新的 SQLite 内存库里，一个线程读取，另一个线程插入订单并实际提交或回滚。线程事件控制顺序，不靠等待若干毫秒碰碰运气。两条 SQL 没有同时执行，交错发生在**查完数据库和写入应用缓存之间**。
+前一轮用时间上界模拟两个可见快照。这次运行[真实提交与回滚实验](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit)。在一个新的 SQLite 内存库里，一个线程读取，另一个线程插入订单并实际提交或回滚。线程事件控制顺序，不靠等待若干毫秒碰碰运气。两条 SQL 没有同时执行，交错发生在**查完数据库和写入应用缓存之间**。
 
 1. 读线程没命中缓存，从数据库取到旧订单。先让它停在写缓存之前。
 2. 写线程插入新单并提交。[Django 的 on_commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit) 触发清理，此时缓存还没有值。
@@ -284,7 +284,7 @@ python3 -B run.py pairs examples/reply-pool.json --lang zh
 
 ### 如果更新通知丢失
 
-在[通知丢失对照](../index.html#view=shop&page=commit&order=missing&write=guard)里，回填检查也失效，两个缓存都认为旧单仍然有效。把“订单已写好”和“还应通知哪位客户的缓存”放入同一事务，得到一张待发表。这是 [Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) 的基本思路。
+在[通知丢失对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit&order=missing&write=guard)里，回填检查也失效，两个缓存都认为旧单仍然有效。把“订单已写好”和“还应通知哪位客户的缓存”放入同一事务，得到一张待发表。这是 [Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) 的基本思路。
 
 [补发试验](../integrations/oscar_commits/OUTBOX.md)先把旧订单放入缓存，故意跳过即时通知。稍后读取待发记录，清理对应缓存，确认后才删除记录。2,581 个窗口在处理前都仍然读到旧单，处理后都能读到新单。模拟清理后没有确认，先查询，再把同一事件投递一次，最终值仍正确，多了 2,581 次事件读取和 2,581 次订单读取。回滚时两个写入一起撤销，待发表里没有可投递事件。
 

@@ -2,7 +2,7 @@
 
 [连续调用](HISTORY.md) · [查询验证与接入](HANDLERS.md) · [发布复核与权限清单](RELEASE.md) · [接入对照与漏检](../experiments/dropin/README.md)
 
-[返回文档入口](README.md) · [打开实验台](../index.html) · [读一次完整的调用](PROJECT_GUIDE.md) · [结果复核](VERIFICATION.md)
+[返回文档入口](README.md) · [打开实验台](https://bryanxu3.github.io/RowProbeKit/) · [读一次完整的调用](PROJECT_GUIDE.md) · [结果复核](VERIFICATION.md)
 
 以下命令在源码根目录运行，采用 macOS 或 Linux 的终端写法。核心、两种零售实验和静态页面使用 Python 3.11+ 与标准库。页面本身只需浏览器。安装依赖、重新取上游数据与打开站外文献是单独的联网动作。
 
@@ -12,15 +12,15 @@
 | --- | --- | --- |
 | 查询会使用缓存或长连接 | [连续调用](HISTORY.md) 或 `run.py init --history` | 从空状态开始的单步、保留状态的顺序、两轮记录 |
 | 已有函数，想观察应用取到了哪些行 | [SQLite 处理器](HANDLERS.md) 或 `run.py init --sqlite` | 可修改的业务函数、两轮取行记录 |
-| 已有同号订单和合法状态变化 | [租户练习](../index.html#view=report&sample=tenant-first&case=order-02&probe=base) | 换序对照、未命中和行移除结果 |
+| 已有同号订单和合法状态变化 | [租户练习](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=tenant-first&case=order-02&probe=base) | 换序对照、未命中和行移除结果 |
 | 要把检查结果写进评审记录 | `run.py explain 文件 --lang zh` | 经过结构校验的 Markdown 和原结论对应的退出码 |
-| 只有一个问题，想看为什么会漏掉 | [实验台](../index.html#view=lab&pair=pair-08&test=base) | 具体 SQL、三组结果、可复制的重放命令 |
-| 一个按 ID 取值的函数 | [生成测试](../index.html#view=builder) 或 `run.py init` | 可更换候选实现的 Python 文件 |
+| 只有一个问题，想看为什么会漏掉 | [实验台](https://bryanxu3.github.io/RowProbeKit/#view=lab&pair=pair-08&test=base) | 具体 SQL、三组结果、可复制的重放命令 |
+| 一个按 ID 取值的函数 | [生成测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) 或 `run.py init` | 可更换候选实现的 Python 文件 |
 | 几条可能冲突的合成记录 | [顺序轮换](../examples/order_sweep.py) | 两个实现对多种顺序和独立编辑的响应 |
 | 审核已有授权是否完整覆盖一项请求 | [权限预览](../examples/grants.py) | 同行完整匹配与跨行拼接的差异 |
 | 需要验证允许、拒绝和选中行 | [库存](../examples/stock.py) | 业务结果、明确拒绝、行记录分别计数 |
 | 已有契约和两份采集 | `run.py check` | 退出码、HTML、JSON、JUnit XML |
-| 只有一份报告 | [回归报告](../index.html#view=report) → 打开报告 | 本机查看和核对汇总。报告不含重跑需要的业务值 |
+| 只有一份报告 | [回归报告](https://bryanxu3.github.io/RowProbeKit/#view=report) → 打开报告 | 本机查看和核对汇总。报告不含重跑需要的业务值 |
 
 ### 路径 A　从浏览器到自己的单元测试
 
@@ -337,7 +337,7 @@ export PYTHONPATH=src
 .venv/bin/python -B -m integrations.oscar_page.fields --case lean
 ```
 
-在[明细字段](../index.html#view=shop&page=reads&surface=fields&method=lean)导出 `shop-columns-lean.json`。把它放在当前工作目录，再执行 `PYTHONPATH=src .venv/bin/python -B -m integrations.oscar_page.fields --case lean --verify shop-columns-lean.json`。也可以把文件名换成其实际路径。`--verify` 会重新运行对应方案。选择批量版时同时把方法名和文件名换成 `batched`，复算一致后仍按业务判定退出 1。
+在[明细字段](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields&method=lean)导出 `shop-columns-lean.json`。把它放在当前工作目录，再执行 `PYTHONPATH=src .venv/bin/python -B -m integrations.oscar_page.fields --case lean --verify shop-columns-lean.json`。也可以把文件名换成其实际路径。`--verify` 会重新运行对应方案。选择批量版时同时把方法名和文件名换成 `batched`，复算一致后仍按业务判定退出 1。
 
 完整检查和重新计时分开。`--check` 验证复现，包括预期失败。下列核对和演示均应退出 0。最后两条需安装 `mcp==2.1.1` 并使用 POSIX 环境。
 

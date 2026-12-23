@@ -1,6 +1,6 @@
 # 权限预览，为什么两条半权限不能拼成一条
 
-[打开交互示例](../../index.html#view=report&sample=roles-merged) · [共同业务题](BRIEF.md) · [首轮方案](PLAN.md) · [首轮结果](results.json) · [补充检查](followup.json) · [有限枚举](universe.json)
+[打开交互示例](https://bryanxu3.github.io/RowProbeKit/#view=report&sample=roles-merged) · [共同业务题](BRIEF.md) · [首轮方案](PLAN.md) · [首轮结果](results.json) · [补充检查](followup.json) · [有限枚举](universe.json)
 
 审核人要确认一项申请是否**已经有完整授权覆盖**。同一员工在同一系统、同一功能、同一区域内，角色 R1 有下面两条权限。申请的动作是**查看手机尾号**。
 

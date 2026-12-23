@@ -1,6 +1,6 @@
 # 电商查单的复现与数据说明
 
-[中文实操手册](../../project-docs/ORDERS.md) · [查看实测](../../index.html#view=shop) · [预先写下的样本与判定规则](PROTOCOL.md) · [MCP 复核](../oscar_mcp/README.md) · [提交时序](../oscar_commits/PROTOCOL.md)
+[中文实操手册](../../project-docs/ORDERS.md) · [查看实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [预先写下的样本与判定规则](PROTOCOL.md) · [MCP 复核](../oscar_mcp/README.md) · [提交时序](../oscar_commits/PROTOCOL.md)
 
 ## 可重新跑的最小例子
 

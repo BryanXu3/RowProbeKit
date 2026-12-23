@@ -53,6 +53,14 @@ def icon(key):
 
 
 def _link(url: str) -> str:
+    # On GitHub the chapters link to runnable examples. Resolve the same
+    # fragments against the bundled files when compiling the offline guide.
+    page, mark, fragment = url.partition("#")
+    site = "https://bryanxu3.github.io/RowProbeKit/"
+    if page == site:
+        url = "../index.html" + mark + fragment
+    elif page == site + "project-docs/":
+        url = "index.html" + mark + fragment
     if url in LINKS:
         return LINKS[url]
     if url.startswith("index.html#"):

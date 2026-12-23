@@ -1,6 +1,6 @@
 # 把业务声称的来源与实际取回的记录分开
 
-[在浏览器里逐步看](../../index.html#view=shop&page=reads) · [执行前规定的条件](PROTOCOL.md) · [结果计数](results.json) · [计时原值](benchmark.json) · [进程间复测](../oscar_stdio/README.md)
+[在浏览器里逐步看](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads) · [执行前规定的条件](PROTOCOL.md) · [结果计数](results.json) · [计时原值](benchmark.json) · [进程间复测](../oscar_stdio/README.md)
 
 一位客服先打开 A 的工单，再打开 B 的工单。工单抬头已经正确切到 B，金额来自另一个维护缓存的函数。这里问的是，**即使屏幕上的金额和编号都正确，客服函数实际拿过谁的订单？**
 
