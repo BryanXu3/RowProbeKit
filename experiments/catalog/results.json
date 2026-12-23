@@ -1,0 +1,59 @@
+{
+  "comparison": {
+    "after": "fail",
+    "baseline_calls": 6,
+    "before": "pass",
+    "candidate_calls": 6,
+    "findings": [
+      {
+        "code": "VALUE_MISMATCH",
+        "probe": "base"
+      },
+      {
+        "code": "INVARIANT_CHANGED",
+        "probe": "prefix"
+      },
+      {
+        "code": "VALUE_MISMATCH",
+        "probe": "suffix"
+      }
+    ],
+    "transition": "regression"
+  },
+  "contract_sha256": "1668ee33b849063550f61381fb17056c0474059ce4cf8d3225526a071f787f8a",
+  "fixture": "synthetic-sqlite-v1",
+  "masked": {
+    "action_width": 6,
+    "catalog_type": "TEXT",
+    "mask_matches": 9,
+    "plain_matches": 0,
+    "sqlite_declaration": null,
+    "sqlite_typeof": "text",
+    "valid_rows": 9,
+    "view_columns": [
+      "order_id",
+      "region",
+      "phone",
+      "state",
+      "case_status",
+      "service"
+    ]
+  },
+  "plain": {
+    "action_width": 6,
+    "catalog_type": "TEXT",
+    "mask_matches": 0,
+    "plain_matches": 9,
+    "sqlite_declaration": "TEXT",
+    "sqlite_typeof": "text",
+    "valid_rows": 9,
+    "view_columns": [
+      "order_id",
+      "region",
+      "phone",
+      "state",
+      "case_status",
+      "service"
+    ]
+  }
+}

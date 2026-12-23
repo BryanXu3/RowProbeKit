@@ -1,0 +1,478 @@
+{
+  "baseline_sha256": "1a1c14359dd9643d648494e8670d6c621ca53cf8a6958981bc3d1dc8811689d2",
+  "builds": {
+    "r01": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "reader-north/base",
+          "reader-north/item",
+          "reader-north/local",
+          "reader-north/remote"
+        ]
+      },
+      "input_sha256": "ddffab4b381fa3be733cea0355918c8722b7a7e31dfd1f1ff9caecc9539dc981",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-north/base",
+          "reader-north/item",
+          "reader-north/local",
+          "reader-north/remote"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-north/base",
+          "reader-north/item",
+          "reader-north/local",
+          "reader-north/remote"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r02": {
+      "calls": 48,
+      "expected": {
+        "decision": "review",
+        "locations": [
+          "removed"
+        ]
+      },
+      "input_sha256": "3a60eddc3b22f2dfd3cfccda04815ac0d307bc44203b054abb7d371967a5af3e",
+      "kit": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "removed"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "removed"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r03": {
+      "calls": 48,
+      "expected": {
+        "decision": "pass",
+        "locations": []
+      },
+      "input_sha256": "e2158d68c95012bd15e510048e428682024d06cbe4817bbca7783b9a62340ac1",
+      "kit": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      }
+    },
+    "r04": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "counter-south/base",
+          "counter-south/local",
+          "counter-south/remote"
+        ]
+      },
+      "input_sha256": "788f81130616c10302e29313a888a13609aaad0c9452592bdc98d1ef08e78c86",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/base",
+          "counter-south/local",
+          "counter-south/remote"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/base",
+          "counter-south/local",
+          "counter-south/remote"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r05": {
+      "calls": 47,
+      "expected": {
+        "decision": "review",
+        "locations": [
+          "counter-north/expired",
+          "reader-south/stranger"
+        ]
+      },
+      "input_sha256": "6262e90b1c1d32e2672cc01f09c5ea5eca97ff6c3dc9f838f0c4d69f3b05bb2f",
+      "kit": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "counter-north/expired",
+          "reader-south/stranger"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "counter-north/expired",
+          "reader-south/stranger"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r06": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "added",
+          "removed"
+        ]
+      },
+      "input_sha256": "f03b6b140b73fd8398702001a4272c6be6836395e87074c6da979eb48b984cb8",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "added",
+          "removed"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "added",
+          "removed"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r07": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "reader-south/item"
+        ]
+      },
+      "input_sha256": "445ab2f17ee96b786ee8eff3447de7ba042625d337d4134c048cd3aabcc98e0c",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-south/item"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-south/item"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r08": {
+      "calls": 48,
+      "expected": {
+        "decision": "pass",
+        "locations": []
+      },
+      "input_sha256": "998635715c76960263bfc4cfd9f69af4e6591f3c955adfb3e0164874573ef28e",
+      "kit": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      },
+      "outside": true,
+      "plain": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      }
+    },
+    "r09": {
+      "calls": 48,
+      "expected": {
+        "decision": "review",
+        "locations": [
+          "counter-north/stranger",
+          "reader-north/item"
+        ]
+      },
+      "input_sha256": "9f777e45c3c42ee39d5e9160195e8eb5e83a9fcfde9cbf42efc9f720174780fc",
+      "kit": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "counter-north/stranger",
+          "reader-north/item"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "counter-north/stranger",
+          "reader-north/item"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r10": {
+      "calls": 47,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "reader-north/expired"
+        ]
+      },
+      "input_sha256": "f989f87e1e4fbf6de96b64f7e76765ef0b542227ffe1db1cd79978358b069561",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-north/expired"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "reader-north/expired"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r11": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "added"
+        ]
+      },
+      "input_sha256": "af92a8088bae4ac6346b27afee580c937098effa036d4e99faa824adfe17ef22",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "added"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "added"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r12": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "counter-south/stranger"
+        ]
+      },
+      "input_sha256": "71dad530e6eba2004087726a4d6b859ada1806dd43c16f930a646609348f2f4a",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/stranger"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/stranger"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r13": {
+      "calls": 47,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "counter-south/expired",
+          "definition",
+          "reader-north/stranger",
+          "reader-south/item",
+          "removed"
+        ]
+      },
+      "input_sha256": "50d5b32dce562a869f902a063a0ddd6f6a6d99c4f65deacc8848a261a13cc3f9",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/expired",
+          "definition",
+          "reader-north/stranger",
+          "reader-south/item",
+          "removed"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-south/expired",
+          "definition",
+          "reader-north/stranger",
+          "reader-south/item",
+          "removed"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r14": {
+      "calls": 48,
+      "expected": {
+        "decision": "review",
+        "locations": [
+          "definition"
+        ]
+      },
+      "input_sha256": "3bfa28325fef6b3c0cd9118dc165aa2f6911a85e2d935c78bb093fb2776e1dfa",
+      "kit": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "definition"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "review",
+        "exact": true,
+        "locations": [
+          "definition"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r15": {
+      "calls": 48,
+      "expected": {
+        "decision": "fail",
+        "locations": [
+          "counter-north/remote"
+        ]
+      },
+      "input_sha256": "ba49017a611fae3651423e6bea7618ffc4f1558fec362cd0b66682fbcf330905",
+      "kit": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-north/remote"
+        ],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "fail",
+        "exact": true,
+        "locations": [
+          "counter-north/remote"
+        ],
+        "order_invariant": true
+      }
+    },
+    "r16": {
+      "calls": 48,
+      "expected": {
+        "decision": "pass",
+        "locations": []
+      },
+      "input_sha256": "55f9841c79ce441f3de9bbcf99670a926d43b09f98cce0024d6d8b56a1817e4a",
+      "kit": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      },
+      "outside": false,
+      "plain": {
+        "decision": "pass",
+        "exact": true,
+        "locations": [],
+        "order_invariant": true
+      }
+    }
+  },
+  "categories": {
+    "fail": 9,
+    "pass": 2,
+    "review": 4
+  },
+  "eligible": 15,
+  "expected_calls": 48,
+  "outside": 1,
+  "plan_sha256": "1f8da7d9223dcd8bf3513ffcb096f3ab42692bbc60f9085d5c59fce91559f1b6",
+  "summary": {
+    "kit": {
+      "decisions": 15,
+      "exact": 15,
+      "lines": 111,
+      "order_invariant": 15
+    },
+    "plain": {
+      "decisions": 15,
+      "exact": 15,
+      "lines": 46,
+      "order_invariant": 15
+    }
+  }
+}

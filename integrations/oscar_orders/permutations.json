@@ -1,0 +1,378 @@
+{
+  "backend": "In-memory ledger. Only original schedules checked against archived Oscar group counts.",
+  "budgets": {
+    "22": {
+      "calls_per_plan": {
+        "candidates": 616,
+        "reference": 44
+      },
+      "calls_per_version_per_pass": 22,
+      "original": {
+        "flagged_good": [],
+        "found": [
+          "v01",
+          "v04",
+          "v08",
+          "v10",
+          "v11",
+          "v14"
+        ],
+        "gaps_found": [
+          "v02",
+          "v09"
+        ],
+        "missed": [
+          "v05",
+          "v06",
+          "v13"
+        ],
+        "review": [
+          "v02",
+          "v09"
+        ]
+      },
+      "paired_more_found": {
+        "random": 1,
+        "scheduler": 47,
+        "tie": 16
+      },
+      "paired_plans_and_verdicts_sha256": "8ae48a82830ce3977a0ae68d811fda33fad2b6b4810535f8261b2a4d7e054a80",
+      "random": {
+        "found_by_version": {
+          "v01": 36,
+          "v04": 64,
+          "v05": 27,
+          "v06": 0,
+          "v08": 37,
+          "v10": 3,
+          "v11": 64,
+          "v13": 37,
+          "v14": 0
+        },
+        "found_max": 7,
+        "found_min": 2,
+        "found_total": 268,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "2": 5,
+            "3": 16,
+            "4": 13,
+            "5": 23,
+            "6": 6,
+            "7": 1
+          },
+          "gaps_found": {
+            "1": 23,
+            "2": 41
+          },
+          "missed": {
+            "2": 1,
+            "3": 6,
+            "4": 23,
+            "5": 13,
+            "6": 16,
+            "7": 5
+          },
+          "review": {
+            "1": 23,
+            "2": 41
+          }
+        }
+      },
+      "scheduler": {
+        "found_by_version": {
+          "v01": 64,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 64,
+          "v10": 64,
+          "v11": 64,
+          "v13": 0,
+          "v14": 39
+        },
+        "found_max": 6,
+        "found_min": 5,
+        "found_total": 359,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "5": 25,
+            "6": 39
+          },
+          "gaps_found": {
+            "2": 64
+          },
+          "missed": {
+            "3": 39,
+            "4": 25
+          },
+          "review": {
+            "2": 64
+          }
+        }
+      }
+    },
+    "44": {
+      "calls_per_plan": {
+        "candidates": 1232,
+        "reference": 88
+      },
+      "calls_per_version_per_pass": 44,
+      "original": {
+        "flagged_good": [],
+        "found": [
+          "v01",
+          "v04",
+          "v08",
+          "v10",
+          "v11",
+          "v13",
+          "v14"
+        ],
+        "gaps_found": [
+          "v02",
+          "v09"
+        ],
+        "missed": [
+          "v05",
+          "v06"
+        ],
+        "review": [
+          "v02",
+          "v09"
+        ]
+      },
+      "paired_more_found": {
+        "random": 18,
+        "scheduler": 19,
+        "tie": 27
+      },
+      "paired_plans_and_verdicts_sha256": "a5eced988236b2e226489e6a24e1fb6427e34522100568d57bf32649b00f4cba",
+      "random": {
+        "found_by_version": {
+          "v01": 58,
+          "v04": 64,
+          "v05": 49,
+          "v06": 0,
+          "v08": 59,
+          "v10": 24,
+          "v11": 64,
+          "v13": 60,
+          "v14": 6
+        },
+        "found_max": 8,
+        "found_min": 3,
+        "found_total": 384,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "3": 2,
+            "4": 1,
+            "5": 10,
+            "6": 36,
+            "7": 12,
+            "8": 3
+          },
+          "gaps_found": {
+            "1": 4,
+            "2": 60
+          },
+          "missed": {
+            "1": 3,
+            "2": 12,
+            "3": 36,
+            "4": 10,
+            "5": 1,
+            "6": 2
+          },
+          "review": {
+            "1": 4,
+            "2": 60
+          }
+        }
+      },
+      "scheduler": {
+        "found_by_version": {
+          "v01": 64,
+          "v04": 64,
+          "v05": 1,
+          "v06": 0,
+          "v08": 64,
+          "v10": 64,
+          "v11": 64,
+          "v13": 32,
+          "v14": 31
+        },
+        "found_max": 7,
+        "found_min": 5,
+        "found_total": 384,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "5": 15,
+            "6": 34,
+            "7": 15
+          },
+          "gaps_found": {
+            "2": 64
+          },
+          "missed": {
+            "2": 15,
+            "3": 34,
+            "4": 15
+          },
+          "review": {
+            "2": 64
+          }
+        }
+      },
+      "scheduler_change_from_previous_budget": {
+        "lost_by_version": {
+          "v14": 14
+        },
+        "orders_with_fewer_found": 6
+      }
+    },
+    "88": {
+      "calls_per_plan": {
+        "candidates": 2464,
+        "reference": 176
+      },
+      "calls_per_version_per_pass": 88,
+      "original": {
+        "flagged_good": [],
+        "found": [
+          "v01",
+          "v04",
+          "v05",
+          "v08",
+          "v10",
+          "v11",
+          "v13",
+          "v14"
+        ],
+        "gaps_found": [
+          "v02",
+          "v09"
+        ],
+        "missed": [
+          "v06"
+        ],
+        "review": [
+          "v02",
+          "v09"
+        ]
+      },
+      "paired_more_found": {
+        "random": 5,
+        "scheduler": 52,
+        "tie": 7
+      },
+      "paired_plans_and_verdicts_sha256": "63068ac23ff07abb30d000a85bcf14b1a13b89dea5112f16a6d534e0088ddd49",
+      "random": {
+        "found_by_version": {
+          "v01": 64,
+          "v04": 64,
+          "v05": 62,
+          "v06": 2,
+          "v08": 64,
+          "v10": 36,
+          "v11": 64,
+          "v13": 64,
+          "v14": 12
+        },
+        "found_max": 9,
+        "found_min": 6,
+        "found_total": 432,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "6": 25,
+            "7": 31,
+            "8": 7,
+            "9": 1
+          },
+          "gaps_found": {
+            "2": 64
+          },
+          "missed": {
+            "0": 1,
+            "1": 7,
+            "2": 31,
+            "3": 25
+          },
+          "review": {
+            "2": 64
+          }
+        }
+      },
+      "scheduler": {
+        "found_by_version": {
+          "v01": 64,
+          "v04": 64,
+          "v05": 64,
+          "v06": 20,
+          "v08": 64,
+          "v10": 64,
+          "v11": 64,
+          "v13": 64,
+          "v14": 48
+        },
+        "found_max": 9,
+        "found_min": 7,
+        "found_total": 516,
+        "histograms": {
+          "flagged_good": {
+            "0": 64
+          },
+          "found": {
+            "7": 16,
+            "8": 28,
+            "9": 20
+          },
+          "gaps_found": {
+            "2": 64
+          },
+          "missed": {
+            "0": 20,
+            "1": 28,
+            "2": 16
+          },
+          "review": {
+            "2": 64
+          }
+        }
+      },
+      "scheduler_change_from_previous_budget": {
+        "lost_by_version": {},
+        "orders_with_fewer_found": 0
+      }
+    }
+  },
+  "cold_steps_per_pass": 8,
+  "histograms": "Keys count versions, values count plans. The original order is separate.",
+  "inputs": "a091f2c7970ebfea2eff44ce0f2ea0b0d26aea6051a5b03066cf53c6c9c382a0",
+  "order_key": "Ascending SHA256(shop-permutation-v1/{index}/{step}), decimal index 0..63.",
+  "orders_per_arm": 64,
+  "passes": 2,
+  "random_key": "Ascending SHA256(shop-random-v1/{budget}/{index}/{step1}/{step2}/...) over each length's Cartesian product. Draw without replacement in scheduled length order. Repeated steps allowed.",
+  "scheduler_sha256": "97f18669bdeadc464b3c3e7801b1fdf15e730e68e896e5adb9cb9bb14d4a9b14",
+  "scope": "Full evidence mode on regular pair 1. Same buyers and fixtures, no new samples.",
+  "versions": {
+    "fail": 9,
+    "pass": 3,
+    "review": 2
+  }
+}

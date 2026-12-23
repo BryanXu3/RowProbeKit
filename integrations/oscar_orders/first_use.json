@@ -1,0 +1,50 @@
+{
+  "entry": {
+    "calls": 16,
+    "code": "v01",
+    "group": "matched",
+    "pair": 1,
+    "plan_sha256": "6cb37d8a3e6d897dbcc800660eaa56bb44cc417619b47da0bee6103c3ae532c9",
+    "selects": 14,
+    "strategy": "focused",
+    "verdict": "fail"
+  },
+  "first_result_seconds": 52.72488,
+  "inputs": "Checked-in source and prepared UCI sample. Python already installed.",
+  "inputs_sha256": {
+    "integrations/oscar_freshness/requirements.txt": "b34b846166bdd102bdfd6db47cb36fb9d181a9d9f63217e0b70a3264394c9128",
+    "integrations/oscar_orders/requirements.txt": "e29e705f943f3c7cfd4fa8661f94d877342c0b45038f82ea6f59d04f2a632f82",
+    "integrations/oscar_orders/sample.json": "08e877d4ea1eaadb82bba377b3c95cff5eba760029b1603cab42d783d59d7f7a"
+  },
+  "package_cache": false,
+  "pip": "25.0.1",
+  "platform": "macOS arm64",
+  "python": "3.12.14",
+  "repeat": 1,
+  "stages": {
+    "additional": {
+      "exit": 0,
+      "seconds": 32.92341
+    },
+    "check": {
+      "exit": 0,
+      "seconds": 0.1155
+    },
+    "create": {
+      "exit": 0,
+      "seconds": 0.87447
+    },
+    "deps": {
+      "exit": 0,
+      "seconds": 49.06009
+    },
+    "run": {
+      "exit": 1,
+      "seconds": 2.79032
+    },
+    "tx": {
+      "exit": 0,
+      "seconds": 2.76901
+    }
+  }
+}

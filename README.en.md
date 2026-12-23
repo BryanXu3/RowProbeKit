@@ -1,0 +1,183 @@
+# RowProbeKit
+
+**Can your regression test spot a lookup that returns the right answer from the wrong record?**
+
+A small Python library for deterministic, read-only functions and agent tools. Give it controlled records and independent expectations. It edits the target and unrelated records separately, repeats every condition, and compares two builds. If the test harness can observe the selected rows, it can check those too. Python 3.11+, no mandatory dependencies.
+
+[Sequence lab](index.html#view=history&lang=en) · [Data lab](index.html#view=lab&lang=en) · [Build a test](index.html#view=builder&lang=en) · [Sample report](demo/index.html#lang=en) · [MCP example](integrations/mcp_sdk/README.md) · [中文](README.zh-CN.md)
+
+**Version 0.5.0** · [Retail replay](index.html#view=shop&lang=en) · [SQLite workbench](index.html#view=builder&mode=sqlite&lang=en) · [Matching MCP review](index.html#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
+
+## A support agent looks up two £75.60 orders
+
+A new customer asks for their latest invoice. The reply matches, but a rank-only cache serves the previous customer’s order. Switch between [amount and origin checks](index.html#view=shop&lang=en), then try [order updates](index.html#view=shop&page=time&lang=en), [overlapping reads and commits](index.html#view=shop&page=commit&lang=en), [detection](index.html#view=shop&page=plans&lang=en) and [cost](index.html#view=shop&page=cost&lang=en).
+
+![A matching amount can mask a record from the previous customer.](site/preview.shop.en.png)
+
+The local integration runs [Django Oscar’s customer order history](https://docs.oscarcommerce.com/en/latest/ref/apps/customer.html) on relabelled sales invoices derived from Chen, D. (2015). [Online Retail](https://doi.org/10.24432/C5BW33). UCI. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The test harness supplies the calls, policy decisions and nine seeded faults. No production deployment or finding about Oscar is implied.
+
+At 22 calls per pass, resetting the handler caught 2/9 faults, the two separately designed stateful plans each caught 5/9, and the follow-up planner caught 6/9. Increasing its budget to 44 and 88 found 7/9 and 8/9. A [post-hoc enumeration](integrations/oscar_orders/REVISIT.md) explains the remaining miss. All three correct controls passed. Two evidence-gap variants are scored separately. The [conditional comparison](integrations/oscar_orders/CONDITIONAL.md) keeps each allow/deny position fixed. On one customer pair the planner underperformed that random expectation at 44 calls. Two [required paths](integrations/oscar_orders/REGRESSION.md) demonstrate how to keep known regressions reproducible.
+
+A 36-line adapter wrapped an existing lookup. Direct assertions used 40 lines, excluding blanks and comment-only lines. Both implementations were model-generated from the same specification, with candidate code withheld. Both agreed on the same evidence. On 2,640 calls per method, the local 12-round medians were 160.12 ms for direct assertions and 241.32 ms for combined library scoring. Store setup and data preparation are separate. See the [measurements](integrations/oscar_orders/crossover.json) and [sampling protocol](integrations/oscar_orders/PROTOCOL.md).
+
+The [storefront comparison](index.html#view=shop&page=reads&surface=fields&lang=en) uses Django test sessions and the original template. It covers 181 pages with 926 orders and 17,236 line quantities. The original, batched and narrow versions displayed the same orders, counts and amounts. Batching reduced detail SELECTs from 1,852 to 362 in two passes. Selecting only the fields needed for counts reduced the columns per detail row from 22 to 3. The separate [Python scope check](src/rowprobekit/read_scope.py) accepts required and optional rows, so allowing a preload never forces it.
+
+The [grouped version](index.html#view=shop&page=reads&surface=totals&aggregate=history&lang=en) sums quantities per visible order. With the same 362 item queries, Python received 1,852 aggregate records in place of 34,472 detail rows. One local control displayed the right item counts but read 224 additional totals for other pages of the respective buyers. Another counted lines and showed an incorrect quantity on 913 of 926 invoices.
+
+A [local MCP stdio process](index.html#view=shop&page=cost&channel=stdio&lang=en) and a direct harness agreed step by step on 5,376 calls each. In each run 992 calls fetched an out-of-scope order despite matching replies, including deliberate extra reads and refusals after reading. These are scripted calls with repeated variants. See [observed rows](integrations/oscar_reads/README.md) and [transport costs](integrations/oscar_stdio/README.md).
+
+The browser replay works offline. To run the optional application, use Python 3.12 in an isolated environment from the source root. Installation needs a package index. The example needs no network once installed. The two sample commands exit 1 and 0 respectively.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r integrations/oscar_freshness/requirements.txt
+export PYTHONPATH=src
+python -B -m integrations.oscar_orders --strategy focused --code v01 --lang en
+python -B -m integrations.oscar_orders --strategy focused --code v12 --lang en
+```
+
+Use `python -B -m integrations.oscar_commits --demo` for a local two-thread commit and rollback example. Use `python -I -B scripts/verify.py --oscar --exhaustive` for the full order, freshness and transaction studies. Add `--mcp` after installing `mcp==2.1.1` to include the in-process SDK and a POSIX stdio worker. To gate a single local list view against the three-column policy, run `python -B -m integrations.oscar_page.fields --case batched` (exit 1), then `python -B -m integrations.oscar_page.fields --case lean` (exit 0). For portable input preparation, `python3 -B run.py schedule --budget 40` preserves existing regression paths and `python3 -B run.py pairs examples/reply-pool.json` counts equal replies and rotated controls. Neither command runs business queries.
+
+## A cached reply can survive a change of tenant
+
+Two expense records have the same reference and total. A cache keyed by reference and view serves the first company's record to the second. The amount still looks right. In the [sequence lab](index.html#view=history&lang=en), compare reply-only checks with observed record IDs. Switch the account, role, access decision or warm-up length.
+
+![The second lookup displays the expected amount but reports the wrong record origin.](site/preview.history.en.png)
+
+If row identifiers are unavailable, [change one fixture value](index.html#view=history&scenario=values&lang=en) and repeat the same sequence. The [lru_cache example](examples/cached_orders.py) uses an exact SQL predicate. All nine cold controls pass, yet eight of 27 sequences fail. Making the tenant an explicit cache argument fixes all 27. Run each line separately from the source root. Expect **1, 0, 1, 0**.
+
+```sh
+PYTHONPATH=src python3 -B examples/cached_orders.py --lang en
+PYTHONPATH=src python3 -B examples/cached_orders.py --fixed --lang en
+python3 -B run.py history --method shared --path north south --out history-shared
+python3 -B run.py coverage history-shared/history.json
+```
+
+Open `history-shared/index.html` offline. Coverage lists planned and observed prefixes. It never changes a release verdict. Use `python3 -B run.py init --history --out my-history` to generate an editable unittest. Replace the plan and both factories, allocating fresh state per path. Use `HistoryTrial.capture_async` for async adapters. Keep generated tests, input files, and locks private. Report aliases must be safe to disclose.
+
+With 1,062 candidate calls per condition, the [synthetic reservation study](experiments/histories/README.md) found 3 of 8 faulty versions with a reset between calls and 7 of 8 when state survived within a sequence. Four correct controls passed. The [office-change follow-up](index.html#view=history&study=office&detail=1&lang=en) was designed after inspecting the miss. See also [a confirmed three-call reproduction](index.html#view=history&scenario=repeat&lang=en) and the [in-process MCP example](integrations/history_mcp/README.md). The counts apply only to these fixtures.
+
+## See the row that never appeared in the reply
+
+Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.
+
+![SQLite delivered Q9 and Q3 while the application returned only the status of Q3.](site/preview.query.en.png)
+
+Open `index.html` offline, or run each line from the source root with Python 3.11+. The first two commands deliberately exit **1**. The next two exit **0**.
+
+```sh
+python3 -B run.py query --out pickup-wide
+python3 -B run.py explain pickup-wide/report.json
+python3 -B run.py query --method exact --out pickup-exact
+python3 -B run.py explain pickup-exact/report.json
+```
+
+Open `pickup-wide/index.html` for both attempts. `explain` reads either a report or a release review, prints a Markdown brief and preserves the verdict. The browser replays measured results for the public examples. Your own fixtures stay local. Download the generated test and run it in Python to measure them.
+
+- [Two tenants share an order number](index.html#view=report&sample=tenant-first&case=order-02&probe=base&lang=en). Run `python3 -B run.py query examples/tenants.keys.json --edits examples/tenants.edits.json --method first --presence --no-match --rotate`. One of the three cyclic orders fails. Supply one legal output change for each row with `--edits` to keep domain values valid.
+- [Try a missing key](index.html#view=builder&mode=sqlite&omit=account&method=first&missing=1&lang=en) with `python3 -B run.py query --omit account --method first --no-match`. Without the last flag this example passes.
+- [Remove unrelated rows](index.html#view=builder&mode=sqlite&method=companion&presence=1&lang=en) with `python3 -B run.py query --method companion --presence`. Use this only when a valid lookup should be independent of its peers.
+- Run `python3 -B run.py init --sqlite --out my-check` to generate a private, editable test. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py` on macOS or Linux. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py --check-only` in CI to run exactly this file without writing reports. The initial test reproduces the extra row. Replace the candidate with your own read-only function. The test file embeds synthetic values.
+- For an existing handler, use `SQLiteTrial.compare` or `await trial.compare_async(...)`. The observer sees result rows delivered to Python by the injected connection. Internal scans and other connections remain out of scope. A missing observation cannot establish that zero rows were fetched.
+
+To build a wheel from the checkout, run `python -m pip wheel --no-deps --wheel-dir dist .`. Building may require a package index. Install the resulting file offline in a fresh environment with `python -m pip install --no-index --no-deps dist/rowprobekit-0.5.0-py3-none-any.whl`. The installed command is `rowprobekit`.
+
+## Review a tool change
+
+[Review a release](index.html#view=release&lang=en) · [Compare grants](index.html#view=access&lang=en) · [Find untested filters](index.html#view=builder&mode=keys&lang=en)
+
+Run each line from the repository root with fresh directory names. See the [release guide](project-docs/RELEASE.md) for the full workflow and the [adoption experiment](experiments/adoption/README.md) for case design and missed defects.
+
+```sh
+python3 -B run.py keys examples/pickup.keys.json --omit ticket
+python3 -B run.py access examples/scope/approved.csv examples/scope/candidate.csv
+python3 -B examples/recordings.py --out log-demo
+python3 -B run.py replay log-demo/plan.json log-demo/accepted.json log-demo/candidate.json
+python3 -B run.py init --release --out release-demo
+PYTHONPATH=src python3 -B release-demo/generate.py
+```
+
+Expect **3** from `keys`. The fixture needs another record to expose a missing `ticket` filter. Expect **1** from both `access` and `replay`. They flag new grants and an extra row read, respectively. The last two commands generate a two-tool release example.
+
+![A lookup returns Bo's order status for Ava. A three-row chart compares how often each check catches the error.](site/preview.en.png)
+
+Open `index.html` locally. Select **EN** if needed. The lab replays precomputed SQLite observations without a server. Select **Status collision**, then **Query**. All projected statuses agree, yet the original query picks the wrong order. The Reports tab uses a separate synthetic fixture with seven cases and a patched control. Its example picker also includes an inventory aggregate, a grant coverage preview and two in-process MCP examples. Open a local `report.json` to inspect your own run. The viewer checks its structure and decision totals, keeps it in the current page, and drops it on refresh.
+
+## Try it
+
+From the repository root, choose new or empty output directories.
+
+```sh
+python3 -B run.py init --out rowprobe-starter
+PYTHONPATH=src python3 -B rowprobe-starter/test_lookup.py
+python3 -B run.py demo --out rowprobe-demo
+python3 -B run.py check rowprobe-demo/contract.json rowprobe-demo/v1.json rowprobe-demo/v2.json
+python3 -B run.py check rowprobe-demo/contract.json rowprobe-demo/v1.json rowprobe-demo/v2-fixed.json
+```
+
+The first comparison deliberately exits **1**, the patched comparison exits **0**. Invalid input or an execution error exits **2**. Incomplete evidence without a confirmed candidate failure exits **3**. Require 0 for a clean check. Add `--out a-new-folder` for an offline HTML report, JSON and JUnit XML. Use `--json` to print a structural comparison.
+
+For an installed command, use `python -m pip install .` in an isolated environment. Replace `python3 -B run.py` with `rowprobekit`. The optional `python -m pip install '.[mcp]'` adds the SDK tested with this version.
+
+## Bring a lookup
+
+In **Builder**, select a typed example and a candidate lookup. The browser previews the expected outcomes for both insertion orders. Download `test_rowprobe.py` into the project root and run `PYTHONPATH=src python3 -B test_rowprobe.py` to verify them in Python. Direct runs create a fresh directory under `artifacts/`. Test discovery performs assertions without writing reports. The downloaded test contains the synthetic values you enter.
+
+For an existing Python function, begin with this smaller example.
+
+```python
+from rowprobekit import check_pair
+
+
+def intended(rows, key):
+    return {"tier": rows[key]["tier"]}
+
+
+def candidate(rows, key):
+    return {"tier": rows["other"]["tier"]}
+
+
+report = check_pair(
+    intended,
+    candidate,
+    records={"buyer": {"tier": "A"}, "other": {"tier": "A"}},
+    target="buyer",
+    neighbor="other",
+    field="tier",
+    alternate="B",
+    expected={"tier": "A"},
+    changed={"tier": "B"},
+)
+print(report["cases"][0]["after"]["findings"])
+```
+
+A fresh dictionary is passed to each call. Replace your normal store with it. Changing the neighbor must leave the result alone. Changing the buyer must make the result follow the new independent expectation. Use [check_records](examples/order_sweep.py) for several distractors and cyclic rotations when order must be irrelevant. `order-02` shifts the initial order left once. `other-02` edits the second record in the original order. Set `rotate=False` to keep the initial order. For mixed field values, replace the shared `alternate` with an `alternates` dictionary that changes every row and covers every ID exactly.
+
+Use the lower-level `capture` or `capture_async` with `compare` for custom fixtures, explicit business denials and observed row sets.
+
+Only test systems you control. Keep raw captures local. Use a fresh output directory per run. In-place refresh requires an intact three-file report reproducible by the current templates. A collision with an unrelated file named `index.html`, `junit.xml` or `report.json`, or a partial report, causes exit 2. Other filenames are left alone. Share only the intended report files. Reports omit requests, response data and source tokens, but retain public identifiers and a contract fingerprint. A digest cannot verify the caller or how a test fixture was applied. The SDK adapter accepts a narrow two-channel JSON profile and treats an unverified response as unavailable.
+
+## Check a grant preview
+
+A role may confirm a phone suffix and read an email. Should it count as permission to read a phone suffix? Under a policy requiring a complete grant on one active row, it should not. [The grant example](examples/grants.py) tests this with `check_grants`, including partial rows, disabled grants, duplicates and revocation of the reviewer’s own access. It exercises a read-only preview and does not approve or revoke access.
+
+Run `PYTHONPATH=src python3 -B examples/grants.py`. For [the separate synthetic exercise](experiments/entitlements/README.md), the model-generated test plan and candidates shared one policy and were frozen separately before scoring. The first plan caught 5 of 8 faulty functions with 0 of 2 controls flagged. Follow-up cases were written after reviewing the faults and are scored separately. A direct enumeration also shows how a restricted choice of input values can miss a defect even when every combination is tested.
+
+## What the measurements mean
+
+The study uses recoded, disjoint order pairs from a [pinned public τ-bench fixture](https://github.com/sierra-research/tau2-bench/commit/989d3285ae669e49503324bdb9981bf14fccedeb). On 12 injected wrong selections, a single snapshot found 4, paired output checks found 8, and adding the SQLite result row ID found 12. All four clean controls passed. Direct assertions on the same evidence agreed. Row selection labels and the final check use the same row-ID signal.
+
+With the target inserted last, the same faulty functions happened to return the expected row in all 12 affected pairs. No observed wrong selections means no detection-rate denominator. These are local controlled experiments, not an official benchmark score or an estimate of real incident rates. The credited [upstream license](experiments/retail/LICENSE.sierra.txt) applies to the adapted material.
+
+```sh
+python3 -B scripts/verify.py
+PYTHONPATH=src python3 -B experiments/retail/replay.py --pair pair-08
+PYTHONPATH=src python3 -B experiments/sensitivity/study.py
+```
+
+The portable suite runs offline without other repositories. Add `--mcp` when the optional SDK is installed. The [MCP masking example](integrations/catalog_mcp/README.md) uses the bundled synthetic SQLite fixture.
+
+## License and data
+
+The code is available under the [MIT license](LICENSE). The UCI derivatives remain under CC BY 4.0. See [sources, adaptations and third-party terms](THIRD_PARTY_NOTICES.md).

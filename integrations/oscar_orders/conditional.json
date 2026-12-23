@@ -1,0 +1,2175 @@
+{
+  "budgets": {
+    "22": {
+      "authorization": {
+        "by_version": {
+          "v01": "0.917969",
+          "v04": "1.000000",
+          "v05": "0.000000",
+          "v06": "0.000000",
+          "v08": "0.917969",
+          "v10": "0.331597",
+          "v11": "1.000000",
+          "v13": "0.824219",
+          "v14": "0.091316"
+        },
+        "mean_allowed": "15.000000",
+        "mean_ff": "6.000000",
+        "mean_found": "5.083070"
+      },
+      "calls_per_version_per_pass": 22,
+      "length": {
+        "by_version": {
+          "v01": "0.559799",
+          "v04": "1.000000",
+          "v05": "0.371328",
+          "v06": "0.001953",
+          "v08": "0.559799",
+          "v10": "0.080241",
+          "v11": "1.000000",
+          "v13": "0.515822",
+          "v14": "0.021854"
+        },
+        "mean_allowed": "11.000000",
+        "mean_ff": "2.250000",
+        "mean_found": "4.110797"
+      },
+      "paired_plans_and_verdicts_sha256": "8ae48a82830ce3977a0ae68d811fda33fad2b6b4810535f8261b2a4d7e054a80",
+      "profiles": [
+        {
+          "draws": {
+            "D": 4,
+            "DF": 1,
+            "F": 4,
+            "FD": 1,
+            "FFF": 2,
+            "FFFD": 1
+          },
+          "orders": 64
+        }
+      ],
+      "random": {
+        "by_version": {
+          "v01": "0.562500",
+          "v04": "1.000000",
+          "v05": "0.421875",
+          "v06": "0.000000",
+          "v08": "0.578125",
+          "v10": "0.046875",
+          "v11": "1.000000",
+          "v13": "0.578125",
+          "v14": "0.000000"
+        },
+        "mean_allowed": "11.265625",
+        "mean_ff": "2.468750",
+        "mean_found": "4.187500"
+      },
+      "scheduler": {
+        "by_version": {
+          "v01": "1.000000",
+          "v04": "1.000000",
+          "v05": "0.000000",
+          "v06": "0.000000",
+          "v08": "1.000000",
+          "v10": "1.000000",
+          "v11": "1.000000",
+          "v13": "0.000000",
+          "v14": "0.609375"
+        },
+        "mean_allowed": "15.000000",
+        "mean_ff": "6.000000",
+        "mean_found": "5.609375"
+      }
+    },
+    "44": {
+      "authorization": {
+        "by_version": {
+          "v01": "0.994422",
+          "v04": "1.000000",
+          "v05": "0.890625",
+          "v06": "0.045021",
+          "v08": "0.994422",
+          "v10": "0.601500",
+          "v11": "1.000000",
+          "v13": "0.974479",
+          "v14": "0.218315"
+        },
+        "mean_allowed": "27.812500",
+        "mean_ff": "11.062500",
+        "mean_found": "6.718786"
+      },
+      "calls_per_version_per_pass": 44,
+      "length": {
+        "by_version": {
+          "v01": "0.921657",
+          "v04": "1.000000",
+          "v05": "0.834797",
+          "v06": "0.011669",
+          "v08": "0.921657",
+          "v10": "0.291369",
+          "v11": "1.000000",
+          "v13": "0.884727",
+          "v14": "0.089222"
+        },
+        "mean_allowed": "22.000000",
+        "mean_ff": "6.250000",
+        "mean_found": "5.955098"
+      },
+      "paired_plans_and_verdicts_sha256": "a5eced988236b2e226489e6a24e1fb6427e34522100568d57bf32649b00f4cba",
+      "profiles": [
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "F": 4,
+            "FD": 1,
+            "FDFF": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FDF": 1,
+            "FF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 1,
+            "FDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 2
+          },
+          "orders": 12
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 1,
+            "FDF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 1,
+            "FDF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 2
+          },
+          "orders": 8
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 2,
+            "DFF": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 12
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 2,
+            "DFF": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 1
+          },
+          "orders": 4
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 5
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DF": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FDF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 4
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 1,
+            "DF": 1,
+            "DFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 1,
+            "DF": 1,
+            "DFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 1,
+            "DF": 1,
+            "DFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 2
+          },
+          "orders": 9
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 1,
+            "DF": 2,
+            "DFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 1
+          },
+          "orders": 4
+        }
+      ],
+      "random": {
+        "by_version": {
+          "v01": "0.906250",
+          "v04": "1.000000",
+          "v05": "0.765625",
+          "v06": "0.000000",
+          "v08": "0.921875",
+          "v10": "0.375000",
+          "v11": "1.000000",
+          "v13": "0.937500",
+          "v14": "0.093750"
+        },
+        "mean_allowed": "21.531250",
+        "mean_ff": "6.234375",
+        "mean_found": "6.000000"
+      },
+      "scheduler": {
+        "by_version": {
+          "v01": "1.000000",
+          "v04": "1.000000",
+          "v05": "0.015625",
+          "v06": "0.000000",
+          "v08": "1.000000",
+          "v10": "1.000000",
+          "v11": "1.000000",
+          "v13": "0.500000",
+          "v14": "0.484375"
+        },
+        "mean_allowed": "27.812500",
+        "mean_ff": "11.062500",
+        "mean_found": "6.000000"
+      }
+    },
+    "88": {
+      "authorization": {
+        "by_version": {
+          "v01": "0.999994",
+          "v04": "1.000000",
+          "v05": "0.999636",
+          "v06": "0.109468",
+          "v08": "0.999994",
+          "v10": "0.880001",
+          "v11": "1.000000",
+          "v13": "0.999824",
+          "v14": "0.436859"
+        },
+        "mean_allowed": "56.265625",
+        "mean_ff": "23.875000",
+        "mean_found": "7.425777"
+      },
+      "calls_per_version_per_pass": 88,
+      "length": {
+        "by_version": {
+          "v01": "0.997983",
+          "v04": "1.000000",
+          "v05": "0.991325",
+          "v06": "0.032752",
+          "v08": "0.997983",
+          "v10": "0.601194",
+          "v11": "1.000000",
+          "v13": "0.994360",
+          "v14": "0.221788"
+        },
+        "mean_allowed": "44.000000",
+        "mean_ff": "14.500000",
+        "mean_found": "6.837385"
+      },
+      "paired_plans_and_verdicts_sha256": "63068ac23ff07abb30d000a85bcf14b1a13b89dea5112f16a6d534e0088ddd49",
+      "profiles": [
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFD": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 5
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 2,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 5
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 3
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDD": 1,
+            "DFFD": 3,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 1,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFF": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDF": 2,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFD": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFD": 1,
+            "DFDF": 2,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDF": 1,
+            "FDFD": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFF": 2,
+            "FFFD": 3,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDD": 1,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFF": 2,
+            "FFDD": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 1,
+            "DFF": 1,
+            "DFFD": 2,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 1,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFF": 1,
+            "FFFD": 3,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 1,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 3,
+            "FFFF": 2
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFF": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDD": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 1,
+            "DF": 2,
+            "DFDF": 2,
+            "DFFD": 2,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 1,
+            "FDFD": 1,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 5
+          },
+          "orders": 2
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 1,
+            "DDFF": 2,
+            "DF": 2,
+            "DFDD": 1,
+            "DFFD": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 1,
+            "FFFF": 5
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 2,
+            "DDFF": 1,
+            "DF": 1,
+            "DFDF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFF": 2,
+            "FFDD": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 2,
+            "FFFD": 1,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFD": 2,
+            "DF": 1,
+            "DFDF": 2,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 2,
+            "FFFD": 1,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 2,
+            "FDFD": 1,
+            "FDFF": 1,
+            "FFDF": 2,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFD": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 1,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 2,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 3
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "DFDF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 2,
+            "FF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 5
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDD": 1,
+            "F": 4,
+            "FD": 2,
+            "FDDF": 3,
+            "FDF": 1,
+            "FDFD": 2,
+            "FFDF": 2,
+            "FFF": 1,
+            "FFFD": 3,
+            "FFFF": 4
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 1,
+            "DFDF": 2,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 2,
+            "FDF": 1,
+            "FDFD": 2,
+            "FF": 1,
+            "FFDF": 1,
+            "FFF": 1,
+            "FFFD": 2,
+            "FFFF": 5
+          },
+          "orders": 1
+        },
+        {
+          "draws": {
+            "D": 4,
+            "DDFF": 2,
+            "DF": 2,
+            "DFDF": 1,
+            "DFFF": 1,
+            "F": 4,
+            "FD": 1,
+            "FDDD": 1,
+            "FDDF": 2,
+            "FDFD": 2,
+            "FFDF": 2,
+            "FFF": 2,
+            "FFFD": 2,
+            "FFFF": 4
+          },
+          "orders": 2
+        }
+      ],
+      "random": {
+        "by_version": {
+          "v01": "1.000000",
+          "v04": "1.000000",
+          "v05": "0.968750",
+          "v06": "0.031250",
+          "v08": "1.000000",
+          "v10": "0.562500",
+          "v11": "1.000000",
+          "v13": "1.000000",
+          "v14": "0.187500"
+        },
+        "mean_allowed": "44.187500",
+        "mean_ff": "14.906250",
+        "mean_found": "6.750000"
+      },
+      "scheduler": {
+        "by_version": {
+          "v01": "1.000000",
+          "v04": "1.000000",
+          "v05": "1.000000",
+          "v06": "0.312500",
+          "v08": "1.000000",
+          "v10": "1.000000",
+          "v11": "1.000000",
+          "v13": "1.000000",
+          "v14": "0.750000"
+        },
+        "mean_allowed": "56.265625",
+        "mean_ff": "23.875000",
+        "mean_found": "8.062500"
+      }
+    }
+  },
+  "expectations": [
+    "length",
+    "authorization"
+  ],
+  "inputs": "a091f2c7970ebfea2eff44ce0f2ea0b0d26aea6051a5b03066cf53c6c9c382a0",
+  "observed": [
+    "scheduler",
+    "random"
+  ],
+  "orders_per_arm": 64,
+  "passes": 2,
+  "paths_by_length": {
+    "1": 8,
+    "2": 64,
+    "3": 512,
+    "4": 4096
+  },
+  "post_hoc": true,
+  "scheduler_sha256": "97f18669bdeadc464b3c3e7801b1fdf15e730e68e896e5adb9cb9bb14d4a9b14",
+  "scope": "Regular pair 1, in-memory ledger, full evidence, rescheduled per budget. No new ORM runs.",
+  "strata": {
+    "authorization": {
+      "D": {
+        "allowed": 0,
+        "bad": {
+          "v01": 0,
+          "v04": 0,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 0,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 4
+      },
+      "DD": {
+        "allowed": 0,
+        "bad": {
+          "v01": 0,
+          "v04": 0,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 0,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 16
+      },
+      "DDD": {
+        "allowed": 0,
+        "bad": {
+          "v01": 0,
+          "v04": 0,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 0,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 64
+      },
+      "DDDD": {
+        "allowed": 0,
+        "bad": {
+          "v01": 0,
+          "v04": 0,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 0,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "DDDF": {
+        "allowed": 256,
+        "bad": {
+          "v01": 0,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 128,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "DDF": {
+        "allowed": 64,
+        "bad": {
+          "v01": 0,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 32,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 64
+      },
+      "DDFD": {
+        "allowed": 256,
+        "bad": {
+          "v01": 0,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 128,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "DDFF": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 256,
+        "n": 256
+      },
+      "DF": {
+        "allowed": 16,
+        "bad": {
+          "v01": 0,
+          "v04": 16,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 8,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 16
+      },
+      "DFD": {
+        "allowed": 64,
+        "bad": {
+          "v01": 0,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 32,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 64
+      },
+      "DFDD": {
+        "allowed": 256,
+        "bad": {
+          "v01": 0,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 128,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "DFDF": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 192,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "DFF": {
+        "allowed": 128,
+        "bad": {
+          "v01": 16,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 16,
+          "v10": 0,
+          "v11": 48,
+          "v13": 16,
+          "v14": 0
+        },
+        "ff": 64,
+        "n": 64
+      },
+      "DFFD": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 256,
+        "n": 256
+      },
+      "DFFF": {
+        "allowed": 768,
+        "bad": {
+          "v01": 144,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 144,
+          "v10": 32,
+          "v11": 224,
+          "v13": 112,
+          "v14": 8
+        },
+        "ff": 512,
+        "n": 256
+      },
+      "F": {
+        "allowed": 4,
+        "bad": {
+          "v01": 0,
+          "v04": 4,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 2,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 4
+      },
+      "FD": {
+        "allowed": 16,
+        "bad": {
+          "v01": 0,
+          "v04": 16,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 8,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 16
+      },
+      "FDD": {
+        "allowed": 64,
+        "bad": {
+          "v01": 0,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 32,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 64
+      },
+      "FDDD": {
+        "allowed": 256,
+        "bad": {
+          "v01": 0,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 128,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "FDDF": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 192,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "FDF": {
+        "allowed": 128,
+        "bad": {
+          "v01": 16,
+          "v04": 64,
+          "v05": 48,
+          "v06": 0,
+          "v08": 16,
+          "v10": 0,
+          "v11": 48,
+          "v13": 16,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 64
+      },
+      "FDFD": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 192,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 256
+      },
+      "FDFF": {
+        "allowed": 768,
+        "bad": {
+          "v01": 144,
+          "v04": 256,
+          "v05": 192,
+          "v06": 0,
+          "v08": 144,
+          "v10": 32,
+          "v11": 224,
+          "v13": 112,
+          "v14": 8
+        },
+        "ff": 256,
+        "n": 256
+      },
+      "FF": {
+        "allowed": 32,
+        "bad": {
+          "v01": 4,
+          "v04": 16,
+          "v05": 0,
+          "v06": 0,
+          "v08": 4,
+          "v10": 0,
+          "v11": 12,
+          "v13": 4,
+          "v14": 0
+        },
+        "ff": 16,
+        "n": 16
+      },
+      "FFD": {
+        "allowed": 128,
+        "bad": {
+          "v01": 16,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 16,
+          "v10": 0,
+          "v11": 48,
+          "v13": 16,
+          "v14": 0
+        },
+        "ff": 64,
+        "n": 64
+      },
+      "FFDD": {
+        "allowed": 512,
+        "bad": {
+          "v01": 64,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 64,
+          "v10": 0,
+          "v11": 192,
+          "v13": 64,
+          "v14": 0
+        },
+        "ff": 256,
+        "n": 256
+      },
+      "FFDF": {
+        "allowed": 768,
+        "bad": {
+          "v01": 144,
+          "v04": 256,
+          "v05": 192,
+          "v06": 0,
+          "v08": 144,
+          "v10": 32,
+          "v11": 224,
+          "v13": 112,
+          "v14": 8
+        },
+        "ff": 256,
+        "n": 256
+      },
+      "FFF": {
+        "allowed": 192,
+        "bad": {
+          "v01": 36,
+          "v04": 64,
+          "v05": 0,
+          "v06": 0,
+          "v08": 36,
+          "v10": 8,
+          "v11": 56,
+          "v13": 28,
+          "v14": 2
+        },
+        "ff": 128,
+        "n": 64
+      },
+      "FFFD": {
+        "allowed": 768,
+        "bad": {
+          "v01": 144,
+          "v04": 256,
+          "v05": 0,
+          "v06": 0,
+          "v08": 144,
+          "v10": 32,
+          "v11": 224,
+          "v13": 112,
+          "v14": 8
+        },
+        "ff": 512,
+        "n": 256
+      },
+      "FFFF": {
+        "allowed": 1024,
+        "bad": {
+          "v01": 196,
+          "v04": 256,
+          "v05": 0,
+          "v06": 8,
+          "v08": 196,
+          "v10": 80,
+          "v11": 240,
+          "v13": 148,
+          "v14": 26
+        },
+        "ff": 768,
+        "n": 256
+      }
+    },
+    "length": {
+      "1": {
+        "allowed": 4,
+        "bad": {
+          "v01": 0,
+          "v04": 4,
+          "v05": 0,
+          "v06": 0,
+          "v08": 0,
+          "v10": 0,
+          "v11": 2,
+          "v13": 0,
+          "v14": 0
+        },
+        "ff": 0,
+        "n": 8
+      },
+      "2": {
+        "allowed": 64,
+        "bad": {
+          "v01": 4,
+          "v04": 48,
+          "v05": 0,
+          "v06": 0,
+          "v08": 4,
+          "v10": 0,
+          "v11": 28,
+          "v13": 4,
+          "v14": 0
+        },
+        "ff": 16,
+        "n": 64
+      },
+      "3": {
+        "allowed": 768,
+        "bad": {
+          "v01": 84,
+          "v04": 448,
+          "v05": 48,
+          "v06": 0,
+          "v08": 84,
+          "v10": 8,
+          "v11": 296,
+          "v13": 76,
+          "v14": 2
+        },
+        "ff": 256,
+        "n": 512
+      },
+      "4": {
+        "allowed": 8192,
+        "bad": {
+          "v01": 1156,
+          "v04": 3840,
+          "v05": 960,
+          "v06": 8,
+          "v08": 1156,
+          "v10": 208,
+          "v11": 2800,
+          "v13": 980,
+          "v14": 58
+        },
+        "ff": 3072,
+        "n": 4096
+      }
+    }
+  },
+  "versions": {
+    "fail": 9,
+    "pass": 3,
+    "review": 2
+  }
+}

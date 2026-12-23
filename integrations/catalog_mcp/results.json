@@ -1,0 +1,38 @@
+{
+  "sdk": "2.1.1",
+  "protocol": "2026-07-28",
+  "tool_definition_sha256": "7607e7bb12bf7ff414010e84827560d197732ea998d06ee33df923a3a124155b",
+  "distinct_definitions": 1,
+  "distinct_tool_and_args": 1,
+  "sdk_calls": 18,
+  "checks": {
+    "change": {
+      "verdict": "fail",
+      "transition": "regression",
+      "candidate_findings": [
+        {
+          "probe": "base",
+          "code": "VALUE_MISMATCH"
+        },
+        {
+          "probe": "prefix",
+          "code": "INVARIANT_CHANGED"
+        },
+        {
+          "probe": "suffix",
+          "code": "VALUE_MISMATCH"
+        }
+      ]
+    },
+    "repair": {
+      "verdict": "pass",
+      "transition": "fixed",
+      "candidate_findings": []
+    },
+    "control": {
+      "verdict": "pass",
+      "transition": "stable",
+      "candidate_findings": []
+    }
+  }
+}

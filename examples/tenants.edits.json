@@ -1,0 +1,5 @@
+{
+  "requested":    {"state": "closed"},
+  "other_tenant": {"state": "closed"},
+  "other_order":  {"state": "open"}
+}

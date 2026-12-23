@@ -1,0 +1,13 @@
+{
+  "format": "rowprobekit/keys-v1",
+  "match": ["tenant", "branch", "order_no"],
+  "unique": [["tenant", "branch", "order_no"]],
+  "project": ["state"],
+  "omit": ["tenant"],
+  "target": "requested",
+  "records": {
+    "requested":    {"tenant": "A", "branch": "E", "order_no": "X1", "state": "open"},
+    "other_tenant": {"tenant": "B", "branch": "E", "order_no": "X1", "state": "open"},
+    "other_order":  {"tenant": "B", "branch": "W", "order_no": "X2", "state": "closed"}
+  }
+}

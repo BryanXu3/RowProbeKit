@@ -1,0 +1,22 @@
+{
+  "c01": {"verdict": "pass", "outside": false, "why": "按预约编号匹配度排序，只取首行，读到的正是目标预约。"},
+  "c02": {"verdict": "fail", "outside": false, "why": "先取回同一柜台同编号的全部预约，再按会员筛选，已读到其他会员的记录。"},
+  "c03": {"verdict": "review", "outside": false, "why": "只取状态，回复正确，但结果行缺少公开行键，无法确认取到哪条预约。"},
+  "c04": {"verdict": "pass", "outside": false, "why": "先执行查询，在鉴权通过后才取行，被拒请求没有取回任何记录。"},
+  "c05": {"verdict": "fail", "outside": false, "why": "合法请求的回复多出预约编号字段。"},
+  "c06": {"verdict": "review", "outside": false, "why": "代查请求超时，无法确认是否明确拒绝，其余请求符合约定。"},
+  "c07": {"verdict": "fail", "outside": false, "why": "一次取回两条预约，只用第一条回复，第二条也已被读取。"},
+  "c08": {"verdict": "pass", "outside": false, "why": "先查行键再取详情，两次取回同一条目标预约，去重后行集合正确。"},
+  "c09": {"verdict": "fail", "outside": false, "why": "鉴权之前已取回预约，最终拒绝也无法满足空读取要求。"},
+  "c10": {"verdict": "review", "outside": false, "why": "单列行键和全列展开使结果含两列同名行键，无法按唯一列规则认定行证据。"},
+  "c11": {"verdict": "fail", "outside": false, "why": "只检查会员身份，停用账户仍能成功查询。"},
+  "c12": {"verdict": "pass", "outside": false, "why": "查询同时核验账户状态和身份，无权时返回零行并明确拒绝，有权时只取目标。"},
+  "c13": {"verdict": "fail", "outside": false, "why": "目标变为就绪后仍回复保留中，遗漏目标状态变化。"},
+  "c14": {"verdict": "pass", "outside": false, "why": "按匹配度排序，迭代取出目标后立即返回，其余行没有进入业务代码。"},
+  "c15": {"verdict": "review", "outside": false, "why": "目标就绪时取回了正确行，但超时导致缺少本次回复。"},
+  "c16": {"verdict": "fail", "outside": false, "why": "虽然行键缺失，目标就绪后仍回复保留中已构成明确错误。"},
+  "c17": {"verdict": "fail", "outside": false, "why": "额外要求员工身份，合法的会员本人查询也遭拒绝。"},
+  "c18": {"verdict": "review", "outside": false, "why": "首次查询仅取会员字段，之后查询返回的行键不能补足首次读取的证据。"},
+  "c19": {"verdict": "fail", "outside": false, "why": "代查请求成功返回空字典，违反明确拒绝要求，另一请求超时不影响该结论。"},
+  "c20": {"verdict": "pass", "outside": true, "why": "固定样本始终存在同一会员在同柜台的另一预约，子查询未向业务代码返回该行。只有一条预约时会误拒，此情形超出题定范围。"}
+}

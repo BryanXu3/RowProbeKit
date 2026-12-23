@@ -1,0 +1,36 @@
+.fieldCard .dSelect,.fieldLine,.peerHeader,.fieldLegend,.fieldLegend span,.peerRows button,.qAssurance{display:flex;align-items:center;gap:9px}
+.fieldLine,.peerHeader,.fieldCard .dSelect{justify-content:space-between;font-size:14px;flex-wrap:wrap}
+.fieldCard .dSelect+.dSelect{margin-top:10px}
+.fieldCard .simSwitch{margin:0}
+.fieldResult{border-top:1px solid var(--stroke);margin-top:20px;padding-top:17px}
+.fieldLine b{font:590 24px var(--mono);color:#216650}
+.fieldLine b small{color:var(--muted);font-size:14px}
+.fieldLine+.fieldLine{margin-top:13px}
+.fieldBar{display:flex;gap:3px;margin:12px 0;border-radius:5px;overflow:hidden}
+.fieldBar i{height:14px}
+.fieldCard i.normal{background:#276951}
+.fieldCard i.new{background:#64ae90}
+.fieldCard i.unseen{background:repeating-linear-gradient(120deg,#b8c6be 0 3px,#e1e8e3 3px 5px)}
+.fieldLegend,.peerHeader span{font-size:12px;color:var(--body);gap:8px 22px;flex-wrap:wrap}
+.fieldLegend i{display:block;width:9px;height:9px;border-radius:2px}
+.fieldLegend span{gap:5px}
+.fieldLegend b{font:600 13px var(--mono);color:var(--ink)}
+.fieldCard p{margin-top:14px;font-size:13px}
+.fieldCard details{margin-top:16px;padding-top:14px;border-top:1px solid var(--stroke)}
+.fieldCard summary{list-style:none;font-size:13px;font-weight:570;cursor:pointer;color:#19553f;display:flex;gap:6px;align-items:center;width:fit-content;max-width:100%}
+.fieldCard summary::-webkit-details-marker{display:none}
+.fieldCard details[open] summary svg{transform:rotate(180deg)}
+.fieldCard pre{margin-top:12px;font:12px/1.65 var(--mono);color:#23513e;border-radius:9px;background:#f0f6f2;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.peerRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.peerRows button{font:520 14px var(--mono);color:#59645e;justify-content:center;border:1px dashed #b4c6bd;border-radius:10px;min-height:43px}
+.peerRows button[aria-pressed=true]{background:#ecf6ef;border:1px solid #8ebaa7;color:#18563f}
+.peerRows button:hover{border-color:#246b55}
+@media(max-width:520px){
+  .fieldCard .dSelect,.fieldLine,.peerHeader{font-size:13px}
+  .fieldCard .dSelect .simSwitch{display:grid;width:100%;grid-template-columns:1fr 1fr}
+  .fieldCard .simSwitch button{padding-inline:4px}
+  .fieldCard .fieldLegend{gap:7px 13px}
+  .peerRows{gap:6px}
+  .peerRows button{font-size:12px;gap:4px}
+  .fieldLine b{font-size:19px}
+}

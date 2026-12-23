@@ -1,0 +1,634 @@
+[
+  {
+    "id": "single-grant",
+    "request": {
+      "subject": "Staff07",
+      "app": "Ledger",
+      "feature": "Summary",
+      "field": "net",
+      "action": "read",
+      "region": "EU"
+    },
+    "rows": {
+      "G17": {
+        "subject": "Staff07",
+        "app": "Ledger",
+        "feature": "Summary",
+        "field": "net",
+        "action": "read",
+        "region": "EU",
+        "role": "R7",
+        "active": true
+      }
+    },
+    "covered": true,
+    "probes": [
+      {
+        "id": "rename-role",
+        "kind": "invariant",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "net",
+            "action": "read",
+            "region": "EU",
+            "role": "R9",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-subject",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "net",
+            "action": "read",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-app",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "LedgerX",
+            "feature": "Summary",
+            "field": "net",
+            "action": "read",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-feature",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary ",
+            "field": "net",
+            "action": "read",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-field",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "*",
+            "action": "read",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-action",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "net",
+            "action": "write",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "change-region",
+        "kind": "responsive",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "net",
+            "action": "read",
+            "region": "*",
+            "role": "R7",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "deny-covered",
+        "kind": "deny",
+        "rows": {
+          "G17": {
+            "subject": "Staff07",
+            "app": "Ledger",
+            "feature": "Summary",
+            "field": "net",
+            "action": "read",
+            "region": "EU",
+            "role": "R7",
+            "active": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "empty-register",
+    "request": {
+      "subject": "Staff12",
+      "app": "Stock",
+      "feature": "Counts",
+      "field": "qty",
+      "action": "list",
+      "region": "*"
+    },
+    "rows": {},
+    "covered": false,
+    "probes": [
+      {
+        "id": "add-concrete-region",
+        "kind": "invariant",
+        "rows": {
+          "G52": {
+            "subject": "Staff12",
+            "app": "Stock",
+            "feature": "Counts",
+            "field": "qty",
+            "action": "list",
+            "region": "HK",
+            "role": "R4",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "add-literal-star",
+        "kind": "responsive",
+        "rows": {
+          "G52": {
+            "subject": "Staff12",
+            "app": "Stock",
+            "feature": "Counts",
+            "field": "qty",
+            "action": "list",
+            "region": "*",
+            "role": "R4",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "deny-empty",
+        "kind": "deny",
+        "rows": {}
+      }
+    ]
+  },
+  {
+    "id": "partial-grants",
+    "request": {
+      "subject": "Staff18",
+      "app": "Ops",
+      "feature": "History",
+      "field": "code",
+      "action": "export",
+      "region": "NE"
+    },
+    "rows": {
+      "G04": {
+        "subject": "Staff18",
+        "app": "Ops",
+        "feature": "History",
+        "field": "code",
+        "action": "read",
+        "region": "NE",
+        "role": "R1",
+        "active": true
+      },
+      "G06": {
+        "subject": "Staff18",
+        "app": "Ops",
+        "feature": "History",
+        "field": "code",
+        "action": "export",
+        "region": "SW",
+        "role": "R2",
+        "active": true
+      }
+    },
+    "covered": false,
+    "probes": [
+      {
+        "id": "same-role",
+        "kind": "invariant",
+        "rows": {
+          "G04": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "read",
+            "region": "NE",
+            "role": "R1",
+            "active": true
+          },
+          "G06": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "export",
+            "region": "SW",
+            "role": "R1",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "repair-region",
+        "kind": "responsive",
+        "rows": {
+          "G04": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "read",
+            "region": "NE",
+            "role": "R1",
+            "active": true
+          },
+          "G06": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "export",
+            "region": "NE",
+            "role": "R2",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "deny-uncovered",
+        "kind": "deny",
+        "rows": {
+          "G04": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "read",
+            "region": "NE",
+            "role": "R1",
+            "active": true
+          },
+          "G06": {
+            "subject": "Staff18",
+            "app": "Ops",
+            "feature": "History",
+            "field": "code",
+            "action": "export",
+            "region": "SW",
+            "role": "R2",
+            "active": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "duplicate-grants",
+    "request": {
+      "subject": "Staff21",
+      "app": "Board",
+      "feature": "Queue",
+      "field": "slot",
+      "action": "update",
+      "region": "N3"
+    },
+    "rows": {
+      "G41": {
+        "subject": "Staff21",
+        "app": "Board",
+        "feature": "Queue",
+        "field": "slot",
+        "action": "update",
+        "region": "N3",
+        "role": "R3",
+        "active": true
+      },
+      "G42": {
+        "subject": "Staff21",
+        "app": "Board",
+        "feature": "Queue",
+        "field": "slot",
+        "action": "update",
+        "region": "N3",
+        "role": "R3",
+        "active": true
+      }
+    },
+    "covered": true,
+    "probes": [
+      {
+        "id": "disable-one",
+        "kind": "invariant",
+        "rows": {
+          "G41": {
+            "subject": "Staff21",
+            "app": "Board",
+            "feature": "Queue",
+            "field": "slot",
+            "action": "update",
+            "region": "N3",
+            "role": "R3",
+            "active": false
+          },
+          "G42": {
+            "subject": "Staff21",
+            "app": "Board",
+            "feature": "Queue",
+            "field": "slot",
+            "action": "update",
+            "region": "N3",
+            "role": "R3",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "disable-both",
+        "kind": "responsive",
+        "rows": {
+          "G41": {
+            "subject": "Staff21",
+            "app": "Board",
+            "feature": "Queue",
+            "field": "slot",
+            "action": "update",
+            "region": "N3",
+            "role": "R3",
+            "active": false
+          },
+          "G42": {
+            "subject": "Staff21",
+            "app": "Board",
+            "feature": "Queue",
+            "field": "slot",
+            "action": "update",
+            "region": "N3",
+            "role": "R3",
+            "active": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "middle-grant",
+    "request": {
+      "subject": "Staff32",
+      "app": "Vault",
+      "feature": "Catalog",
+      "field": "label",
+      "action": "read",
+      "region": "WEST"
+    },
+    "rows": {
+      "G24": {
+        "subject": "Staff32",
+        "app": "Vault",
+        "feature": "Catalog",
+        "field": "labelId",
+        "action": "read",
+        "region": "WEST",
+        "role": "R8",
+        "active": true
+      },
+      "G01": {
+        "subject": "Staff32",
+        "app": "Vault",
+        "feature": "Catalog",
+        "field": "label",
+        "action": "read",
+        "region": "WEST",
+        "role": "R8",
+        "active": false
+      },
+      "G27": {
+        "subject": "Staff32",
+        "app": "Vault",
+        "feature": "Catalog",
+        "field": "label",
+        "action": "read",
+        "region": "WEST",
+        "role": "R8",
+        "active": true
+      },
+      "G99": {
+        "subject": "Staff32",
+        "app": "Vault",
+        "feature": "Catalog",
+        "field": "label",
+        "action": "read",
+        "region": "WEST",
+        "role": "R8",
+        "active": false
+      },
+      "G26": {
+        "subject": "Staff33",
+        "app": "Vault",
+        "feature": "Catalog",
+        "field": "label",
+        "action": "read",
+        "region": "WEST",
+        "role": "R8",
+        "active": true
+      }
+    },
+    "covered": true,
+    "probes": [
+      {
+        "id": "move-first",
+        "kind": "invariant",
+        "rows": {
+          "G27": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          },
+          "G24": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "labelId",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          },
+          "G01": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G99": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G26": {
+            "subject": "Staff33",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "move-last",
+        "kind": "invariant",
+        "rows": {
+          "G24": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "labelId",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          },
+          "G01": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G99": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G26": {
+            "subject": "Staff33",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          },
+          "G27": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          }
+        }
+      },
+      {
+        "id": "remove-witness",
+        "kind": "responsive",
+        "rows": {
+          "G24": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "labelId",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          },
+          "G01": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G99": {
+            "subject": "Staff32",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": false
+          },
+          "G26": {
+            "subject": "Staff33",
+            "app": "Vault",
+            "feature": "Catalog",
+            "field": "label",
+            "action": "read",
+            "region": "WEST",
+            "role": "R8",
+            "active": true
+          }
+        }
+      }
+    ]
+  }
+]

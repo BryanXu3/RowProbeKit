@@ -1,0 +1,82 @@
+{
+  "customers": 176,
+  "items": 216916,
+  "lines": 17236,
+  "methods": {
+    "batched": {
+      "checks": {
+        "columns": {
+          "fail": 181,
+          "pass": 0,
+          "review": 0
+        },
+        "orders": {
+          "fail": 0,
+          "pass": 181,
+          "review": 0
+        }
+      },
+      "columns": 22,
+      "count_selects": 362,
+      "delivered": 1852,
+      "detail_cells": 758384,
+      "detail_rows": 34472,
+      "items": 433832,
+      "line_selects": 362,
+      "order_selects": 724,
+      "requests": 362,
+      "selects": 4706
+    },
+    "lean": {
+      "checks": {
+        "columns": {
+          "fail": 0,
+          "pass": 181,
+          "review": 0
+        },
+        "orders": {
+          "fail": 0,
+          "pass": 181,
+          "review": 0
+        }
+      },
+      "columns": 3,
+      "count_selects": 362,
+      "delivered": 1852,
+      "detail_cells": 103416,
+      "detail_rows": 34472,
+      "items": 433832,
+      "line_selects": 362,
+      "order_selects": 724,
+      "requests": 362,
+      "selects": 4706
+    },
+    "original": {
+      "checks": {
+        "columns": {
+          "fail": 181,
+          "pass": 0,
+          "review": 0
+        },
+        "orders": {
+          "fail": 0,
+          "pass": 181,
+          "review": 0
+        }
+      },
+      "columns": 22,
+      "count_selects": 362,
+      "delivered": 1852,
+      "detail_cells": 758384,
+      "detail_rows": 34472,
+      "items": 433832,
+      "line_selects": 1852,
+      "order_selects": 724,
+      "requests": 362,
+      "selects": 6196
+    }
+  },
+  "orders": 926,
+  "pages": 181,
+  "protocol": "36936cea43a25ea30fc758a71b9bd6c8ce3ccb3d0d41eb5aa401b319329d678d"
+}

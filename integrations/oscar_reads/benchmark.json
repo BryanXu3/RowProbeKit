@@ -1,0 +1,143 @@
+{
+  "calls_per_arm": 1152,
+  "code": {
+    "bridge.py": {
+      "nonblank_noncomment": 55,
+      "physical": 74
+    },
+    "endpoint.py": {
+      "nonblank_noncomment": 41,
+      "physical": 54
+    },
+    "monitor.py": {
+      "nonblank_noncomment": 44,
+      "physical": 53
+    },
+    "score.py": {
+      "nonblank_noncomment": 35,
+      "physical": 44
+    }
+  },
+  "elapsed_ms": {
+    "observe": [
+      83.4844,
+      83.5463,
+      84.9686,
+      86.4159,
+      83.7013,
+      83.9586,
+      83.6075,
+      94.9899,
+      84.7977,
+      84.0576,
+      83.8345,
+      84.3084
+    ],
+    "plain": [
+      77.7867,
+      77.7061,
+      78.0101,
+      78.9226,
+      78.2447,
+      78.0451,
+      78.057,
+      80.5807,
+      78.3051,
+      78.3227,
+      78.4427,
+      78.2485
+    ],
+    "score": [
+      90.5916,
+      90.609,
+      92.4804,
+      91.9966,
+      91.0387,
+      91.6172,
+      97.7412,
+      93.0234,
+      91.2011,
+      91.7756,
+      91.1585,
+      91.8245
+    ]
+  },
+  "median_ms": {
+    "observe": 84.0081,
+    "plain": 78.2466,
+    "score": 91.6964
+  },
+  "ordering": [
+    [
+      "plain",
+      "observe",
+      "score"
+    ],
+    [
+      "plain",
+      "score",
+      "observe"
+    ],
+    [
+      "observe",
+      "plain",
+      "score"
+    ],
+    [
+      "observe",
+      "score",
+      "plain"
+    ],
+    [
+      "score",
+      "plain",
+      "observe"
+    ],
+    [
+      "score",
+      "observe",
+      "plain"
+    ],
+    [
+      "plain",
+      "observe",
+      "score"
+    ],
+    [
+      "plain",
+      "score",
+      "observe"
+    ],
+    [
+      "observe",
+      "plain",
+      "score"
+    ],
+    [
+      "observe",
+      "score",
+      "plain"
+    ],
+    [
+      "score",
+      "plain",
+      "observe"
+    ],
+    [
+      "score",
+      "observe",
+      "plain"
+    ]
+  ],
+  "pairs": 24,
+  "protocol": "79257b6e72f72b2e9c732c1d329fc54cc8c0bd8322ec176c78d1c471a540e8b2",
+  "rounds": 12,
+  "runtime": {
+    "Django": "5.2.20",
+    "cachetools": "8.0.5",
+    "django-oscar": "4.2.1",
+    "machine": "arm64",
+    "os": "Darwin",
+    "python": "3.12.14"
+  }
+}

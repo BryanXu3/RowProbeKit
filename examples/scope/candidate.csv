@@ -1,0 +1,5 @@
+role,system,feature,field,action,region
+support,portal,contact,phoneTail,read,East
+auditor,portal,contact,phoneTail,confirm,West
+support,portal,contact,email,read,East
+auditor,portal,orders,status,read,West

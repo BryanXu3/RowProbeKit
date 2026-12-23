@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare two invoice-lookup suites that cover all the same request transitions but find different failures.">
+  <title>Session boundaries · RowProbeKit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164e42'/%3E%3Cpath d='M7 8h12a4 4 0 0 1 4 4v2H14a3 3 0 0 0-3 3v7H7Z' fill='white'/%3E%3Cpath d='M14 17h6l5 7h-6z' fill='%23a8e2c0'/%3E%3Ccircle cx='24' cy='8' r='2.5' fill='%23f6b473'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="evidence.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <a class="brand" href="../../index.html#view=shop&amp;lang=en" id="lab">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#164e42"/>
+          <path d="M7 8h12a4 4 0 0 1 4 4v2H14a3 3 0 0 0-3 3v7H7Z" fill="#fff"/>
+          <path d="M14 17h6l5 7h-6z" fill="#a8e2c0"/><circle cx="24" cy="8" r="2.5" fill="#f6b473"/>
+        </svg>
+        RowProbeKit
+      </a>
+      <span class="crumb" id="crumb">Research</span>
+      <nav>
+        <button id="lang" type="button" lang="zh-CN">中文</button>
+        <a href="https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries" class="source">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="lead">
+      <div>
+        <span class="eyebrow" id="label">Session boundaries</span>
+        <h1 id="title">Same coverage, different misses</h1>
+        <p id="intro">What changes when two sessions exchange their last requests?</p>
+      </div>
+      <div class="segmented" id="cases" role="group" aria-label="Experiment">
+        <button id="equal" aria-pressed="true">Same score</button>
+        <button id="first" aria-pressed="false">First difference</button>
+      </div>
+    </section>
+    <section class="layout">
+      <article class="sheet">
+        <div class="heading">
+          <h2 id="matrix-title">Which faults were detected?</h2>
+          <span id="cost"></span>
+        </div>
+        <div id="matrix" class="matrix" aria-labelledby="matrix-title"></div>
+        <div class="legend" id="legend"></div>
+        <div class="divider"></div>
+        <div class="heading">
+          <h2 id="paths-title">Two sessions</h2>
+          <div class="segmented small" role="group" id="arms" aria-label="Test suite">
+            <button id="a">Suite A</button>
+            <button id="b">Suite B</button>
+          </div>
+        </div>
+        <div id="paths"></div>
+        <div id="compact"></div>
+        <p class="guide" id="guide"></p>
+      </article>
+      <aside class="sheet inspector" aria-live="polite" aria-atomic="true" id="detail"></aside>
+    </section>
+    <section class="study">
+      <div>
+        <h2 id="study-title">What stayed fixed?</h2>
+        <p id="scope"></p>
+      </div>
+      <div>
+        <h2 id="count-title">How often did it matter?</h2>
+        <p id="count"></p>
+      </div>
+    </section>
+    <details id="all">
+      <summary id="show"></summary>
+      <div id="allpaths"></div>
+    </details>
+    <footer>
+      <div class="links">
+        <a id="method" href="https://github.com/BryanXu3/RowProbeKit/blob/main/research/session_boundaries/PROTOCOL.md">Protocol</a>
+        <a id="handlers" href="https://github.com/BryanXu3/RowProbeKit/blob/main/integrations/oscar_orders/variants.py">Fixture code</a>
+        <a id="results" href="results.json">Results JSON</a>
+      </div>
+      <div><span id="data">Relabelled invoices from</span> D. Chen, <a href="https://doi.org/10.24432/C5BW33">Online Retail</a> · UCI · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+    </footer>
+  </main>
+  <noscript>JavaScript is required to compare traces. <a href="https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries">Read the study</a>.</noscript>
+</body>
+</html>

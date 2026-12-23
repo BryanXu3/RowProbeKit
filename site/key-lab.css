@@ -1,0 +1,65 @@
+.keyTop,.kTop,.keyPager,.keyLegend,.dropList,.dropList button,.kStats,.keyCounts,.keyKicker,.keyTools,.keyTools>div,.witnessKeys button,.keyInputBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.keyTop,.kTop,.keyLegend,.keyTools,.witnessKeys button,.kStats{justify-content:space-between}
+.keyTop .keyModes,.keyTable .keyChoices{margin:0;flex-wrap:wrap}
+.keyLayout,.keySummary{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;scroll-margin-top:20px}
+.keyCard{border:1px solid #d9e3db;border-radius:16px;background:#fff;padding:24px 26px;min-width:0;box-shadow:var(--shade);overflow-wrap:anywhere}
+.keyLab h2{font-size:17px;font-weight:635;line-height:1.45}
+.keyLab h2 code,.keyLegend,.keyCounts,.keyTools,.keyHint,.keyKicker{color:var(--muted);font-size:12px;font-weight:500}
+.keyLab h2 code{margin-left:6px}
+.keyLab .keyChoices button{padding:5px 10px;font-size:12px}
+.dropList{margin:17px 0;gap:6px;font-size:13px}
+.dropList button{gap:5px;max-width:100%;padding:5px 10px;line-height:1.5;color:#245f4e;background:#eef5f1;border-radius:8px}
+.dropList button span{min-width:0;overflow-wrap:anywhere}
+.dropList button[aria-pressed=true]{color:#a93b21;background:#fff0e6}
+.dropList b{margin-right:5px;font-weight:500}
+.dropList .linkbtn{font-size:12px;margin-left:auto;background:none}
+.kRows{table-layout:fixed;border-spacing:0 2px;text-align:center;width:100%;font-size:13px}
+.kRows th,.kRows td{font-weight:490;position:relative;padding:8px 2px;color:#52695f;overflow-wrap:anywhere}
+.kRows thead th{font-size:12px}
+.kRows .dropped{text-decoration:line-through;color:#9d4528}
+.kRows tr.target>*{background:#e9f4ef;color:#125040;font-weight:610}
+.kRows tr.competitor>*{background:#ffefe6;color:#a23219}
+.kRows tr th:first-child{border-radius:7px 0 0 7px}
+.kRows tr td:last-child{border-radius:0 7px 7px 0}
+.kRows .firstMark{position:absolute;left:5px}
+.kRows.ownRows th:nth-child(2){width:42%}
+.keyLegend{margin-top:10px}
+.keyPager{gap:5px}
+.keyPager .square{min-height:30px}
+.keyResult{display:flex;flex-direction:column;padding:30px;gap:16px;justify-content:center}
+.keyLab .keyResult h2{font-size:clamp(23px,2.2vw,30px);letter-spacing:-.03em}
+.keyCard p{color:var(--body);line-height:1.8;font-size:14px}
+.keyKicker,.keyHint{color:#22694f}
+.caution .keyKicker,.caution .keyHint{color:#915213}
+.wrong .keyKicker,.wrong .keyHint{color:#ad3d1f}
+.kStats{padding:16px 0;border-block:1px solid var(--stroke);gap:5px}
+.kStats>div{width:30%;display:grid;gap:4px}
+.kStats span{color:var(--muted);font-size:12px}
+.kStats b{font:540 21px var(--mono)}
+.wrong .kStats>div:nth-child(2){color:#ad3d1f}
+.keyDot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}
+.keySummary{margin:18px 0;grid-template-columns:1fr 1fr;gap:6%}
+.keySummary>div{min-width:0}
+.keySummary p{font-size:13px;margin-top:9px}
+.keyGraph{display:flex;gap:3px;margin:17px 0 10px}
+.keyGraph i{height:9px;border-radius:3px}
+.keyCounts i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}
+.keyCounts b{color:var(--ink);margin-left:2px}
+.keySummary i.witness{background:#3c8874}
+.keySummary i.gap{background:repeating-linear-gradient(120deg,#db9659 0 2px,#fce3c6 2px 5px)}
+.keySummary i.unique{background:#c6d5d0}
+.witnessKeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.witnessKeys button{border:1px solid var(--stroke);border-radius:9px;gap:5px;text-align:left;padding:10px 12px;font-size:13px}
+.witnessKeys button[aria-pressed=true],.witnessKeys button:hover{border-color:#448471;background:#f4faf6}
+.keyState{margin-left:auto;font-size:12px;color:#20614b}
+.keyState.gap{color:#90531b}
+.keyTools .linkbtn,.keyTools .solid,.keyTools .outline,.keyInputBar .outline{font-size:13px;padding:8px 13px;min-height:39px}
+.keyTools{margin:22px 0}
+.kTarget select{background:white;padding:7px 8px;border:1px solid var(--stroke);border-radius:7px;font:13px var(--mono);color:var(--ink)}
+.keyInputBar{margin:15px 0}
+.keyDialog textarea{display:block;margin:7px 0;width:100%;border:1px solid #bbcebf;border-radius:10px;resize:vertical;padding:12px;background:#f8faf8;color:var(--ink);font:13px/1.5 var(--mono)}
+#keyError{color:#983719;font-size:13px}
+#runBody .simSwitch{flex-wrap:wrap}
+@media(max-width:1000px){.keyLayout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.keyCard{padding:20px}.kRows .firstMark{left:0}.keySummary{gap:20px}.keyLab .keyChoices button{padding-inline:6px}}
+@media(max-width:820px){.keyLayout,.keySummary{grid-template-columns:minmax(0,1fr);gap:15px}.keyResult{gap:12px}.kRows .firstMark{left:4px}.keyLegend{gap:4px}}
+@media(max-width:520px){.keyCard{padding:16px 12px}.keyLab .keyChoices{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.kRows .firstMark{position:static}.kRows .firstMark svg{width:11px}.keyTop .simSwitch button,.dropList button{padding-inline:6px}.keyCounts,.keyTools>div{gap:7px}.kRows,.kRows thead th,.keyLegend{font-size:11px}.keySummary .witnessKeys{grid-template-columns:minmax(0,1fr)}.keyTools>div{width:100%}.keyTools .linkbtn{width:100%;justify-content:flex-start;padding:0}.keyTools .solid,.keyTools .outline{padding-inline:10px}.keyDialog textarea{font-size:16px}.dropList .linkbtn{margin-left:0}.keyLab h2{font-size:16px}.keyLab .keyResult h2{font-size:22px}}

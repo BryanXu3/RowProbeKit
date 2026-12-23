@@ -1,0 +1,150 @@
+{
+  "calls_per_build": 48,
+  "conditions": {
+    "base": 5,
+    "deny": 3,
+    "invariant": 6,
+    "responsive": 10
+  },
+  "contract_sha256": "dede9c8e06b53c672f595286b237c7a0496483e16e8d0518b8af49d5782b1f62",
+  "label_witnesses": 8,
+  "observations": {
+    "v01": {
+      "conditions_failed": 4,
+      "first": [
+        "single-grant",
+        "change-region"
+      ],
+      "flagged": {
+        "base": true,
+        "complete": true,
+        "edited": true
+      }
+    },
+    "v02": {
+      "conditions_failed": 2,
+      "first": [
+        "middle-grant",
+        "base"
+      ],
+      "flagged": {
+        "base": true,
+        "complete": true,
+        "edited": true
+      }
+    },
+    "v03": {
+      "conditions_failed": 0,
+      "first": null,
+      "flagged": {
+        "base": false,
+        "complete": false,
+        "edited": false
+      }
+    },
+    "v04": {
+      "conditions_failed": 1,
+      "first": [
+        "duplicate-grants",
+        "base"
+      ],
+      "flagged": {
+        "base": true,
+        "complete": true,
+        "edited": true
+      }
+    },
+    "v05": {
+      "conditions_failed": 0,
+      "first": null,
+      "flagged": {
+        "base": false,
+        "complete": false,
+        "edited": false
+      }
+    },
+    "v06": {
+      "conditions_failed": 3,
+      "first": [
+        "single-grant",
+        "deny-covered"
+      ],
+      "flagged": {
+        "base": false,
+        "complete": true,
+        "edited": false
+      }
+    },
+    "v07": {
+      "conditions_failed": 2,
+      "first": [
+        "duplicate-grants",
+        "disable-both"
+      ],
+      "flagged": {
+        "base": false,
+        "complete": true,
+        "edited": true
+      }
+    },
+    "v08": {
+      "conditions_failed": 0,
+      "first": null,
+      "flagged": {
+        "base": false,
+        "complete": false,
+        "edited": false
+      }
+    },
+    "v09": {
+      "conditions_failed": 0,
+      "first": null,
+      "flagged": {
+        "base": false,
+        "complete": false,
+        "edited": false
+      }
+    },
+    "v10": {
+      "conditions_failed": 0,
+      "first": null,
+      "flagged": {
+        "base": false,
+        "complete": false,
+        "edited": false
+      }
+    }
+  },
+  "recorded_calls": 528,
+  "scores": {
+    "base": {
+      "control": [],
+      "fault": [
+        "v01",
+        "v02",
+        "v04"
+      ]
+    },
+    "complete": {
+      "control": [],
+      "fault": [
+        "v01",
+        "v02",
+        "v04",
+        "v06",
+        "v07"
+      ]
+    },
+    "edited": {
+      "control": [],
+      "fault": [
+        "v01",
+        "v02",
+        "v04",
+        "v07"
+      ]
+    }
+  },
+  "versions": 10,
+  "witnesses_repeated_in_schedule": []
+}

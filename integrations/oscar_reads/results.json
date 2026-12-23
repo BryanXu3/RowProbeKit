@@ -1,0 +1,1324 @@
+{
+  "groups": {
+    "matched": {
+      "pairs": 24,
+      "per_pair": {
+        "amount": {
+          "calls": 8,
+          "gates": {
+            "combined": "review",
+            "database": "review",
+            "reply": "pass",
+            "screen": "review"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            }
+          ],
+          "unknown": 6
+        },
+        "exact": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "pass",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "late": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 2,
+          "rows": 8,
+          "selects": 8,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "mixed": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "review",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 4,
+          "other": 4,
+          "rows": 2,
+          "selects": 2,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "review",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "review",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "split": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "review",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 2,
+          "other": 0,
+          "rows": 4,
+          "selects": 4,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "review",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 2,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "wide": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 6,
+          "rows": 12,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        }
+      }
+    },
+    "regular": {
+      "pairs": 64,
+      "per_pair": {
+        "amount": {
+          "calls": 8,
+          "gates": {
+            "combined": "review",
+            "database": "review",
+            "reply": "pass",
+            "screen": "review"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            }
+          ],
+          "unknown": 6
+        },
+        "exact": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "pass",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "late": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 2,
+          "rows": 8,
+          "selects": 8,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "mixed": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "fail",
+            "screen": "fail"
+          },
+          "hits": 4,
+          "other": 4,
+          "rows": 2,
+          "selects": 2,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "fail",
+                "screen": "fail"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "fail",
+                "screen": "fail"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "split": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "review",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 2,
+          "other": 0,
+          "rows": 4,
+          "selects": 4,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "review",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 2,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "wide": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 6,
+          "rows": 12,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        }
+      }
+    },
+    "rotated": {
+      "pairs": 24,
+      "per_pair": {
+        "amount": {
+          "calls": 8,
+          "gates": {
+            "combined": "review",
+            "database": "review",
+            "reply": "pass",
+            "screen": "review"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "review",
+                "database": "review",
+                "reply": "pass",
+                "screen": "review"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 2
+            }
+          ],
+          "unknown": 6
+        },
+        "exact": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "pass",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 0,
+          "rows": 6,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "late": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 2,
+          "rows": 8,
+          "selects": 8,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "mixed": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "fail",
+            "screen": "fail"
+          },
+          "hits": 4,
+          "other": 4,
+          "rows": 2,
+          "selects": 2,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "fail",
+                "screen": "fail"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "fail",
+                "screen": "fail"
+              },
+              "hits": 2,
+              "other": 2,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "split": {
+          "calls": 8,
+          "gates": {
+            "combined": "pass",
+            "database": "review",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 2,
+          "other": 0,
+          "rows": 4,
+          "selects": 4,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 2,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "review",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 2,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        },
+        "wide": {
+          "calls": 8,
+          "gates": {
+            "combined": "fail",
+            "database": "fail",
+            "reply": "pass",
+            "screen": "pass"
+          },
+          "hits": 0,
+          "other": 6,
+          "rows": 12,
+          "selects": 6,
+          "steps": [
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "pass",
+                "database": "pass",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 0,
+              "rows": 0,
+              "selects": 0,
+              "unknown": 0
+            },
+            {
+              "calls": 2,
+              "gates": {
+                "combined": "fail",
+                "database": "fail",
+                "reply": "pass",
+                "screen": "pass"
+              },
+              "hits": 0,
+              "other": 2,
+              "rows": 4,
+              "selects": 2,
+              "unknown": 0
+            }
+          ],
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "protocol": "79257b6e72f72b2e9c732c1d329fc54cc8c0bd8322ec176c78d1c471a540e8b2",
+  "totals": {
+    "calls": 5376,
+    "hits": 672,
+    "other": 1344,
+    "rows": 4256,
+    "selects": 3584,
+    "unknown": 672
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "accounts": 2581,
+  "capture_digest": {
+    "day": "45bd7425286a35c5e93bd5b5f0d2676ad7ee6064986d61adf2ef496f6bbbaee2",
+    "direct": "8ea255a0c758eb134194c73244b22a4fff54cbbb8104b39d6c86a7e0f4330613",
+    "hour": "a39ec761e45097d2a870b309805e0c61c12b08f362100ad239c376d000453914",
+    "minutes15": "2221972ea1e51b85014174cb71c13569bfd16c5b8dc6eaba0d99738f1f6fd2ab",
+    "refresh": "bfea0d0134b5af9c157752376eca1fdd3920e06f2e40301292f7cc86817f8ef9",
+    "unlimited": "fca060c9dea4760a357ee6f192a5110fd6e449689d7e25fca2ab9f5a166baf41",
+    "week": "815d90f1c39a956ab201d5faf63d9e750c6e220764e4f200b4a25681aa62bfe4"
+  },
+  "costs": {
+    "day": {
+      "calls": 46458,
+      "selects": 35692
+    },
+    "direct": {
+      "calls": 46458,
+      "selects": 46458
+    },
+    "hour": {
+      "calls": 46458,
+      "selects": 35766
+    },
+    "minutes15": {
+      "calls": 46458,
+      "selects": 35810
+    },
+    "refresh": {
+      "calls": 46458,
+      "selects": 41296
+    },
+    "unlimited": {
+      "calls": 46458,
+      "selects": 30972
+    },
+    "week": {
+      "calls": 46458,
+      "selects": 35392
+    }
+  },
+  "decisions": "c8197766bde7bee86963062e482e20ce8d14e074895911dbc043d32ae02d9c9e",
+  "orders": 5162,
+  "overlap_at_one_minute": 62,
+  "policies": {
+    "day": {
+      "edge": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "invoices": {
+        "amounts": 215,
+        "hidden": 6,
+        "ok": 2360,
+        "orders": 221
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "direct": {
+      "edge": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      },
+      "invoices": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "hour": {
+      "edge": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "invoices": {
+        "amounts": 180,
+        "hidden": 4,
+        "ok": 2397,
+        "orders": 184
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "minutes15": {
+      "edge": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "invoices": {
+        "amounts": 158,
+        "hidden": 4,
+        "ok": 2419,
+        "orders": 162
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "refresh": {
+      "edge": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      },
+      "invoices": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "unlimited": {
+      "edge": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "invoices": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    },
+    "week": {
+      "edge": {
+        "amounts": 2562,
+        "hidden": 19,
+        "ok": 0,
+        "orders": 2581
+      },
+      "invoices": {
+        "amounts": 363,
+        "hidden": 8,
+        "ok": 2210,
+        "orders": 371
+      },
+      "unchanged": {
+        "amounts": 0,
+        "hidden": 0,
+        "ok": 2581,
+        "orders": 0
+      }
+    }
+  },
+  "same_amount": 19,
+  "versions": {
+    "Django": "5.2.20",
+    "cachetools": "8.0.5",
+    "django-oscar": "4.2.1"
+  },
+  "windows_sha256": "d900dceeb05c2442e48df5dd60aedbbd80175b4da74ca951cbf0b0c096b2ef80"
+}

@@ -1,0 +1,31 @@
+{
+  "after": "demo-fixed",
+  "before": "shield-bound",
+  "contract_sha256": "a5ba484f6bcfa235ab71746c6886bfcbc28999d7fdcaa8fab832b103123b7844",
+  "control_sha256": "bb1b24eb99f428dfa6cdf234156c43f09794258beb78054c91c14296973edc7c",
+  "demo-fixed": {
+    "calls": 8,
+    "findings": [
+      {
+        "code": "RESPONSIVE_STUCK",
+        "probe": "owner-region"
+      }
+    ],
+    "verdict": "fail"
+  },
+  "shield-bound": {
+    "checks": {
+      "base": "pass",
+      "other-region": "pass",
+      "owner-region": "pass",
+      "withdrawn": "pass"
+    },
+    "denied": 2,
+    "findings": [],
+    "gateway_reads": 8,
+    "validated": 6,
+    "verdict": "pass"
+  },
+  "study_sha256": "b7fc013957716ac477853bafdbe2dd52b9235690e330a2f730e2485ed63c8c9d",
+  "transition": "regression"
+}

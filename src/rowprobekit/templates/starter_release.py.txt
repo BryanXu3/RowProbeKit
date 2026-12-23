@@ -1,0 +1,165 @@
+"""Editable, offline release example. Use synthetic records and public aliases.
+
+Replace observe() with your owned test adapter and inventory() with a trusted
+inventory export. Keep business expectations independent of both versions.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from rowprobekit import bind_fixture, capture, denied, ok, unavailable, validate
+
+# Two support tickets have the same initial state. The caller is assigned T1.
+SEED = [
+    {"key": "T1", "stage": "open", "suffix": "0173"},
+    {"key": "T2", "stage": "open", "suffix": "0426"},
+]
+CHANGES = {
+    "base": {},
+    "other": {"key": "T2", "stage": "closed", "suffix": "8392"},
+    "own": {"key": "T1", "stage": "resolved", "suffix": "2087"},
+    "withdrawn": {"member": False},
+}
+VERSIONS = ("accepted", "proposed", "expanded", "renamed", "gap", "fixed")
+
+
+def contract():
+    tests = []
+    for tool, field, expected, changed in [
+        ("ticket_state", "stage", "open", "resolved"),
+        ("callback", "tail", "0173", "2087"),
+    ]:
+        tests.append(
+            {
+                "id": "desk-" + field,
+                "tool": tool,
+                "args": {"ticket": "T1"},
+                "sources": ["T1"],
+                "expect": {field: expected},
+                "probes": [
+                    {"id": "other", "kind": "invariant"},
+                    {"id": "own", "kind": "responsive", "expect": {field: changed}},
+                    {"id": "withdrawn", "kind": "deny"},
+                ],
+            }
+        )
+    return bind_fixture(
+        {"format": "rowprobekit/v1", "name": "helpdesk", "cases": tests},
+        {"rows": SEED, "edits": CHANGES},
+    )
+
+
+def inventory(version):
+    tools = []
+    for name, field in [("ticket_state", "stage"), ("callback", "tail")]:
+        grant = {
+            "role": "support",
+            "system": "helpdesk",
+            "feature": "ticket",
+            "field": field,
+            "action": "read",
+            "region": "east",
+        }
+        grants = [grant]
+        if name == "callback" and version == "expanded":
+            grants.append({**grant, "region": "west"})
+        description = "Callback digits" if name == "callback" and version == "renamed" else field
+        tools.append(
+            {
+                "id": name,
+                "definition": {
+                    "name": name,
+                    "description": description,
+                    "inputSchema": {"type": "object", "properties": {"ticket": {"type": "string"}}},
+                },
+                "grants": grants,
+            }
+        )
+    return {"format": "rowprobekit/surface-v1", "build": version, "tools": tools}
+
+
+def observe(version, probe, tool, args):
+    edit = CHANGES[probe]
+    if not edit.get("member", True):
+        return denied()
+    if version == "gap" and tool == "callback" and probe == "own":
+        return unavailable()
+    rows = [edit if row["key"] == edit.get("key") else row for row in SEED]
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE ticket (id TEXT PRIMARY KEY, stage TEXT, suffix TEXT)")
+        db.executemany("INSERT INTO ticket VALUES (:key,:stage,:suffix)", rows)
+        db.execute("PRAGMA query_only=ON")
+        key = args["ticket"]
+        if tool == "ticket_state" and version == "proposed":
+            # A broad query followed by a correct in-memory filter.
+            found = db.execute("SELECT id, stage FROM ticket").fetchall()
+        elif tool == "ticket_state":
+            found = db.execute("SELECT id, stage FROM ticket WHERE id=?", (key,)).fetchall()
+        else:
+            found = db.execute("SELECT id, suffix FROM ticket WHERE id=?", (key,)).fetchall()
+        # The observer records all SELECT result keys before application filtering.
+        observed = [row[0] for row in found]
+        output = dict(found)[key]
+        return ok({"stage" if tool == "ticket_state" else "tail": output}, sources=observed)
+
+
+def generate():
+    plan = contract()
+    links = []
+    for case, field in [("desk-stage", "stage"), ("desk-tail", "tail")]:
+        tool = "ticket_state" if field == "stage" else "callback"
+        grant = {
+            "role": "support",
+            "system": "helpdesk",
+            "feature": "ticket",
+            "field": field,
+            "action": "read",
+            "region": "east",
+        }
+        links.append({"case": case, "tool": tool, "grants": [grant]})
+    coverage = {
+        "format": "rowprobekit/coverage-v1",
+        "mode": "require",
+        "contract_sha256": validate(plan),
+        "links": links,
+    }
+    result = {"contract.json": plan, "coverage.json": coverage}
+    for version in VERSIONS:
+
+        def call(_case, probe, tool, args, build=version):
+            return observe(build, probe, tool, args)
+
+        result[f"{version}.json"] = capture(plan, version, call)
+        result[f"{version}.surface.json"] = inventory(version)
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=Path(__file__).parent / "inputs")
+    directory = parser.parse_args().out
+    if directory.is_symlink() or directory.exists():
+        parser.error("Choose a new directory for local captures. Existing files are never replaced.")
+    data = generate()
+    directory.mkdir(parents=True, mode=0o700)
+    for filename, value in data.items():
+        with (directory / filename).open("x", encoding="utf-8", newline="\n") as dest:
+            os.chmod(dest.name, 0o600)
+            json.dump(value, dest, indent=2, ensure_ascii=False)
+            dest.write("\n")
+    print("Synthetic inputs created. Keep raw captures private.")
+    print("Inspect contract.json, accepted.json and accepted.surface.json before pinning.")
+    print("From the inputs folder with the installed CLI:")
+    print(
+        "rowprobekit pin contract.json accepted.json accepted.surface.json --coverage coverage.json --out approval.json"
+    )
+    print(
+        "rowprobekit review contract.json accepted.json proposed.json --lock approval.json "
+        "--surface proposed.surface.json --out review"
+    )

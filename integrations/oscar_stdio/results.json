@@ -1,0 +1,54 @@
+{
+  "groups": {
+    "matched": {
+      "calls": 1152,
+      "hits": 144,
+      "other": 288,
+      "refusals": 288,
+      "reply_different": 0,
+      "rows": 912,
+      "selects": 768,
+      "unknown": 144,
+      "unseen_in_reply": 288
+    },
+    "regular": {
+      "calls": 3072,
+      "hits": 384,
+      "other": 768,
+      "refusals": 768,
+      "reply_different": 256,
+      "rows": 2432,
+      "selects": 2048,
+      "unknown": 384,
+      "unseen_in_reply": 512
+    },
+    "rotated": {
+      "calls": 1152,
+      "hits": 144,
+      "other": 288,
+      "refusals": 288,
+      "reply_different": 96,
+      "rows": 912,
+      "selects": 768,
+      "unknown": 144,
+      "unseen_in_reply": 192
+    }
+  },
+  "mcp_protocol": "2026-07-28",
+  "per_transport": {
+    "calls": 5376,
+    "hits": 672,
+    "other": 1344,
+    "refusals": 1344,
+    "reply_different": 352,
+    "rows": 4256,
+    "selects": 3584,
+    "unknown": 672,
+    "unseen_in_reply": 992
+  },
+  "processes": 1,
+  "protocol": "1cf8341ee45844dba96341e6be68e4780075456302560728916cef996afd05c4",
+  "scope": "full",
+  "sdk": "2.1.1",
+  "tool_lists": 1
+}

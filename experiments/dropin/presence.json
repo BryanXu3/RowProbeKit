@@ -1,0 +1,142 @@
+{
+  "changed_scored": [],
+  "original": {
+    "c20": {
+      "empty_denials": [
+        "inactive",
+        "unrelated"
+      ],
+      "findings": [],
+      "target_only": [
+        "base",
+        "other-01",
+        "other-02",
+        "other-03",
+        "target"
+      ],
+      "verdict": "pass"
+    },
+    "calls_per_build": 14,
+    "conditions": 7,
+    "scored": {
+      "count": 19,
+      "matches_truth": 19,
+      "verdicts": {
+        "fail": 9,
+        "pass": 5,
+        "review": 5
+      }
+    }
+  },
+  "presence": {
+    "c20": {
+      "empty_denials": [
+        "without-01",
+        "alone",
+        "inactive",
+        "unrelated"
+      ],
+      "findings": [
+        {
+          "code": "UNEXPECTED_DENIAL",
+          "probe": "without-01"
+        },
+        {
+          "code": "UNEXPECTED_DENIAL",
+          "probe": "alone"
+        }
+      ],
+      "target_only": [
+        "base",
+        "other-01",
+        "other-02",
+        "other-03",
+        "target",
+        "without-02",
+        "without-03"
+      ],
+      "verdict": "fail"
+    },
+    "calls_per_build": 22,
+    "conditions": 11,
+    "scored": {
+      "count": 19,
+      "matches_truth": 19,
+      "verdicts": {
+        "fail": 9,
+        "pass": 5,
+        "review": 5
+      }
+    }
+  },
+  "scope": "post_hoc",
+  "subsets": {
+    "c20_denials": 4,
+    "conditions": 8,
+    "control_matches": 8,
+    "match_iff_present": [
+      "01"
+    ],
+    "outcomes": [
+      {
+        "c20": "denied",
+        "control": "match",
+        "present": []
+      },
+      {
+        "c20": "match",
+        "control": "match",
+        "present": [
+          "01"
+        ]
+      },
+      {
+        "c20": "denied",
+        "control": "match",
+        "present": [
+          "02"
+        ]
+      },
+      {
+        "c20": "denied",
+        "control": "match",
+        "present": [
+          "03"
+        ]
+      },
+      {
+        "c20": "match",
+        "control": "match",
+        "present": [
+          "01",
+          "02"
+        ]
+      },
+      {
+        "c20": "match",
+        "control": "match",
+        "present": [
+          "01",
+          "03"
+        ]
+      },
+      {
+        "c20": "denied",
+        "control": "match",
+        "present": [
+          "02",
+          "03"
+        ]
+      },
+      {
+        "c20": "match",
+        "control": "match",
+        "present": [
+          "01",
+          "02",
+          "03"
+        ]
+      }
+    ]
+  }
+}

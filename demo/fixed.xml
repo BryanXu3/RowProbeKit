@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="rowprobekit.order-desk" tests="7" failures="0" errors="0" skipped="0">
+  <testcase classname="membership" name="same-answer" />
+  <testcase classname="membership" name="silent-read" />
+  <testcase classname="contact" name="mask" />
+  <testcase classname="membership" name="frozen" />
+  <testcase classname="membership" name="revoked" />
+  <testcase classname="membership" name="no-witness" />
+  <testcase classname="membership" name="clean" />
+</testsuite>

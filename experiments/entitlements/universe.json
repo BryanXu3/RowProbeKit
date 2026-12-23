@@ -1,0 +1,69 @@
+{
+  "covered_tables": 1022,
+  "disagreements": {
+    "v01": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 1014,
+      "understated": 0
+    },
+    "v02": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 30
+    },
+    "v03": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 0
+    },
+    "v04": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 4
+    },
+    "v05": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 0
+    },
+    "v06": {
+      "decision_after_revocation": 65793,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 0
+    },
+    "v07": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 1014,
+      "understated": 0
+    },
+    "v08": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 0
+    },
+    "v09": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 0,
+      "understated": 0
+    },
+    "v10": {
+      "decision_after_revocation": 0,
+      "incorrect_denial": 0,
+      "overstated": 36,
+      "understated": 0
+    }
+  },
+  "inputs_per_version": 131586,
+  "ordered_tables": 65793,
+  "reviewer_states": 2,
+  "row_options": 256
+}

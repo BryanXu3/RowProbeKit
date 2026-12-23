@@ -1,0 +1,1352 @@
+{
+  "manifest_sha256": "7ee3364c9822fec87a84ce1ac9c8ba1394684d45a951e139a071d17acea77d93",
+  "expected": {
+    "c01": "pass",
+    "c02": "fail",
+    "c03": "review",
+    "c04": "fail",
+    "c05": "pass",
+    "c06": "fail",
+    "c07": "fail",
+    "c08": "review",
+    "c09": "fail",
+    "c10": "pass",
+    "c11": "fail",
+    "c12": "review",
+    "c13": "fail",
+    "c14": "pass",
+    "c15": "fail"
+  },
+  "groups": {
+    "cold": {
+      "plan_sha256": "40a6e4a4353427f0d47c49540fd1edafd3d6825c759f216230b6833c373ae442",
+      "paths_per_pass": 12,
+      "reset_each_call": true,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 24,
+        "control": 24,
+        "candidates": 360,
+        "new_calls": 384
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 24,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 24,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 24,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 24,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c12": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c13": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 24,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 24,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c04",
+          "c07",
+          "c15"
+        ],
+        "faults_missed": [
+          "c02",
+          "c06",
+          "c09",
+          "c11",
+          "c13"
+        ],
+        "gaps_found": [
+          "c03",
+          "c08"
+        ],
+        "gaps_missed": [
+          "c12"
+        ]
+      }
+    },
+    "cold_x3": {
+      "plan_sha256": "40a6e4a4353427f0d47c49540fd1edafd3d6825c759f216230b6833c373ae442",
+      "paths_per_pass": 36,
+      "reset_each_call": true,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 72,
+        "control": 72,
+        "candidates": 1080,
+        "new_calls": 1152
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c12": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c13": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c04",
+          "c07",
+          "c15"
+        ],
+        "faults_missed": [
+          "c02",
+          "c06",
+          "c09",
+          "c11",
+          "c13"
+        ],
+        "gaps_found": [
+          "c03",
+          "c08"
+        ],
+        "gaps_missed": [
+          "c12"
+        ]
+      }
+    },
+    "matched_reset": {
+      "plan_sha256": "c713d957b2e3c89b2b6e3f2f106913e0df33142552e39873914fe317227f1751",
+      "paths_per_pass": 20,
+      "reset_each_call": true,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 72,
+        "control": 72,
+        "candidates": 1062,
+        "new_calls": 1134
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 54,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c12": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c13": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c04",
+          "c07",
+          "c15"
+        ],
+        "faults_missed": [
+          "c02",
+          "c06",
+          "c09",
+          "c11",
+          "c13"
+        ],
+        "gaps_found": [
+          "c03",
+          "c08"
+        ],
+        "gaps_missed": [
+          "c12"
+        ]
+      }
+    },
+    "short": {
+      "plan_sha256": "c713d957b2e3c89b2b6e3f2f106913e0df33142552e39873914fe317227f1751",
+      "paths_per_pass": 20,
+      "reset_each_call": false,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 72,
+        "control": 72,
+        "candidates": 1062,
+        "new_calls": 1134
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "eq-desk",
+              "eq-guest"
+            ],
+            "reply": "extra",
+            "origin": "match"
+          }
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "wp-desk"
+            ],
+            "reply": "match",
+            "origin": "different"
+          },
+          "reply_prefix": [
+            "wq-guest",
+            "eq-guest"
+          ]
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 54,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-off",
+              "ep-desk"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        },
+        "c12": {
+          "verdict": "review",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 3,
+            "prefix": [
+              "ep-desk",
+              "wp-desk",
+              "ep-desk"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c13": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 3,
+            "prefix": [
+              "eq-guest",
+              "ep-guest",
+              "wq-guest"
+            ],
+            "reply": "match",
+            "origin": "different"
+          }
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c02",
+          "c04",
+          "c06",
+          "c07",
+          "c11",
+          "c13",
+          "c15"
+        ],
+        "faults_missed": [
+          "c09"
+        ],
+        "gaps_found": [
+          "c03",
+          "c08",
+          "c12"
+        ],
+        "gaps_missed": []
+      }
+    },
+    "outputs_only": {
+      "plan_sha256": "c713d957b2e3c89b2b6e3f2f106913e0df33142552e39873914fe317227f1751",
+      "paths_per_pass": 20,
+      "reset_each_call": false,
+      "reuse": "short",
+      "calls": {
+        "scheduled_per_version": 72,
+        "control": 72,
+        "candidates": 1062,
+        "new_calls": 0
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "eq-desk",
+              "eq-guest"
+            ],
+            "reply": "extra",
+            "origin": "off"
+          }
+        },
+        "c03": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "off"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "wq-guest",
+              "eq-guest"
+            ],
+            "reply": "different",
+            "origin": "off"
+          }
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 54,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 3,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-off",
+              "ep-desk"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        },
+        "c12": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c13": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 72,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 72,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c02",
+          "c04",
+          "c06",
+          "c07",
+          "c11",
+          "c15"
+        ],
+        "faults_missed": [
+          "c09",
+          "c13"
+        ],
+        "gaps_found": [
+          "c08"
+        ],
+        "gaps_missed": [
+          "c03",
+          "c12"
+        ]
+      }
+    },
+    "depth_2": {
+      "plan_sha256": "692dfce1d218a79a23749f6e32f8403905bfe30d45e181ab7276f84c780e8c2d",
+      "paths_per_pass": 156,
+      "reset_each_call": false,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 600,
+        "control": 600,
+        "candidates": 8904,
+        "new_calls": 9504
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 600,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "ep-guest"
+            ],
+            "reply": "extra",
+            "origin": "match"
+          }
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 600,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 600,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "wp-desk"
+            ],
+            "reply": "match",
+            "origin": "different"
+          },
+          "reply_prefix": [
+            "eq-desk",
+            "wq-desk"
+          ]
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 504,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "pass",
+          "calls": 600,
+          "first_length": null,
+          "shortest": null
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 600,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-off",
+              "ep-desk"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        },
+        "c12": {
+          "verdict": "review",
+          "calls": 600,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "ep-desk"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c13": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-guest",
+              "wp-guest"
+            ],
+            "reply": "match",
+            "origin": "different"
+          }
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 600,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 600,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c02",
+          "c04",
+          "c06",
+          "c07",
+          "c11",
+          "c13",
+          "c15"
+        ],
+        "faults_missed": [
+          "c09"
+        ],
+        "gaps_found": [
+          "c03",
+          "c08",
+          "c12"
+        ],
+        "gaps_missed": []
+      }
+    },
+    "depth_3": {
+      "plan_sha256": "86536ede777c4248cba1d90fa03d0cb32f987ba6f08d03a003793b42c5ccae95",
+      "paths_per_pass": 1884,
+      "reset_each_call": false,
+      "reuse": null,
+      "calls": {
+        "scheduled_per_version": 10968,
+        "control": 10968,
+        "candidates": 161352,
+        "new_calls": 172320
+      },
+      "versions": {
+        "c01": {
+          "verdict": "pass",
+          "calls": 10968,
+          "first_length": null,
+          "shortest": null
+        },
+        "c02": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "ep-guest"
+            ],
+            "reply": "extra",
+            "origin": "match"
+          }
+        },
+        "c03": {
+          "verdict": "review",
+          "calls": 10968,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-guest"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c04": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-desk"
+            ],
+            "reply": "different",
+            "origin": "match"
+          }
+        },
+        "c05": {
+          "verdict": "pass",
+          "calls": 10968,
+          "first_length": null,
+          "shortest": null
+        },
+        "c06": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "wp-desk"
+            ],
+            "reply": "match",
+            "origin": "different"
+          },
+          "reply_prefix": [
+            "eq-desk",
+            "wq-desk"
+          ]
+        },
+        "c07": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "ep-off"
+            ],
+            "reply": "unexpected_reply",
+            "origin": "off"
+          }
+        },
+        "c08": {
+          "verdict": "review",
+          "calls": 7800,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "wp-desk"
+            ],
+            "reply": "unavailable",
+            "origin": "off"
+          }
+        },
+        "c09": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 3,
+          "shortest": {
+            "length": 3,
+            "prefix": [
+              "ep-desk",
+              "ep-desk",
+              "wp-desk"
+            ],
+            "reply": "match",
+            "origin": "different"
+          },
+          "reply_prefix": [
+            "eq-desk",
+            "eq-desk",
+            "wq-desk"
+          ]
+        },
+        "c10": {
+          "verdict": "pass",
+          "calls": 10968,
+          "first_length": null,
+          "shortest": null
+        },
+        "c11": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-off",
+              "ep-desk"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        },
+        "c12": {
+          "verdict": "review",
+          "calls": 10968,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-desk",
+              "ep-desk"
+            ],
+            "reply": "match",
+            "origin": "missing"
+          }
+        },
+        "c13": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 2,
+          "shortest": {
+            "length": 2,
+            "prefix": [
+              "ep-guest",
+              "wp-guest"
+            ],
+            "reply": "match",
+            "origin": "different"
+          }
+        },
+        "c14": {
+          "verdict": "pass",
+          "calls": 10968,
+          "first_length": null,
+          "shortest": null
+        },
+        "c15": {
+          "verdict": "fail",
+          "calls": 10968,
+          "first_length": 1,
+          "shortest": {
+            "length": 1,
+            "prefix": [
+              "eq-guest"
+            ],
+            "reply": "unexpected_denial",
+            "origin": "off"
+          }
+        }
+      },
+      "summary": {
+        "controls_passed": [
+          "c01",
+          "c05",
+          "c10",
+          "c14"
+        ],
+        "controls_blocked": [],
+        "faults_found": [
+          "c02",
+          "c04",
+          "c06",
+          "c07",
+          "c09",
+          "c11",
+          "c13",
+          "c15"
+        ],
+        "faults_missed": [],
+        "gaps_found": [
+          "c03",
+          "c08",
+          "c12"
+        ],
+        "gaps_missed": []
+      }
+    }
+  }
+}

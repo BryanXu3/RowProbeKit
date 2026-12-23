@@ -1,0 +1,83 @@
+{
+  "customers": 15,
+  "delta_ns": {
+    "batched": {
+      "max": -30430750,
+      "median": -38900500,
+      "min": -47798167
+    },
+    "lean": {
+      "max": -43489958,
+      "median": -59466292,
+      "min": -60488042
+    }
+  },
+  "items": 59421,
+  "lines": 2660,
+  "median_ns": {
+    "batched": 164226604,
+    "lean": 143509438,
+    "original": 203403416
+  },
+  "order": [
+    [
+      "original",
+      "batched",
+      "lean"
+    ],
+    [
+      "original",
+      "lean",
+      "batched"
+    ],
+    [
+      "batched",
+      "original",
+      "lean"
+    ],
+    [
+      "batched",
+      "lean",
+      "original"
+    ],
+    [
+      "lean",
+      "original",
+      "batched"
+    ],
+    [
+      "lean",
+      "batched",
+      "original"
+    ]
+  ],
+  "orders": 205,
+  "pages": 20,
+  "protocol": "36936cea43a25ea30fc758a71b9bd6c8ce3ccb3d0d41eb5aa401b319329d678d",
+  "samples_ns": {
+    "batched": [
+      170947292,
+      172355750,
+      157505916,
+      156148917,
+      156586833,
+      172346333
+    ],
+    "lean": [
+      143058708,
+      143559834,
+      158765125,
+      143459042,
+      160036000,
+      143024083
+    ],
+    "original": [
+      202764625,
+      202786500,
+      203489583,
+      203947084,
+      203525958,
+      203317250
+    ]
+  }
+}

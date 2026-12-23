@@ -1,0 +1,80 @@
+/* Single-field order contrast. */
+.sxChoices button{padding-block:11px}
+.sxChoices button[data-sx-values] i{border-radius:50%}
+.svOrder,.svOrder>div,.svOrder>div span,.svOrder small,.svRecord,.svRecord i,.svRecord>span:first-of-type,.svRecord>span:last-child,.svArrow,.svObserved,.svObserved>div{display:flex;align-items:center}
+.svOrder{justify-content:space-between;gap:12px;flex-wrap:wrap;padding:23px var(--pad)}
+.svOrder>div{gap:14px}
+.svOrder>div span{gap:7px;font-weight:605}
+.svOrder small{border-radius:50%;justify-content:center;width:23px;height:23px;color:var(--hx-dark);background:#e8f2eb;font-weight:590}
+.svOrder>div>svg{color:#6e8278}
+.svOrder>div b{font-size:12px;color:#795414}
+.svOrder .svTools{gap:6px;flex-wrap:wrap}
+.svTools button{font-size:12px;min-height:31px;color:#445d53;padding:5px 11px;border:1px solid #d8e2dc;border-radius:8px;font-weight:535}
+.svTools button:hover{background:var(--hx-light)}
+.svTools button[aria-pressed=true]{background:#e5f3eb;color:#125640;border-color:#b2d0bf}
+.svStage .hxSwitch{max-width:100%;width:fit-content;margin:0 auto 19px;background:#e7efe8}
+.svDiagram{display:grid;grid-template-columns:1.2fr minmax(36px,8%) 1fr;align-items:stretch}
+.svFacts{display:grid;gap:10px}
+.svRecord,.svObserved{background:#fff;border:1px solid #d9e5dc;border-radius:13px;box-shadow:var(--sx-shadow)}
+.svRecord{justify-content:space-between;gap:12px;padding:13px 17px;font-size:14px;min-width:0}
+.svRecord i{width:30px;height:30px;justify-content:center;flex:none;color:#2b624e;background:#e2f2e9;border-radius:50%;font:620 13px var(--mono)}
+.svRecord:first-child i{color:#465c8a;background:#e9eefb}
+.svRecord>span:first-of-type{flex:1;align-items:start;flex-direction:column;gap:3px;font-weight:610}
+.svRecord>span small{color:var(--hx-dim);font:12px var(--mono)}
+.svRecord>span:last-child{gap:9px;flex-wrap:wrap;justify-content:end}
+.svRecord del{color:#63726c;font-size:12px}
+.svRecord.edited{border-color:#94c4ae}
+.svRecord.edited b{color:#13604b}
+.svArrow{justify-content:center;color:var(--hx-dim)}
+.svObserved{flex-direction:column;gap:10px;justify-content:center;padding:15px;text-align:center;border-color:#accfbd;font-size:13px;color:var(--hx-dim)}
+.svObserved strong{color:var(--hx-dark);font-size:clamp(24px,2vw,31px);font-weight:640;letter-spacing:-.03em;line-height:1.4}
+.svObserved>div{gap:6px;justify-content:center;flex-wrap:wrap}
+.svObserved>div b{color:#293c34}
+.svObserved.sxGrade-fail{border-color:#e9b49e}
+.svObserved.sxGrade-fail strong{color:var(--hx-bad)}
+.svExercise .sxTrace>span{font-size:13px;color:var(--hx-dim)}
+.svExercise .sxTrace b{margin-left:6px}
+@media(max-width:1100px){
+ .svRecord{padding:12px;gap:9px}
+ .svOrder{padding-block:17px}
+ .svExercise .hxSwitch button{padding-inline:9px}
+}
+@media(max-width:970px){
+ .sxChoices{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .sxChoices button{padding-block:10px}
+}
+@media(max-width:750px){
+ .sxChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sxChoices button{flex-direction:row;justify-content:start;padding:8px 10px;text-align:left;gap:6px}
+ .svExercise .sxBoardTop{align-items:start;flex-direction:column;gap:10px}
+ .svRecord>span:last-child{flex-direction:column;align-items:end;gap:1px}
+}
+@media(max-width:620px){
+ .sxChoices button{padding:9px 5px;gap:3px;justify-content:center}
+ .sxChoices i,.sxChoices button[aria-pressed=true] i{width:18px;height:20px}
+ .sxChoices i svg{width:16px;height:16px}
+ .svOrder>div{gap:9px}
+ .svOrder>div span{font-size:13px;gap:5px}
+ .svOrder small{width:21px;height:21px}
+ .svOrder .svTools{gap:5px}
+ .svTools button{font-size:11.5px;padding:4px 8px}
+ .svExercise .hxSwitch,.svTools{width:100%}
+ .svExercise .hxSwitch button,.svTools button{flex:1}
+ .svExercise .hxSwitch button{padding-inline:4px;font-size:11.5px}
+ .svStage .hxSwitch{margin-bottom:13px}
+ .svDiagram{grid-template-columns:1.1fr 1fr;gap:8px}
+ .svArrow,.svRecord i{display:none}
+ .svRecord{align-items:stretch;flex-direction:column;padding:9px 11px;gap:5px;font-size:12px}
+ .svRecord>span:first-of-type,.svRecord>span:last-child{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .svRecord>span small,.svRecord del{font-size:10px}
+ .svObserved{padding:9px 5px;gap:7px;font-size:12px}
+ .svObserved strong{font-size:21px}
+ .svExercise .sxTrace>span{font-size:12px}
+}
+@media(max-width:380px){
+ .sxChoices b{font-size:11px}
+ .svExercise .hxSwitch button{font-size:11px}
+ .svRecord{padding-inline:8px}
+ .svExercise .sxTrace{display:grid}
+}
+

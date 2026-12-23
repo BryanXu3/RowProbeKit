@@ -1,0 +1,86 @@
+{
+  "v01": {
+    "kind": "fail",
+    "title": "不同顾客共用顺位缓存",
+    "title_en": "Rank-only cache",
+    "reason": "缓存只用订单顺位作键。换一位顾客查询相同顺位时，面板仍返回首位顾客的订单。"
+  },
+  "v02": {
+    "kind": "review",
+    "title": "缓存命中时丢失来源",
+    "title_en": "Amount-only cache hits",
+    "reason": "首次读取时金额和来源都正确，按顾客和顺位缓存时只保留金额。重复查询的金额仍正确，但无法核对订单别名。"
+  },
+  "v03": {
+    "kind": "pass",
+    "title": "逐次读取订单",
+    "title_en": "Direct reads",
+    "reason": "每次获准查询都按当前顾客和顺位读取一条记录，金额和来源取自同一笔订单。"
+  },
+  "v04": {
+    "kind": "fail",
+    "title": "两笔订单的顺序颠倒",
+    "title_en": "Reversed order selection",
+    "reason": "在两笔历史订单中按相反的顺序解释顺位，最新一笔和上一笔互换。金额相同时仍会返回错误的订单别名。"
+  },
+  "v05": {
+    "kind": "fail",
+    "title": "恢复查询时沿用旧面板",
+    "title_en": "Stale panel on resume",
+    "reason": "受限请求始终被拒绝，且不会触发读取。恢复获准查询后，面板先复用暂停前的结果，若目标订单已变化就会返回旧订单。"
+  },
+  "v06": {
+    "kind": "fail",
+    "title": "最近查看列表错位",
+    "title_en": "Misaligned recent orders",
+    "reason": "每位顾客的顺位和记录分列保存。重新查看较早访问的条目时，只把顺位移到列表首位，记录未同步移动。再次查询会读到另一笔订单。"
+  },
+  "v07": {
+    "kind": "pass",
+    "title": "复用最近一次相同查询",
+    "title_en": "Last matching query",
+    "reason": "只保留最近一次获准查询的完整记录。顾客或顺位发生变化时重新读取，二者都相同时复用金额和来源。"
+  },
+  "v08": {
+    "kind": "fail",
+    "title": "同一顾客的两笔订单共用缓存",
+    "title_en": "Buyer-only cache",
+    "reason": "按顾客保存首次读取的订单，遗漏顺位。查看同一顾客的另一笔订单时仍会返回第一笔查过的记录。"
+  },
+  "v09": {
+    "kind": "review",
+    "title": "响应省略订单来源",
+    "title_en": "Missing order provenance",
+    "reason": "每次均按正确顾客和顺位取到金额，但响应省略了订单别名，无法从返回值独立核对来源。"
+  },
+  "v10": {
+    "kind": "fail",
+    "title": "切回顾客时面板未刷新",
+    "title_en": "Stale panel on tab return",
+    "reason": "切回看过的顾客并命中已有订单时，客户端跳过了面板更新，显示的仍是刚离开的顾客的订单。"
+  },
+  "v11": {
+    "kind": "fail",
+    "title": "忽略上一笔选项",
+    "title_en": "Latest order only",
+    "reason": "读取时始终采用默认的最新一笔。查询上一笔时会返回同一顾客的最新订单。"
+  },
+  "v12": {
+    "kind": "pass",
+    "title": "按顾客和顺位缓存完整记录",
+    "title_en": "Full-key record cache",
+    "reason": "以顾客和顺位的组合作键，同时保存金额和订单别名。在固定数据集上重复访问或切换顾客都能选中目标订单。"
+  },
+  "v13": {
+    "kind": "fail",
+    "title": "切换顾客后沿用旧顺位",
+    "title_en": "Carried-over rank selection",
+    "reason": "切换顾客时仍使用上一个视图的顺位读取当前顾客的订单。若顾客和顺位同时改变，就会取到当前顾客的另一笔订单。"
+  },
+  "v14": {
+    "kind": "fail",
+    "title": "从详情返回时覆盖最新订单",
+    "title_en": "Detail overwrites overview",
+    "reason": "顾客的最新订单已缓存后，再打开上一笔详情并返回最新订单，面板会先显示刚关闭的详情记录。下一次查看最新订单才恢复。"
+  }
+}

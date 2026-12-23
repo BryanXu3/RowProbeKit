@@ -1,0 +1,67 @@
+{
+  "example": {
+    "count": {
+      "fetched": 20,
+      "shown": 2,
+      "used": 2
+    },
+    "history": {
+      "fetched": 22,
+      "shown": 50,
+      "used": 50
+    },
+    "sum": {
+      "fetched": 20,
+      "shown": 50,
+      "used": 50
+    }
+  },
+  "methods": {
+    "count": {
+      "cells": 3704,
+      "count_selects": 362,
+      "delivered": 1852,
+      "display_fail": 181,
+      "groups": 1852,
+      "line_selects": 362,
+      "order_selects": 724,
+      "outside": 0,
+      "requests": 362,
+      "scope_fail": 0,
+      "selects": 4706,
+      "wrong_groups": 1826,
+      "wrong_orders": 913
+    },
+    "history": {
+      "cells": 4152,
+      "count_selects": 362,
+      "delivered": 1852,
+      "display_fail": 0,
+      "groups": 2076,
+      "line_selects": 362,
+      "order_selects": 724,
+      "outside": 224,
+      "requests": 362,
+      "scope_fail": 10,
+      "selects": 4706,
+      "wrong_groups": 0,
+      "wrong_orders": 0
+    },
+    "sum": {
+      "cells": 3704,
+      "count_selects": 362,
+      "delivered": 1852,
+      "display_fail": 0,
+      "groups": 1852,
+      "line_selects": 362,
+      "order_selects": 724,
+      "outside": 0,
+      "requests": 362,
+      "scope_fail": 0,
+      "selects": 4706,
+      "wrong_groups": 0,
+      "wrong_orders": 0
+    }
+  },
+  "protocol": "34b93a74ccbeab6e54fc052c7627a9700607edfca488eba48c455c8e15ebbb06"
+}

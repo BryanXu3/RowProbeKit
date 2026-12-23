@@ -1,0 +1,28 @@
+{
+  "format": "rowprobekit/history-plan-v1",
+  "name": "reservation",
+  "steps": [
+    {"id":"ep-desk",  "request":{"office":"east","scope":"desk", "ref":"p"},"expect":{"state":"ready","bay":3},"sources":["east-p"]},
+    {"id":"ep-guest", "request":{"office":"east","scope":"guest","ref":"p"},"expect":{"state":"ready"},"sources":["east-p"]},
+    {"id":"ep-off",   "request":{"office":"east","scope":"off",  "ref":"p"},"deny":true},
+    {"id":"eq-desk",  "request":{"office":"east","scope":"desk", "ref":"q"},"expect":{"state":"pending","bay":5},"sources":["east-q"]},
+    {"id":"eq-guest", "request":{"office":"east","scope":"guest","ref":"q"},"expect":{"state":"pending"},"sources":["east-q"]},
+    {"id":"eq-off",   "request":{"office":"east","scope":"off",  "ref":"q"},"deny":true},
+    {"id":"wp-desk",  "request":{"office":"west","scope":"desk", "ref":"p"},"expect":{"state":"ready","bay":3},"sources":["west-p"]},
+    {"id":"wp-guest", "request":{"office":"west","scope":"guest","ref":"p"},"expect":{"state":"ready"},"sources":["west-p"]},
+    {"id":"wp-off",   "request":{"office":"west","scope":"off",  "ref":"p"},"deny":true},
+    {"id":"wq-desk",  "request":{"office":"west","scope":"desk", "ref":"q"},"expect":{"state":"ready","bay":5},"sources":["west-q"]},
+    {"id":"wq-guest", "request":{"office":"west","scope":"guest","ref":"q"},"expect":{"state":"ready"},"sources":["west-q"]},
+    {"id":"wq-off",   "request":{"office":"west","scope":"off",  "ref":"q"},"deny":true}
+  ],
+  "paths": [
+    ["ep-desk",  "wp-desk",  "ep-desk"],
+    ["wq-guest", "eq-guest", "eq-desk"],
+    ["eq-desk",  "eq-guest", "eq-off"],
+    ["wp-guest", "wp-off",   "wp-guest"],
+    ["wq-desk",  "wq-off",   "wq-desk"],
+    ["ep-off",   "ep-desk",  "ep-desk"],
+    ["wp-desk",  "wq-desk",  "ep-guest"],
+    ["eq-guest", "ep-guest", "wq-guest"]
+  ]
+}

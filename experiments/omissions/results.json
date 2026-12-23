@@ -1,0 +1,175 @@
+{
+  "plan_sha256": "36d04cade194a0aea336d766b41f229373aeb72e0c620d430bca48be850d08b2",
+  "fixtures_by_neighbor_count": {
+    "0": 26,
+    "1": 48,
+    "2": 42,
+    "3": 12
+  },
+  "expected": {
+    "first_target_front": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 0,
+      "negative": 660,
+      "added": 660,
+      "combined": 660,
+      "undetected": 236,
+      "constant_only": 31
+    },
+    "filter_target_front": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    },
+    "first_target_back": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    },
+    "filter_target_back": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    }
+  },
+  "sqlite_two_passes": {
+    "first_target_front": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 0,
+      "negative": 660,
+      "added": 660,
+      "combined": 660,
+      "undetected": 236,
+      "constant_only": 31
+    },
+    "filter_target_front": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    },
+    "first_target_back": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    },
+    "filter_target_back": {
+      "controls": 128,
+      "false_alarms": 0,
+      "omissions": 896,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 31,
+      "constant_only": 31
+    }
+  },
+  "rowprobekit_two_passes": {
+    "first_target_front": {
+      "default_reports": 1016,
+      "calls_per_build": 26448,
+      "no_neighbor_input_errors": 200,
+      "controls": 127,
+      "false_alarms": 0,
+      "omissions": 889,
+      "with_neighbor": 714,
+      "normal": 0,
+      "negative": 660,
+      "added": 660,
+      "combined": 660,
+      "undetected": 229,
+      "constant_only": 24,
+      "expanded_reports": 816
+    },
+    "filter_target_front": {
+      "default_reports": 1016,
+      "calls_per_build": 26448,
+      "no_neighbor_input_errors": 200,
+      "controls": 127,
+      "false_alarms": 0,
+      "omissions": 889,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 24,
+      "constant_only": 24,
+      "expanded_reports": 816
+    },
+    "first_target_back": {
+      "default_reports": 1016,
+      "calls_per_build": 26448,
+      "no_neighbor_input_errors": 200,
+      "controls": 127,
+      "false_alarms": 0,
+      "omissions": 889,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 24,
+      "constant_only": 24,
+      "expanded_reports": 816
+    },
+    "filter_target_back": {
+      "default_reports": 1016,
+      "calls_per_build": 26448,
+      "no_neighbor_input_errors": 200,
+      "controls": 127,
+      "false_alarms": 0,
+      "omissions": 889,
+      "with_neighbor": 714,
+      "normal": 655,
+      "negative": 660,
+      "added": 210,
+      "combined": 865,
+      "undetected": 24,
+      "constant_only": 24,
+      "expanded_reports": 816
+    }
+  }
+}

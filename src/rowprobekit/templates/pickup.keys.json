@@ -1,0 +1,13 @@
+{
+  "format": "rowprobekit/keys-v1",
+  "match": ["site", "account", "ticket"],
+  "unique": [["site", "ticket"]],
+  "project": ["ready"],
+  "target": "original",
+  "records": {
+    "original": {"site": "north", "account": "acct-a", "ticket": "Q3", "ready": false},
+    "remote":   {"site": "south", "account": "acct-b", "ticket": "Q3", "ready": false},
+    "local":    {"site": "north", "account": "acct-c", "ticket": "Q7", "ready": false},
+    "other":    {"site": "south", "account": "acct-d", "ticket": "Q8", "ready": false}
+  }
+}

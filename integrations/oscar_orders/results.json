@@ -1,0 +1,3904 @@
+{
+  "groups": {
+    "matched": {
+      "illustration": {
+        "candidate": {
+          "calls": 192,
+          "planned": 192,
+          "selects": 144
+        },
+        "capture_digest": "89165079ce73ec4df84795499be8e24b382fcfcdb306f0bbdce56b9c750c8be1",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "calls": 192,
+          "fulfilled": 192,
+          "planned": 192,
+          "selects": 192
+        },
+        "versions": {
+          "illustration": {
+            "counts": {
+              "calls": 192,
+              "full_fail": 24,
+              "planned": 192,
+              "reply_pass": 24,
+              "selects": 144
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "fulfilled": 144,
+              "same_reply_wrong_order": 48
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "manual": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 8160
+        },
+        "capture_digest": "148125599ed50df4b9551456589112efababa35c64999575fdae08aa6025ca6c",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "A1F"
+          ],
+          [
+            "B2D",
+            "A1D"
+          ],
+          [
+            "B1F",
+            "A2D"
+          ],
+          [
+            "B1D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "B2F",
+            "B1F"
+          ],
+          [
+            "A2F",
+            "A2D",
+            "B2F"
+          ]
+        ],
+        "reference": {
+          "blocked": 432,
+          "calls": 1056,
+          "fulfilled": 624,
+          "planned": 1056,
+          "selects": 624
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 480
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 528,
+              "wrong_reply": 96
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "missing_origin": 48
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "wrong_reply": 624
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 576
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 528
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 432,
+              "missing_origin": 624
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 288,
+              "wrong_reply": 336
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "primary": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 9888
+        },
+        "capture_digest": "fd0a4b4f2cee520e66653e06057340b03e9fd5f899b16afb0b89fb4f29096772",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 288,
+          "calls": 1056,
+          "fulfilled": 768,
+          "planned": 1056,
+          "selects": 768
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v10",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v05",
+              "v06",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v05",
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 528
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 624,
+              "same_reply_wrong_order": 96,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 672,
+              "missing_origin": 96
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "wrong_reply": 768
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 720
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 720,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "missing_origin": 768
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 720,
+              "same_reply_wrong_order": 48
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 384,
+              "wrong_reply": 384
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 720
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "reset": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 10752
+        },
+        "capture_digest": "3c9430d925db2a79665fca32603e9b9a6e218c8c97b483a077f93b104df89749",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 288,
+          "calls": 1056,
+          "fulfilled": 768,
+          "planned": 1056,
+          "selects": 768
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [
+              "v09"
+            ],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "wrong_reply": 768
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "missing_origin": 768
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 384,
+              "wrong_reply": 384
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          }
+        }
+      }
+    },
+    "regular": {
+      "illustration": {
+        "candidate": {
+          "calls": 512,
+          "planned": 512,
+          "selects": 384
+        },
+        "capture_digest": "8e61c22a0b6c373dea85255a1c02ce5bcf5b58ac67955c4fc0460b211f2ed9e7",
+        "pairs": 64,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "calls": 512,
+          "fulfilled": 512,
+          "planned": 512,
+          "selects": 512
+        },
+        "versions": {
+          "illustration": {
+            "counts": {
+              "calls": 512,
+              "full_fail": 64,
+              "planned": 512,
+              "reply_fail": 64,
+              "selects": 384
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "fulfilled": 384,
+              "wrong_reply": 128
+            },
+            "reply": "fail"
+          }
+        }
+      },
+      "manual": {
+        "candidate": {
+          "calls": 39424,
+          "planned": 39424,
+          "selects": 21760
+        },
+        "capture_digest": "4e61be9050bdf721af288cca5979e24e6e93bd90e3c2c9fb4f83d9253892cfba",
+        "pairs": 64,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "A1F"
+          ],
+          [
+            "B2D",
+            "A1D"
+          ],
+          [
+            "B1F",
+            "A2D"
+          ],
+          [
+            "B1D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "B2F",
+            "B1F"
+          ],
+          [
+            "A2F",
+            "A2D",
+            "B2F"
+          ]
+        ],
+        "reference": {
+          "blocked": 1152,
+          "calls": 2816,
+          "fulfilled": 1664,
+          "planned": 2816,
+          "selects": 1664
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1280
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1408,
+              "wrong_reply": 256
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 2816,
+              "full_review": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1536,
+              "missing_origin": 128
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1664
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1664
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 1152,
+              "same_reply_wrong_order": 26,
+              "wrong_reply": 1638
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1536
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1536,
+              "wrong_reply": 128
+            },
+            "reply": "fail"
+          },
+          "v06": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 63,
+              "reply_pass": 1,
+              "selects": 1408
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1536,
+              "same_reply_wrong_order": 2,
+              "wrong_reply": 126
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 2816,
+              "full_review": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1664
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 1152,
+              "missing_origin": 1664
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1664
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 768,
+              "same_reply_wrong_order": 14,
+              "wrong_reply": 882
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1664
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1536
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 1152,
+              "fulfilled": 1664
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "primary": {
+        "candidate": {
+          "calls": 39424,
+          "planned": 39424,
+          "selects": 26368
+        },
+        "capture_digest": "06b8509bd352ae193ebac077e931377940486fada1a8e40aab9ff27d82d908c7",
+        "pairs": 64,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 768,
+          "calls": 2816,
+          "fulfilled": 2048,
+          "planned": 2816,
+          "selects": 2048
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v10",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v05",
+              "v06",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v10",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v05",
+              "v06",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1408
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1664,
+              "wrong_reply": 384
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 2816,
+              "full_review": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1792
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1792,
+              "missing_origin": 256
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "same_reply_wrong_order": 32,
+              "wrong_reply": 2016
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1792
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1920
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 63,
+              "reply_pass": 1,
+              "selects": 1664
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1920,
+              "same_reply_wrong_order": 2,
+              "wrong_reply": 126
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 2816,
+              "full_review": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 768,
+              "missing_origin": 2048
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 1792
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1920,
+              "wrong_reply": 128
+            },
+            "reply": "fail"
+          },
+          "v11": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1024,
+              "same_reply_wrong_order": 16,
+              "wrong_reply": 1008
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1792
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 1920
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "reset": {
+        "candidate": {
+          "calls": 39424,
+          "planned": 39424,
+          "selects": 28672
+        },
+        "capture_digest": "68ca543f0d73f35c70a1e21e86c26ec15290eec518d2813a702b7f5b975e62a1",
+        "pairs": 64,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 768,
+          "calls": 2816,
+          "fulfilled": 2048,
+          "planned": 2816,
+          "selects": 2048
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [
+              "v09"
+            ],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v02": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "same_reply_wrong_order": 32,
+              "wrong_reply": 2016
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v09": {
+            "counts": {
+              "calls": 2816,
+              "full_review": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 768,
+              "missing_origin": 2048
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 2816,
+              "full_fail": 64,
+              "planned": 2816,
+              "reply_fail": 64,
+              "selects": 2048
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 1024,
+              "same_reply_wrong_order": 16,
+              "wrong_reply": 1008
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 2816,
+              "full_pass": 64,
+              "planned": 2816,
+              "reply_pass": 64,
+              "selects": 2048
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 768,
+              "fulfilled": 2048
+            },
+            "reply": "pass"
+          }
+        }
+      }
+    },
+    "rotated": {
+      "illustration": {
+        "candidate": {
+          "calls": 192,
+          "planned": 192,
+          "selects": 144
+        },
+        "capture_digest": "2fa8990fdf80ccb51cb96a8513e422609e0ca3226a820b9184c58e461ff5a1c7",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "calls": 192,
+          "fulfilled": 192,
+          "planned": 192,
+          "selects": 192
+        },
+        "versions": {
+          "illustration": {
+            "counts": {
+              "calls": 192,
+              "full_fail": 24,
+              "planned": 192,
+              "reply_fail": 24,
+              "selects": 144
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "fulfilled": 144,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          }
+        }
+      },
+      "manual": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 8160
+        },
+        "capture_digest": "1bdb567a88838e91425d46117a8b9d93dae88b7a43265fbe9cdf549ad68ee7a2",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "A1F"
+          ],
+          [
+            "B2D",
+            "A1D"
+          ],
+          [
+            "B1F",
+            "A2D"
+          ],
+          [
+            "B1D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "B2F",
+            "B1F"
+          ],
+          [
+            "A2F",
+            "A2D",
+            "B2F"
+          ]
+        ],
+        "reference": {
+          "blocked": 432,
+          "calls": 1056,
+          "fulfilled": 624,
+          "planned": 1056,
+          "selects": 624
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v05",
+              "v08",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v06",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 480
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 528,
+              "wrong_reply": 96
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "missing_origin": 48
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "wrong_reply": 624
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 576
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2D",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 528
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "B2F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 576,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 432,
+              "missing_origin": 624
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 288,
+              "wrong_reply": 336
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 624
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 576
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 432,
+              "fulfilled": 624
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "primary": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 9888
+        },
+        "capture_digest": "8d73e4c5471cde6485970e4eea23384c6e204231fb53186d7e3a729b7b32a2cf",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 288,
+          "calls": 1056,
+          "fulfilled": 768,
+          "planned": 1056,
+          "selects": 768
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v10",
+              "v11"
+            ],
+            "gaps_found": [
+              "v02",
+              "v09"
+            ],
+            "missed": [
+              "v05",
+              "v06",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v02",
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v01",
+              "v04",
+              "v08",
+              "v10",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v05",
+              "v06",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 528
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 624,
+              "wrong_reply": 144
+            },
+            "reply": "fail"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F",
+                  "A2F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 672,
+              "missing_origin": 96
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "wrong_reply": 768
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 720
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 624
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "B2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 720,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "missing_origin": 768
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 672
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "A1F",
+                  "B1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "B1F",
+                  "A1F",
+                  "B1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 720,
+              "wrong_reply": 48
+            },
+            "reply": "fail"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 384,
+              "wrong_reply": 384
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 672
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 720
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          }
+        }
+      },
+      "reset": {
+        "candidate": {
+          "calls": 14784,
+          "planned": 14784,
+          "selects": 10752
+        },
+        "capture_digest": "2cad442273f960cee3b74b2ee416eb2165a1734642aa3d023ddb3323766b8ef5",
+        "pairs": 24,
+        "paths": [
+          [
+            "A1F"
+          ],
+          [
+            "A1D"
+          ],
+          [
+            "A2F"
+          ],
+          [
+            "A2D"
+          ],
+          [
+            "B1F"
+          ],
+          [
+            "B1D"
+          ],
+          [
+            "B2F"
+          ],
+          [
+            "B2D"
+          ],
+          [
+            "A1F",
+            "B1F"
+          ],
+          [
+            "B1F",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2D"
+          ],
+          [
+            "B2D",
+            "B2F"
+          ],
+          [
+            "A2F",
+            "A2F",
+            "B2F"
+          ],
+          [
+            "B1F",
+            "A1F",
+            "B1F"
+          ]
+        ],
+        "reference": {
+          "blocked": 288,
+          "calls": 1056,
+          "fulfilled": 768,
+          "planned": 1056,
+          "selects": 768
+        },
+        "summary": {
+          "full": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [
+              "v09"
+            ],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": [
+              "v09"
+            ]
+          },
+          "reply": {
+            "flagged_good": [],
+            "found": [
+              "v04",
+              "v11"
+            ],
+            "gaps_found": [],
+            "missed": [
+              "v01",
+              "v05",
+              "v06",
+              "v08",
+              "v10",
+              "v13",
+              "v14"
+            ],
+            "review": []
+          }
+        },
+        "versions": {
+          "v01": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v02": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v03": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v04": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "wrong_reply": 768
+            },
+            "reply": "fail"
+          },
+          "v05": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v06": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v07": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v08": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v09": {
+            "counts": {
+              "calls": 1056,
+              "full_review": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A1F"
+                ]
+              }
+            },
+            "full": "review",
+            "outcome_counts": {
+              "blocked": 288,
+              "missing_origin": 768
+            },
+            "reply": "pass"
+          },
+          "v10": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v11": {
+            "counts": {
+              "calls": 1056,
+              "full_fail": 24,
+              "planned": 1056,
+              "reply_fail": 24,
+              "selects": 768
+            },
+            "examples": {
+              "full": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              },
+              "reply": {
+                "pair": 1,
+                "path": [
+                  "A2F"
+                ]
+              }
+            },
+            "full": "fail",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 384,
+              "wrong_reply": 384
+            },
+            "reply": "fail"
+          },
+          "v12": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v13": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          },
+          "v14": {
+            "counts": {
+              "calls": 1056,
+              "full_pass": 24,
+              "planned": 1056,
+              "reply_pass": 24,
+              "selects": 768
+            },
+            "examples": {},
+            "full": "pass",
+            "outcome_counts": {
+              "blocked": 288,
+              "fulfilled": 768
+            },
+            "reply": "pass"
+          }
+        }
+      }
+    }
+  },
+  "inputs": "a091f2c7970ebfea2eff44ce0f2ea0b0d26aea6051a5b03066cf53c6c9c382a0",
+  "reconciled": {
+    "buyers": 176,
+    "lookups": 926,
+    "selects": 926
+  }
+}

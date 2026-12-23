@@ -1,0 +1,247 @@
+{
+  "v01": {
+    "kind": "fault",
+    "reason": "匹配时漏掉了数据范围。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "q",
+          "region": "y",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v02": {
+    "kind": "fault",
+    "reason": "同一员工在同一应用的同一角色只保留首条有效记录，可能漏掉后续匹配。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "g",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        },
+        "k2": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v03": {
+    "kind": "control",
+    "reason": "逐条检查有效记录，比较该记录的六个请求字段。",
+    "witness": null
+  },
+  "v04": {
+    "kind": "fault",
+    "reason": "要求恰好一条匹配记录，重复授权会被误判为未覆盖。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        },
+        "k2": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v05": {
+    "kind": "fault",
+    "reason": "将应用和功能直接拼接，丢失了两个字段的边界。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "a",
+          "feature": "bc",
+          "field": "f",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v06": {
+    "kind": "fault",
+    "reason": "审核人无权查询时返回未覆盖，混淆了拒绝和查询结果。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {},
+      "reviewer_active": false
+    }
+  },
+  "v07": {
+    "kind": "fault",
+    "reason": "未检查授权记录是否有效。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": false
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v08": {
+    "kind": "control",
+    "reason": "存在任一条有效且六个字段逐项相等的记录即判为覆盖。",
+    "witness": null
+  },
+  "v09": {
+    "kind": "fault",
+    "reason": "匹配操作时忽略了大小写。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "Q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  },
+  "v10": {
+    "kind": "fault",
+    "reason": "在同一角色内分别匹配功能与字段、操作与范围，可能拼合不同记录。",
+    "witness": {
+      "request": {
+        "subject": "s",
+        "app": "ab",
+        "feature": "c",
+        "field": "f",
+        "action": "q",
+        "region": "z"
+      },
+      "rows": {
+        "k1": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "f",
+          "action": "p",
+          "region": "z",
+          "role": "r",
+          "active": true
+        },
+        "k2": {
+          "subject": "s",
+          "app": "ab",
+          "feature": "c",
+          "field": "g",
+          "action": "q",
+          "region": "z",
+          "role": "r",
+          "active": true
+        }
+      },
+      "reviewer_active": true
+    }
+  }
+}

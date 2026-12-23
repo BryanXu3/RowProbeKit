@@ -1,0 +1,19 @@
+{
+  "arms": {
+    "matched.22": 1.88019,
+    "matched.44": 3.29553,
+    "matched.88": 6.1717,
+    "regular.22": 5.08146,
+    "regular.44": 8.62691,
+    "regular.88": 16.41962,
+    "rotated.22": 1.86322,
+    "rotated.44": 3.3289,
+    "rotated.88": 6.20026
+  },
+  "elapsed": 53.01334,
+  "startup": {
+    "boot": 0.42708,
+    "load": 0.02266,
+    "migrate": 2.59545
+  }
+}

@@ -1,0 +1,186 @@
+/* Keep the comparison legible before any code needs to be read. */
+.chartLinks,.qContext,.qChoose button,.qPresence,.qDiagram,.qMarks,.qSource,.qSql summary,.qFooter,.qActions,.qRun{display:flex;align-items:center}
+.chartLinks{flex-wrap:wrap;gap:6px 24px;margin-top:16px}
+.chartLinks .linkbtn{margin:0;font-size:13px}
+.keyResult .keyTry{width:fit-content;min-height:38px;padding:7px 14px;font-size:13px}
+.fixtureExpired,#keyStatus{font-size:13px;color:#874a17;margin-bottom:13px}
+#keyStatus:empty{display:none}
+.queryLab.builder{padding-top:38px}
+.queryLab .buildIntro{margin-bottom:24px}
+.qLayout{display:grid;grid-template-columns:minmax(290px,.83fr) minmax(0,1.67fr);gap:20px;align-items:start}
+.qOptions.keyCard{padding:23px 18px}
+.qOptions h2{margin-left:10px}
+.qChoose{margin:14px 0 18px;display:grid;gap:4px}
+.qChoose button{border:1px solid transparent;text-align:left;border-radius:11px;padding:10px 12px;gap:12px;line-height:1.4;font-size:14px;font-weight:610}
+.qChoose button:hover{background:#f5f8f5}
+.qChoose button[aria-pressed=true]{background:#eff7f2;border-color:#c3dcd1;color:#104e3d}
+.qChoose button small{display:block;color:var(--muted);font-size:12px;font-weight:440;margin-top:3px}
+.qMethodIcon{display:grid;place-content:center;color:#60796c;width:29px;height:29px;background:#f2f6f3;border-radius:8px;flex:none}
+.qChoose [aria-pressed=true] .qMethodIcon{color:#fff;background:#246550}
+.qChoose i{border-radius:50%;width:13px;height:13px;border:1px solid #afc0b5;margin-left:auto;flex:none}
+.qChoose [aria-pressed=true] i{background:#227359;border-color:white;box-shadow:0 0 0 1px #227359;border-width:3px}
+.qPresence{width:100%;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;padding:17px 10px 7px;border-top:1px solid var(--stroke)}
+.qPresence i{border-radius:50px;min-width:35px;height:20px;background:#bccbc2;position:relative}
+.qPresence i:before{content:"";position:absolute;top:3px;left:3px;background:white;box-shadow:0 1px 3px #233c3050;width:14px;height:14px;border-radius:50%}
+.qPresence[aria-checked=true] i{background:#226752}
+.qPresence[aria-checked=true] i:before{left:auto;right:3px}
+.qOptions .qPresence+p{font-size:12px;color:var(--muted);margin:0 10px;line-height:1.65}
+.qReplay{display:flex;flex-direction:column;align-self:stretch}
+.qReplay .keyChoices{margin:0;flex-wrap:wrap}
+.qContext,.qSource,.qFooter,.qRun,.qActions,.qMarks{flex-wrap:wrap;gap:10px}
+.qContext,.qFooter,.qRun{justify-content:space-between}
+.qContext{font-size:13px;color:var(--muted);margin:15px 0 22px;border-bottom:1px solid var(--stroke);padding-bottom:16px}
+.qContext code{color:#384f45;font:520 12px var(--mono);margin-left:5px}
+.qContext button,.qReplay .linkbtn,.qActions .linkbtn,.qRecap .linkbtn{font-size:13px;gap:5px}
+.qSource{font-size:12px;font-weight:540;gap:7px;color:#2d6a54}
+.qSource em{font-style:normal;color:#709585}
+.keyLab .qConclusion h2{font-size:clamp(22px,2.17vw,31px);letter-spacing:-.04em;line-height:1.34;margin:12px 0 8px;text-wrap:balance}
+.qConclusion p{line-height:1.75;max-width:64ch}
+.qDiagram{position:relative;justify-content:center;margin:21px 0 14px;padding:18px 5%;gap:10px;border:1px solid #e2ebe4;border-radius:14px;background:radial-gradient(#24614a12 .9px,transparent .9px) 0 0/17px 17px,#f7faf7}
+.qNode{min-width:0;flex:1;max-width:155px;background:white;border:1px solid #d4e2d9;box-shadow:0 2px 4px #39503906,0 8px 18px #28423404;border-radius:11px;display:grid;padding:14px 10px;text-align:center;gap:6px;line-height:1.4}
+.qNode>small{font-size:12px;font-weight:500;color:#586f61}
+.qNode>strong{font-size:17px;font-weight:630}
+.qFetched{flex:1.12;padding:10px 9px;gap:5px}
+.qFetched>span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:5px 12px;font:580 14px var(--mono);border-radius:7px}
+.qFetched>span>small{font:520 12px Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.qFetched .right{color:#125a43;background:#e5f5ec}
+.qFetched .extra{color:#a7391c;background:#ffefe5}
+.qFetched .maybe{color:#805116;background:#fcf1dc;justify-content:center}
+.qConnector{color:#678d79;flex:0 1 48px;display:flex;align-items:center}
+.qConnector:before{content:"";height:1.3px;background:currentColor;flex:1;margin-right:-7px}
+.qConnector svg{flex:none}
+.qMarks{justify-content:center;gap:8px 15px}
+.qMarks .evidenceMark{padding:5px 11px;background:var(--bg);border-radius:7px}
+.qFooter{margin-top:auto;padding-top:22px;color:var(--muted);font-size:12px}
+.qFooter .solid,.qRun .solid,.qRun .outline,.qError .featureBtns button{min-height:40px;font-size:13px;gap:7px;padding:9px 15px}
+.qFooter p{font-size:13px}
+.qSql{margin-top:18px;border-top:1px solid var(--stroke);padding-top:16px}
+.qSql summary{list-style:none;cursor:pointer;gap:7px;color:#355044;font-size:13px;font-weight:550}
+.qSql summary::-webkit-details-marker{display:none}
+.qSql summary svg:last-child{margin-left:auto}
+.qSql[open] summary svg:last-child{transform:rotate(180deg)}
+.qSql pre{margin:14px 0 7px;font:12px/1.75 var(--mono);color:#204b3b;background:#f2f6f3;border:1px solid #e7eee9;padding:14px 17px;border-radius:10px;white-space:pre-wrap;word-break:break-word}
+.qSql p,.qRun p{font-size:13px;color:var(--muted);line-height:1.65}
+.qRun{margin-top:20px;padding:22px 27px}
+.qRun h2{margin-bottom:5px}
+.qRun>div:first-child{flex:1 1 320px;min-width:0}
+.qActions{gap:12px}
+.qActions .linkbtn{margin-right:6px}
+.qError p{margin-top:10px}
+.qRecap{padding:16px;border-radius:11px;border:1px solid var(--stroke);background:white;font-size:14px}
+.qRecap p{font-size:13px;color:var(--muted);margin:8px 0 14px;line-height:1.65}
+.qRecap .linkbtn svg{transform:rotate(180deg)}
+@media(max-width:1140px){
+  .qLayout{gap:15px;grid-template-columns:minmax(270px,.83fr) minmax(0,1.62fr)}
+  .qChoose button{padding:9px 7px;gap:9px}
+  .qReplay .keyChoices button{padding:6px 8px}
+  .qDiagram{padding:16px;gap:8px}.qFetched>span{padding:5px 8px}
+}
+@media(max-width:940px){
+  .qLayout{grid-template-columns:minmax(0,1fr)}
+  .qOptions.keyCard{padding:18px}
+  .qChoose{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+  .qChoose i,.qChoose button small{display:none}
+  .qChoose button{border-color:var(--stroke);font-size:13px;gap:8px;padding:8px}
+  .qChoose [aria-pressed=true]{background:#e7f4ee}
+  .qChoose button span:not(.qMethodIcon){min-width:0}
+  .qPresence{padding:10px 0 4px}
+  .qOptions h2,.qOptions .qPresence+p{margin-inline:0}
+  .qContext{margin:12px 0;padding-bottom:12px}
+  .qFooter{margin-top:0}
+  .qDiagram{padding:16px 5%;gap:10px}
+}
+@media(max-width:690px){
+  .queryLab.builder{padding-top:25px}
+  .qChoose{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qChoose button{padding:6px 8px;min-height:39px;font-size:12px}
+  .qMethodIcon{width:24px;height:24px}
+  .qMethodIcon svg{width:14px;height:14px}
+  .qLayout .qOptions{padding:15px}
+  .qOptions h2{display:none}
+  .qChoose{margin:0 0 10px}
+  .qPresence{font-size:13px;min-height:40px}
+  .qDiagram{padding:14px 9px;gap:6px}
+  .qDiagram .qConnector{flex:0 0 14px}
+  .qConnector:before{display:none}
+  .qNode{padding:10px 4px}
+  .qNode>strong{font-size:15px}
+  .qFetched>span{justify-content:center;font-size:13px;gap:4px;padding:4px}
+  .qFetched>span small{font-size:11px}
+  .qFooter .solid{flex:1 1 auto}
+  .qRun{padding:16px}
+  .qActions{width:100%;gap:8px}
+  .qActions .linkbtn{padding:6px 0;width:100%;justify-content:flex-start}
+  .qActions .solid,.qActions .outline{padding:9px 11px;flex:1 1 auto}
+  .qReplay .keyChoices button{padding-inline:5px}
+  .keyTop .keyModes{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .keyTop .keyModes button{padding-inline:4px;white-space:normal;font-size:12px}
+  .keyLayout .keyResult{order:-1}
+  .keyLayout .keyResult .keyTry{min-height:40px}
+  .keyLab .buildIntro h1{font-size:27px}
+  .keyLab .buildIntro p{font-size:14px}
+  .keyLab .buildIntro{margin-bottom:18px}
+}
+@media(max-width:395px){
+  .qLayout .qOptions{padding:12px}
+  .qChoose{gap:5px}
+  .qChoose button{gap:6px;padding:6px 7px}
+  .qDiagram{padding:12px 6px;gap:4px}
+  .qNode>small,.qMarks .evidenceMark{font-size:11px}
+  .qMarks{gap:5px}
+  .qMarks .evidenceMark{padding:5px 7px}
+  .qNode{padding:9px 3px}
+  .qNode>strong{font-size:14px}
+  .qFetched>span{font-size:12px}
+  .qMethodIcon{display:none}
+  .qChoose button{justify-content:center;text-align:center}
+}
+.queryLab h1 span{color:#19604c}
+@media(min-width:941px){
+  .qOptions.keyCard{display:flex;flex-direction:column;align-self:stretch}
+  .qChoose{flex:1}
+}
+@media(max-width:520px){
+  .qReplay .keyChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .queryLab .buildIntro h1{font-size:clamp(22px,6vw,27px)}
+}
+
+.qRemember{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:11px 15px;border-radius:10px;background:#eaf3ed;color:#385b4b;font-size:13px}
+.qRemember .linkbtn{font-size:13px}
+.qRemember span{margin-right:auto}
+@media(max-width:690px){.qFooter .qActions .linkbtn{width:auto}.qFooter .qActions{justify-content:space-between}}
+.qOptions .qPresence+p+.qPresence{margin-top:12px}
+.qPresence:disabled{opacity:.72;cursor:not-allowed}
+.qChoose{gap:3px;margin-bottom:14px}
+.qChoose button{padding-block:9px}
+@media(max-width:940px){.qChoose button{padding-block:6px}.qOptions .qPresence+p+.qPresence{margin-top:8px}}
+
+.qFast{display:none}
+.qConclusion{scroll-margin-top:24px}
+@media(max-width:690px){
+  .qIntroHelp:has(+.qFast){display:none}
+  .qFast{display:flex;align-items:center;gap:7px;width:100%;font-weight:550;font-size:13px;color:#205d4b;text-align:left;background:#e9f3ed;border:1px solid #d4e8dc;border-radius:10px;line-height:1.55;padding:10px 11px}
+  .qFast span{flex:1;min-width:0}
+  .qFast svg:last-child{transform:rotate(90deg)}
+}
+/* Generate a second, value-only sequence test from this same private fixture. */
+.qSeq{margin-top:13px;padding:0}
+.qSeq>summary{gap:10px;min-height:58px;padding:14px 25px;font-size:15px}
+.qSeq>summary>span{flex:1;font-weight:605}
+.qSeq>summary::-webkit-details-marker{display:none}
+.qSeq>summary>svg{color:#185d48}
+.qSeq[open]>summary>svg:last-child{transform:rotate(180deg)}
+.qSeqBody{padding:0 25px 22px}
+.qSeqBody p{color:#52675e;font-size:13px;line-height:1.8}
+.qSeqControls{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:18px 0}
+.qSeqControls label{display:grid;gap:7px;font-weight:600;font-size:13px;min-width:0;flex:1 1 200px}
+.qSeqControls select{width:100%;font-size:14px;font-family:inherit;font-weight:450;border:1px solid #ccd8d0;background:#fff;min-height:41px;padding:8px 12px;border-radius:8px;color:var(--ink)}
+.qSeqControls button{font-size:13px;min-height:41px}
+#qSeqHint{padding:10px 14px;background:#f2f7f3;border-left:3px solid #80af97;margin-bottom:13px;color:var(--ink)}
+.qSeqBody pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#2d473e;background:#f6f8f6;font-size:12px;padding:11px 14px;border-radius:8px;margin:10px 0 0}
+@media(max-width:650px){
+ .qSeq>summary{padding-inline:16px}
+ .qSeqBody{padding:0 16px 16px}
+ .qSeqControls{gap:12px}
+ .qSeqControls button{width:100%}
+}

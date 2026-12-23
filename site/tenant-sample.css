@@ -1,0 +1,39 @@
+.fieldActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.fieldActions .linkbtn{margin:0}
+.tenantSide h2{padding-top:14px;padding-bottom:11px}
+.tenantSide .caseItem{min-height:48px}
+.tenantSide .caseLabel code{margin-right:5px;font-size:11.5px;color:#526960}
+.tenantSide .caseItem[aria-current=true] code{color:var(--accent)}
+.tenantOrders{padding:6px 0}
+.tenantTrace{padding:2px 18px 11px;color:#344e44;font-size:13px}
+.tenantCall,.tenantAnswers,.tenantTrace li{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.tenantCall{justify-content:space-between;padding-bottom:10px}
+.tenantCall b,.tenantAnswers b{color:#193f33;font-weight:600;margin-left:5px}
+.tenantTrace ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:9px}
+.tenantTrace li{background:#fff;border:1px solid #dce5e0;border-radius:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 6px;padding:10px 12px;line-height:1.45}
+.tenantTrace li strong{grid-column:2/4;font-weight:600}
+.tenantTrace li span{grid-column:2/3}
+.tenantTrace li span,.tenantTrace li b{font-size:12px}
+.tenantTrace li b{font-weight:550;text-align:right;grid-column:3/4}
+.tenantTrace li small{font:11px var(--mono,monospace);color:#567064;align-self:center}
+.tenantTrace .outside{background:#fff6f1;border-color:#f0d4c6}
+.tenantTrace .outside b{color:#a53a1c}
+.tenantTrace .inside{background:#e6f4ec;border-color:#c0e2cd}
+.tenantTrace .inside b{color:#1a604a}
+.tenantAnswers{padding:12px 1px 0;gap:6px 23px}
+@media(max-width:1040px) and (min-width:821px){
+  .tenantTrace li{padding:9px}
+  .tenantTrace li span,.tenantTrace li b{grid-column:1/4;text-align:left}
+}
+@media(max-width:820px){
+  .tenantSide h2{display:block}
+  .tenantSide .caseItem{min-height:44px}
+}
+@media(max-width:680px){
+  .tenantTrace{font-size:12px;padding:2px 13px 10px}
+  .tenantTrace ol{grid-template-columns:1fr;gap:5px}
+  .tenantTrace li{display:flex;padding:8px;gap:4px 8px}
+  .tenantTrace li b{margin-left:auto}
+  .tenantTrace li span,.tenantTrace li b{font-size:11.5px}
+  .tenantAnswers{gap:5px 12px}
+}

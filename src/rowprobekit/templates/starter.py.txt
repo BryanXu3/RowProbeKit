@@ -1,0 +1,64 @@
+"""Check whether a parcel is ready for pickup.
+
+With the package installed, run `python3 test_lookup.py` in this directory.
+From the source root with the default directory, run
+`PYTHONPATH=src python3 -B -m unittest discover -s rowprobe-starter`.
+Change CANDIDATE to by_depot and rerun to see the failure.
+Restore by_tracking_id and rerun to verify the fix.
+"""
+
+import unittest
+
+import rowprobekit
+
+# Both parcels start ready at the same depot. A single lookup hides the bug.
+PARCELS = {
+    "parcel-A": {"depot": "north", "status": "ready"},
+    "parcel-B": {"depot": "north", "status": "ready"},
+}
+
+
+def reference(parcels, tracking_id):
+    return {"can_collect": parcels[tracking_id]["status"] == "ready"}
+
+
+def by_tracking_id(parcels, tracking_id):
+    # Replace this body with your read-only lookup. Use the supplied snapshot.
+    parcel = parcels[tracking_id]
+    return {"can_collect": parcel["status"] == "ready"}
+
+
+def by_depot(parcels, tracking_id):
+    # Deliberate bug. The last parcel at a shared depot overwrites the first.
+    index = {parcel["depot"]: parcel for parcel in parcels.values()}
+    parcel = index[parcels[tracking_id]["depot"]]
+    return {"can_collect": parcel["status"] == "ready"}
+
+
+CANDIDATE = by_tracking_id
+
+
+class PickupTest(unittest.TestCase):
+    def test_pickup_tracks_only_the_requested_parcel(self):
+        # Collecting B must leave A ready. Collecting A must change the answer.
+        report = rowprobekit.check_pair(
+            reference,
+            CANDIDATE,
+            records=PARCELS,
+            target="parcel-A",
+            neighbor="parcel-B",
+            field="status",
+            alternate="collected",
+            expected={"can_collect": True},
+            changed={"can_collect": False},
+            name="pickup",
+        )
+        # Uncomment to save an HTML, JSON and JUnit report even on failure.
+        # rowprobekit.save_report(report, "lookup-report")
+        case = report["cases"][0]
+        self.assertEqual(case["before"]["verdict"], "pass", case["before"]["findings"])
+        self.assertEqual(report["verdict"], "pass", case["after"]["findings"])
+
+
+if __name__ == "__main__":
+    unittest.main()

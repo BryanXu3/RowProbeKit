@@ -1,0 +1,612 @@
+{
+  "after": {
+    "details": {
+      "c01": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c02": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c03": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c04": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c05": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "EXTRA_FIELDS"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c06": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c07": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c08": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c09": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c10": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c11": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "DENIAL_NOT_ENFORCED",
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c12": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c13": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "RESPONSIVE_STUCK"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c14": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c15": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c16": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "RESPONSIVE_STUCK",
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c17": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNEXPECTED_DENIAL"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c18": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c19": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "DENIAL_NOT_ENFORCED",
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c20": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      }
+    },
+    "summary": {
+      "budget": 19,
+      "correct": 19,
+      "eligible": 19,
+      "lines": 19,
+      "outside": 1,
+      "redacted": 19,
+      "report_valid": 19,
+      "reset": 19
+    }
+  },
+  "before": {
+    "details": {
+      "c01": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c02": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c03": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c04": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c05": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "EXTRA_FIELDS"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c06": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c07": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c08": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c09": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c10": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c11": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "DENIAL_NOT_ENFORCED",
+          "SOURCE_MISMATCH"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c12": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c13": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "RESPONSIVE_STUCK"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c14": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      },
+      "c15": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c16": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "RESPONSIVE_STUCK",
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c17": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "UNEXPECTED_DENIAL"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c18": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "SOURCE_MISSING"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "review"
+      },
+      "c19": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [
+          "DENIAL_NOT_ENFORCED",
+          "UNAVAILABLE"
+        ],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "fail"
+      },
+      "c20": {
+        "budget": true,
+        "calls": {
+          "candidate": 14,
+          "reference": 14
+        },
+        "correct": true,
+        "flags": [],
+        "redacted": true,
+        "report_valid": true,
+        "reset": true,
+        "verdict": "pass"
+      }
+    },
+    "summary": {
+      "budget": 19,
+      "correct": 19,
+      "eligible": 19,
+      "lines": 67,
+      "outside": 1,
+      "redacted": 19,
+      "report_valid": 19,
+      "reset": 19
+    }
+  }
+}

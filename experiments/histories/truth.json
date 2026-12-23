@@ -1,0 +1,106 @@
+{
+  "c01": {
+    "verdict": "pass",
+    "reason": "按办公室和预约编号缓存原始记录，每次根据当前身份生成回复。",
+    "witness": []
+  },
+  "c02": {
+    "verdict": "fail",
+    "reason": "缓存整份回复时遗漏了查看权限。前台先查后，访客会收到包含柜位的旧回复。",
+    "witness": [
+      {"office": "east", "scope": "desk", "ref": "q"},
+      {"office": "east", "scope": "guest", "ref": "q"}
+    ]
+  },
+  "c03": {
+    "verdict": "review",
+    "reason": "访客适配器返回了正确的状态，但没有附带来源，无法确认读取的记录。",
+    "witness": [
+      {"office": "west", "scope": "guest", "ref": "q"}
+    ]
+  },
+  "c04": {
+    "verdict": "fail",
+    "reason": "前台适配器把从零开始的内部索引当作柜位编号，首次查询便会少报一位。",
+    "witness": [
+      {"office": "east", "scope": "desk", "ref": "p"}
+    ]
+  },
+  "c05": {
+    "verdict": "pass",
+    "reason": "有界缓存按办公室、预约编号和权限保存回复，读取时复制整份结果。",
+    "witness": []
+  },
+  "c06": {
+    "verdict": "fail",
+    "reason": "记录索引只使用预约编号，跨办公室查询可能命中其他记录。该示例中柜位和状态均相同，来源却不同。",
+    "witness": [
+      {"office": "west", "scope": "desk", "ref": "p"},
+      {"office": "east", "scope": "desk", "ref": "p"}
+    ]
+  },
+  "c07": {
+    "verdict": "fail",
+    "reason": "默认访客视图覆盖了明确拒绝的分支，关闭权限后仍会返回预约状态。",
+    "witness": [
+      {"office": "west", "scope": "off", "ref": "p"}
+    ]
+  },
+  "c08": {
+    "verdict": "review",
+    "reason": "西区数据源不可用，获准查询无法取得业务结果。关闭权限时仍明确拒绝。",
+    "witness": [
+      {"office": "west", "scope": "desk", "ref": "p"}
+    ]
+  },
+  "c09": {
+    "verdict": "fail",
+    "reason": "连续两次读取同一记录会启用快捷缓存。第三次只比较预约编号，切到西区后仍返回东区的等待状态。",
+    "witness": [
+      {"office": "east", "scope": "desk", "ref": "q"},
+      {"office": "east", "scope": "desk", "ref": "q"},
+      {"office": "west", "scope": "desk", "ref": "q"}
+    ]
+  },
+  "c10": {
+    "verdict": "pass",
+    "reason": "无状态直查，每次从当前办公室取得原始记录并应用当前权限。",
+    "witness": []
+  },
+  "c11": {
+    "verdict": "fail",
+    "reason": "拒绝缓存按记录保留，恢复权限后先前的拒绝仍阻止正常查询。",
+    "witness": [
+      {"office": "west", "scope": "off", "ref": "q"},
+      {"office": "west", "scope": "desk", "ref": "q"}
+    ]
+  },
+  "c12": {
+    "verdict": "review",
+    "reason": "缓存命中时只返回业务字段，来源未随副本保留。首次查询能观察到正确来源。",
+    "witness": [
+      {"office": "east", "scope": "desk", "ref": "q"},
+      {"office": "east", "scope": "desk", "ref": "q"}
+    ]
+  },
+  "c13": {
+    "verdict": "fail",
+    "reason": "访客摘要按状态复用整份回复，同状态的不同预约共享了首条记录的来源。",
+    "witness": [
+      {"office": "west", "scope": "guest", "ref": "q"},
+      {"office": "west", "scope": "guest", "ref": "p"}
+    ]
+  },
+  "c14": {
+    "verdict": "pass",
+    "reason": "只共享内容一致的业务字段模板，来源始终根据本次读取的记录生成。",
+    "witness": []
+  },
+  "c15": {
+    "verdict": "fail",
+    "reason": "把尚未就绪误判为不可供访客查询，导致访客无法查看等待中的预约。",
+    "witness": [
+      {"office": "east", "scope": "guest", "ref": "q"}
+    ]
+  }
+}

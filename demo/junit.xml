@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="rowprobekit.order-desk" tests="7" failures="5" errors="1" skipped="0">
+  <testcase classname="membership" name="same-answer">
+    <failure message="regression" type="contract">after / neighbor / INVARIANT_CHANGED
+after / buyer / RESPONSIVE_STUCK</failure>
+  </testcase>
+  <testcase classname="membership" name="silent-read">
+    <failure message="regression" type="contract">after / base / SOURCE_MISMATCH
+after / neighbor / SOURCE_MISMATCH
+after / buyer / SOURCE_MISMATCH</failure>
+  </testcase>
+  <testcase classname="contact" name="mask">
+    <failure message="regression" type="contract">after / base / VALUE_MISMATCH
+after / prefix / INVARIANT_CHANGED
+after / suffix / VALUE_MISMATCH</failure>
+  </testcase>
+  <testcase classname="membership" name="frozen">
+    <failure message="regression" type="contract">after / buyer / RESPONSIVE_STUCK</failure>
+  </testcase>
+  <testcase classname="membership" name="revoked">
+    <failure message="regression" type="contract">after / cutoff / DENIAL_NOT_ENFORCED</failure>
+  </testcase>
+  <testcase classname="membership" name="no-witness">
+    <error message="unresolved" type="inconclusive">after / base / SOURCE_MISSING
+after / neighbor / SOURCE_MISSING
+after / buyer / SOURCE_MISSING</error>
+  </testcase>
+  <testcase classname="membership" name="clean" />
+</testsuite>

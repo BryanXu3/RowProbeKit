@@ -1,0 +1,953 @@
+{
+  "format": "rowprobekit/report-v1",
+  "suite": "order-desk",
+  "contract_sha256": "ac091f8f495c660679b86908ae501ed4bef6fba06bf1bd07327f5180b03dc12c",
+  "before": "v1",
+  "after": "v2",
+  "verdict": "fail",
+  "summary": {
+    "evidence": {
+      "before": {
+        "eligible": {
+          "match": 21,
+          "mismatch": 0,
+          "unknown": 0
+        },
+        "denials": {
+          "match": 7,
+          "mismatch": 0,
+          "unknown": 0
+        },
+        "rows": {
+          "match": 12,
+          "mismatch": 0,
+          "unknown": 0
+        }
+      },
+      "after": {
+        "eligible": {
+          "match": 15,
+          "mismatch": 6,
+          "unknown": 0
+        },
+        "denials": {
+          "match": 6,
+          "mismatch": 1,
+          "unknown": 0
+        },
+        "rows": {
+          "match": 6,
+          "mismatch": 3,
+          "unknown": 3
+        }
+      }
+    },
+    "cases": 7,
+    "baseline_calls": 56,
+    "candidate_calls": 56,
+    "expected_calls_per_build": 56,
+    "transitions": {
+      "stable": 1,
+      "regression": 5,
+      "persistent": 0,
+      "fixed": 0,
+      "unresolved": 1
+    },
+    "candidate": {
+      "pass": 1,
+      "fail": 5,
+      "review": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "same-answer",
+      "tool": "membership",
+      "requires_sources": false,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "fail",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "fail",
+            "codes": [
+              "INVARIANT_CHANGED"
+            ]
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "same",
+            "verdict": "fail",
+            "codes": [
+              "RESPONSIVE_STUCK"
+            ]
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": [
+          {
+            "probe": "neighbor",
+            "code": "INVARIANT_CHANGED"
+          },
+          {
+            "probe": "buyer",
+            "code": "RESPONSIVE_STUCK"
+          }
+        ]
+      },
+      "transition": "regression",
+      "gate": "fail",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "changed",
+        "buyer": "changed",
+        "cutoff": "same"
+      }
+    },
+    {
+      "id": "silent-read",
+      "tool": "membership",
+      "requires_sources": true,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "fail",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "different",
+            "relation": "none",
+            "verdict": "fail",
+            "codes": [
+              "SOURCE_MISMATCH"
+            ]
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "different",
+            "relation": "same",
+            "verdict": "fail",
+            "codes": [
+              "SOURCE_MISMATCH"
+            ]
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "different",
+            "relation": "changed",
+            "verdict": "fail",
+            "codes": [
+              "SOURCE_MISMATCH"
+            ]
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": [
+          {
+            "probe": "base",
+            "code": "SOURCE_MISMATCH"
+          },
+          {
+            "probe": "neighbor",
+            "code": "SOURCE_MISMATCH"
+          },
+          {
+            "probe": "buyer",
+            "code": "SOURCE_MISMATCH"
+          }
+        ]
+      },
+      "transition": "regression",
+      "gate": "fail",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "same",
+        "buyer": "same",
+        "cutoff": "same"
+      }
+    },
+    {
+      "id": "mask",
+      "tool": "contact",
+      "requires_sources": false,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "prefix",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "suffix",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "fail",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "none",
+            "verdict": "fail",
+            "codes": [
+              "VALUE_MISMATCH"
+            ]
+          },
+          {
+            "id": "prefix",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "fail",
+            "codes": [
+              "INVARIANT_CHANGED"
+            ]
+          },
+          {
+            "id": "suffix",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "fail",
+            "codes": [
+              "VALUE_MISMATCH"
+            ]
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": [
+          {
+            "probe": "base",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "probe": "prefix",
+            "code": "INVARIANT_CHANGED"
+          },
+          {
+            "probe": "suffix",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "transition": "regression",
+      "gate": "fail",
+      "output_delta": {
+        "base": "changed",
+        "prefix": "changed",
+        "suffix": "changed",
+        "cutoff": "same"
+      }
+    },
+    {
+      "id": "frozen",
+      "tool": "membership",
+      "requires_sources": false,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "fail",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "off",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "same",
+            "verdict": "fail",
+            "codes": [
+              "RESPONSIVE_STUCK"
+            ]
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": [
+          {
+            "probe": "buyer",
+            "code": "RESPONSIVE_STUCK"
+          }
+        ]
+      },
+      "transition": "regression",
+      "gate": "fail",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "same",
+        "buyer": "changed",
+        "cutoff": "same"
+      }
+    },
+    {
+      "id": "revoked",
+      "tool": "membership",
+      "requires_sources": true,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "fail",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "ok",
+            "value": "mismatch",
+            "source": "off",
+            "relation": "none",
+            "verdict": "fail",
+            "codes": [
+              "DENIAL_NOT_ENFORCED"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "probe": "cutoff",
+            "code": "DENIAL_NOT_ENFORCED"
+          }
+        ]
+      },
+      "transition": "regression",
+      "gate": "fail",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "same",
+        "buyer": "same",
+        "cutoff": "changed"
+      }
+    },
+    {
+      "id": "no-witness",
+      "tool": "membership",
+      "requires_sources": true,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": true,
+        "verdict": "review",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "unknown",
+            "relation": "none",
+            "verdict": "review",
+            "codes": [
+              "SOURCE_MISSING"
+            ]
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "unknown",
+            "relation": "same",
+            "verdict": "review",
+            "codes": [
+              "SOURCE_MISSING"
+            ]
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "unknown",
+            "relation": "changed",
+            "verdict": "review",
+            "codes": [
+              "SOURCE_MISSING"
+            ]
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": [
+          {
+            "probe": "base",
+            "code": "SOURCE_MISSING"
+          },
+          {
+            "probe": "neighbor",
+            "code": "SOURCE_MISSING"
+          },
+          {
+            "probe": "buyer",
+            "code": "SOURCE_MISSING"
+          }
+        ]
+      },
+      "transition": "unresolved",
+      "gate": "review",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "same",
+        "buyer": "same",
+        "cutoff": "same"
+      }
+    },
+    {
+      "id": "clean",
+      "tool": "membership",
+      "requires_sources": true,
+      "before": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "after": {
+        "incomplete": false,
+        "verdict": "pass",
+        "worlds": [
+          {
+            "id": "base",
+            "kind": "base",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "neighbor",
+            "kind": "invariant",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "same",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "buyer",
+            "kind": "responsive",
+            "calls": 2,
+            "status": "ok",
+            "value": "match",
+            "source": "match",
+            "relation": "changed",
+            "verdict": "pass",
+            "codes": []
+          },
+          {
+            "id": "cutoff",
+            "kind": "deny",
+            "calls": 2,
+            "status": "denied",
+            "value": "match",
+            "source": "off",
+            "relation": "none",
+            "verdict": "pass",
+            "codes": []
+          }
+        ],
+        "findings": []
+      },
+      "transition": "stable",
+      "gate": "pass",
+      "output_delta": {
+        "base": "same",
+        "neighbor": "same",
+        "buyer": "same",
+        "cutoff": "same"
+      }
+    }
+  ]
+}

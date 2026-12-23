@@ -1,0 +1,13 @@
+{
+  "format": "rowprobekit/reply-pool-v1",
+  "records": [
+    {"id": "b001", "expect": {"pence": 1350}},
+    {"id": "b002", "expect": {"pence": 2900}},
+    {"id": "b003", "expect": {"pence": 2900}},
+    {"id": "b004", "expect": {"pence": 4895}},
+    {"id": "b005", "expect": {"pence": 1350}},
+    {"id": "b006", "expect": {"pence": 1000}},
+    {"id": "b007", "expect": {"pence": 1350}},
+    {"id": "b008", "expect": {"pence": 4895}}
+  ]
+}

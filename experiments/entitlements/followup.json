@@ -1,0 +1,362 @@
+{
+  "literal": {
+    "conditions": 96,
+    "flagged": {
+      "control": [],
+      "fault": [
+        "v01",
+        "v02",
+        "v04",
+        "v05",
+        "v06",
+        "v07",
+        "v09",
+        "v10"
+      ]
+    },
+    "issues": {
+      "v01": [
+        [
+          "one-grant",
+          "edit-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-subject-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-app-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-action-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-subject-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-app-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-action-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "literal-codes",
+          "case-region",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v02": [
+        [
+          "duplicates",
+          "first-near",
+          "INVARIANT_CHANGED"
+        ]
+      ],
+      "v03": [],
+      "v04": [
+        [
+          "duplicates",
+          "base",
+          "VALUE_MISMATCH"
+        ],
+        [
+          "one-role",
+          "base",
+          "VALUE_MISMATCH"
+        ],
+        [
+          "two-roles",
+          "base",
+          "VALUE_MISMATCH"
+        ]
+      ],
+      "v05": [
+        [
+          "literal-codes",
+          "boundary-app-feature",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v06": [
+        [
+          "one-grant",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "no-grant",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "duplicates",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "one-role",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "two-roles",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "literal-codes",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ]
+      ],
+      "v07": [
+        [
+          "one-grant",
+          "inactive",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "no-grant",
+          "inactive",
+          "INVARIANT_CHANGED"
+        ],
+        [
+          "duplicates",
+          "disable-both",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v08": [],
+      "v09": [
+        [
+          "literal-codes",
+          "case-action",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v10": [
+        [
+          "one-role",
+          "split-feature-action",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-action",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ]
+      ]
+    },
+    "recorded_calls": 3840
+  },
+  "standard": {
+    "conditions": 57,
+    "flagged": {
+      "control": [],
+      "fault": [
+        "v01",
+        "v02",
+        "v04",
+        "v06",
+        "v07",
+        "v10"
+      ]
+    },
+    "issues": {
+      "v01": [
+        [
+          "one-grant",
+          "edit-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-subject-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-app-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-action-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-subject-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-app-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "two-roles",
+          "split-action-region",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v02": [
+        [
+          "duplicates",
+          "first-near",
+          "INVARIANT_CHANGED"
+        ]
+      ],
+      "v03": [],
+      "v04": [
+        [
+          "duplicates",
+          "base",
+          "VALUE_MISMATCH"
+        ],
+        [
+          "one-role",
+          "base",
+          "VALUE_MISMATCH"
+        ],
+        [
+          "two-roles",
+          "base",
+          "VALUE_MISMATCH"
+        ]
+      ],
+      "v05": [],
+      "v06": [
+        [
+          "one-grant",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "no-grant",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "duplicates",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "one-role",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ],
+        [
+          "two-roles",
+          "withdrawn",
+          "DENIAL_NOT_ENFORCED"
+        ]
+      ],
+      "v07": [
+        [
+          "one-grant",
+          "inactive",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "no-grant",
+          "inactive",
+          "INVARIANT_CHANGED"
+        ],
+        [
+          "duplicates",
+          "disable-both",
+          "RESPONSIVE_STUCK"
+        ]
+      ],
+      "v08": [],
+      "v09": [],
+      "v10": [
+        [
+          "one-role",
+          "split-feature-action",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-feature-region",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-action",
+          "RESPONSIVE_STUCK"
+        ],
+        [
+          "one-role",
+          "split-field-region",
+          "RESPONSIVE_STUCK"
+        ]
+      ]
+    },
+    "recorded_calls": 2280
+  }
+}

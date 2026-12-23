@@ -1,0 +1,71 @@
+"""Private test file for a controlled lookup. Use synthetic fixtures only.
+
+From a checkout: PYTHONPATH=src python3 -B PATH_TO_THIS_FILE.py --check-only
+With the wheel installed omit PYTHONPATH. Omit --check-only to write a receipt.
+Or collect the test with unittest or pytest. Keep this test outside shared reports.
+"""
+
+import argparse
+import unittest
+from pathlib import Path
+
+from rowprobekit import EXIT, HistoryTrial, InputError, format_brief, loads, save_history
+from rowprobekit.history_demo import expense_factory
+
+# Change METHOD to "safe" to try the repaired implementation.
+METHOD = @@METHOD@@
+OUTPUTS_ONLY = @@OUTPUTS_ONLY@@
+PLAN = loads(@@PLAN@@)
+
+
+def reference():
+    # Return a new read-only reference instance. It receives only the current request.
+    return expense_factory("control")()
+
+
+def candidate():
+    # For your own trial, edit PLAN and replace BOTH factories with local test adapters.
+    # Allocate caches here. A cache created inside read() would lose all earlier calls.
+    read_expense = expense_factory(METHOD)()
+
+    def read(request):
+        # Return ok(data, sources=observed_keys), denied() or unavailable().
+        # Get actual origin keys from test instrumentation, never from PLAN.
+        return read_expense(request)
+
+    return read
+
+
+def run():
+    return HistoryTrial(PLAN).compare(
+        reference, candidate, before="control", after=METHOD, outputs_only=OUTPUTS_ONLY
+    )
+
+
+class HistoryTest(unittest.TestCase):
+    def test_current_request_is_respected(self):
+        result = run()
+        if result["verdict"] != "pass":
+            self.fail(format_brief(result))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check each call against its own expectation.")
+    dest = parser.add_mutually_exclusive_group()
+    dest.add_argument("--out", type=Path, default=Path("rowprobe-history"))
+    dest.add_argument("--check-only", action="store_true")
+    parser.add_argument("--lang", choices=("en", "zh"), default="en")
+    args = parser.parse_args()
+    try:
+        if not args.check_only and Path(__file__).resolve().is_relative_to(args.out.resolve()):
+            parser.error("Keep this private test outside the report directory")
+        report = run()
+        if not args.check_only:
+            save_history(report, args.out)
+    except InputError as error:
+        parser.error(str(error))
+    except (OSError, RuntimeError):
+        parser.error("Unable to write the receipt. Try a new output directory.")
+    print(format_brief(report, language=args.lang), end="")
+    raise SystemExit(EXIT[report["verdict"]])
+

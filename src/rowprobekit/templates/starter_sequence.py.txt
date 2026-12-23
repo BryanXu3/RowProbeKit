@@ -1,0 +1,31 @@
+"""Private SQLite sequence test. Generated from your synthetic key fixture.
+
+Run with PYTHONPATH=src python3 -B PATH_TO_THIS_FILE.py --check-only
+Omit PYTHONPATH with the wheel. Drop --check-only to write an offline receipt.
+This file contains your inputs. Keep it outside the report directory.
+"""
+
+import argparse
+import unittest
+from pathlib import Path
+
+from rowprobekit import EXIT, InputError, LookupSequence, format_brief, loads, save_history
+
+# Try "safe" with exactly the same three snapshots.
+METHOD = @@METHOD@@
+INPUT = loads(@@INPUT@@)
+CHECK = LookupSequence(**INPUT, method=METHOD)
+
+
+def candidate(db):
+    # Replace this line with the constructor for your own lookup service.
+    # Read from db, an isolated SQLite database with a table called records.
+    # Each fresh service sees a sequence of requests with allowed and where.
+    # Return a plain dict for success. Raise LookupRefused for explicit refusal.
+    # The check never needs a business response to contain a source identifier.
+    return CHECK.sample(db)
+
+
+def run():
+    return CHECK.compare(candidate, after=METHOD)
+

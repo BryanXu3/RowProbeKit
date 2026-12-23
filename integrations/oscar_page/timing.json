@@ -1,0 +1,99 @@
+{
+  "code": {
+    "contents.py": {
+      "nonblank_noncomment": 65,
+      "physical": 75
+    },
+    "native.py": {
+      "nonblank_noncomment": 145,
+      "physical": 168
+    },
+    "urls.py": {
+      "nonblank_noncomment": 3,
+      "physical": 5
+    }
+  },
+  "customers": 15,
+  "displayed": 410,
+  "first_to_last": [
+    [
+      "native",
+      "observe",
+      "checked"
+    ],
+    [
+      "native",
+      "checked",
+      "observe"
+    ],
+    [
+      "observe",
+      "native",
+      "checked"
+    ],
+    [
+      "observe",
+      "checked",
+      "native"
+    ],
+    [
+      "checked",
+      "native",
+      "observe"
+    ],
+    [
+      "checked",
+      "observe",
+      "native"
+    ]
+  ],
+  "pages": 20,
+  "protocol": "909a676dfed1e3b33e4e7df300f7a086d99abe625f80cf91ca2be2cd2b2a9666",
+  "requests": 40,
+  "samples_ns": {
+    "checked": [
+      202088417,
+      200878958,
+      201717583,
+      204778083,
+      201507333,
+      201408542
+    ],
+    "native": [
+      178032875,
+      178097417,
+      177358833,
+      192350333,
+      177512792,
+      177728500
+    ],
+    "observe": [
+      191361375,
+      178119500,
+      178684833,
+      179223958,
+      178549541,
+      177933167
+    ]
+  },
+  "summary": {
+    "median_ns": {
+      "checked": 201612458,
+      "native": 177880688,
+      "observe": 178617187
+    },
+    "vs_native_ns": {
+      "checked": {
+        "max": 24358750,
+        "median": 23837292,
+        "min": 12427750
+      },
+      "observe": {
+        "max": 13328500,
+        "median": 620708,
+        "min": -13126375
+      }
+    }
+  },
+  "traced_selects": 890
+}

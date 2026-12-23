@@ -1,0 +1,231 @@
+# RowProbeKit
+
+[订单回放](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=zh) · [English](README.md)
+
+**查甲的订单，系统却取了乙的记录。两笔订单都是“已送达”，常规快照能看出来吗？**
+
+RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地回归测试库。它在不同数据快照和调用顺序下运行同一请求，核对回复、拒绝和记录来源。使用 SQLite 适配器还可确认应用实际收到了哪些行。核心只使用 Python 3.11+ 标准库。MCP 支持可选。
+
+[连续调用实验](index.html#view=history) · [离线阅读](project-docs/index.html#history) · [生成自己的测试](index.html#view=builder) · [示例报告](demo/index.html) · [开发与研究指南](project-docs/README.md) · [English](README.en.md)
+
+**版本 0.5.0**　[订单实测](index.html#view=shop) · [接入手册](project-docs/index.html#orders) · [查询验证](index.html#view=builder&mode=sqlite) · [同一查询的 MCP 复核](index.html#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
+
+## 实际接入客服查单
+
+[同额错单](index.html#view=shop) · [真实列表与列范围](index.html#view=shop&page=reads&surface=fields) · [缓存更新](index.html#view=shop&page=time) · [提交与回滚](index.html#view=shop&page=commit) · [漏检分析](index.html#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](index.html#view=shop&page=cost)
+
+客服先查 A，再查 B。两个订单都是 £75.60。只比较金额会通过，实际用的记录却仍然属于 A。切换“分开缓存”再核对来源，查看同一批查询下结论如何变化。
+
+![两张同额发票在共用缓存下关联到不同顾客](site/preview.shop.png)
+
+本机运行 [Django Oscar](https://docs.oscarcommerce.com/en/latest/ref/apps/customer.html) 的原生顾客历史订单查询。数据改编自 Chen, D. (2015) 的 [Online Retail](https://doi.org/10.24432/C5BW33)，UCI，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从历史明细筛选销售发票、重新编号，构造本地客服请求和适配器错误。没有线上部署或第三方漏洞结论。
+
+- **检测效果。** 9 个预置错误中，每步重置发现 2 个，保留状态的首轮和独立断言计划各 5 个。追加的自动方案在同样每轮 22 次调用时发现 6 个，44、88 次分别发现 7、8 个。看过结果后才穷举的[四步漏检](integrations/oscar_orders/REVISIT.md)单列。三个正常对照均通过。按各步的授权条件匹配后，44 次预算的自动方案落后于随机期望，见[分层对照](integrations/oscar_orders/CONDITIONAL.md)。
+- **实际代价。** 接已有查询的适配器 36 行，直接断言 40 行，均扣除空行与整行注释。两种实现由模型依据同一份约定分别生成，未提供候选代码。商店和数据整理另计。每组各 2,640 次调用，12 轮中位耗时分别为直接断言 160.12 ms，库合并两种判定 241.32 ms。给两者同样观测时判定一致。
+- **原生列表。** 用 Django 测试客户端预置登录态，176 人、181 页，核对实际 HTML、订单归属和 17,236 行明细。批量加载同页订单后再限制字段，两轮的明细查询从 1,852 次降到 362 次，每行从 22 列变成 3 列。订单、金额和件数一致。[可重跑的变更对照](integrations/oscar_page/README.md)单独测了接入开销和响应时间。
+- **[按单汇总](index.html#view=shop&page=reads&surface=totals&aggregate=history)。** 同样查询 362 次，把求和交给数据库后，应用收到 1,852 条汇总，省去原先传入 Python 的 34,472 条明细。另一个本地对照显示件数完全正确，两轮仍多收到了 224 条同一顾客其他页的汇总。
+- **独立取证。** 不信任页面上自报的来源时，观察 SQLite 实际取行与缓存命中。[本机 MCP 子进程](index.html#view=shop&page=cost&channel=stdio)和直调各 5,376 次，逐条一致。每种通道都有 992 次回复正确却取了范围外的订单，含预置错误与重复测试。
+- **订单更新。** 在另外 2,581 位顾客的开票间隔上做条件回放，15 分钟缓存导致 162 人命中旧单。另用双线程执行真实事务，发现仅清缓存仍可能被旧请求写回。可对比失效检查、丢失通知与待发事件重试。这些条件由实验指定。
+
+只看结果可直接打开根目录 `index.html`。实际运行请用独立 Python 3.12 环境，在源码根目录执行。前两行仅供首次安装，最后一行会生成四份报告，输出位置见终端。核心库无需安装这些可选依赖。
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r integrations/oscar_freshness/requirements.txt
+.venv/bin/python -I -B scripts/try_shop.py
+```
+
+只想看一次改动如何决定能否发布，依次运行下面两条。两版都显示正确的订单。前者按本例的三列要求退出 1，后者退出 0。每次都重新访问原生列表的本地变体，按页核对，保存结果可加 `--out` 并指定一个新 JSON 文件。
+
+```sh
+PYTHONPATH=src .venv/bin/python -B -m integrations.oscar_page.fields --case batched
+PYTHONPATH=src .venv/bin/python -B -m integrations.oscar_page.fields --case lean
+```
+
+详细步骤见[接入手册](project-docs/ORDERS.md)、[数据来源与抽样复核](integrations/oscar_orders/README.md)、[实际取行](integrations/oscar_reads/README.md)、[进程内 MCP](integrations/oscar_mcp/README.md)和[子进程核对](integrations/oscar_stdio/README.md)。`python3 -B run.py schedule --budget 40 --lang zh` 可以在保留旧路径的条件下预览补测。加 `--require-path north revoked south` 固定一条[必测顺序](integrations/oscar_orders/REGRESSION.md)。`python3 -B run.py pairs examples/reply-pool.json --lang zh` 生成同额配对统计。这两条命令不执行实际业务请求。
+
+## 单独查询都对，连着查却串了单
+
+北区和南区的 R17 金额都是 4,200。先查北区，再查南区。候选把单号和视图用作缓存键，忘了租户。金额碰巧相同，第二次实际用的仍是第一条记录。打开[连续调用实验](index.html#view=history)，切换“回复与来源”，查看只比金额会漏掉什么。也能切换查看岗位变化、撤权、重复读取与证据缺失。
+
+![单独查询和连续查询的回复相同，第二张凭单却沿用了北区记录](site/preview.history.png)
+
+没有观察器时，试着[只改一张订单](index.html#view=history&scenario=values)。[标准库缓存示例](examples/cached_orders.py)的 SQL 已按租户过滤。把当前公司留在请求上下文里，9 条单步全部通过，但 27 条路径中有 8 条失败。将租户明确传给缓存函数后，27 条都通过。下面四行可以从源码根目录逐行运行，依次返回 **1、0、1、0**。
+
+```sh
+PYTHONPATH=src python3 -B examples/cached_orders.py
+PYTHONPATH=src python3 -B examples/cached_orders.py --fixed
+python3 -B run.py history --method shared --path north south --lang zh --out history-shared
+python3 -B run.py coverage history-shared/history.json --lang zh
+```
+
+`history-shared/index.html` 是可单独打开的报告。展开“哪些顺序还没测”检查缺口。`coverage` 只列出测试范围。要接自己的工具，读[连续调用手册](project-docs/HISTORY.md)，或用 `python3 -B run.py init --history --out my-history` 生成包含两个工厂和独立预期的单元测试。
+
+**可以复核的证据**　[合成预约对照](experiments/histories/README.md)在相同 1,062 次候选调用下，每步清空状态发现 3/8 个错误版本，保留前序状态发现 7/8。另有 4 个正确版本全部通过。已知漏检后才设计的[办公室切换补测](index.html#view=history&study=office&detail=1)单独保留。还可以[把八步缩成三步](index.html#view=history&scenario=repeat)，或通过[进程内 MCP](integrations/history_mcp/README.md)重跑。所有结论限于给定样本和顺序。
+
+## 看见一条没有出现在回复里的记录
+
+北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](index.html#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。
+
+![查询 Q3，实际收到 Q9 与 Q3，最终只回复 Q3 的状态](site/preview.query.png)
+
+解压离线包后双击 `index.html` 就能操作。要复算，用 Python 3.11+ 在源码根目录逐行执行，不用先安装。前两条按设计退出 1，后两条退出 0。
+
+```sh
+python3 -B run.py query --out pickup-wide
+python3 -B run.py explain pickup-wide/report.json --lang zh
+python3 -B run.py query --method exact --out pickup-exact
+python3 -B run.py explain pickup-exact/report.json --lang zh
+```
+
+打开 `pickup-wide/index.html` 核对两轮取行证据。`explain` 把同类问题归组，输出 Markdown，保留原判断。`query` 使用真实的内存 SQLite。浏览器内置例子回放相应的实测结果，个人样本只在浏览器中预览，下载测试后在本地执行。
+
+| 你准备验证什么 | 建议从这里开始 |
+| --- | --- |
+| 两个租户有相同分区和单号，第一行恰好是目标 | [切换三种顺序，核对漏查与多取](index.html#view=report&sample=tenant-first&case=order-02&probe=base) · [业务状态变化](examples/tenants.edits.json) |
+| 省掉账号条件，正常查询仍全部通过 | [只换账号，构造不存在的请求](index.html#view=builder&mode=sqlite&omit=account&method=first&missing=1) · [完整枚举](experiments/omissions/README.md) |
+| 数据库里少了无关记录，原本可用的功能失效 | [移除其他行再测](index.html#view=builder&mode=sqlite&method=companion&presence=1) · [预约对照](experiments/dropin/README.md) |
+| 已有同步或异步 SQLite 业务函数 | [接入说明和边界](project-docs/HANDLERS.md) · [可运行示例](examples/sqlite_service.py) |
+| 工具升级或授权调整 | [发布复核](index.html#view=release) · [权限清单](index.html#view=access) · [样本检查](index.html#view=builder&mode=keys) |
+
+观察范围是测试连接实际交给 Python 的结果行。内部扫描、其他连接和任意外部服务不在观察范围内。零行、缺少观测和没有发生调用分别记录。若没有足够证据支持通过，且未确认违规，工具会标为待复核。
+
+### 接到自己的 Python 项目
+
+```sh
+python3 -B run.py init --sqlite --out my-check
+PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py --check-only --lang zh
+```
+
+初次运行会复现多取一行。在 `my-check/test_rowprobe_sqlite.py` 中将 `METHOD = "filter"` 改为 `METHOD = "exact"`，只重跑第二条命令。看到通过后，用自己的只读函数替换 `candidate`。文件包含合成原值，和可分享的报告分开保存。`--check-only` 只打印当前文件的简报，省去该开关就会生成报告。这里使用 macOS 或 Linux 的终端语法。
+
+## 复核一组工具升级
+
+在源码根目录逐行运行，使用尚不存在的输出目录。完整流程见[发布指南](project-docs/RELEASE.md)，用例设计与漏检分析见[接入实验](experiments/adoption/README.md)。
+
+```sh
+python3 -B run.py keys examples/pickup.keys.json --omit ticket
+python3 -B run.py access examples/scope/approved.csv examples/scope/candidate.csv
+python3 -B examples/recordings.py --out log-demo
+python3 -B run.py replay log-demo/plan.json log-demo/accepted.json log-demo/candidate.json
+python3 -B run.py init --release --out release-demo
+PYTHONPATH=src python3 -B release-demo/generate.py
+```
+
+`keys` 预期退出 **3**，现有数据无法暴露漏掉 `ticket` 条件的错误，需要补样例。`access` 和 `replay` 预期退出 **1**，分别发现新增授权和多取一行。最后两条命令生成包含两个工具的发布样例。
+
+![离线实验台并排展示两条同值订单、错选路径和三种检查的结果](site/preview.zh.png)
+
+## 先看一个会骗过测试的例子
+
+用浏览器打开根目录的 `index.html`，无需登录或起服务。首页从 `pair-06` 开始，两笔订单状态相同。点 **只改乙**，甲的查询结果也变了。再选图表下的 **索引冲突**，点 **看查询**。这一次所有返回值都正确，只有查询选中行的记录能揭示错配。
+
+从实验台点 **查看回归报告** 会保留所选订单对和条件。要看另一组独立的合成订单实验，切换案例选 **订单查询**，或直接打开[默认报告](index.html#view=report)。依次看“多取一行”“权限撤回”“缺少行记录”。点标题旁的发布状态，分开查看允许查询、应当拒绝和选中行证据。切换修复版即可比较。两个实验的数据和计数各自独立。
+
+**切换案例** 还可查看[跨租户订单](index.html#view=report&sample=tenant-first&case=order-02&probe=base)、库存汇总、[权限预览](index.html#view=report&sample=roles-merged)、MCP 续借和 MCP 脱敏。也可以点 **打开报告**，把本工具生成的 `report.json` 拖进页面。文件在本地做结构、判定和汇总核对，页面刷新后恢复演示。导入框不接受契约和原始采集。
+
+## 五分钟跑起来
+
+在源码根目录执行。默认命令不联网。示例目录需为新目录或空目录。
+
+```sh
+python3 -B run.py demo --out rowprobe-demo
+python3 -B run.py check rowprobe-demo/contract.json rowprobe-demo/v1.json rowprobe-demo/v2.json
+python3 -B run.py check rowprobe-demo/contract.json rowprobe-demo/v1.json rowprobe-demo/v2-fixed.json
+```
+
+第二条命令预期退出 1，故意引入的候选问题会被拦下。第三条预期退出 0。`check` 加 `--out 目录` 可生成 `index.html`、`report.json`、`junit.xml`。建议每次运行使用新目录。只有完整、未编辑、能用当前模板还原的三份普通报告可以原地更新。遇到同名网页或不完整的文件组会退出 2。`--json` 在标准输出给出同一份结构化报告。
+
+| 退出码 | 意义 | 发布动作 |
+| --- | --- | --- |
+| 0 | 候选行为符合约定，对照证据完整 | 通过这组检查 |
+| 1 | 候选至少有一处已观察到的矛盾 | 暂缓并检查对应条件 |
+| 2 | 输入、采集或输出过程有问题 | 先修复测试，不采用旧报告 |
+| 3 | 没有确定的候选失败，但证据不足 | 补齐证据再决定 |
+
+`demo` 和 `init` 成功时均退出 0。它们只生成样例或测试文件。
+
+## 接入自己的查询
+
+**先用浏览器做一份。** 打开[生成测试](index.html#view=builder)，选一个字段类型，再选“取末行”或“按编号”。页面并排试算两个插入顺序。下载 `test_rowprobe.py` 到项目根目录，运行 `PYTHONPATH=src python3 -B test_rowprobe.py`。终端会打印新生成的报告地址。直接执行会把报告放入 `artifacts/` 的新子目录。普通 `unittest` 发现只做断言。下载的文件包含所填的值，请使用合成数据。
+
+**也可以从命令行开始。** 下面生成另一个可直接改的运单样例。
+
+```sh
+python3 -B run.py init --out rowprobe-starter
+PYTHONPATH=src python3 -B rowprobe-starter/test_lookup.py
+```
+
+模板里有两件同一提货点的包裹。将 `CANDIDATE = by_tracking_id` 改成 `CANDIDATE = by_depot`，再次执行测试，应该看到 `INVARIANT_CHANGED` 和 `RESPONSIVE_STUCK`。把候选实现换成自己的函数。需要把数据访问替换为当次传入的隔离快照，不要指向生产服务。
+
+如果查询约定与插入顺序无关，`check_records` 还能轮换顺序。下面模拟按最后一行取值的错误，目标恰好排最后时原始测试会通过。
+
+```python
+from rowprobekit import check_records, save_report
+
+
+def exact(rows, key):
+    return {"ready": rows[key]["ready"]}
+
+
+def newest(rows, key):
+    return {"ready": rows[next(reversed(rows))]["ready"]}
+
+
+result = check_records(
+    exact,
+    newest,
+    records={"other": {"ready": True}, "buyer": {"ready": True}},
+    target="buyer",
+    field="ready",
+    alternate=False,
+    expected={"ready": True},
+    changed={"ready": False},
+)
+print(result["verdict"])  # fail
+save_report(result, "lookup-report")
+```
+
+`check_records` 默认循环左移，`order-02` 表示向左移一位。`other-01` 始终指原始第 1 条的编辑。原始第 1 条是目标时，编号 01 留空。需要固定顺序时传 `rotate=False`。如果原值有真有假，可将 `alternate=False` 换成 `alternates={"other": True, "buyer": False}`，并把 `other` 的原值改成 `False`。两种写法只选一种，映射必须覆盖全部记录，每行都要有真实变化。
+
+上述代码可在安装包后运行，也可在项目根目录将 `src` 加入 `PYTHONPATH`。只需固定两条同值记录时用 [check_pair](examples/pair.py)。处理业务拒绝、独立选中行记录或异步调用时用 [capture / capture_async](project-docs/PROJECT_GUIDE.md)。[MCP 示例](integrations/mcp_sdk/README.md) 使用官方 SDK 的进程内客户端和服务端。
+
+## 一个跟企业权限有关的例子
+
+某个角色可以核验手机尾号，也能查看邮箱。有人申请查看手机尾号，这两条权限能合在一起算已覆盖吗？如果业务要求同一条有效授权完整匹配，就不能把不同记录的字段和操作拼起来。
+
+[权限检查示例](examples/grants.py)用 `check_grants` 逐项验证员工、系统、功能、字段、操作和数据范围。运行 `PYTHONPATH=src python3 -B examples/grants.py`，先看跨记录拼接怎样失败，再看逐行核对怎样通过。它检查只读查询是否准确，实际审批仍要结合岗位和申请理由。
+
+[独立设计的合成测试](experiments/entitlements/README.md)首轮发现 8 个错误实现中的 5 个，另有 2 个正确对照均通过。看过漏检后加入针对性回归检查，结果另列。同一项研究还展示了为什么穷举 131,586 种受限输入也可能看不见两类问题。
+
+## 实验回答了什么
+
+从 [τ-bench 固定版本](https://github.com/sierra-research/tau2-bench/commit/989d3285ae669e49503324bdb9981bf14fccedeb) 的公开零售样例中选取 16 对订单，重新编号。4 对正常，12 对运行自写的错误查询。四种原始状态各有一个正常对照和三个错误情形。
+
+| 证据 | 检出构造的错选 | 正常误报 |
+| --- | ---: | ---: |
+| 原始快照 | 4/12 | 0/4 |
+| 逐次改变乙、甲，核对三组输出 | 8/12 | 0/4 |
+| 再核对 SQLite 返回的行标识 | 12/12 | 0/4 |
+
+**换个插入顺序，12 个错误查询也可能全部碰巧选对。** 这时实际错选数为零，检出比例没有分母。直接断言在相同证据下和本工具表现一致。选错标签与选中行检查共享 `rowid` 信号。这些数字只解释本地构造的场景，不能推算真实检出率或官方基准成绩。
+
+- [零售取样、基线与独立复算](experiments/retail/README.md) 和 [13 种排列与改动条件](experiments/sensitivity/README.md)
+- [本地 MCP 借阅示例](integrations/mcp_sdk/README.md) 核对一次续借是否错误影响同书其他副本
+- [字段保护变化与 MCP 回放](integrations/catalog_mcp/README.md) 核对工具定义不变时的脱敏变化
+- [归属和撤权对照](experiments/boundaries/README.md) 列出两项外部合成实验的证据范围，不计入复算套件
+- [相关论文与开源工具](project-docs/RESEARCH.md) 说明已有方法、差异、反例和仍需验证的问题
+
+## 安装与验证
+
+使用独立虚拟环境在源码根目录执行 `python -m pip install .`。可选的 `python -m pip install '.[mcp]'` 安装经过验证的 SDK 版本。安装构建依赖可能需要联网。执行 `python -m pip wheel --no-deps --wheel-dir dist .` 构建 wheel 后，可在虚拟环境中执行 `python -m pip install --no-index --no-deps dist/rowprobekit-0.5.0-py3-none-any.whl`。安装后可将 `python3 -B run.py` 换成 `rowprobekit`。
+
+```sh
+python3 -B scripts/verify.py
+PYTHONPATH=src python3 -B experiments/retail/replay.py --pair pair-08
+PYTHONPATH=src python3 -B examples/order_sweep.py
+```
+
+[验证手册](project-docs/DECISIONS_AND_COMMANDS.md) 说明其他测试、适配器依赖和报告字段。核心不接受服务器地址，不自动运行外部工具。**只使用你控制的只读合成环境。** 原始采集保留查询返回值，保留在本机。普通报告排除请求、业务值和来源令牌，但会展示用例名、工具名、版本名及契约指纹。请使用公开代号，分享前复核内容。
+
+[上游 MIT 许可](experiments/retail/LICENSE.sierra.txt) 随改编样例保留，适用于相应的上游材料。代码采用 [MIT 许可](LICENSE)，UCI 衍生数据沿用 CC BY 4.0。详见[数据归属与改编说明](THIRD_PARTY_NOTICES.md)。

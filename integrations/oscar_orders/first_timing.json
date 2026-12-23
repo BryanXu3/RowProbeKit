@@ -1,0 +1,22 @@
+{
+  "arms": {
+    "matched.illustration": 0.05478,
+    "matched.manual": 1.53881,
+    "matched.primary": 1.75429,
+    "matched.reset": 1.84064,
+    "regular.illustration": 0.14198,
+    "regular.manual": 4.11495,
+    "regular.primary": 4.7994,
+    "regular.reset": 5.01992,
+    "rotated.illustration": 0.05489,
+    "rotated.manual": 1.55738,
+    "rotated.primary": 1.78075,
+    "rotated.reset": 1.86558
+  },
+  "elapsed": 24.67542,
+  "startup": {
+    "boot": 0.45032,
+    "load": 0.02279,
+    "migrate": 2.74017
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "calls_per_arm": 2640,
+  "cases": [
+    [
+      "regular",
+      1
+    ],
+    [
+      "regular",
+      2
+    ],
+    [
+      "matched",
+      1
+    ],
+    [
+      "rotated",
+      1
+    ]
+  ],
+  "code": {
+    "adapter.py": {
+      "nonblank_noncomment": 36,
+      "physical": 46
+    },
+    "extract.py": {
+      "nonblank_noncomment": 180,
+      "physical": 205
+    },
+    "plain.py": {
+      "nonblank_noncomment": 40,
+      "physical": 46
+    },
+    "shop.py": {
+      "nonblank_noncomment": 97,
+      "physical": 109
+    }
+  },
+  "comparison_samples": [
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 10.7145,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 7.0516,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.8916,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.3542,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.6318,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.2708,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.7528,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.1508,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 20.9315,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.1647,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.7259,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.1031,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.9738,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.2235,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.739,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.1399,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.483,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.0639,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.6531,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.142,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.5938,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 1.9883,
+      "selects": 60
+    },
+    {
+      "bytes": 144077,
+      "calls": 88,
+      "compare_ms": 8.6335,
+      "files": 4,
+      "full": "fail",
+      "reply": "pass",
+      "save_ms": 2.1062,
+      "selects": 60
+    }
+  ],
+  "decisions_sha256": "2634f47b4f5e3f93bfe90e00a7684d06172af70f2d6b7181c7b9e478af198c79",
+  "execution": "each of six arm orders in turn",
+  "iterations": 12,
+  "measurements_ms": {
+    "library": [
+      260.4075,
+      266.243,
+      271.3179,
+      276.9598,
+      268.9488,
+      258.8757,
+      261.1721,
+      259.5103,
+      257.5172,
+      271.1935,
+      257.1345,
+      256.2043
+    ],
+    "manual": [
+      159.0336,
+      168.7399,
+      160.7021,
+      160.399,
+      159.8784,
+      160.1333,
+      160.1097,
+      173.1989,
+      160.3019,
+      159.4995,
+      156.7591,
+      158.2054
+    ],
+    "paired": [
+      264.8263,
+      253.4393,
+      243.3525,
+      241.6377,
+      242.1888,
+      240.9992,
+      238.9923,
+      237.7216,
+      236.0412,
+      234.7405,
+      236.5393,
+      248.4487
+    ]
+  },
+  "metadata": {
+    "arch": "arm64",
+    "django": "5.2.20",
+    "kit": "0.5.0",
+    "os": "Darwin",
+    "oscar": "4.2.1",
+    "python": "3.12.14"
+  },
+  "plan": "manual",
+  "selects_per_arm": 1464,
+  "single_comparison": {
+    "bytes": 144077,
+    "calls": 88,
+    "compare_ms": {
+      "max": 20.9315,
+      "median": 8.7325,
+      "min": 8.483
+    },
+    "files": 4,
+    "full": "fail",
+    "reply": "pass",
+    "save_ms": {
+      "max": 7.0516,
+      "median": 2.1464,
+      "min": 1.9883
+    },
+    "selects": 60
+  },
+  "startup_seconds": {
+    "boot": 0.43001,
+    "load": 0.02242,
+    "migrate": 2.63718
+  },
+  "summary_ms": {
+    "library": {
+      "max": 276.9598,
+      "median": 260.7898,
+      "min": 256.2043
+    },
+    "manual": {
+      "max": 173.1989,
+      "median": 160.1215,
+      "min": 156.7591
+    },
+    "paired": {
+      "max": 264.8263,
+      "median": 241.3184,
+      "min": 234.7405
+    }
+  },
+  "versions_including_reference": 15
+}

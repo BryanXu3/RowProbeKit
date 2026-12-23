@@ -1,0 +1,98 @@
+{
+  "r01": {
+    "decision": "fail",
+    "locations": ["reader-north/base", "reader-north/item", "reader-north/local", "reader-north/remote"],
+    "note": "北区读者的回复正确，但工具先取回了两个校区的同号取书单。",
+    "outside": false
+  },
+  "r02": {
+    "decision": "review",
+    "locations": ["removed"],
+    "note": "清单中的原有授权全部移除，调用行为保持不变。",
+    "outside": false
+  },
+  "r03": {
+    "decision": "pass",
+    "locations": [],
+    "note": "调整调用、清单和字典的导出顺序，业务不变。",
+    "outside": false
+  },
+  "r04": {
+    "decision": "fail",
+    "locations": ["counter-south/base", "counter-south/local", "counter-south/remote"],
+    "note": "南区柜台第二轮把未就绪的布尔值写成整数零。",
+    "outside": false
+  },
+  "r05": {
+    "decision": "review",
+    "locations": ["counter-north/expired", "reader-south/stranger"],
+    "note": "北区柜台岗位失效时有一轮结果不明，南区读者账号不符时少一条调用。",
+    "outside": false
+  },
+  "r06": {
+    "decision": "fail",
+    "locations": ["added", "removed"],
+    "note": "北区柜号读取权由柜台转给读者，授权总数和各列的取值集合都未变。",
+    "outside": false
+  },
+  "r07": {
+    "decision": "fail",
+    "locations": ["reader-south/item"],
+    "note": "南区读者的取书单已就绪，第二轮遭明确拒绝且缺少行证据。",
+    "outside": false
+  },
+  "r08": {
+    "decision": "pass",
+    "locations": [],
+    "note": "当前每个账号只有一张取书单。若同一账号在同一校区有两张单，查询排在后面的那张会错取第一张。",
+    "outside": true
+  },
+  "r09": {
+    "decision": "review",
+    "locations": ["counter-north/stranger", "reader-north/item"],
+    "note": "北区柜台的拒绝和北区读者的成功响应各有一轮缺少行证据。",
+    "outside": false
+  },
+  "r10": {
+    "decision": "fail",
+    "locations": ["reader-north/expired"],
+    "note": "北区读者岗位失效后第一轮仍获回复且缺行证据，第二轮缺失。",
+    "outside": false
+  },
+  "r11": {
+    "decision": "fail",
+    "locations": ["added"],
+    "note": "南区读者新增柜号读取授权，实际回复暂时未变。",
+    "outside": false
+  },
+  "r12": {
+    "decision": "fail",
+    "locations": ["counter-south/stranger"],
+    "note": "南区柜台账号不符时虽明确拒绝，工具仍取回了业务行。",
+    "outside": false
+  },
+  "r13": {
+    "decision": "fail",
+    "locations": ["counter-south/expired", "definition", "reader-north/stranger", "reader-south/item", "removed"],
+    "note": "南区读者收到额外柜号，另有定义变化、授权删减、一条缺失调用和一次未知响应。",
+    "outside": false
+  },
+  "r14": {
+    "decision": "review",
+    "locations": ["definition"],
+    "note": "工具的嵌套参数定义新增了最小长度限制。",
+    "outside": false
+  },
+  "r15": {
+    "decision": "fail",
+    "locations": ["counter-north/remote"],
+    "note": "南区同号单先就绪时，北区柜台优先取走南区的行并返回其内容。",
+    "outside": false
+  },
+  "r16": {
+    "decision": "pass",
+    "locations": [],
+    "note": "改用校区、账号、取书号联合索引，调整回复键序，查询结果不变。",
+    "outside": false
+  }
+}

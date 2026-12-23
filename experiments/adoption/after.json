@@ -1,0 +1,27 @@
+{
+  "changes_to_one_attempt": 368,
+  "decision_and_locations": {
+    "kit": 368,
+    "normalized": 368,
+    "plain": 368
+  },
+  "decisions": {
+    "fail": 224,
+    "review": 144
+  },
+  "mutations": {
+    "different_row": 48,
+    "different_type": 32,
+    "empty": 32,
+    "extra_field": 32,
+    "extra_row": 32,
+    "omitted": 48,
+    "refused": 32,
+    "returned": 16,
+    "unavailable": 48,
+    "unobserved": 48
+  },
+  "normalized_lines": 12,
+  "normalized_scored_replay": 15,
+  "stage": "post-hoc"
+}

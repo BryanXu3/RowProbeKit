@@ -1,0 +1,32 @@
+:root{color-scheme:light;--ink:#192e27;--muted:#54695f;--green:#175b49;--line:#dfe6e1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#f8faf8;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{max-width:948px;width:91%;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,h2,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header>div{min-height:66px;justify-content:space-between;font-size:13px;color:var(--muted)}
+header strong{font-size:20px;color:var(--green);letter-spacing:-.04em}
+main{padding:clamp(32px,5vw,66px) 0 36px}
+.meta,dt,nav,footer{font-size:13px}
+.meta{font-weight:600;color:var(--green)}
+h1,h2,p,dd{margin:0}
+h1{font-size:clamp(27px,3.6vw,39px);letter-spacing:-.04em;margin:7px 0;line-height:1.4}
+p,dt{color:var(--muted)}
+main>p{max-width:720px}
+dl,.cards{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+dl{grid-template-columns:repeat(4,minmax(0,1fr));padding:21px 0;border-block:1px solid var(--line);margin:26px 0}
+dd{font-size:23px;font-weight:650;letter-spacing:-.03em}
+section{background:white;border-radius:15px;padding:23px 25px;border:1px solid var(--line);display:flex;flex-direction:column;gap:13px}
+h2{font-size:18px;letter-spacing:-.018em}
+h2 small{font-size:12px;color:var(--muted);font-family:monospace;font-weight:500}
+h2 b{margin-left:auto;font-size:12px;line-height:1.4;padding:5px 10px;border-radius:7px;background:#e9f5ed;color:var(--green)}
+.fail b{color:#903e13;background:#fff0e3}.review b{color:#554e84;background:#efeffe}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:#823d1d}
+h2 a,nav a{text-decoration:none}h2 a{color:var(--ink)}
+nav{margin-top:auto;padding-top:12px;gap:10px 16px}
+nav a:first-child{font-weight:600;margin-right:auto}
+footer{margin-top:28px}footer p+p{margin-top:7px}
+@media(max-width:740px){.cards{grid-template-columns:1fr}section{padding:18px}dl{grid-template-columns:1fr 1fr}h2{font-size:16px}dd{font-size:20px}nav{gap:8px 13px}}
+@media(max-width:370px){h2 small{width:100%}nav{font-size:12px;gap:7px}header>div{font-size:12px}}
+@media print{section{break-inside:avoid;box-shadow:none}}

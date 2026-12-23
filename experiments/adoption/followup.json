@@ -1,0 +1,191 @@
+{
+  "calls_per_build": 48,
+  "first_run": {
+    "eligible": 15,
+    "outside": 1,
+    "r08_outside": true
+  },
+  "focus": "reader-north/base",
+  "rounds_per_condition": 2,
+  "same_value_sweep": {
+    "original_target_index": 0,
+    "placements": 20,
+    "slots_zero_based": [
+      {
+        "same_after": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "same_before": [
+          0
+        ],
+        "target_index_before_insert": 0
+      },
+      {
+        "same_after": [
+          2,
+          3,
+          4
+        ],
+        "same_before": [
+          0,
+          1
+        ],
+        "target_index_before_insert": 1
+      },
+      {
+        "same_after": [
+          3,
+          4
+        ],
+        "same_before": [
+          0,
+          1,
+          2
+        ],
+        "target_index_before_insert": 2
+      },
+      {
+        "same_after": [
+          4
+        ],
+        "same_before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_index_before_insert": 3
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "original",
+      "r08": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      },
+      "r16": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      }
+    },
+    {
+      "id": "same_after",
+      "r08": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      },
+      "r16": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      }
+    },
+    {
+      "id": "same_before",
+      "r08": {
+        "kit": {
+          "decision": "fail",
+          "locations": [
+            "reader-north/base"
+          ]
+        },
+        "picked_added": true,
+        "picked_target": false,
+        "plain": {
+          "decision": "fail",
+          "locations": [
+            "reader-north/base"
+          ]
+        },
+        "reply_matches": true
+      },
+      "r16": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      }
+    },
+    {
+      "id": "changed_before",
+      "r08": {
+        "kit": {
+          "decision": "fail",
+          "locations": [
+            "reader-north/base"
+          ]
+        },
+        "picked_added": true,
+        "picked_target": false,
+        "plain": {
+          "decision": "fail",
+          "locations": [
+            "reader-north/base"
+          ]
+        },
+        "reply_matches": false
+      },
+      "r16": {
+        "kit": {
+          "decision": "pass",
+          "locations": []
+        },
+        "picked_added": false,
+        "picked_target": true,
+        "plain": {
+          "decision": "pass",
+          "locations": []
+        },
+        "reply_matches": true
+      }
+    }
+  ],
+  "scope": "post_hoc"
+}

@@ -1,0 +1,2 @@
+-r ../oscar_orders/requirements.txt
+cachetools==8.0.5

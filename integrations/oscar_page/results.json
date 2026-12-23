@@ -1,0 +1,64 @@
+{
+  "customers": 176,
+  "multiple": 5,
+  "native": {
+    "count_selects": 362,
+    "delivered": 1852,
+    "line_selects": 1852,
+    "order_selects": 724,
+    "requests": 362,
+    "selects": 6196
+  },
+  "orders": 926,
+  "pages": 181,
+  "policies": {
+    "latest_only": {
+      "fail": 176,
+      "pass": 0,
+      "review": 0
+    },
+    "load_optional": {
+      "fail": 0,
+      "pass": 5,
+      "review": 0
+    },
+    "load_strict": {
+      "fail": 5,
+      "pass": 0,
+      "review": 0
+    },
+    "next_optional": {
+      "fail": 0,
+      "pass": 181,
+      "review": 0
+    },
+    "next_required": {
+      "fail": 5,
+      "pass": 176,
+      "review": 0
+    },
+    "page": {
+      "fail": 0,
+      "pass": 181,
+      "review": 0
+    }
+  },
+  "prefetch": {
+    "count_selects": 20,
+    "delivered": 224,
+    "line_selects": 224,
+    "order_selects": 40,
+    "requests": 20,
+    "selects": 464
+  },
+  "protocol": "909a676dfed1e3b33e4e7df300f7a086d99abe625f80cf91ca2be2cd2b2a9666",
+  "second_page": {
+    "count_selects": 10,
+    "delivered": 24,
+    "line_selects": 24,
+    "order_selects": 20,
+    "requests": 10,
+    "selects": 144
+  },
+  "size": 20
+}

@@ -1,0 +1,215 @@
+{
+  "fixed_path": [
+    "A1F",
+    "A2F",
+    "A1F",
+    "A1F"
+  ],
+  "groups": {
+    "matched": {
+      "cold": {
+        "paths": 192,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "continuous": {
+        "paths": 24,
+        "v06_full_fail": 24,
+        "v06_reply_fail": 24,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "cost": {
+        "cold_calls_per_version": 384,
+        "multi_step_calls_per_version": 192,
+        "v06_selects": 288,
+        "v12_selects": 288
+      },
+      "pairs": 24
+    },
+    "regular": {
+      "cold": {
+        "paths": 512,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "continuous": {
+        "paths": 64,
+        "v06_full_fail": 64,
+        "v06_reply_fail": 63,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "cost": {
+        "cold_calls_per_version": 1024,
+        "multi_step_calls_per_version": 512,
+        "v06_selects": 768,
+        "v12_selects": 768
+      },
+      "pairs": 64
+    },
+    "rotated": {
+      "cold": {
+        "paths": 192,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "continuous": {
+        "paths": 24,
+        "v06_full_fail": 24,
+        "v06_reply_fail": 24,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "cost": {
+        "cold_calls_per_version": 384,
+        "multi_step_calls_per_version": 192,
+        "v06_selects": 288,
+        "v12_selects": 288
+      },
+      "pairs": 24
+    }
+  },
+  "independent_replay": {
+    "continuous": {
+      "cold": {
+        "paths": 8,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "cost": {
+        "cold_calls_per_version": 16,
+        "multi_step_calls_per_version": 16,
+        "v06_selects": 16,
+        "v12_selects": 16
+      },
+      "examples": [
+        {
+          "first_difference": 4,
+          "path": [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A1F"
+          ],
+          "v06_full_fail": 1,
+          "v06_reply_fail": 1,
+          "v12_full_fail": 0,
+          "v12_reply_fail": 0
+        },
+        {
+          "first_difference": 4,
+          "path": [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A2F"
+          ],
+          "v06_full_fail": 1,
+          "v06_reply_fail": 1,
+          "v12_full_fail": 0,
+          "v12_reply_fail": 0
+        }
+      ]
+    },
+    "reset_each_step": {
+      "cold": {
+        "paths": 8,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "cost": {
+        "cold_calls_per_version": 16,
+        "multi_step_calls_per_version": 16,
+        "v06_selects": 24,
+        "v12_selects": 24
+      },
+      "examples": [
+        {
+          "first_difference": 0,
+          "path": [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A1F"
+          ],
+          "v06_full_fail": 0,
+          "v06_reply_fail": 0,
+          "v12_full_fail": 0,
+          "v12_reply_fail": 0
+        },
+        {
+          "first_difference": 0,
+          "path": [
+            "A1F",
+            "A2F",
+            "A1F",
+            "A2F"
+          ],
+          "v06_full_fail": 0,
+          "v06_reply_fail": 0,
+          "v12_full_fail": 0,
+          "v12_reply_fail": 0
+        }
+      ]
+    }
+  },
+  "passes": 2,
+  "post_hoc": true,
+  "regular_pair_1": {
+    "batches": 3,
+    "by_length": {
+      "1": {
+        "paths": 8,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "2": {
+        "paths": 64,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "3": {
+        "paths": 512,
+        "v06_full_fail": 0,
+        "v06_reply_fail": 0,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      },
+      "4": {
+        "paths": 4096,
+        "v06_full_fail": 8,
+        "v06_reply_fail": 8,
+        "v12_full_fail": 0,
+        "v12_reply_fail": 0
+      }
+    },
+    "cost": {
+      "cold_calls_per_version": 48,
+      "multi_step_calls_per_version": 36096,
+      "v06_selects": 15056,
+      "v12_selects": 15056
+    },
+    "shortest": [
+      "A1F",
+      "A2F",
+      "A1F",
+      "A1F"
+    ],
+    "unique_paths": 4680
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "seed_sha256": "f43eb9eb358dffd5ec229f8a9f61637938f60d72b33cf50b5135144952b7c7ff",
+  "pairs": 16,
+  "defective_sql_pairs": 12,
+  "manual_agreement_required": true,
+  "conditions": [
+    {
+      "order": "AB",
+      "edit": "B.status",
+      "wrong_base": 12,
+      "wrong_same_value": 8,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 8,
+      "other_changed_same_value": 4,
+      "detected": {
+        "snapshot": 4,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "1/4",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "CAB",
+      "edit": "B.status",
+      "wrong_base": 12,
+      "wrong_same_value": 8,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 8,
+      "other_changed_same_value": 4,
+      "detected": {
+        "snapshot": 4,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "1/4",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "CAB",
+      "edit": "C.status",
+      "wrong_base": 12,
+      "wrong_same_value": 8,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 4,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "1/4",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "CAB",
+      "edit": "B.user_id",
+      "wrong_base": 12,
+      "wrong_same_value": 8,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 4,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "1/4",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "CAB",
+      "edit": "C.user_id",
+      "wrong_base": 12,
+      "wrong_same_value": 8,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 4,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "1/4",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "CBA",
+      "edit": "B.status",
+      "wrong_base": 0,
+      "wrong_same_value": 0,
+      "wrong_probe_only": 0,
+      "never_wrong": 16,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 0,
+        "source": 0
+      },
+      "equal_sql_recall": null
+    },
+    {
+      "order": "CBA",
+      "edit": "C.status",
+      "wrong_base": 0,
+      "wrong_same_value": 0,
+      "wrong_probe_only": 0,
+      "never_wrong": 16,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 0,
+        "source": 0
+      },
+      "equal_sql_recall": null
+    },
+    {
+      "order": "CBA",
+      "edit": "B.user_id",
+      "wrong_base": 0,
+      "wrong_same_value": 0,
+      "wrong_probe_only": 0,
+      "never_wrong": 16,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 0,
+        "source": 0
+      },
+      "equal_sql_recall": null
+    },
+    {
+      "order": "CBA",
+      "edit": "C.user_id",
+      "wrong_base": 0,
+      "wrong_same_value": 0,
+      "wrong_probe_only": 0,
+      "never_wrong": 16,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 0,
+        "source": 0
+      },
+      "equal_sql_recall": null
+    },
+    {
+      "order": "ABC",
+      "edit": "B.status",
+      "wrong_base": 12,
+      "wrong_same_value": 12,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "0",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "ABC",
+      "edit": "C.status",
+      "wrong_base": 12,
+      "wrong_same_value": 12,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 8,
+      "other_changed_same_value": 8,
+      "detected": {
+        "snapshot": 0,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "0",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "ABC",
+      "edit": "B.user_id",
+      "wrong_base": 12,
+      "wrong_same_value": 12,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "0",
+        "output": "1/2",
+        "source": "1"
+      }
+    },
+    {
+      "order": "ABC",
+      "edit": "C.user_id",
+      "wrong_base": 12,
+      "wrong_same_value": 12,
+      "wrong_probe_only": 0,
+      "never_wrong": 4,
+      "false_alarms_any_method": 0,
+      "other_changed": 0,
+      "other_changed_same_value": 0,
+      "detected": {
+        "snapshot": 0,
+        "output": 8,
+        "source": 12
+      },
+      "equal_sql_recall": {
+        "snapshot": "0",
+        "output": "1/2",
+        "source": "1"
+      }
+    }
+  ]
+}

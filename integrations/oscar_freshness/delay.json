@@ -1,0 +1,111 @@
+{
+  "accounts": 2581,
+  "digest": "0a36b5739937e184ba823d45b618f06037733362b8d684db7c32f29660c934c8",
+  "policies": {
+    "absent": {
+      "calls": 51620,
+      "observed": {
+        "0": {
+          "amounts": 158,
+          "hidden": 4,
+          "orders": 162
+        },
+        "1": {
+          "amounts": 155,
+          "hidden": 4,
+          "orders": 159
+        },
+        "15": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "5": {
+          "amounts": 145,
+          "hidden": 2,
+          "orders": 147
+        }
+      },
+      "selects": 40972
+    },
+    "delayed": {
+      "calls": 51620,
+      "observed": {
+        "0": {
+          "amounts": 158,
+          "hidden": 4,
+          "orders": 162
+        },
+        "1": {
+          "amounts": 155,
+          "hidden": 4,
+          "orders": 159
+        },
+        "15": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "5": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        }
+      },
+      "selects": 40978
+    },
+    "direct": {
+      "calls": 51620,
+      "observed": {
+        "0": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "1": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "15": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "5": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        }
+      },
+      "selects": 51620
+    },
+    "immediate": {
+      "calls": 51620,
+      "observed": {
+        "0": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "1": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "15": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        },
+        "5": {
+          "amounts": 0,
+          "hidden": 0,
+          "orders": 0
+        }
+      },
+      "selects": 41296
+    }
+  },
+  "protocol": "34f768ad043ad49feb29d7a8f527685ba47443e89691c6904aa401c995c28981"
+}

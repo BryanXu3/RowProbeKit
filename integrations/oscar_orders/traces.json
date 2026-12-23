@@ -1,0 +1,4067 @@
+{
+  "counts": {
+    "calls": 2688,
+    "planned": 2688,
+    "selects": 2464
+  },
+  "groups": {
+    "matched": [
+      {
+        "bills": [
+          [
+            "o00683",
+            7560
+          ],
+          [
+            "o00892",
+            7560
+          ]
+        ],
+        "digest": "6cb37d8a3e6d897dbcc800660eaa56bb44cc417619b47da0bee6103c3ae532c9",
+        "v01": {
+          "full": 4,
+          "pence": 7560,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00683"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 7560,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00892"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00686",
+            9900
+          ],
+          [
+            "o00894",
+            9900
+          ]
+        ],
+        "digest": "812b954c25e688d74c6c45548a19bb762d65b922604014a7555895c2f16fc504",
+        "v01": {
+          "full": 4,
+          "pence": 9900,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00686"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 9900,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00894"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00688",
+            1500
+          ],
+          [
+            "o00811",
+            1500
+          ]
+        ],
+        "digest": "dffb93cf4c70257ec8ea5a865311a32247e989cbb53a2fd2be69aa6300215a84",
+        "v01": {
+          "full": 4,
+          "pence": 1500,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00688"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1500,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00811"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00691",
+            15840
+          ],
+          [
+            "o00846",
+            15840
+          ]
+        ],
+        "digest": "1f3deb63cdc4b81993fe997b16f7dd2b132a9736d50f98dce435bae368927f1d",
+        "v01": {
+          "full": 4,
+          "pence": 15840,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00691"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15840,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00846"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00694",
+            13005
+          ],
+          [
+            "o00813",
+            13005
+          ]
+        ],
+        "digest": "876c5ee21cba5c7e653002b8dd4107c5fbc66151cd4b77f9d867a290c0f3b1ab",
+        "v01": {
+          "full": 4,
+          "pence": 13005,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00694"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 13005,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00813"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00698",
+            6240
+          ],
+          [
+            "o00838",
+            6240
+          ]
+        ],
+        "digest": "d8fd38e68463213806b7251624c718b1363a5e116074cc8ffb5c3774e9831cc6",
+        "v01": {
+          "full": 4,
+          "pence": 6240,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00698"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 6240,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00838"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00700",
+            3000
+          ],
+          [
+            "o00817",
+            3000
+          ]
+        ],
+        "digest": "18fc2cabd7d3d922d9908bd79fcc6374e5ab0c695b3a7fe29a061d57aef61e07",
+        "v01": {
+          "full": 4,
+          "pence": 3000,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00700"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3000,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00817"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00703",
+            850
+          ],
+          [
+            "o00856",
+            850
+          ]
+        ],
+        "digest": "c300ec00a58cffefb09ef668b02c8d149ed0d95b8d55dc6a59e0c4969202eb4a",
+        "v01": {
+          "full": 4,
+          "pence": 850,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00703"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 850,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00856"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00706",
+            14901
+          ],
+          [
+            "o00903",
+            14901
+          ]
+        ],
+        "digest": "cdd1c475a24ed5f056b4e862aca25217726ea58ff4e3b993222cf63c0b4a5c18",
+        "v01": {
+          "full": 4,
+          "pence": 14901,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00706"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 14901,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00903"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00714",
+            3960
+          ],
+          [
+            "o00850",
+            3960
+          ]
+        ],
+        "digest": "3958857ffb82205c3c1f79ef4cf256b0ed96a88687ad65f885a97ab069326027",
+        "v01": {
+          "full": 4,
+          "pence": 3960,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00714"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3960,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00850"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00717",
+            8280
+          ],
+          [
+            "o00841",
+            8280
+          ]
+        ],
+        "digest": "205a6f2eef7998848d170e35b92084e3383d88163dc4f15342e3476778a1f923",
+        "v01": {
+          "full": 4,
+          "pence": 8280,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00717"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 8280,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00841"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00720",
+            3120
+          ],
+          [
+            "o00759",
+            3120
+          ]
+        ],
+        "digest": "bf2eceaea3f4070060cc607ed2ff94d74bb979b2748a80c11e04fa10eb532bc4",
+        "v01": {
+          "full": 4,
+          "pence": 3120,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00720"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3120,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00759"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00722",
+            1560
+          ],
+          [
+            "o00922",
+            1560
+          ]
+        ],
+        "digest": "7e50a466439aee53e187b1f6ed2083397f9fd4ab2669184b2ad48ce0869e4b85",
+        "v01": {
+          "full": 4,
+          "pence": 1560,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00722"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1560,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00922"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00733",
+            21380
+          ],
+          [
+            "o00827",
+            21380
+          ]
+        ],
+        "digest": "b26f2aa7a380851cb5450ce36d1b409601b5ef994ea49324fb0e0ae031b9cfe2",
+        "v01": {
+          "full": 4,
+          "pence": 21380,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00733"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 21380,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00827"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00736",
+            3816
+          ],
+          [
+            "o00807",
+            3816
+          ]
+        ],
+        "digest": "a5b58320a9d2852c0e6bdb3253720141e0d77124a157995068e5e4fe63eabe3f",
+        "v01": {
+          "full": 4,
+          "pence": 3816,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00736"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3816,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00807"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00747",
+            10770
+          ],
+          [
+            "o00822",
+            10770
+          ]
+        ],
+        "digest": "1e828d9f1588aa5c9e7fae815feaf7e7ffb40ddb0f0f3b127eec771273e0903f",
+        "v01": {
+          "full": 4,
+          "pence": 10770,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00747"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10770,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00822"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00750",
+            11460
+          ],
+          [
+            "o00848",
+            11460
+          ]
+        ],
+        "digest": "b2e4c74fcd3e95079d88897a7b18dfbd80c67580176a34c8e4f834571099b3a3",
+        "v01": {
+          "full": 4,
+          "pence": 11460,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00750"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 11460,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00848"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00754",
+            495
+          ],
+          [
+            "o00896",
+            495
+          ]
+        ],
+        "digest": "30a7ee0e7a488c811cb62dd083cc466594ca9b6e5df93e1ee209fc0fbe792d50",
+        "v01": {
+          "full": 4,
+          "pence": 495,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00754"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 495,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00896"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00772",
+            31670
+          ],
+          [
+            "o00824",
+            31670
+          ]
+        ],
+        "digest": "8fb5dd492d50ca55b07a15b322500fb34d3cae115d74ea6cfea3b03b8a665f4e",
+        "v01": {
+          "full": 4,
+          "pence": 31670,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00772"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 31670,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00824"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00776",
+            4080
+          ],
+          [
+            "o00870",
+            4080
+          ]
+        ],
+        "digest": "d667a9d492bdb0ed15c6bdca3568cbad469561648acac5d593ca75b89baf6d84",
+        "v01": {
+          "full": 4,
+          "pence": 4080,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00776"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 4080,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00870"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00780",
+            780
+          ],
+          [
+            "o00908",
+            780
+          ]
+        ],
+        "digest": "360cca5e65ee37b18f0b93762de83b3975f1f35b473e52078a7e5dfe5ce10a46",
+        "v01": {
+          "full": 4,
+          "pence": 780,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00780"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 780,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00908"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00782",
+            10400
+          ],
+          [
+            "o00866",
+            10400
+          ]
+        ],
+        "digest": "b9ee4759e67aa17d6f7a9a9a15be330651111c28268349d7aa6a4399426f3197",
+        "v01": {
+          "full": 4,
+          "pence": 10400,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00782"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10400,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00866"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00786",
+            15985
+          ],
+          [
+            "o00924",
+            15985
+          ]
+        ],
+        "digest": "f377a051bb41f77a4ee5ada349aaf110aa45aa3e44e2141f3847f5a01ae4512a",
+        "v01": {
+          "full": 4,
+          "pence": 15985,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00786"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15985,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00924"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00792",
+            35800
+          ],
+          [
+            "o00820",
+            35800
+          ]
+        ],
+        "digest": "89496fb8ec14169658e36eb473256c3e15dce072ccb752a670e712379f2de60d",
+        "v01": {
+          "full": 4,
+          "pence": 35800,
+          "reply": 5,
+          "selects": 6,
+          "source": "o00792"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 35800,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00820"
+        }
+      }
+    ],
+    "regular": [
+      {
+        "bills": [
+          [
+            "o00001",
+            9900
+          ],
+          [
+            "o00003",
+            14923
+          ]
+        ],
+        "digest": "5e11f05ea6932c82f1e32e9a90e8f305a3b482c222675b0318cd99019230254b",
+        "v01": {
+          "full": 0,
+          "pence": 9900,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00001"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 14923,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00003"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00012",
+            9600
+          ],
+          [
+            "o00014",
+            41518
+          ]
+        ],
+        "digest": "ddb318b2870a3cd89e25281bc0ffde981aec77ba18267e6b745d1e653332696d",
+        "v01": {
+          "full": 0,
+          "pence": 9600,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00012"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 41518,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00014"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00020",
+            23899
+          ],
+          [
+            "o00022",
+            28781
+          ]
+        ],
+        "digest": "d931095786e14d9fa7bddb69d5bee781ee46a358bb46a6c1ca7b6028a9a88ad0",
+        "v01": {
+          "full": 0,
+          "pence": 23899,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00020"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 28781,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00022"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00024",
+            77892
+          ],
+          [
+            "o00028",
+            21035
+          ]
+        ],
+        "digest": "3e73455590a5c4b17f77a58cc2fef3e585b1506d01d2af80bb97c4874c9f8773",
+        "v01": {
+          "full": 0,
+          "pence": 77892,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00024"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 21035,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00028"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00032",
+            4675
+          ],
+          [
+            "o00034",
+            42868
+          ]
+        ],
+        "digest": "f584b974949ff08b203b23ea060298be9f38121128db3a85c6bdd56a623a93b4",
+        "v01": {
+          "full": 0,
+          "pence": 4675,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00032"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 42868,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00034"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00038",
+            31920
+          ],
+          [
+            "o00042",
+            15264
+          ]
+        ],
+        "digest": "2e9354fcb3e48661fd5fb06f4621720a7cc0e807d0e41e46e29db73f580862e0",
+        "v01": {
+          "full": 0,
+          "pence": 31920,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00038"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15264,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00042"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00048",
+            17224
+          ],
+          [
+            "o00050",
+            1710
+          ]
+        ],
+        "digest": "3dd8d321dee032f73ed3b09f8cc8ac9b3cab43464d5762e0827cb45ecb7b16c0",
+        "v01": {
+          "full": 0,
+          "pence": 17224,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00048"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1710,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00050"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00054",
+            67102
+          ],
+          [
+            "o00059",
+            69164
+          ]
+        ],
+        "digest": "6427d067bfc352a655cbf9651d3f7ec4ea6c7d72d4e88ed9274c8bd92b283134",
+        "v01": {
+          "full": 0,
+          "pence": 67102,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00054"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 69164,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00059"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00070",
+            31690
+          ],
+          [
+            "o00086",
+            89425
+          ]
+        ],
+        "digest": "4c88a61cac95ad90f04c721903819ffa8f13688c2a4266c1e0f3727d974e986c",
+        "v01": {
+          "full": 0,
+          "pence": 31690,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00070"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 89425,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00086"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00093",
+            27000
+          ],
+          [
+            "o00113",
+            11850
+          ]
+        ],
+        "digest": "aac8c0bcf87c5a7b30d1044f68690b797194e6524d7b2d35c22de27601f4ee43",
+        "v01": {
+          "full": 0,
+          "pence": 27000,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00093"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 11850,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00113"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00118",
+            39009
+          ],
+          [
+            "o00120",
+            16660
+          ]
+        ],
+        "digest": "9247b3382fe614ac6a9fe9718495d55bc25a6722e20a2856672a2cb547c6c266",
+        "v01": {
+          "full": 0,
+          "pence": 39009,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00118"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 16660,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00120"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00123",
+            16950
+          ],
+          [
+            "o00126",
+            56821
+          ]
+        ],
+        "digest": "7fc01a24d21cfbfae76690665886810f639a1250989e853c27880f2fb5481907",
+        "v01": {
+          "full": 0,
+          "pence": 16950,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00123"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 56821,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00126"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00131",
+            82160
+          ],
+          [
+            "o00148",
+            36941
+          ]
+        ],
+        "digest": "aecdef1c1536116d79a4fcc2989dd4ccb496a48eb379012b9d2ee97ee59b0f18",
+        "v01": {
+          "full": 0,
+          "pence": 82160,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00131"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 36941,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00148"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00150",
+            24976
+          ],
+          [
+            "o00153",
+            2016
+          ]
+        ],
+        "digest": "0a17141917c04de87c9838ca65dbdddf8512b30b5245903f0211528a485ba0ef",
+        "v01": {
+          "full": 0,
+          "pence": 24976,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00150"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 2016,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00153"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00159",
+            2950
+          ],
+          [
+            "o00164",
+            48560
+          ]
+        ],
+        "digest": "9caa39df743a27f412e2fb99846d0c60ed2e1f86733c27b08292355699c29d31",
+        "v01": {
+          "full": 0,
+          "pence": 2950,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00159"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 48560,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00164"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00168",
+            26242
+          ],
+          [
+            "o00179",
+            9224
+          ]
+        ],
+        "digest": "e361c93c69951ab643e44ac4aa6eede68eee77f9009484fdaae8e6daec4c317c",
+        "v01": {
+          "full": 0,
+          "pence": 26242,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00168"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 9224,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00179"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00183",
+            38945
+          ],
+          [
+            "o00185",
+            10320
+          ]
+        ],
+        "digest": "146fd882359ec2d1da02f70f5d291a37fce31d5d398c09a31c562b492ed3c8a0",
+        "v01": {
+          "full": 0,
+          "pence": 38945,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00183"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10320,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00185"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00189",
+            25156
+          ],
+          [
+            "o00192",
+            46537
+          ]
+        ],
+        "digest": "7a339591218fec8ff139dbe26b158db0ad037d7aa9b5c790171a985d5aba7714",
+        "v01": {
+          "full": 0,
+          "pence": 25156,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00189"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 46537,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00192"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00194",
+            14000
+          ],
+          [
+            "o00200",
+            19202
+          ]
+        ],
+        "digest": "eff86331dc2b6b92fa3ecc3bee4d271c0b0de2308e6d42eec70f01853865bd6d",
+        "v01": {
+          "full": 0,
+          "pence": 14000,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00194"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 19202,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00200"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00205",
+            10264
+          ],
+          [
+            "o00209",
+            26596
+          ]
+        ],
+        "digest": "735b8960c84bd14069fa7205a2be8428a9f4333cd125c93bf647fb3e728ee299",
+        "v01": {
+          "full": 0,
+          "pence": 10264,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00205"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 26596,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00209"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00211",
+            61221
+          ],
+          [
+            "o00214",
+            5222
+          ]
+        ],
+        "digest": "2a134462ab49f41b0b06c5f3d5fffc892bef8db98805d71be7c347b4b1cfef33",
+        "v01": {
+          "full": 0,
+          "pence": 61221,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00211"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 5222,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00214"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00216",
+            70650
+          ],
+          [
+            "o00238",
+            19072
+          ]
+        ],
+        "digest": "78e533b40b3b41cdcb59e63927b3f78d164e6e02390cf27e503e2aad1f71a43b",
+        "v01": {
+          "full": 0,
+          "pence": 70650,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00216"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 19072,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00238"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00240",
+            80069
+          ],
+          [
+            "o00245",
+            50052
+          ]
+        ],
+        "digest": "df58d0fed7d7cac951488181ba4cd240aa857bf86eb1795c1c327c8e0801d951",
+        "v01": {
+          "full": 0,
+          "pence": 80069,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00240"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 50052,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00245"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00249",
+            56698
+          ],
+          [
+            "o00256",
+            31268
+          ]
+        ],
+        "digest": "644e3a1fe019766619c78bb7350cb800efc3f3862cedf77dbc3aa28834bda198",
+        "v01": {
+          "full": 0,
+          "pence": 56698,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00249"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 31268,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00256"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00261",
+            16322
+          ],
+          [
+            "o00265",
+            35154
+          ]
+        ],
+        "digest": "ad53093606346e2931c0a09bde99a9f34ea7d9018cd0a4ca3b27fe95f2407903",
+        "v01": {
+          "full": 0,
+          "pence": 16322,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00261"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 35154,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00265"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00276",
+            24601
+          ],
+          [
+            "o00279",
+            8820
+          ]
+        ],
+        "digest": "2b25e540a36d0ce725de16a576b1d69ea1eb3f1d2f979aedd1c8539b4933f2aa",
+        "v01": {
+          "full": 0,
+          "pence": 24601,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00276"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 8820,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00279"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00286",
+            9960
+          ],
+          [
+            "o00292",
+            1515
+          ]
+        ],
+        "digest": "a1955f2585fc69e450eef94a4ed5b4d33ceafa5cd39121eb6f3f24463cfad682",
+        "v01": {
+          "full": 0,
+          "pence": 9960,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00286"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1515,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00292"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00294",
+            13245
+          ],
+          [
+            "o00297",
+            17761
+          ]
+        ],
+        "digest": "561f5089140bddce46a5082c0246fd5ee127230d650b6bbe133200aa70199a04",
+        "v01": {
+          "full": 0,
+          "pence": 13245,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00294"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 17761,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00297"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00302",
+            72610
+          ],
+          [
+            "o00310",
+            8721
+          ]
+        ],
+        "digest": "0479e3a8151b6cfdcc3675631e5e1ba833b24054b56d894a12db4a0dd30fdede",
+        "v01": {
+          "full": 0,
+          "pence": 72610,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00302"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 8721,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00310"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00313",
+            580
+          ],
+          [
+            "o00315",
+            33614
+          ]
+        ],
+        "digest": "9adb16eca3193962f20229acfae3afc869a2a38b0b0c1a09f8afd7192c96cf82",
+        "v01": {
+          "full": 0,
+          "pence": 580,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00313"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 33614,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00315"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00318",
+            50362
+          ],
+          [
+            "o00322",
+            15844
+          ]
+        ],
+        "digest": "6045696cae8b50a9e7cd2c6485de708280a090ddc4a59bb2feea548fbfcdf778",
+        "v01": {
+          "full": 0,
+          "pence": 50362,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00318"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15844,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00322"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00328",
+            21733
+          ],
+          [
+            "o00337",
+            24974
+          ]
+        ],
+        "digest": "70d84ff427792bda599c37a037c0c093f47c39e8b432c4d626a8b56e006c0919",
+        "v01": {
+          "full": 0,
+          "pence": 21733,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00328"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 24974,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00337"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00339",
+            33854
+          ],
+          [
+            "o00343",
+            14268
+          ]
+        ],
+        "digest": "4aa239ce90b3bbc802a31dc4ffa50a18ff7b3aae27307c5326c11d86c6509775",
+        "v01": {
+          "full": 0,
+          "pence": 33854,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00339"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 14268,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00343"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00346",
+            19498
+          ],
+          [
+            "o00353",
+            33368
+          ]
+        ],
+        "digest": "9a7bbc98fa8c01a68b4418471c24e99da32efa973909c20f16735b607ad7c0a1",
+        "v01": {
+          "full": 0,
+          "pence": 19498,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00346"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 33368,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00353"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00368",
+            11470
+          ],
+          [
+            "o00372",
+            49491
+          ]
+        ],
+        "digest": "7a843bda77e19f2a0943ad0808f8086715702670efa94cef9617037167472af2",
+        "v01": {
+          "full": 0,
+          "pence": 11470,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00368"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 49491,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00372"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00378",
+            21340
+          ],
+          [
+            "o00382",
+            35352
+          ]
+        ],
+        "digest": "6a6946088d432324a775588293b1a6e81b7655e5ae60248d6062608b6a12a62f",
+        "v01": {
+          "full": 0,
+          "pence": 21340,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00378"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 35352,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00382"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00389",
+            33130
+          ],
+          [
+            "o00396",
+            18934
+          ]
+        ],
+        "digest": "b7688c91237aecaee0559bb5c95644909bceca37a10fbfb0ad42a7d7e670d19e",
+        "v01": {
+          "full": 0,
+          "pence": 33130,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00389"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 18934,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00396"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00399",
+            88268
+          ],
+          [
+            "o00403",
+            10975
+          ]
+        ],
+        "digest": "40b44f1d9b72223a47e8ef8e9eb31190b98c8bc44db140c155e908aff5e1c957",
+        "v01": {
+          "full": 0,
+          "pence": 88268,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00399"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10975,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00403"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00405",
+            14770
+          ],
+          [
+            "o00408",
+            24503
+          ]
+        ],
+        "digest": "cb1ccca2c6c2f4a46fb34c7f3aeb31eeff28b0c036d431d2edcc5051493fa5d4",
+        "v01": {
+          "full": 0,
+          "pence": 14770,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00405"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 24503,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00408"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00410",
+            40032
+          ],
+          [
+            "o00416",
+            19407
+          ]
+        ],
+        "digest": "9df41ac8cfe58724d1bd0dacf63e1c529e7a9f9e671db957fe7e8315b8fee32b",
+        "v01": {
+          "full": 0,
+          "pence": 40032,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00410"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 19407,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00416"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00440",
+            35462
+          ],
+          [
+            "o00446",
+            45953
+          ]
+        ],
+        "digest": "4881b33dce908621976d0e902db5e0f51e820dae26f0f55ae1553b7d8339a5e8",
+        "v01": {
+          "full": 0,
+          "pence": 35462,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00440"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 45953,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00446"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00451",
+            54344
+          ],
+          [
+            "o00455",
+            7500
+          ]
+        ],
+        "digest": "33a00f13ae16445295ee19eb49621ddce719ba7df2ded7a403fb976c919b2895",
+        "v01": {
+          "full": 0,
+          "pence": 54344,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00451"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 7500,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00455"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00460",
+            32544
+          ],
+          [
+            "o00471",
+            14235
+          ]
+        ],
+        "digest": "48cafcd6f2265b3a86eee8330a53fee2a166954b9854a890cbd397dc52fbc6c2",
+        "v01": {
+          "full": 0,
+          "pence": 32544,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00460"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 14235,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00471"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00475",
+            141499
+          ],
+          [
+            "o00481",
+            43070
+          ]
+        ],
+        "digest": "7c6b2af95d261d42f45d1ad67ef4fb1d273b88f786af1a1f4070155fc5e71fcb",
+        "v01": {
+          "full": 0,
+          "pence": 141499,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00475"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 43070,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00481"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00484",
+            30480
+          ],
+          [
+            "o00486",
+            12960
+          ]
+        ],
+        "digest": "91766c04f08222550d6936735fe66169e84c6beae6bee815d3a359f95b3fba2d",
+        "v01": {
+          "full": 0,
+          "pence": 30480,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00484"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 12960,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00486"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00491",
+            47474
+          ],
+          [
+            "o00496",
+            28952
+          ]
+        ],
+        "digest": "44a230a6492bcadb390d82a1721ca6b5b5a259b9c3be36c5486f49f19d95cde0",
+        "v01": {
+          "full": 0,
+          "pence": 47474,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00491"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 28952,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00496"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00505",
+            29076
+          ],
+          [
+            "o00510",
+            12670
+          ]
+        ],
+        "digest": "f04fb9b7d5d6695d7592c365a03f871dd27dafc169fa7e5cf1ecefbc125981e3",
+        "v01": {
+          "full": 0,
+          "pence": 29076,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00505"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 12670,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00510"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00513",
+            21348
+          ],
+          [
+            "o00515",
+            53510
+          ]
+        ],
+        "digest": "f38a0cb0549036316248ee4c859b0b3b4069b42c591536db07c3487818df96f5",
+        "v01": {
+          "full": 0,
+          "pence": 21348,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00513"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 53510,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00515"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00520",
+            24022
+          ],
+          [
+            "o00523",
+            18332
+          ]
+        ],
+        "digest": "821a6e6bcaf6fcf3b7e99c6bfc914c4f3ee3ea31a75281dc1b35e781a93c8b47",
+        "v01": {
+          "full": 0,
+          "pence": 24022,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00520"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 18332,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00523"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00525",
+            57922
+          ],
+          [
+            "o00527",
+            16282
+          ]
+        ],
+        "digest": "173c2b81b918465bce30c63ca06f804b7bbbe63da46a0c4270286bf7ad9bb70d",
+        "v01": {
+          "full": 0,
+          "pence": 57922,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00525"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 16282,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00527"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00531",
+            44318
+          ],
+          [
+            "o00533",
+            18556
+          ]
+        ],
+        "digest": "04c5e2ccb5374a78068e523aa3725b978cc2a5b19718d9901ef3f0b14412f586",
+        "v01": {
+          "full": 0,
+          "pence": 44318,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00531"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 18556,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00533"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00535",
+            24735
+          ],
+          [
+            "o00539",
+            20340
+          ]
+        ],
+        "digest": "dfc443fd2555a3781fb645909ff126240872778585f37e47d6d43fb8acd096d6",
+        "v01": {
+          "full": 0,
+          "pence": 24735,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00535"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 20340,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00539"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00547",
+            29432
+          ],
+          [
+            "o00552",
+            17153
+          ]
+        ],
+        "digest": "295ae8295471463fefeecd963a7c41ba585a9cc431888df42983306c0c75a27f",
+        "v01": {
+          "full": 0,
+          "pence": 29432,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00547"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 17153,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00552"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00554",
+            12246
+          ],
+          [
+            "o00560",
+            51823
+          ]
+        ],
+        "digest": "20d8585fe74d2145320e3d248ff2436b94d9706667e420e1fefd28adf24b8644",
+        "v01": {
+          "full": 0,
+          "pence": 12246,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00554"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 51823,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00560"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00566",
+            11860
+          ],
+          [
+            "o00568",
+            42204
+          ]
+        ],
+        "digest": "321e6d23dcf1238f121f10bd460d1d047151b87d308785d33452172b432759f9",
+        "v01": {
+          "full": 0,
+          "pence": 11860,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00566"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 42204,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00568"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00571",
+            45168
+          ],
+          [
+            "o00581",
+            51000
+          ]
+        ],
+        "digest": "b40620decb90bac1fb4fa36906bba8e3379695e5be31a38d8a50feeb53a1161a",
+        "v01": {
+          "full": 0,
+          "pence": 45168,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00571"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 51000,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00581"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00584",
+            30016
+          ],
+          [
+            "o00589",
+            24480
+          ]
+        ],
+        "digest": "f177dcfd0eb5b4c5cbccc587fa8b028f1b49147b531a679618ccb177207d730d",
+        "v01": {
+          "full": 0,
+          "pence": 30016,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00584"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 24480,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00589"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00592",
+            11138
+          ],
+          [
+            "o00594",
+            20871
+          ]
+        ],
+        "digest": "84d7242181a4075a1a1b9d7cbc8e1024fe2131b2fb711b81c18e1f31dbc70e42",
+        "v01": {
+          "full": 0,
+          "pence": 11138,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00592"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 20871,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00594"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00597",
+            65885
+          ],
+          [
+            "o00599",
+            22720
+          ]
+        ],
+        "digest": "6fe913ac00773490abe5600e66aaafeefe4b1a9bc2fc9d39204ebc94fe99f954",
+        "v01": {
+          "full": 0,
+          "pence": 65885,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00597"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 22720,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00599"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00601",
+            9918
+          ],
+          [
+            "o00605",
+            37025
+          ]
+        ],
+        "digest": "052433f9b27f0b42a958d95315cd33c0702fb784565ace2bbd135da5c9a3fb64",
+        "v01": {
+          "full": 0,
+          "pence": 9918,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00601"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 37025,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00605"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00610",
+            24456
+          ],
+          [
+            "o00613",
+            36973
+          ]
+        ],
+        "digest": "7767a8506a9c00588e037610d8dcdbc40698d5806007a7211c9ed5345f75055f",
+        "v01": {
+          "full": 0,
+          "pence": 24456,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00610"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 36973,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00613"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00622",
+            28256
+          ],
+          [
+            "o00626",
+            9250
+          ]
+        ],
+        "digest": "048fb21175bf897c1483650a14a3bd6b34f8e47d1bb079f8f9dc12f4f38d0202",
+        "v01": {
+          "full": 0,
+          "pence": 28256,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00622"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 9250,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00626"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00647",
+            56440
+          ],
+          [
+            "o00653",
+            104800
+          ]
+        ],
+        "digest": "f59d102771909f8d510819dd4d57e098383fe275580dbd54d2b3d70f736f34f8",
+        "v01": {
+          "full": 0,
+          "pence": 56440,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00647"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 104800,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00653"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00676",
+            86553
+          ],
+          [
+            "o00680",
+            28962
+          ]
+        ],
+        "digest": "e277496a894a612362507e773316751ab7b52e1d733d84716359524e5cf339f4",
+        "v01": {
+          "full": 0,
+          "pence": 86553,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00676"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 28962,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00680"
+        }
+      }
+    ],
+    "rotated": [
+      {
+        "bills": [
+          [
+            "o00683",
+            7560
+          ],
+          [
+            "o00894",
+            9900
+          ]
+        ],
+        "digest": "047738fd1a4533175040695aca82b8be2c0200d126cd9cb3adc6dcd07227fa00",
+        "v01": {
+          "full": 0,
+          "pence": 7560,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00683"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 9900,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00894"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00686",
+            9900
+          ],
+          [
+            "o00811",
+            1500
+          ]
+        ],
+        "digest": "1ee73e8118811094677e7260caa7340a73c2c3e4efb76a5e64569f17ef923e67",
+        "v01": {
+          "full": 0,
+          "pence": 9900,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00686"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1500,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00811"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00688",
+            1500
+          ],
+          [
+            "o00846",
+            15840
+          ]
+        ],
+        "digest": "26fd7ddf8d3893b479c80962353348a6223ba887a8fac9ca3b8345d93ec6c185",
+        "v01": {
+          "full": 0,
+          "pence": 1500,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00688"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15840,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00846"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00691",
+            15840
+          ],
+          [
+            "o00813",
+            13005
+          ]
+        ],
+        "digest": "52d13ac8689ee0cd05b14297e469a0eb1e271f691cdc7c1de3c7751733831e94",
+        "v01": {
+          "full": 0,
+          "pence": 15840,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00691"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 13005,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00813"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00694",
+            13005
+          ],
+          [
+            "o00838",
+            6240
+          ]
+        ],
+        "digest": "efa1de9e7a43e194ff8acaa6a0ae5d25aea1c724be69d6d114807be35d93004b",
+        "v01": {
+          "full": 0,
+          "pence": 13005,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00694"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 6240,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00838"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00698",
+            6240
+          ],
+          [
+            "o00817",
+            3000
+          ]
+        ],
+        "digest": "2c0847ae950303052eabaa456368edbca66ac3f5cc74c4d9261835938013bdc7",
+        "v01": {
+          "full": 0,
+          "pence": 6240,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00698"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3000,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00817"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00700",
+            3000
+          ],
+          [
+            "o00856",
+            850
+          ]
+        ],
+        "digest": "335e6c383d29e536fc5b70ef0d4df527f256dda10666a163639909409c8ce715",
+        "v01": {
+          "full": 0,
+          "pence": 3000,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00700"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 850,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00856"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00703",
+            850
+          ],
+          [
+            "o00903",
+            14901
+          ]
+        ],
+        "digest": "e3f4dfa31a22d59c3c0982dced02b1e3c868ce49558c0d7a29e4cfb63a630955",
+        "v01": {
+          "full": 0,
+          "pence": 850,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00703"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 14901,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00903"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00706",
+            14901
+          ],
+          [
+            "o00850",
+            3960
+          ]
+        ],
+        "digest": "83a21d2dba867357ef8ca3e7c4b0d306791a6a59540f342d47af2ab99a5afbbe",
+        "v01": {
+          "full": 0,
+          "pence": 14901,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00706"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3960,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00850"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00714",
+            3960
+          ],
+          [
+            "o00841",
+            8280
+          ]
+        ],
+        "digest": "62189d48f0bff34c48bbc71edc5a9aa261b0ae895ce29b82df8a0a6b6b599469",
+        "v01": {
+          "full": 0,
+          "pence": 3960,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00714"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 8280,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00841"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00717",
+            8280
+          ],
+          [
+            "o00759",
+            3120
+          ]
+        ],
+        "digest": "751954e776edd4a77b829942199a1eb2ba1311981dbaf3505cdb0a72472ddfcc",
+        "v01": {
+          "full": 0,
+          "pence": 8280,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00717"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3120,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00759"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00720",
+            3120
+          ],
+          [
+            "o00922",
+            1560
+          ]
+        ],
+        "digest": "e4498f31eefc7250d4f9151c9959c9e03546041252c535acbe1514d3e1348cc1",
+        "v01": {
+          "full": 0,
+          "pence": 3120,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00720"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 1560,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00922"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00722",
+            1560
+          ],
+          [
+            "o00827",
+            21380
+          ]
+        ],
+        "digest": "f4ceea24a79ce450b16ef59c36befe48a0bef07cc9dad0d8520fe1f0ebc659ae",
+        "v01": {
+          "full": 0,
+          "pence": 1560,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00722"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 21380,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00827"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00733",
+            21380
+          ],
+          [
+            "o00807",
+            3816
+          ]
+        ],
+        "digest": "22cd0e936b67c2cbd934a3cf51ccbd24b66fc024258a71637c93726c418755a0",
+        "v01": {
+          "full": 0,
+          "pence": 21380,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00733"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 3816,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00807"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00736",
+            3816
+          ],
+          [
+            "o00822",
+            10770
+          ]
+        ],
+        "digest": "b6051741e2f90edea4f188435e491ad0a388b8fb8d365f1f4b676e1028cf4ebe",
+        "v01": {
+          "full": 0,
+          "pence": 3816,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00736"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10770,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00822"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00747",
+            10770
+          ],
+          [
+            "o00848",
+            11460
+          ]
+        ],
+        "digest": "4082a0e2372bddb9aadfb470d8e6fede09c2c3d8ede4e84f8adc289377b96b79",
+        "v01": {
+          "full": 0,
+          "pence": 10770,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00747"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 11460,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00848"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00750",
+            11460
+          ],
+          [
+            "o00896",
+            495
+          ]
+        ],
+        "digest": "68f6a116582876059ec08cb01fe33fe11de7c464edf91e9ca6b73094505fa40a",
+        "v01": {
+          "full": 0,
+          "pence": 11460,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00750"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 495,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00896"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00754",
+            495
+          ],
+          [
+            "o00824",
+            31670
+          ]
+        ],
+        "digest": "6cfdff2fe0cdfb488b423e59261d5b1a78ecfe648d73ebb205f8c14baa6b7607",
+        "v01": {
+          "full": 0,
+          "pence": 495,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00754"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 31670,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00824"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00772",
+            31670
+          ],
+          [
+            "o00870",
+            4080
+          ]
+        ],
+        "digest": "6b740c9df76e4c968281e380ea2b30767e967325a3888518757fc89d396cd276",
+        "v01": {
+          "full": 0,
+          "pence": 31670,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00772"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 4080,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00870"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00776",
+            4080
+          ],
+          [
+            "o00908",
+            780
+          ]
+        ],
+        "digest": "46218ab5a1541b8cbc944f7afc749a1340a0eb3a2b451a509116050e53af4b53",
+        "v01": {
+          "full": 0,
+          "pence": 4080,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00776"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 780,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00908"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00780",
+            780
+          ],
+          [
+            "o00866",
+            10400
+          ]
+        ],
+        "digest": "3dd7e1281e4c71d2c8569627354e3bd3959f8e84e57977e535e0e3ac1f045460",
+        "v01": {
+          "full": 0,
+          "pence": 780,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00780"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 10400,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00866"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00782",
+            10400
+          ],
+          [
+            "o00924",
+            15985
+          ]
+        ],
+        "digest": "dee5c5404fe5efe8187e8984c09754ead5209cf5fb0f71e920e024c6482ebee5",
+        "v01": {
+          "full": 0,
+          "pence": 10400,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00782"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 15985,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00924"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00786",
+            15985
+          ],
+          [
+            "o00820",
+            35800
+          ]
+        ],
+        "digest": "4cc4831e8fece2e9c6d2993f39ddf1827fe17509c1ae372a944552a322d786d7",
+        "v01": {
+          "full": 0,
+          "pence": 15985,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00786"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 35800,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00820"
+        }
+      },
+      {
+        "bills": [
+          [
+            "o00792",
+            35800
+          ],
+          [
+            "o00892",
+            7560
+          ]
+        ],
+        "digest": "6ecd60d0edf2b3d911940a1c990075cdb9967ba6ed05e3f9988ba02f764f9f53",
+        "v01": {
+          "full": 0,
+          "pence": 35800,
+          "reply": 1,
+          "selects": 6,
+          "source": "o00792"
+        },
+        "v12": {
+          "full": 2,
+          "pence": 7560,
+          "reply": 3,
+          "selects": 8,
+          "source": "o00892"
+        }
+      }
+    ]
+  },
+  "reports": [
+    {
+      "after": "v01",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": false,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "different",
+                "reply": "different"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "different",
+                "reply": "different"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "fail",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 1,
+            "pass": 2,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "fail"
+    },
+    {
+      "after": "v01",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": true,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "different"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "different"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "fail",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 1,
+            "pass": 2,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "fail"
+    },
+    {
+      "after": "v12",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": false,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "pass"
+    },
+    {
+      "after": "v12",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": true,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "pass"
+    },
+    {
+      "after": "v01",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": false,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "different",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "different",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "match",
+                "reply": "match"
+              },
+              {
+                "origin": "match",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "fail",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 1,
+            "pass": 2,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "fail"
+    },
+    {
+      "after": "v01",
+      "before": "reference",
+      "format": "rowprobekit/history-report-v1",
+      "outputs_only": true,
+      "paths": [
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "B1F"
+          ]
+        },
+        {
+          "after": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "before": [
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ],
+            [
+              {
+                "origin": "off",
+                "reply": "match"
+              },
+              {
+                "origin": "off",
+                "reply": "match"
+              }
+            ]
+          ],
+          "gate": "pass",
+          "path": [
+            "A1F",
+            "B1F"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1F",
+          "kind": "read",
+          "trace": true
+        },
+        {
+          "id": "B1F",
+          "kind": "read",
+          "trace": true
+        }
+      ],
+      "suite": "amount-pair",
+      "summary": {
+        "after": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "before": {
+          "all": {
+            "fail": 0,
+            "pass": 3,
+            "review": 0
+          },
+          "calls": 8,
+          "cold": {
+            "fail": 0,
+            "pass": 2,
+            "review": 0
+          }
+        },
+        "paths": 3,
+        "scheduled": 8
+      },
+      "verdict": "pass"
+    }
+  ]
+}

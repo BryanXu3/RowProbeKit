@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rowprobekit"
+dynamic = ["version"]
+requires-python = ">=3.11"
+description = "Counterfactual record checks for data-dependent tool releases"
+readme = "README.en.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["testing", "data-quality", "provenance", "regression", "agents"]
+
+[project.optional-dependencies]
+mcp = ["mcp==2.1.1"]
+
+[project.scripts]
+rowprobekit = "rowprobekit.cli:main"
+
+[tool.hatch.version]
+path = "src/rowprobekit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rowprobekit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/rowprobekit", "/README.md", "/README.en.md", "/README.zh-CN.md", "/LICENSE",
+  "/THIRD_PARTY_NOTICES.md", "/tests", "/examples",
+  "/run.py", "/pyproject.toml", "/demo", "/index.html", "/site", "/scripts",
+  "/experiments", "/integrations", "/project-docs"
+]
+exclude = ["**/.DS_Store", "**/__pycache__", "**/*.pyc", "**/.env", "**/artifacts/**"]
+
+[tool.ruff]
+line-length = 108
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "C4", "B", "BLE", "PLW1510", "RUF100"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff.format]
+# These inputs are intentionally byte-frozen. Keep linting them, but
+# formatting would invalidate the paired study and its line counts.
+exclude = [
+  "integrations/oscar_orders/adapter.py", "integrations/oscar_orders/plain.py",
+  "integrations/oscar_orders/variants.py",
+  "experiments/adoption/kit.py", "experiments/adoption/plain.py",
+  "experiments/adoption/versions.py", "experiments/adoption/protocol.py",
+  "experiments/dropin/before.py", "experiments/dropin/after.py",
+  "experiments/dropin/service.py", "experiments/dropin/policy.py"
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve the two submitted import orders alongside their recorded SHA-256 values.
+"experiments/dropin/before.py" = ["I001"]
+"experiments/dropin/after.py" = ["I001"]

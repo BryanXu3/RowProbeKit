@@ -1,0 +1,98 @@
+{
+  "cases": {
+    "commit": {
+      "acks": 2581,
+      "after": {
+        "changed": 0,
+        "hidden": 0,
+        "stale": 0
+      },
+      "before": {
+        "changed": 2562,
+        "hidden": 19,
+        "stale": 2581
+      },
+      "callbacks": 2581,
+      "deliveries": 2581,
+      "event_count": 2581,
+      "inserts": 2581,
+      "outbox_sql": {
+        "deletes": 2581,
+        "inserts": 2581,
+        "selects": 5162
+      },
+      "pending": 0,
+      "reads": 10324,
+      "selects": 7743,
+      "windows": 2581
+    },
+    "retry": {
+      "acks": 2581,
+      "after": {
+        "changed": 0,
+        "hidden": 0,
+        "stale": 0
+      },
+      "before": {
+        "changed": 2562,
+        "hidden": 19,
+        "stale": 2581
+      },
+      "callbacks": 2581,
+      "deliveries": 5162,
+      "event_count": 2581,
+      "inserts": 2581,
+      "interrupted": {
+        "changed": 0,
+        "hidden": 0,
+        "stale": 0
+      },
+      "outbox_sql": {
+        "deletes": 2581,
+        "inserts": 2581,
+        "selects": 7743
+      },
+      "pending": 0,
+      "reads": 12905,
+      "selects": 10324,
+      "windows": 2581
+    },
+    "rollback": {
+      "acks": 0,
+      "after": {
+        "changed": 0,
+        "hidden": 0,
+        "stale": 0
+      },
+      "before": {
+        "changed": 0,
+        "hidden": 0,
+        "stale": 0
+      },
+      "callbacks": 0,
+      "deliveries": 0,
+      "event_count": 0,
+      "inserts": 2581,
+      "outbox_sql": {
+        "deletes": 0,
+        "inserts": 2581,
+        "selects": 2581
+      },
+      "pending": 0,
+      "reads": 10324,
+      "selects": 5162,
+      "windows": 2581
+    }
+  },
+  "equal": 19,
+  "final": 12905,
+  "initial": 7743,
+  "observations": "389b974feacb094481921034d806be26072459e1ad467b5bedaa5c5ca24b5799",
+  "protocol": "d5f385ebbb370fbb45fa1dcb66654457ceaad6f53316af280063ccefd0104cee",
+  "source": "d900dceeb05c2442e48df5dd60aedbbd80175b4da74ca951cbf0b0c096b2ef80",
+  "versions": {
+    "Django": "5.2.20",
+    "django-oscar": "4.2.1"
+  },
+  "windows": 2581
+}
