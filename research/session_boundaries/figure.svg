@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="202" viewBox="0 0 920 202" role="img" aria-labelledby="title desc">
+<title id="title">Two suites, seven of nine faults detected in each</title>
+<desc id="desc">The order of requests changes the verdict on fixtures v10 and v14. Both miss v06. A check marks a detection and a dash marks a miss.</desc>
+<rect x="0.7" y="0.7" width="918.6" height="200.6" rx="16" fill="#F7F9FA" stroke="#e3e9ed" stroke-width="1.4"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="31" y="42" text-anchor="start" font-size="16" font-weight="500" fill="#526773" >Fixture</text>
+<text x="885" y="42" text-anchor="end" font-size="16" font-weight="500" fill="#526773" >Found</text>
+<path d="M31 59h858" stroke="#e3e9ed" />
+<text x="177" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v01</text>
+<text x="251.5" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v04</text>
+<text x="326" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v05</text>
+<text x="400.5" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v06</text>
+<text x="475" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v08</text>
+<rect x="519.5" y="13" width="60" height="172" rx="13" fill="none" stroke="#a24e12" stroke-width="1.5"/>
+<text x="549.5" y="42" text-anchor="middle" font-size="17" font-weight="650" fill="#a24e12" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v10</text>
+<text x="624" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v11</text>
+<text x="698.5" y="42" text-anchor="middle" font-size="17" font-weight="470" fill="#526773" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v13</text>
+<rect x="743" y="13" width="60" height="172" rx="13" fill="none" stroke="#a24e12" stroke-width="1.5"/>
+<text x="773" y="42" text-anchor="middle" font-size="17" font-weight="650" fill="#a24e12" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">v14</text>
+<text x="31" y="101" text-anchor="start" font-size="21" font-weight="600" fill="#172C32" >Suite A</text>
+<text x="887" y="102" text-anchor="end" font-size="21" font-weight="600" fill="#172C32" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">7 / 9</text>
+<rect x="156" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M171 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="230.5" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M245.5 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="305" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M320 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="379.5" y="77" width="42" height="36" rx="8" fill="#eff3f5" stroke="#d0dadf" stroke-width="1.6"/>
+<path d="M395.5 95h10" stroke="#526773" stroke-linecap="round" stroke-width="2.5"/>
+<rect x="454" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M469 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="528.5" y="77" width="42" height="36" rx="8" fill="#eff3f5" stroke="#d0dadf" stroke-width="1.6"/>
+<path d="M544.5 95h10" stroke="#526773" stroke-linecap="round" stroke-width="2.5"/>
+<rect x="603" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M618 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="677.5" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M692.5 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="752" y="77" width="42" height="36" rx="8" fill="#137865" />
+<path d="M767 95l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="31" y="157" text-anchor="start" font-size="21" font-weight="600" fill="#172C32" >Suite B</text>
+<text x="887" y="158" text-anchor="end" font-size="21" font-weight="600" fill="#172C32" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">7 / 9</text>
+<rect x="156" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M171 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="230.5" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M245.5 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="305" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M320 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="379.5" y="133" width="42" height="36" rx="8" fill="#eff3f5" stroke="#d0dadf" stroke-width="1.6"/>
+<path d="M395.5 151h10" stroke="#526773" stroke-linecap="round" stroke-width="2.5"/>
+<rect x="454" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M469 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="528.5" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M543.5 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="603" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M618 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="677.5" y="133" width="42" height="36" rx="8" fill="#137865" />
+<path d="M692.5 151l4 4 8-9" stroke="#f4fffc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="752" y="133" width="42" height="36" rx="8" fill="#eff3f5" stroke="#d0dadf" stroke-width="1.6"/>
+<path d="M768 151h10" stroke="#526773" stroke-linecap="round" stroke-width="2.5"/>
+</g>
+</svg>

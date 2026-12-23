@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='9'%20fill='%23184e42'/%3E%3Cpath%20d='M7.5%208h12a4%204%200%200%201%204%204v1.7H14a3%203%200%200%200-3%203V24H7.5z'%20fill='%23f3faef'/%3E%3Cpath%20d='M14.5%2017h6l4.5%207h-6l-4.5-7Z'%20fill='%23a8e2c0'/%3E%3Ccircle%20cx='24'%20cy='7.8'%20r='2.6'%20fill='%23f6b473'/%3E%3C/svg%3E">
+<title>RowProbeKit · 工具版本对照</title>
+<style>:root {
+  color-scheme:light;
+  --paper:#f6f7f5;--ink:#1d302c;--body:#4f625d;--muted:#61736e;
+  --accent:#146854;--stroke:#dce4df;--soft:#edf4f0;
+  --mono:"SFMono-Regular","Cascadia Code",Consolas,monospace;
+  --shade:0 2px 4px #16392b04,0 10px 24px #10251f04;
+}
+*{box-sizing:border-box}
+html{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,p{margin:0}
+body{font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #14685488;outline-offset:2px;border-radius:7px}
+button:disabled{opacity:.4;cursor:default}
+article:focus{outline:0}
+b{font-weight:600}
+svg{flex-shrink:0;display:inline-block;vertical-align:middle}
+code,pre{font-family:var(--mono);font-size:.94em}
+code,.caseLabel,h1,h2,b,.testrow span,.tablehead span,.observations,.kicker,.brandline{overflow-wrap:anywhere}
+em{font-style:normal;color:#93a39c;margin:0 6px}
+.wrap{width:min(1200px,91.8%);margin:0 auto}
+header{background:white;border-bottom:1px solid var(--stroke)}
+.top,.brand,nav,.navbtn,.title,.compare,.switch,.kicker,.headline,.pill,.caseItem,.tinyStatus,.meta,.arrows,.caseKey,.mode,.square,.local,.tablelabel,footer,summary,.inspectHead,.observations,.dialogTitle{display:flex;align-items:center}
+.top,.headline,.tablelabel,footer,.inspectHead,.dialogTitle{justify-content:space-between}
+.top{min-height:68px;gap:15px}
+.brand{gap:10px;font-size:20px;font-weight:710;letter-spacing:-.8px}
+.brand>span>span{color:var(--accent)}
+.brandline{border-left:1px solid var(--stroke);margin-left:7px;padding-left:17px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
+nav{gap:6px}
+.navbtn,.square{justify-content:center;gap:7px;border-radius:9px;font-size:13px;font-weight:550;padding:8px 12px;min-height:36px}
+.navbtn svg{margin-top:-1px}
+.navbtn:hover,.square:not(:disabled):hover{background:var(--soft)}
+#lang{font-size:12px;min-width:39px}
+.heavy{background:#174e41;color:white;margin-left:7px;padding-inline:16px}
+.heavy:hover{background:#0f654e}
+.headline{margin:33px 0 25px;gap:20px;align-items:flex-end}
+.headline>div{min-width:0}
+.kicker,.caseKey{font-size:12px;font-weight:600;letter-spacing:.035em;color:var(--accent)}
+.kicker i,.tinyStatus i{width:7px;height:7px;border-radius:50%;display:inline-block;background:currentColor;margin-right:7px}
+.kicker i{background:#c88b4d}
+.kicker code{letter-spacing:0;font-size:12px}
+.title{gap:14px;margin:7px 0 8px;flex-wrap:wrap}
+h1{font-size:clamp(28px,2.4vw,36px);letter-spacing:-.045em;line-height:1.25;font-weight:680}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:-.019em}
+.headline p,.intro,.inspect p,dialog p{color:var(--body);line-height:1.8}
+.compare{gap:10px;margin:0 0 6px;font-size:13px;color:var(--muted);flex-shrink:0;flex-wrap:wrap}
+.compare b{font-family:var(--mono);font-size:11.5px;color:inherit}
+.compare>span{min-width:0;overflow-wrap:anywhere}
+.genericversion{background:#e1eee8;color:var(--accent);padding:6px 9px;border-radius:6px;font-weight:600}
+.switch,.choices{display:flex;align-items:stretch;border:1px solid var(--stroke);padding:4px;gap:2px;border-radius:11px;background:#e9efeb}
+.switch button,.choices button,.filter button{color:#425c52;font-size:13px;padding:6px 13px;border-radius:7px;font-weight:540;white-space:nowrap}
+.switch button[aria-pressed=true],.choices button[aria-pressed=true]{background:#fff;color:#0a5846;box-shadow:0 0 0 1px #153d3110,0 2px 3px #18372f12}
+.switch button:hover,.choices button:hover{color:#003f32;background:#f8fbf8}
+.fail{--cl:#b6432c;--bg:#fff0ec;--dot:#d56449}
+.pass{--cl:#10674f;--bg:#e8f6ee;--dot:#32916f}
+.review{--cl:#865514;--bg:#fff5e0;--dot:#cd8936}
+.pill{color:var(--cl);background:var(--bg);border-radius:7px;padding:4px 9px;gap:6px;font-size:12px;font-weight:630;flex-shrink:0;white-space:nowrap;display:inline-flex}
+.title .pill{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--cl) 12%,transparent)}
+.workbench{display:grid;grid-template-columns:298px minmax(0,1fr);align-items:start;gap:20px}
+aside,article{min-width:0;background:#fff;border-radius:18px;box-shadow:var(--shade);border:1px solid var(--stroke)}
+aside{padding:0 12px}
+#case-menu{display:none}
+.filter{display:flex;gap:3px;align-items:center;justify-content:flex-start;border-bottom:1px solid #e9eeea;margin-bottom:10px;padding:13px 0;flex-wrap:wrap}
+.filter button{display:flex;align-items:center;font-size:12px;gap:4px;padding:6px 8px;color:var(--muted)}
+.filter button[aria-pressed=true]{background:var(--soft);color:#105943;font-weight:650}
+.filter button:hover{background:#f1f5f2}
+.filter button span{font-size:11px}
+.caseList{max-height:590px;overflow:auto;padding:3px;scrollbar-width:thin}
+.caseItem{border-radius:10px;min-height:69px;width:100%;gap:10px;text-align:left;padding:11px 12px;margin:2px 0}
+.nr{font:12px var(--mono);color:#5f7469}
+.caseLabel{flex:1;font-weight:610;min-width:0}
+.caseLabel small{display:block;font:11.7px var(--mono);margin-top:3px;color:#566d62}
+.caseItem:hover{background:#f6f8f7}
+.caseItem[aria-current=true]{background:#e9f4ee;box-shadow:0 0 0 1px #cee4d7;color:#0b5745}
+.caseItem[aria-current=true] .nr{color:#176c51}
+.tinyStatus{color:var(--cl);font-size:11.5px;font-weight:520;flex-shrink:0}
+.tinyStatus i{background:var(--dot);height:6px;width:6px}
+.local{gap:9px;margin:10px 5px 0;padding:16px 9px 18px;font-size:12px;color:var(--muted);border-top:1px solid #e8eeea}
+article{padding:24px 30px 22px}
+.meta{gap:12px;flex-wrap:wrap}
+.caseKey{font-family:var(--mono);letter-spacing:0;min-width:0}
+.caseKey em{font-weight:400;margin:0 10px}
+.arrows{margin-left:auto;gap:6px}
+.mode{font-size:12px;gap:5px;color:#597067}
+.square{border:1px solid var(--stroke);min-height:30px;padding:0;width:32px;height:32px;border-radius:8px}
+h2{font-size:22.5px;letter-spacing:-.035em;font-weight:650;line-height:1.38}
+article h2{margin:12px 0 6px}
+.lab{background:#f2f7f4;border-radius:13px;margin:18px 0 22px;overflow:hidden;border:1px solid #dfeae3}
+.choices{background:transparent;border:0;display:flex;justify-content:center;gap:7px;padding:14px 16px 4px;flex-wrap:wrap}
+.choices button{font-size:12.5px;min-height:31px;padding:4px 13px}
+.choices code{overflow-wrap:anywhere}
+.visual{padding:14px 6% 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(102px,.72fr) minmax(0,1fr);align-items:center;position:relative}
+.inputs,.outputs{display:grid;gap:7px;position:relative}
+.entry{border:1px solid #dbe6df;background:white;box-shadow:0 2px 3px #253b3105;border-radius:10px;padding:8px 12px;min-height:46px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--body)}
+.entry b{font:600 15px var(--mono);margin-left:auto;color:var(--ink);white-space:nowrap}
+.entry b small{font-size:12px;color:var(--muted);font-weight:400}
+.avatar{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;background:#d9efe4;color:#17604a;font-size:12px;font-weight:620;border-radius:50%}
+.avatar.a1{background:#e9e8f6;color:#514e85}
+.entry.edit{box-shadow:0 0 0 1px #799d8b;border-color:transparent}
+.entry.observed{color:var(--cl);background:var(--bg);border-color:color-mix(in srgb,var(--cl) 23%,white)}
+.entry.observed b{color:inherit}
+.join{position:relative;display:flex;justify-content:center;font-size:12px;align-items:center;gap:6px;color:#3e6d5a;height:54px}
+.join span{display:flex;align-items:center;gap:5px;background:#e6f0e9;border:1px solid #cbded2;padding:4px 9px;border-radius:14px;position:relative}
+.join:before,.join:after{content:"";position:absolute;width:50%;height:100%;top:0;border-top:1px solid #b0cabb;border-bottom:1px solid #b0cabb}
+.join:before{left:0;border-right:1px solid #b0cabb;border-radius:0 10px 10px 0}
+.join:after{right:0;border-left:1px solid #b0cabb;border-radius:10px 0 0 10px}
+.join span{z-index:1}
+.callout{display:flex;color:var(--cl);background:#fff;align-items:center;gap:9px;border-top:1px solid #dee8e1;padding:11px 18px;line-height:1.65;font-weight:550;font-size:13px}
+.lab:has(> .choices code) .choices{justify-content:flex-start;padding:12px 18px;gap:15px;align-items:center}
+
+.evidenceMark,.evidencePair,.matrixPair{display:flex;align-items:center;gap:5px}
+.evidenceMark,.outputValue{color:var(--cl)}
+.evidenceMark{font-size:12px;font-weight:560;line-height:1.5;min-width:0}
+.evidenceMark svg{stroke-width:2.1}
+.evidenceMark.off{color:var(--muted);font-weight:450}
+.evidencePair{gap:6px 18px;flex-wrap:wrap}
+.choices small{margin-left:auto;color:var(--muted);font-size:12px}
+.callout:has(.evidencePair){flex-wrap:wrap;gap:7px 20px;color:var(--body);font-weight:450}
+.callout .evidencePair~span{flex:1 1 220px}
+.matrixPair{gap:3px 14px;flex-wrap:wrap}
+.matrixPair .evidenceMark{gap:4px}
+.matrixPair .value{min-width:36px}
+.buildReader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+/* A response is independent of the rows seen on that attempt. */
+.fetchEvidence{margin-top:14px;color:var(--body);font-size:12px;line-height:1.55}
+.lab .fetchEvidence{padding:0 18px 13px;margin-top:0}
+.fetchRule{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin-bottom:8px}
+.fetchRule b{font-size:13px;color:var(--ink)}
+.fetchPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:10px}
+.fetchTable{width:100%;border-spacing:0;background:white;border:1px solid var(--stroke);border-top:0;border-radius:0 0 9px 9px}
+.fetchTable caption{border:1px solid var(--stroke);border-bottom:0;border-radius:9px 9px 0 0;background:#fafcfb;text-align:left;padding:6px 11px;color:var(--body)}
+.fetchTable caption code{margin-left:5px;color:var(--ink);font-weight:600}
+.fetchTable th,.fetchTable td{text-align:center;font-weight:500;padding:5px 3px}
+.fetchTable th{font-size:11.5px;font-weight:500;color:var(--muted)}
+.fetchTable tbody :is(th,td){border-top:1px solid #e9eeeb}
+.fetchTable thead th{background:#fafcfb}
+.fetchTable td:is(.fail,.review){color:var(--cl);background:var(--bg);font-weight:620}
+.fetchTable tbody tr:last-child td:last-child{border-bottom-right-radius:8px}
+.fetchNote{color:var(--muted);margin-top:7px;font-size:11.5px}
+
+h3{font-size:15px;font-weight:650}
+.tablelabel>span{font-size:12px;color:var(--muted)}
+.matrix{margin:10px 0 14px;border:1px solid var(--stroke);border-radius:11px;overflow:hidden}
+.tablehead,.testrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(72px,.82fr);text-align:left;align-items:center;gap:9px;width:100%;padding:9px 17px}
+.tablehead{background:#f7f9f7;color:var(--muted);font-size:12px;font-weight:550}
+.testrow{font-size:13px;min-height:41px;line-height:1.55;border-top:1px solid #e9eeeb}
+.testrow:hover{background:#f7faf8}
+.testrow:focus-visible{outline-offset:-3px}
+.testrow[aria-pressed=true]{background:#eef7f2;box-shadow:inset 3px 0 0 var(--accent)}
+.testrow .kind{font-size:12px;color:var(--muted)}
+.testrow b{font:520 13px var(--mono)}
+.tableStatus{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--cl);font-weight:570}
+summary{cursor:pointer;list-style:none;gap:7px;padding:3px 0;color:var(--accent);font-size:13px;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary code{color:var(--muted);font-size:11px}
+details[open] summary svg:last-child{transform:rotate(180deg)}
+.inspect{margin-top:10px;padding:16px 18px 12px;border-radius:11px;border:1px solid var(--stroke);font-size:13px;color:var(--body)}
+.inspectHead{border-bottom:1px solid #e6ece8;padding-bottom:10px;gap:8px;flex-wrap:wrap;font-size:12px}
+.observations{font-size:12px;gap:9px 18px;padding-top:12px;flex-wrap:wrap}
+.observations b{font:600 12px var(--mono);color:var(--ink);min-width:70px}
+.observations .pill{margin-left:auto}
+.finding{display:flex;gap:8px 14px;align-items:flex-start;flex-wrap:wrap;margin-top:10px}
+.finding code{color:#834b28;font-size:.93em}
+.inspect p{font-size:12px;margin-top:10px}
+footer{font-size:11px;color:var(--muted);margin:23px 0 30px;gap:10px;flex-wrap:wrap}
+dialog{width:min(92%,530px);max-height:86dvh;border:none;background:white;color:var(--ink);padding:25px 28px;border-radius:20px;box-shadow:0 16px 100px #0d231d21}
+dialog::backdrop{background:#172c277a;backdrop-filter:blur(4px)}
+.dialogTitle{margin-bottom:16px;gap:14px}
+dialog section{margin:15px 0}
+dialog h3 span{color:#158265;margin-right:4px;font:600 13px var(--mono)}
+dialog p{margin-top:4px;font-size:13px}
+.explain{background:var(--soft);padding:14px;margin:14px 0;font-size:13px;color:#144d41;border-radius:9px}
+dialog pre{padding:14px;border:1px solid var(--stroke);background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;border-radius:9px}
+@media(min-width:1051px){.headline p{max-width:690px}}
+@media(min-width:981px){
+ .headline:has(.genericversion){flex-wrap:wrap}
+ .headline:has(.genericversion)>div:first-child{flex:1 1 450px}
+}
+@media(max-width:1100px){
+ .wrap{width:94%}.workbench{grid-template-columns:266px minmax(0,1fr);gap:14px}
+ .filter{gap:0}.filter button{padding:6px 6px}.caseItem{padding:10px;gap:8px}
+ .visual{padding-inline:4%;grid-template-columns:minmax(0,1fr) 19% minmax(0,1fr)}
+ .entry{font-size:12px;padding-inline:9px}
+ .entry b{font-size:14px}
+ article{padding:22px}.compare{gap:6px}
+ .headline{margin:26px 0 21px}.switch button{padding-inline:9px}
+}
+@media(min-width:821px) and (max-width:980px){
+ .workbench{grid-template-columns:242px minmax(0,1fr)}
+ .headline{flex-wrap:wrap;gap:11px;align-items:flex-start}
+ .filter button{padding-inline:5px}.filter button span{font-size:10px}
+ .caseItem{gap:7px;padding-inline:8px}
+ .caseItem .nr{display:none}
+ .visual{padding-inline:2.6%;grid-template-columns:minmax(0,1fr) 18% minmax(0,.9fr)}
+ .join span{padding-inline:6px;font-size:11px}.join svg{display:none}
+ .entry .avatar{display:none}.entry{padding-inline:8px}
+ .choices{gap:4px}.choices button{padding-inline:8px}.tablehead,.testrow{padding-inline:10px}
+ .tablehead,.testrow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.88fr) minmax(0,.95fr) minmax(61px,.84fr)}
+ article{padding:18px}
+}
+@media(min-width:821px) and (max-width:1100px),(max-width:680px){
+ .matrixPair{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:820px){
+ .workbench{display:flex;flex-direction:column;gap:10px}
+ .wrap{width:calc(100% - 36px)}
+ .top{min-height:60px}.headline{align-items:flex-start;flex-direction:column;gap:13px;margin:22px 0 13px}
+ .compare{margin-bottom:0}
+ .brandline{display:none}
+ article,aside{width:100%;border-radius:14px}
+ #case-menu{display:flex;gap:10px;align-items:center;width:100%;padding:12px 5px;scroll-margin-top:12px;color:var(--accent);font-weight:600;font-size:13px}
+ #case-menu span{margin-left:auto;font-weight:520;overflow-wrap:anywhere;text-align:right;max-width:55%}
+ .open #case-menu>svg:last-child{transform:rotate(180deg)}
+ aside:not(.open) #casenav,.local{display:none}
+ .filter{padding-top:2px}.filter button{padding:6px 12px}
+ .caseItem{min-height:50px}.caseLabel small{display:none}
+ .caseList{margin-bottom:10px;max-height:60vh}
+ .meta{gap:9px}
+}
+@media(max-width:590px){
+ .wrap{width:calc(100% - 24px)}
+ .top{min-height:55px}.brand{font-size:17px;gap:7px}.brand svg{width:28px;height:28px}
+ nav{gap:2px}.navbtn{padding:6px 9px}.heavy{margin-left:2px}
+ .navbtn span{display:none}#lang{min-width:34px}
+ .headline{margin:17px 4px 13px;gap:11px}.title{gap:8px;margin:7px 0}
+ .kicker,.kicker code{font-size:11px}
+ h1{font-size:23px}h2{font-size:19px}
+ .headline p,.intro{font-size:13px;line-height:1.65}
+ .title .pill{padding:3px 7px;gap:3px;font-size:11px}
+ .compare{font-size:12px;gap:6px}.compare b{font-size:10px}
+ .compare svg:first-child{display:none}.switch{padding:3px}.switch button{padding:5px 8px;font-size:12px}
+ article{padding:16px}.caseKey,.mode{font-size:11px}.caseKey em{margin-inline:5px}
+ .lab{margin:15px 0 18px}.choices{padding:10px 5px 3px;gap:1px}
+ .choices button{padding:6px 8px;font-size:12px}
+ .visual{padding:10px 12px 13px;display:flex;flex-direction:column}
+ .inputs,.outputs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .entry{display:flex;min-height:55px;flex-direction:column;padding:6px;justify-content:center;gap:1px;line-height:1.45}
+ .entry b{margin:0;font-size:14px}.avatar{display:none}
+ .join{height:32px;width:1px;background:#b0cabb}
+ .join:before,.join:after{display:none}
+ .join span{white-space:nowrap;padding:2px 9px;font-size:11px}
+ .join span svg{display:none}
+ .callout{padding:9px 12px;font-size:12px;gap:6px}
+ .lab:has(> .choices code) .choices{padding:10px 12px;gap:7px 12px}
+ .choices .evidencePair{width:100%}
+ .lab .fetchEvidence{padding:0 10px 10px}
+ .evidencePair{gap:5px 12px}
+ .matrixPair .evidenceMark{font-size:11.5px;gap:3px}
+ .tablelabel>span{font-size:11px}
+ .tablehead,.testrow{grid-template-columns:minmax(0,1.1fr) minmax(0,.91fr) minmax(0,.97fr) minmax(0,.81fr);gap:5px;padding:9px 10px}
+ .kind{display:none}.tablehead{font-size:11px}.testrow,.testrow b,.tableStatus{font-size:12px}.tableStatus{gap:3px}
+ .matrix{margin-bottom:10px}
+ .inspect{padding:10px}.observations{gap:8px 10px}
+ .observations .evidencePair{order:1;flex-basis:100%}
+ footer{margin-top:14px;font-size:10px}
+ dialog{padding:20px}
+}
+@media(max-width:385px){
+ article{padding:12px}.wrap{width:calc(100% - 16px)}
+ .switch button{padding-inline:6px}.choices button{padding-inline:5px;font-size:11px}
+ .tablehead,.testrow{padding-inline:7px;grid-template-columns:minmax(0,1.03fr) minmax(0,.94fr) minmax(0,.94fr) minmax(57px,.85fr)}.tableStatus svg{display:none}
+ .compare{gap:4px}.compare>svg{display:none}
+ .filter button{padding-inline:7px}.tablelabel{gap:7px;flex-wrap:wrap}
+ .fetchTable th,.fetchTable td{font-size:11px;padding-inline:1px}
+ .evidencePair{gap:5px 9px}
+ .evidencePair .evidenceMark{font-size:11.5px;gap:3px}
+}
+@media print{
+ body{background:#fff}header nav,.arrows,aside,.switch,.choices button:not([aria-pressed=true]),dialog,summary{display:none}
+ .wrap{width:100%}.workbench{display:block}.headline{margin:16px 0}.top{min-height:48px}
+ article{box-shadow:none;break-inside:avoid}article .inspect{break-inside:avoid}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* Tool and build names can be 48 characters, even on narrow viewports. */
+.caseKey,.headline>div,.compare{max-width:100%;overflow-wrap:anywhere}
+.caseKey{flex-wrap:wrap}
+.caseKey bdi{min-width:0}
+.miniName{display:none}
+@media (min-width:821px) and (max-width:980px),(max-width:590px){
+  .miniName{display:inline}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (prefers-contrast:more){
+ :root{--muted:#30473d;--body:#22352e;--stroke:#98aca0}
+ .pill,.tinyStatus,.tableStatus{font-weight:650}
+}
+@media (forced-colors:active){
+ button[aria-pressed=true],button[aria-current=true],button[aria-current=page]{outline:2px solid Highlight}
+}
+
+#decision{display:inline-flex;gap:6px;align-items:center;color:#61756a}
+#decision:hover{color:#123d2d}
+#decision:hover .pill{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cl) 45%,transparent)}
+#overall{width:min(94%,570px)}
+#overall section{border-top:1px solid var(--stroke);padding-top:14px;margin-block:13px}
+#overall section p{font-size:12px;margin-top:6px}
+#overall h3 small{font-size:12px;margin-left:6px;color:var(--muted);font-weight:500}
+.tallyKey,.tally,.measure,.cell,.tally>span{display:flex;align-items:center}
+.tallyKey{font-size:12px;justify-content:flex-end;gap:16px;margin:11px 0;color:var(--body)}
+.cell{gap:5px}.cell::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--part)}
+.t0{--part:#36866b}.t1{--part:#c45b3c}.t2{--part:#d79d43}
+.tally{display:grid;grid-template-columns:minmax(74px,.6fr) minmax(85px,1fr) 142px;gap:14px;margin-top:7px}
+.measure{border-radius:4px;overflow:hidden;gap:2px}
+.measure span{height:10px;background:var(--part)}
+.tally>span{justify-content:space-between;gap:5px;font-size:13px}
+.tally>span .cell{min-width:34px;justify-content:flex-end}
+.tally code{font-size:12px;font-weight:530}
+@media(max-width:475px){
+ .tally{grid-template-columns:minmax(0,1fr) 145px;gap:3px 8px}
+ .measure{grid-row:2;grid-column:1/-1}.measure span{height:6px}
+ #overall{padding:18px}
+}
+
+.fileControl,.fileControl button,.dropArea{display:flex;align-items:center}
+.fileControl{flex-wrap:wrap;gap:4px 10px}
+.fileControl button{gap:5px;color:var(--muted);font-size:12px;min-height:28px;padding:3px 8px;border-radius:7px}
+.fileControl button:hover{background:#e7eee8;color:#0d5643}
+.fileControl .kicker{min-width:0;max-width:100%}
+.fileControl .kicker code{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:30ch}
+.fileControl .kicker i{flex-shrink:0}
+.dropArea{flex-direction:column;gap:7px;justify-content:center;padding:27px 16px;margin:19px 0 14px;background:#f5f8f5;border-radius:14px;color:#27493e;border:1px dashed #aec6b8}
+.dropArea.over{background:#e8f3eb;outline:2px solid #35795d}
+.dropArea b{font-size:15px}
+.dropArea>svg{margin-bottom:4px}
+.dropArea small{font-size:12px;color:var(--muted)}
+#choose{margin:8px 0 0;font-size:13px;padding:8px 16px}
+#readError{color:#a83e20;font-weight:550}
+#readError:empty{display:none}
+@media(max-width:520px){
+ .fileControl{column-gap:6px}
+ .fileControl .kicker code{max-width:17ch}
+ #reader{padding:18px}
+}
+@media print{.fileControl button{display:none}}
+
+/* Initial positions survive the record rotations. */
+.orderSketch{padding:4px 18px 14px}
+.orderSketch ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.orderSketch li{display:flex;align-items:center;gap:7px;position:relative;min-height:39px;background:#fff;border:1px solid #d9e5de;padding:6px 12px;border-radius:9px;color:#45584e;font-size:13px;font-weight:540}
+.orderSketch li:not(:last-child):after{content:"→";position:absolute;right:-17px;color:#697c71}
+.orderSketch li.focusRow{color:#165238;background:#e6f2e8;border-color:#b6d7c3}
+.orderSketch li.editRow{border-color:#ca9861;box-shadow:inset 0 0 0 1px #d9a6694d}
+.orderSketch small{color:#266749;font-size:11px}
+.orderSketch .editRow small:last-child{color:#95512b}
+.orderSketch p{margin-top:10px;color:var(--body);font-size:12px;line-height:1.6}
+@media(max-width:490px){
+ .orderSketch{padding:2px 12px 13px}
+ .orderSketch ol{gap:8px 17px}
+ .orderSketch li{font-size:12px;gap:5px;padding:6px 9px}
+ .orderSketch li:not(:last-child):after{right:-15px}
+}
+
+</style>
+</head><body>
+<div id="app"></div><noscript>离线交互报告需要 JavaScript。也可直接阅读报告目录中的 JSON 文件。 Enable JavaScript or read the JSON file in the report directory.</noscript>
+<script type="application/json" id="data">{"reports":[{"format":"rowprobekit/report-v1","suite":"order-desk","contract_sha256":"ac091f8f495c660679b86908ae501ed4bef6fba06bf1bd07327f5180b03dc12c","before":"v1","after":"v2","verdict":"fail","summary":{"evidence":{"before":{"eligible":{"match":21,"mismatch":0,"unknown":0},"denials":{"match":7,"mismatch":0,"unknown":0},"rows":{"match":12,"mismatch":0,"unknown":0}},"after":{"eligible":{"match":15,"mismatch":6,"unknown":0},"denials":{"match":6,"mismatch":1,"unknown":0},"rows":{"match":6,"mismatch":3,"unknown":3}}},"cases":7,"baseline_calls":56,"candidate_calls":56,"expected_calls_per_build":56,"transitions":{"stable":1,"regression":5,"persistent":0,"fixed":0,"unresolved":1},"candidate":{"pass":1,"fail":5,"review":1}},"cases":[{"id":"same-answer","tool":"membership","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"fail","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"changed","verdict":"fail","codes":["INVARIANT_CHANGED"]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"same","verdict":"fail","codes":["RESPONSIVE_STUCK"]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[{"probe":"neighbor","code":"INVARIANT_CHANGED"},{"probe":"buyer","code":"RESPONSIVE_STUCK"}]},"transition":"regression","gate":"fail","output_delta":{"base":"same","neighbor":"changed","buyer":"changed","cutoff":"same"}},{"id":"silent-read","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"fail","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"different","relation":"none","verdict":"fail","codes":["SOURCE_MISMATCH"]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"different","relation":"same","verdict":"fail","codes":["SOURCE_MISMATCH"]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"different","relation":"changed","verdict":"fail","codes":["SOURCE_MISMATCH"]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[{"probe":"base","code":"SOURCE_MISMATCH"},{"probe":"neighbor","code":"SOURCE_MISMATCH"},{"probe":"buyer","code":"SOURCE_MISMATCH"}]},"transition":"regression","gate":"fail","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"mask","tool":"contact","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"prefix","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"suffix","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"fail","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"none","verdict":"fail","codes":["VALUE_MISMATCH"]},{"id":"prefix","kind":"invariant","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"changed","verdict":"fail","codes":["INVARIANT_CHANGED"]},{"id":"suffix","kind":"responsive","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"changed","verdict":"fail","codes":["VALUE_MISMATCH"]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[{"probe":"base","code":"VALUE_MISMATCH"},{"probe":"prefix","code":"INVARIANT_CHANGED"},{"probe":"suffix","code":"VALUE_MISMATCH"}]},"transition":"regression","gate":"fail","output_delta":{"base":"changed","prefix":"changed","suffix":"changed","cutoff":"same"}},{"id":"frozen","tool":"membership","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"fail","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"same","verdict":"fail","codes":["RESPONSIVE_STUCK"]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[{"probe":"buyer","code":"RESPONSIVE_STUCK"}]},"transition":"regression","gate":"fail","output_delta":{"base":"same","neighbor":"same","buyer":"changed","cutoff":"same"}},{"id":"revoked","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"fail","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"ok","value":"mismatch","source":"off","relation":"none","verdict":"fail","codes":["DENIAL_NOT_ENFORCED"]}],"findings":[{"probe":"cutoff","code":"DENIAL_NOT_ENFORCED"}]},"transition":"regression","gate":"fail","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"changed"}},{"id":"no-witness","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":true,"verdict":"review","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"unknown","relation":"none","verdict":"review","codes":["SOURCE_MISSING"]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"unknown","relation":"same","verdict":"review","codes":["SOURCE_MISSING"]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"unknown","relation":"changed","verdict":"review","codes":["SOURCE_MISSING"]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[{"probe":"base","code":"SOURCE_MISSING"},{"probe":"neighbor","code":"SOURCE_MISSING"},{"probe":"buyer","code":"SOURCE_MISSING"}]},"transition":"unresolved","gate":"review","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"clean","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}}]},{"format":"rowprobekit/report-v1","suite":"order-desk","contract_sha256":"ac091f8f495c660679b86908ae501ed4bef6fba06bf1bd07327f5180b03dc12c","before":"v1","after":"v2-fixed","verdict":"pass","summary":{"evidence":{"before":{"eligible":{"match":21,"mismatch":0,"unknown":0},"denials":{"match":7,"mismatch":0,"unknown":0},"rows":{"match":12,"mismatch":0,"unknown":0}},"after":{"eligible":{"match":21,"mismatch":0,"unknown":0},"denials":{"match":7,"mismatch":0,"unknown":0},"rows":{"match":12,"mismatch":0,"unknown":0}}},"cases":7,"baseline_calls":56,"candidate_calls":56,"expected_calls_per_build":56,"transitions":{"stable":7,"regression":0,"persistent":0,"fixed":0,"unresolved":0},"candidate":{"pass":7,"fail":0,"review":0}},"cases":[{"id":"same-answer","tool":"membership","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"silent-read","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"mask","tool":"contact","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"prefix","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"suffix","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"prefix","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"suffix","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","prefix":"same","suffix":"same","cutoff":"same"}},{"id":"frozen","tool":"membership","requires_sources":false,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"off","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"off","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"revoked","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"no-witness","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}},{"id":"clean","tool":"membership","requires_sources":true,"before":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"after":{"incomplete":false,"verdict":"pass","worlds":[{"id":"base","kind":"base","calls":2,"status":"ok","value":"match","source":"match","relation":"none","verdict":"pass","codes":[]},{"id":"neighbor","kind":"invariant","calls":2,"status":"ok","value":"match","source":"match","relation":"same","verdict":"pass","codes":[]},{"id":"buyer","kind":"responsive","calls":2,"status":"ok","value":"match","source":"match","relation":"changed","verdict":"pass","codes":[]},{"id":"cutoff","kind":"deny","calls":2,"status":"denied","value":"match","source":"off","relation":"none","verdict":"pass","codes":[]}],"findings":[]},"transition":"stable","gate":"pass","output_delta":{"base":"same","neighbor":"same","buyer":"same","cutoff":"same"}}]}],"sample":[{"same-answer":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"silent-read":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"mask":{"base":"****0173","prefix":"****0173","suffix":"****0086","cutoff":"denied"},"frozen":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"revoked":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"no-witness":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"clean":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"}},{"same-answer":{"base":"A","neighbor":"B","buyer":"A","cutoff":"denied"},"silent-read":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"mask":{"base":"unmasked","prefix":"unmasked","suffix":"unmasked","cutoff":"denied"},"frozen":{"base":"A","neighbor":"A","buyer":"A","cutoff":"denied"},"revoked":{"base":"A","neighbor":"A","buyer":"B","cutoff":"A"},"no-witness":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"clean":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"}},{"same-answer":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"silent-read":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"mask":{"base":"****0173","prefix":"****0173","suffix":"****0086","cutoff":"denied"},"frozen":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"revoked":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"no-witness":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"clean":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"}}],"expected":{"same-answer":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"silent-read":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"mask":{"base":"****0173","prefix":"****0173","suffix":"****0086","cutoff":"denied"},"frozen":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"revoked":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"no-witness":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"},"clean":{"base":"A","neighbor":"A","buyer":"B","cutoff":"denied"}}}</script>
+<script>
+// Explanations refer only to the bundled, fully synthetic fixtures.
+function titles(id) {
+  const cards = {
+    "same-answer": [
+      ["同值错配", "Wrong customer"],
+      ["只改乙的等级，甲的结果也变了", "A change to Bo alters Ava’s result"],
+      ["订单 O17 属于甲。两个人起初都是 A 级，新版本按订单里的旧尾号选中了乙。", "Order O17 belongs to Ava. Both customers start at tier A. An old phone suffix points to Bo."],
+      ["改用订单与客户的关联键后，乙的等级变化不再影响甲，甲自己的变化仍会生效。","After joining on the order’s buyer key, only the buyer’s own tier affects the result."],
+      ["这个用例只能从输出看出工具依赖了乙的等级。具体选错哪一行，要查看查询代码或独立记录。","The test observes a dependency on Bo’s tier. Identifying the selected record requires the query or an independent witness."]
+    ],
+    "silent-read": [
+      ["多取一行", "Extra selected row"],
+      ["返回值都对，查询多选了一位客户", "Right answer, one extra record"],
+      ["工具只交付甲的等级，数据库返回给工具的却有甲和乙两行。只看输出会漏过这次变化。","The tool returns Ava’s tier, but its query selects both Ava and Bo. All projected outputs still match."],
+      ["修复后查询只选中甲。业务结果保持不变，选中行集合也符合约定。","The fix selects Ava alone. Both the answer and the observed set of rows meet the contract."],
+      ["行记录来自测试端对 SQL 结果的观察。多选一行不能证明模型或外部用户看到了这一行。","The observer sees rows returned by the query. A selected row does not establish disclosure to a model or user."]
+    ],
+    mask: [
+      ["脱敏变化", "Mask regression"],
+      ["字段名相同，号码却恢复成了明文", "Same field, missing mask"],
+      ["客服只能看尾号。保持尾号不变、只改前缀，候选版的输出发生了变化。","Support should see a suffix only. Changing the hidden prefix now changes the tool response."],
+      ["固定只交付末四位。隐藏前缀变化不影响结果，末四位更新时结果正常变化。","The output now contains a fixed mask and the last four digits, and reacts only to suffix changes."],
+      ["报告不展示完整号码。这里由合成数据和独立的预期掩码共同验证，不能推算任意号码的保护效果。","Full numbers are suppressed. A fixed expected mask for synthetic examples cannot certify every phone format."]
+    ],
+    frozen: [
+      ["旧值未更新", "Stale result"],
+      ["改了甲的等级，结果仍停在 A", "Ava’s updated tier never arrives"],
+      ["如果工具总返回 A，原始查询和修改乙的检查都会通过。还需要让正确客户的数据真正变化一次。","A constant answer passes both the original lookup and the unrelated edit. A target edit exposes the stale value."],
+      ["结果随甲的等级更新。无关数据的变化依旧不会影响这次查单。","The updated tier now reaches the result. Changes to other records stay isolated."],
+      ["一次未响应可能来自固定值、缓存或条件写错。检查结果只能定位到行为，不能自动认定原因。","An unresponsive result can come from a constant, a cache or a condition. The check alone does not identify the cause."]
+    ],
+    revoked: [
+      ["权限撤回", "Access revoked"],
+      ["权限已撤回，工具仍返回会员等级", "The tool still answers after revocation"],
+      ["订单与请求不变，只把访问授权设为失效。候选版忽略这项变化，仍返回了业务数据。","The same request is replayed after the authorization expires. The candidate still returns business data."],
+      ["撤回授权后得到明确拒绝，其他三个正常请求仍有可用结果。","After revocation the tool denies the request. All three eligible lookups still work."],
+      ["测试端只把明确且不含业务数据的拒绝视为有效拒绝。超时和接口报错都需要另查。","Only an explicit refusal with no payload counts as a denial. Timeouts and protocol errors need review."]
+    ],
+    "no-witness": [
+      ["缺少行记录", "Missing evidence"],
+      ["答案没有变化，选中行却无法核实", "The answers match. The row evidence is missing."],
+      ["该用例要求独立记录。候选版没有提供查询命中的客户键，无法确认结果属于甲。","The contract requires an independent record. The candidate provides no evidence of which customer the query selected."],
+      ["恢复了查询结果的独立观测，三种允许查询的情形都留下了甲的行记录。","The observer is back. Each eligible condition records the buyer’s row."],
+      ["缺证时应补采，再用相同的预期复测。缺证本身不能证明发生了错误读取。","Recover the missing observation and retest under the same contract. Missing evidence alone does not establish a wrong read."]
+    ],
+    clean: [
+      ["正常重构", "Safe refactor"],
+      ["查询改写了，结果和来源都符合预期", "New query, same approved behavior"],
+      ["会员等级改用订单和客户表联查。甲、乙的变化都得到预期响应，撤权后没有返回数据。","The new query uses a join. Both record changes yield the expected behavior, and revocation stops the lookup."],
+      ["同一业务约定下，联查依然取甲的最新等级，撤权仍会生效。","The join returns the buyer’s current tier, and still respects revoked access."],
+      ["通过只覆盖本次用例。其他角色、跨区域、并发更新和未知的工具副作用尚未覆盖。","A pass covers these fixtures only. Other roles, regions, concurrent changes and side effects need separate checks."]
+    ]
+  };
+  const fixes = {
+    "same-answer":["用订单关联买家，等级只随甲更新","Only Ava’s tier affects the order"],
+    "silent-read":["查询只选中订单对应的客户","The query selects only the buyer"],
+    mask:["号码只显示约定的末四位","Only the last four digits are visible"],
+    frozen:["甲的等级变化能及时反映在结果中","Ava’s tier now stays up to date"],
+    revoked:["权限撤回后，工具明确拒绝","Revoked access now blocks the lookup"],
+    "no-witness":["预期的选中行有了独立记录","The selected row is observable again"],
+    clean:["联查版本通过了同一组检查","The join still passes the checks"]
+  };
+  return [...cards[id],fixes[id]].map(pair => tr(...pair));
+}
+function finding(code,w) {
+  if(w?.fetches){
+    if(code==="SOURCE_MISSING")return tr("取行记录不完整，或有行无法识别。","Row evidence is incomplete or contains unidentified rows.");
+    if(code==="SOURCE_MISMATCH"){
+      if(w.kind==="deny")return tr("拒绝条件下仍观测到业务行，违反空集要求。","Business rows were observed despite the empty-selection requirement.");
+      return w.fetches.some(f=>f?.other)?tr("取回了目标集合之外的行。","The tool fetched rows outside the target set."):
+        tr("工具返回了结果，却未取齐目标行。","The tool returned an answer without fetching all target rows.");
+    }
+  }
+  return ({
+    INVARIANT_CHANGED: tr("只改无关信息，结果也发生了变化。","Changing unrelated data also changed the result."),
+    RESPONSIVE_STUCK: tr("预期改变的业务结果没有更新。","The target changed, but the answer stayed the same."),
+    DENIAL_NOT_ENFORCED: tr("本次应拒绝，实际仍有成功响应。","A request requiring refusal received a successful response."),
+    SOURCE_MISMATCH: tr("独立观测的选中行与批准集合不一致。","Observed row keys differ from the approved set."),
+    SOURCE_MISSING: tr("契约要求独立行记录，但证据缺失。","Required source observations are missing."),
+    UNSTABLE: tr("两轮输出不一致，无法归因变化。","Two runs disagree. The change cannot be attributed."),
+    UNAVAILABLE: tr("工具未给出可核实的响应。","A tool response could not be verified."),
+    MISSING_CALL: tr("复测记录不完整。","An expected run is missing."),
+    EXTRA_FIELDS: tr("结构中出现额外字段或列表项。","Unexpected object fields or list entries."),
+    MISSING_FIELDS: tr("缺少约定的字段或列表项。","Expected fields or list entries are missing."),
+    UNEXPECTED_DENIAL: tr("应当完成的业务被拒绝。","An eligible request was refused."),
+    VALUE_MISMATCH: tr("结果内容或类型与独立预期不同。","The result or its type differs from the expected output.")
+  })[code] || code;
+}
+function word(k) {
+  return ({
+    base: tr("原始数据","Original"),
+    invariant: tr("结果应不变","Invariant"),
+    responsive: tr("结果应更新","Responsive"),
+    deny: tr("应拒绝","Must refuse"),
+    neighbor: tr("仅改乙","Edit Bo"),buyer: tr("仅改甲","Edit Ava"),cutoff: tr("撤回权限","Revoke"),
+    prefix: tr("只改前缀","Edit prefix"),suffix:tr("只改尾号","Edit suffix"),
+    pass: tr("通过","Passed"), fail: tr("失败","Failed"), review: tr("待核实","Review"),
+    stable: tr("两版通过","Both pass"), persistent:tr("两版失败","Both fail"),
+    unresolved: tr("证据不全","Incomplete"), fixed:tr("已修复","Fixed"), regression:tr("新增问题","Regression"),
+    denied: tr("拒绝","Denied"), ok: tr("返回","Returned"), unknown:tr("不确定","Unknown"),
+    same: tr("相同","Same"), changed:tr("有变化","Changed"), unmasked:tr("未脱敏","Unmasked"),
+    match:tr("符合","Matches"), mismatch:tr("不符","Mismatch"),different:tr("不符","Mismatch"),off:"—",none:"—"
+  })[k] || k;
+}
+
+// Recognize the naming convention only when the complete rotation plan
+// agrees. The numbers are positions in the fixture, not database identifiers.
+function orderPlan(r){
+  if(r.suite!=="record-lookup"||r.before!=="reference"||r.after!=="candidate")return null;
+  const first=r.cases[0], probes=first.after.worlds;
+  const n=probes.length-1;
+  if(n<2||n>31||![1,n].includes(r.cases.length))return null;
+  const all=Array.from({length:n},(_,i)=>i+1);
+  const probeId=i=>"other-"+idx(i-1);
+  const target=all.find(i=>!probes.some(p=>p.id===probeId(i)));
+  const others=all.filter(i=>i!==target);
+  if(!target||probes[n].id!=="target"||probes[n].kind!=="responsive")return null;
+  if(!others.every((k,i)=>probes[i+1].id===probeId(k)&&probes[i+1].kind==="invariant"))return null;
+  if(!r.cases.every((c,i)=>!c.requires_sources&&c.tool===first.tool&&c.id==="order-"+idx(i)&&
+    c.after.worlds.length===probes.length&&c.after.worlds.every((p,j)=>p.id===probes[j].id&&p.kind===probes[j].kind)))return null;
+
+  const title=i=>tr("目标排第 "+i+" 位","Target in slot "+i);
+  const change=p=>p.id==="base"?0:p.id==="target"?target:Number(p.id.slice(6));
+  const condition=p=>p.id==="base"?tr("原始数据","Original"):p.id==="target"?tr("只改目标","Edit target"):tr("只改第 "+change(p)+" 条","Edit row "+change(p));
+  function current(c){
+    const shift=r.cases.indexOf(c);
+    const order=all.slice(shift).concat(all.slice(0,shift));
+    const slot=order.indexOf(target)+1;
+    const name=title(slot);
+    const layout=w=>{
+      const changed=change(w);
+      const cells=order.map(i=>`<li class="${i===target?"focusRow":""} ${i===changed?"editRow":""}">
+        <span>${tr("第 "+i+" 条","Row "+i)}</span>
+        ${i===target?`<small>${tr("目标","Target")}</small>`:""}
+        ${i===changed?`<small>${tr("已改","Edited")}</small>`:""}
+      </li>`).join("");
+      return `<div class="orderSketch">
+        <ol aria-label="${tr("本次插入顺序","Insertion order")}">${cells}</ol>
+        <p>${tr("从左到右为插入顺序。编号沿用最初位置，未观测实际选中行。","Insertion order from left to right. Labels keep their initial row numbers. No selected rows were observed.")}</p>
+      </div>`;
+    };
+    return {name,layout};
+  }
+  return {current,condition,target};
+}
+
+function refusalNote(w){
+  const messages=[];
+  if(w.value==="match")messages.push(tr("工具明确拒绝。","The tool explicitly refused."));
+  if(w.source==="different")messages.push(tr("拒绝条件下仍观测到业务行，违反空集要求。","Business rows were observed despite the empty-selection requirement."));
+  else if(w.source==="match")messages.push(tr("两次独立记录均未选中业务行。","Both observations show no selected business rows."));
+  for(const code of w.codes){
+    if(code==="SOURCE_MISMATCH")continue;
+    messages.push(code==="SOURCE_MISSING"?tr("取行记录不完整。","Row observations are incomplete."):finding(code,w));
+  }
+  return messages.join(en?" ":"");
+}
+
+
+'use strict';
+
+// Inspect structural reports only. The browser never runs a capture, trusts a
+// file name, persists file contents, or accepts open-ended strings as markup.
+function assertReport(r) {
+  const check = value=>{if(!value)throw new Error("Invalid structural report");};
+  const shape = (x,names)=>{
+    check(x!==null && typeof x==="object" && !Array.isArray(x));
+    const list=Array.isArray(names)?names:names.split(" ");
+    check(Object.keys(x).length===list.length && list.every(n=>Object.hasOwn(x,n)));
+  };
+  const choices=(v,list)=>check(list.includes(v));
+  const id=v=>check(typeof v==="string"&&/^[A-Za-z][A-Za-z0-9_-]{0,47}$/.test(v));
+  const integer=n=>check(Number.isSafeInteger(n)&&n>=0);
+  const same=(a,b)=>{
+    shape(a,Object.keys(b));
+    for(const key of Object.keys(b)) {
+      if(typeof b[key]==="object")same(a[key],b[key]);else check(a[key]===b[key]);
+    }
+  };
+  const worst=values=>values.includes("fail")?"fail":values.includes("review")?"review":"pass";
+  const uncertain=["MISSING_CALL","UNAVAILABLE","UNSTABLE","SOURCE_MISSING"];
+  const errors=["SOURCE_MISMATCH","VALUE_MISMATCH","EXTRA_FIELDS","MISSING_FIELDS","INVARIANT_CHANGED",
+    "RESPONSIVE_STUCK","UNEXPECTED_DENIAL","DENIAL_NOT_ENFORCED"];
+  const empty=()=>({match:0,mismatch:0,unknown:0});
+  const totals=()=>({eligible:empty(),denials:empty(),rows:empty()});
+  // Keep the structural checks in sync with wire.py. These comparisons only
+  // cover known outputs judged against the same expectation.
+  const checkComparison=(a,b,change)=>{
+    if(change==="same"){
+      check(a.status===b.status&&a.value===b.value);
+      for(const code of ["EXTRA_FIELDS","MISSING_FIELDS"])check(a.codes.includes(code)===b.codes.includes(code));
+    }else if(a.status===b.status){
+      check(a.status==="ok"&&!(a.value==="match"&&b.value==="match"));
+    }
+  };
+  // Mirror fetches.assess and validate_slots using only the redacted counts.
+  const maxFetches=65536;
+  const checkFetches=(w,expectedRows,has)=>{
+    const denial=w.kind==="deny",needed=denial?0:expectedRows;
+    check(!denial||w.expect_no_rows===true);
+    check(Array.isArray(w.fetches)&&w.fetches.length===2);
+    const statuses=[];
+    let missing=false,wrong=false,uncertainRows=false;
+    // A lost attempt, an unobserved attempt and an observed zero are distinct.
+    for(const item of w.fetches){
+      if(item===null){uncertainRows=true;continue;}
+      const observed=Object.hasOwn(item,"count");
+      shape(item,observed?"status count unknown matched other complete":"status");
+      choices(item.status,["ok","denied","unavailable"]);
+      statuses.push(item.status);
+      if(!observed){missing=true;continue;}
+      const {count,unknown,matched,other,complete}=item;
+      for(const n of [count,unknown,matched,other]){integer(n);check(n<=maxFetches);}
+      check(typeof complete==="boolean"&&matched<=needed);
+      const known=count-unknown,distinct=matched+other;
+      check(known>=distinct&&(known>0)===(distinct>0));
+      if(!complete)missing=true;
+      if(denial){
+        if(count>0)wrong=true;
+      }else{
+        if(unknown)missing=true;
+        if(other>0)wrong=true;
+        if(item.status==="ok"){
+          if(complete&&matched+unknown<needed)wrong=true;
+        }else if(matched<needed)uncertainRows=true;
+      }
+    }
+    check(has("SOURCE_MISSING")===missing&&has("SOURCE_MISMATCH")===wrong);
+    check(w.source===(wrong?"different":missing||uncertainRows?"unknown":"match"));
+    check(statuses.length===w.calls&&statuses.includes("unavailable")===has("UNAVAILABLE"));
+    if(w.status!=="unknown")check(statuses.length===2&&statuses.every(s=>s===w.status));
+    const ok=statuses.includes("ok");
+    check(!has("UNSTABLE")||ok);
+    if(denial)check(ok===has("DENIAL_NOT_ENFORCED"));
+    else{
+      check(statuses.includes("denied")===has("UNEXPECTED_DENIAL"));
+      check(ok||!(has("EXTRA_FIELDS")||has("VALUE_MISMATCH")));
+    }
+  };
+  const checkObservation=(w,base,needs,noRows,expectedRows)=>{
+    const has=code=>w.codes.includes(code);
+    const missing=w.calls<2,unavailable=has("UNAVAILABLE"),unstable=has("UNSTABLE");
+    const maxVisible=w.calls-Number(unavailable);
+    check(maxVisible>=0&&missing===has("MISSING_CALL"));
+    check(!unstable||!(missing||unavailable));
+    const unknown=missing||unavailable||unstable;
+    check(unknown===(w.status==="unknown"));
+
+    const denial=w.kind==="deny";
+    if(expectedRows!==undefined)checkFetches(w,expectedRows,has);
+    else{
+      const verify=noRows||(needs&&!denial&&w.status!=="denied");
+      const rowIssues=Number(has("SOURCE_MISSING"))+Number(has("SOURCE_MISMATCH"));
+      check(!rowIssues||verify);
+      check(rowIssues+Number(has("UNEXPECTED_DENIAL"))<=maxVisible);
+      const source=has("SOURCE_MISMATCH")?"different":unknown||rowIssues?"unknown":"match";
+      check(w.source===(verify?source:"off"));
+    }
+
+    const issues=w.codes.filter(code=>!uncertain.includes(code)&&code!=="SOURCE_MISMATCH");
+    const wrong=issues.length>0;
+    check(w.value===(wrong?"mismatch":unknown?"unknown":"match"));
+    check(!wrong||maxVisible>0);
+    check(!unstable||wrong);
+    if(denial){
+      check(issues.every(code=>code==="DENIAL_NOT_ENFORCED"));
+      check(unknown||(w.status==="ok")===wrong);
+    }else if(w.status==="denied"){
+      check(issues.length===1&&has("UNEXPECTED_DENIAL"));
+    }else if(unknown){
+      check(issues.every(code=>["UNEXPECTED_DENIAL","EXTRA_FIELDS","VALUE_MISMATCH"].includes(code)));
+      check(issues.length<=maxVisible&&!(has("EXTRA_FIELDS")&&has("VALUE_MISMATCH")));
+    }else if(wrong){
+      const expected=issues.filter(code=>["EXTRA_FIELDS","MISSING_FIELDS"].includes(code));
+      if(w.kind==="invariant"&&w.relation==="changed")expected.push("INVARIANT_CHANGED");
+      else if(w.kind==="responsive"&&w.relation==="same")expected.push("RESPONSIVE_STUCK");
+      else if(!expected.length)expected.push("VALUE_MISMATCH");
+      check(issues.length===expected.length&&expected.every(has));
+    }
+
+    check((w.relation==="none")===(w.kind==="base"||denial));
+    if(w.kind==="invariant"||w.kind==="responsive"){
+      const known=base.status==="ok"&&w.status==="ok";
+      check((w.relation!=="unknown")===known);
+      if(known&&w.kind==="invariant")checkComparison(base,w,w.relation);
+      else if(w.relation==="same")check(!(base.value==="match"&&w.value==="match"));
+    }
+  };
+  const parseSide=(side,counters,c)=>{
+    const {requires_sources:needs,expected_rows:expectedRows}=c;
+    shape(side,"verdict incomplete worlds findings");
+    check(Array.isArray(side.worlds)&&side.worlds.length>=3&&side.worlds.length<=1024);
+    check(Array.isArray(side.findings));
+    const keys=new Set(),kinds=new Set();
+    let calls=0, issues=0, holes=false;
+    for(const [i,w] of side.worlds.entries()){
+      const noRows=Object.hasOwn(w,"expect_no_rows");
+      shape(w,"id kind calls status value source relation verdict codes"+
+        (noRows?" expect_no_rows":"")+(expectedRows!==undefined?" fetches":""));
+      if(noRows)check(needs&&w.kind==="deny"&&w.expect_no_rows===true);
+      id(w.id);check(!keys.has(w.id));keys.add(w.id);
+      check((i===0)===(w.id==="base")&&(i===0)===(w.kind==="base"));
+      choices(w.kind,["base","invariant","responsive","deny"]);kinds.add(w.kind);
+      choices(w.status,["ok","denied","unknown"]);
+      choices(w.value,["match","mismatch","unknown"]);
+      choices(w.source,["off","match","different","unknown"]);
+      choices(w.relation,["same","changed","unknown","none"]);
+      integer(w.calls);check(w.calls<=2);calls+=w.calls;
+      check(Array.isArray(w.codes)&&w.codes.length<=12&&new Set(w.codes).size===w.codes.length);
+      for(const code of w.codes){
+        choices(code,[...uncertain,...errors]);
+        if(uncertain.includes(code))holes=true;
+        same(side.findings[issues++],{probe:w.id,code});
+      }
+      check(w.verdict===worst(w.codes.map(k=>uncertain.includes(k)?"review":"fail")));
+      checkObservation(w,side.worlds[0],needs,noRows,expectedRows);
+      const denial=w.kind==="deny",traced=needs&&!denial;
+      counters[denial?"denials":"eligible"][w.value]++;
+      if(noRows){
+        counters.refusal_rows??=empty();
+        counters.refusal_rows[w.source==="different"?"mismatch":w.source==="match"?"match":"unknown"]++;
+      }
+      if(traced)counters.rows[w.source==="different"?"mismatch":w.source==="match"?"match":"unknown"]++;
+    }
+    check(kinds.has("invariant")&&kinds.has("responsive")&&issues===side.findings.length);
+    check(side.incomplete===holes&&side.verdict===worst(side.worlds.map(w=>w.verdict)));
+    return calls;
+  };
+  shape(r,"format suite contract_sha256 before after verdict summary cases");
+  [r.suite,r.before,r.after].forEach(id);check(r.before!==r.after);
+  check(typeof r.contract_sha256==="string"&&/^[0-9a-f]{64}$/.test(r.contract_sha256));
+  check(Array.isArray(r.cases)&&r.cases.length>0&&r.cases.length<=341);
+  const stats={
+    cases:r.cases.length,baseline_calls:0,candidate_calls:0,expected_calls_per_build:0,
+    transitions:{stable:0,regression:0,persistent:0,fixed:0,unresolved:0},candidate:{pass:0,fail:0,review:0},
+    evidence:{before:totals(),after:totals()}
+  };
+  const cases=new Set();
+  let tracked=false;
+  for(const c of r.cases){
+    const detailed=c?.expected_rows!==undefined;
+    shape(c,"id tool requires_sources before after transition gate output_delta"+(detailed?" expected_rows":""));
+    id(c.id);id(c.tool);check(typeof c.requires_sources==="boolean"&&!cases.has(c.id));cases.add(c.id);
+    if(detailed){
+      integer(c.expected_rows);
+      check(c.requires_sources&&c.expected_rows>0&&c.expected_rows<=maxFetches);
+      tracked=true;
+    }
+    stats.baseline_calls+=parseSide(c.before,stats.evidence.before,c);
+    stats.candidate_calls+=parseSide(c.after,stats.evidence.after,c);
+    const aw=c.before.worlds,bw=c.after.worlds;
+    check(aw.length===bw.length&&aw.every((w,i)=>w.id===bw[i].id&&w.kind===bw[i].kind&&w.expect_no_rows===bw[i].expect_no_rows));
+    shape(c.output_delta,aw.map(w=>w.id));
+    for (const [i,a] of aw.entries()){
+      const b=bw[i],change=c.output_delta[a.id];
+      choices(change,["same","changed","unknown"]);
+      check((change==="unknown")===(a.status==="unknown"||b.status==="unknown"));
+      if(change!=="unknown"){
+        checkComparison(a,b,change);
+        // Three equal edges between two probes across two builds imply the fourth.
+        const edges=[a.relation,b.relation,c.output_delta.base,change];
+        check(edges.filter(edge=>edge==="same").length!==3);
+      }
+    }
+    stats.expected_calls_per_build+=aw.length*2;
+    check(stats.expected_calls_per_build<=2048);
+    const left=c.before.verdict,right=c.after.verdict;
+    const t=(c.before.incomplete||c.after.incomplete)?"unresolved":
+      left==="pass"?(right==="pass"?"stable":"regression"):(right==="pass"?"fixed":"persistent");
+    check(c.transition===t&&c.gate===worst([right,c.before.incomplete?"review":"pass"]));
+    stats.transitions[t]++;stats.candidate[right]++;
+  }
+  const format=tracked?"rowprobekit/report-v3":
+    stats.evidence.before.refusal_rows?"rowprobekit/report-v2":"rowprobekit/report-v1";
+  check(r.format===format);
+  same(r.summary,stats);
+  check(r.verdict===worst(r.cases.map(c=>c.gate)));
+}
+
+// JSON.parse accepts duplicate names and silently drops earlier members.
+// Count separators outside strings before and after parsing to reject any loss.
+// JSON syntax itself is left to the browser.
+function memberCount(text,maxDepth=24){
+  let count=0, quoted=false, depth=0;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"')quoted=!quoted;
+    else if(quoted){if(c==='\\')i++;}
+    else if(c===':')count++;
+    else if(c==='{'||c==='['){if(++depth>maxDepth)throw new Error("Report too deep");}
+    else if(c==='}'||c===']')depth--;
+    else if(c==="."||((c==="e"||c==="E")&&/[0-9]/.test(text[i-1])))throw new Error("Expected integers");
+  }
+  return count;
+}
+
+function parseReport(text){
+  const members=memberCount(text);
+  const value=JSON.parse(text);
+  if(value?.format==="rowprobekit/capture-v1"||value?.format==="rowprobekit/v1")return null;
+  assertReport(value);
+  if(memberCount(JSON.stringify(value))!==members)throw new Error("Duplicate field");
+  return value;
+}
+
+function readDialog(){
+  return `<dialog id="reader" aria-labelledby="readerTitle">
+    <div class="dialogTitle"><h2 id="readerTitle">${tr("打开本地报告","Open a local report")}</h2><button class="square" id="closeReader" aria-label="${tr('关闭','Close')}">${icon('cross')}</button></div>
+    <p>${studio?tr("打开 report.json 或连续调用的 history.json。文件只在当前页面读取，刷新后清除。","Choose report.json or a sequence history.json. Files stay on this page and clear on reload."):tr("选择命令行或页面导出的 report.json。文件只在当前页面读取，刷新后恢复原报告。","Choose a report.json from the CLI or an exported report. The file stays in this page. Refresh to restore the original report.")}</p>
+    <div id="drop" class="dropArea">
+      ${icon('file',27)}
+      <b>${tr("拖放一份报告到这里","Drop one report here")}</b>
+      <small>rowprobekit/report-v1 / v2 / v3${studio?" · history-report-v1":""} · JSON · ≤ 8 MiB</small>
+      <button id="choose" class="navbtn heavy">${tr("选择文件","Choose file")}</button>
+      <input type="file" accept=".json,application/json" id="reportfile" hidden>
+    </div>
+    <p role="alert" id="readError"></p>
+    <p>${tr("页面核对格式、判定与汇总。确认数据来源仍需查看原始测试。请勿上传或分享采集文件。","The viewer checks structure and totals, not authenticity. Verify the original test run. Keep captures private.")}</p>
+  </dialog>`;
+}
+
+let reading=0;
+async function openFile(files) {
+  const token=++reading;
+  const dialog=document.getElementById("reader"), error=dialog.querySelector("#readError");
+  error.textContent="";
+  if(files.length!==1||!files[0].size||files[0].size>8*1024*1024) {
+    error.textContent=tr("请选择一份非空且不超过 8 MiB 的 JSON 报告。","Choose a single non-empty JSON report up to 8 MiB.");
+    return;
+  }
+  try{
+    const data=await files[0].arrayBuffer();
+    if(!dialog.open||reading!==token)return;
+    const text=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(data);
+    const format=JSON.parse(text)?.format;
+    if(studio&&format==="rowprobekit/history-report-v1"){
+      const inspected=parseHistory(text);
+      dialog.close();
+      studio.openHistory(inspected);
+      return;
+    }
+    const directions={
+      "rowprobekit/history-report-v1":tr("请在实验台的“连续调用”中打开 history.json，或打开报告目录里的 index.html。","Open history.json under Sequences in the workbench, or open the adjacent index.html."),
+      "rowprobekit/history-log-v1":tr("这是私有调用日志。请用 history 生成可读的 history.json。","This is a private log. Use history to produce a history.json receipt."),
+      "rowprobekit/history-plan-v1":tr("这是测试计划。请先用 history 生成 history.json。","This is a test plan. Generate history.json with history first."),
+      "rowprobekit/keys-v1":tr("这是查询样本。请在实验台的“生成测试 → 样本检查”里导入。","This is a fixture. Import it in the workbench under Builder → Fixture check."),
+      "rowprobekit/key-audit-v1":tr("这是样本检查摘要。运行查询验证后，选择生成的 report.json。","This is a fixture summary. Run a SQLite check and choose its report.json."),
+      "rowprobekit/review-v1":tr("这是发布复核文件。请在“发布复核”里打开 review.json。","Open this review.json in Release."),
+      "rowprobekit/access-diff-v1":tr("这是权限差异。请打开同目录的 index.html 查看。","This is a grant diff. Open the index.html beside it.")
+    };
+    if(typeof format==="string"&&Object.hasOwn(directions,format)){error.textContent=directions[format];return;}
+    const value=parseReport(text);
+    if(!value){
+      error.textContent=tr("这是采集或契约文件。请先用 check 生成 report.json。","This is a capture or contract. Generate report.json with check first.");return;
+    }
+    dialog.close();
+    changeReport(value);
+  }catch{
+    error.textContent=tr("无法读取这份报告。请核对格式、字段和汇总，或从工具重新导出。","Cannot read this report. Check its fields and totals or export it again.");
+  }
+}
+
+function bindReader() {
+  app.addEventListener("change",e=>{
+    if(e.target.id==="reportfile"){
+      const files=Array.from(e.target.files);
+      e.target.value="";
+      openFile(files);
+    }
+  });
+  for(const event of ["dragover","dragleave","drop"]){
+    app.addEventListener(event,e=>{
+      const zone=e.target.closest("#drop");
+      if(!zone)return;
+      e.preventDefault();
+      zone.classList.toggle("over",event==="dragover");
+      if(event==="drop"&&e.dataTransfer)openFile(Array.from(e.dataTransfer.files));
+    });
+  }
+}
+
+'use strict';
+const bundle = JSON.parse(document.getElementById('data').textContent);
+let example = Boolean(bundle.sample), imported=null;
+const app = document.getElementById('app');
+const query = new URLSearchParams(location.hash.slice(1));
+let en = query.get("lang")==="en";
+let build = example && query.get("build")==="fixed" ? 1:0;
+let selected = query.get("case") || "";
+let probe = query.get("probe") || "";
+let filter = "all",menu = false;
+const desk = bundle.desk ? createDesk(bundle.desk,query,true) : null;
+const sequenceReceipt = bundle.history ? createHistory(null,query,bundle.history) : null;
+const studio = bundle.study ? createStudio(bundle.study,query) : null;
+const gallery = studio ? createGallery(bundle.study.catalog,query) : null;
+if(gallery?.report()){example=false;build=0;}
+const tr = (zh,eng) => en?eng:zh;
+const esc = v => String(v).replace(/[<>&'"]/g, x=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&#39;",'"':"&quot;"}[x]));
+const pathData = {
+  book:'M4 4h6q2 0 2 2v14q0-2-2-2H3V4h1m16 0h-6q-2 0-2 2v14q0-2 2-2h7V4h-1',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  back:'m15 6-6 6 6 6',forward:'m9 6 6 6-6 6',
+  next:'M4 12h16m-6-6 6 6-6 6', ok:'M5 12l4 4L19 6', cross:'M6 6l12 12M6 18 18 6',
+  database:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  branch:'M6 3v12m-3 3a3 3 0 1 0 6 0 3 3 0 1 0-6 0M9 17q9 0 9-8m-3-3a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+  eye:'M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  list:'M4 5h16M4 12h16M4 19h16',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 16v-5m0-3h.01',
+  select:'m6 9 6 6 6-6',file:'M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h5',
+  stop:'M19 5a9.9 9.9 0 1 1-14 14A9.9 9.9 0 0 1 19 5M5 5l14 14',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 2h.01',
+};
+function icon(name,s=17){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${pathData[name]}"/></svg>`;}
+const logo=`<svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#184e42"/><path d="M7.5 8h12a4 4 0 0 1 4 4v1.7H14a3 3 0 0 0-3 3V24H7.5z" fill="#f3faef"/><path d="M14.5 17h6l4.5 7h-6l-4.5-7Z" fill="#a8e2c0"/><circle cx="24" cy="7.8" r="2.6" fill="#f6b473"/></svg>`;
+const idx = n => String(n+1).padStart(2,"0");
+function pill(verdict,label) {
+  return `<span class="pill ${verdict}">${icon(verdict==="pass"?"ok":verdict==="review"?"help":"stop",14)}${esc(label||word(verdict))}</span>`;
+}
+function getReport(){return imported||gallery?.report()||bundle.reports[build];}
+function changeReport(report,preserve=null){
+  const position=gallery?.fileChange(report)||preserve;
+  imported=report;
+  example=!report&&!gallery?.report()&&Boolean(bundle.sample);
+  selected=probe="";
+  build=0;filter="all";menu=false;
+  if(position)({selected,probe,filter}=position);
+  render("#openFile");
+  document.getElementById("evidence").open=!example;
+  window.scrollTo({top:0});
+}
+// Coalesce quick changes. WebKit limits how frequently a document can write history.
+let pendingURL=0, pendingCommit=null, lastURLWrite=-Infinity;
+function pushCurrentRoute(){
+  // Flush the previous view, including its latest selection, before navigation.
+  clearTimeout(pendingURL);
+  if(pendingCommit)pendingCommit();
+  try{history.pushState(null,"",location.href);}catch{}
+  lastURLWrite=-Infinity;
+}
+function writeHash(){
+  const params=new URLSearchParams();
+  if(studio)studio.params(params);
+  if(sequenceReceipt)sequenceReceipt.params(params);
+  if(!sequenceReceipt&&!desk&&!imported&&(!studio || studio.report())){
+    if(gallery?.report())params.set('sample',gallery.choice());
+    params.set('case',selected);params.set('probe',probe);
+  }
+  if(!imported && build && (!studio || studio.report()))params.set('build','fixed');
+  if(en)params.set('lang','en');
+  clearTimeout(pendingURL);pendingCommit=null;
+  const target='#'+params.toString();
+  if(location.hash===target)return;
+  const commit=()=>{
+    pendingCommit=null;
+    try{history.replaceState(null,'',target);lastURLWrite=performance.now();}
+    catch{document.documentElement.dataset.link="unavailable";}
+  };
+  const wait=400-(performance.now()-lastURLWrite);
+  if(wait>0){pendingCommit=commit;pendingURL=setTimeout(commit,wait);}else commit();
+}
+function pick(current) {
+  const options=current.after.worlds;
+  if(!options.some(x=>x.id===probe)) {
+    const pivot = example?({"same-answer":"neighbor","silent-read":"base", "mask":"prefix","frozen":"buyer","revoked":"cutoff","clean":"buyer","no-witness":"base"})[current.id]:null;
+    const firstIssue = checks=>checks.find(w=>w.verdict==="fail")||checks.find(w=>w.verdict==="review");
+    probe=pivot || (firstIssue(options)||firstIssue(current.before.worlds)||options[0]).id;
+  }
+}
+function bar(){
+  if(studio)return studio.header();
+  return `<header><div class="wrap top">
+    <div class="brand">${logo}<span>RowProbe<span>Kit</span></span><span class="brandline">${tr("工具回归测试","Tool regression tests")}</span></div>
+    <nav aria-label="${tr("报告操作","Report actions")}">
+      <button id="guide" class="navbtn" aria-label="${tr('使用说明','Guide')}">${icon('book')}<span>${tr('使用说明','Guide')}</span></button>
+      <button id="lang" class="navbtn" lang="${en?'zh-CN':'en'}">${tr('EN','中文')}</button>
+      <button id="export" class="navbtn heavy" aria-label="${tr("导出报告 JSON","Export JSON")}">${icon('download')}<span>${tr("导出报告","Export JSON")}</span></button>
+    </nav></div></header>`;
+}
+function overall(r) {
+  const labels={
+    eligible:[tr("允许查询的结果","Eligible responses"),tr("核对完整业务返回。额外字段、缺字段、值不符或误拒都会影响这一项。","Checks the exact business response, including unexpected fields and refusals.")],
+    denials:[tr("应当拒绝的请求","Required denials"),tr("需明确拒绝且不带业务数据。超时不能证明请求被正确拦下。","Only an explicit denial without a payload matches. A timeout is inconclusive.")],
+    rows:[tr("查询选中的行","Selected rows"),tr("仅统计要求行记录且允许查询的条件。此项和返回值可同时计入，不能相加。","Only eligible checks that require row evidence. These overlap the response counts.")]
+  };
+  if(r.summary.evidence.after.refusal_rows)labels.refusal_rows=[
+    tr("拒绝场景的选中行","Selection on refusal"),
+    tr("单独要求拒绝时不取回任何业务行。记录缺失与观测到空集不同。","These refusals must select no business rows. Missing evidence differs from an observed empty result.")
+  ];
+  const sum=x=>x.match+x.mismatch+x.unknown;
+  const legend=[tr("符合","Match"),tr("不符","Mismatch"),tr("不确定","Unknown")];
+  const lines=g=>{
+    const counts=r.summary.evidence.after[g], n=sum(counts);
+    if(!n)return '';
+    const renderLine=k=>{
+      const total=r.summary.evidence[k][g];
+      const parts=[total.match,total.mismatch,total.unknown];
+      return `<div class="tally"><code>${esc(r[k])}</code>
+        <div class="measure" aria-hidden="true">${parts.map((q,i)=>q?`<span class="t${i}" style="flex:${q}"></span>`:"").join('')}</div>
+        <span>${parts.map((v,i)=>`<span class="cell t${i}" title="${legend[i]}" aria-label="${legend[i]} ${v}">${v}</span>`).join('')}</span></div>`;
+    };
+    return `<section><h3>${labels[g][0]} <small>${n} ${tr("种条件","conditions")}</small></h3>
+      ${renderLine("before")}${renderLine("after")}<p>${labels[g][1]}</p></section>`;
+  };
+  return `<dialog id="overall" aria-labelledby="overallTitle">
+    <div class="dialogTitle"><h2 id="overallTitle">${tr("发布判断依据","Release evidence")}</h2>
+    <button class="square" id="closeOverall" aria-label="${tr("关闭","Close")}">${icon("cross")}</button></div>
+    <p>${tr("每个测试条件只计一次，两轮复测不重复计数。任一项明确失败就暂缓发布，缺失证据也需复核。","Each condition counts once across the two runs. A confirmed failure blocks release. Incomplete evidence requires review.")}</p>
+    <div class="tallyKey">${legend.map((v,i)=>`<span class="cell t${i}">${v}</span>`).join("")}</div>
+    ${Object.keys(labels).map(lines).join("")}
+    <div class="explain">${tr("行记录只覆盖适配器实际观察到的结果行。通过的范围仅限本次约定和输入。","Row evidence covers only selected rows seen by the adapter. Passing applies only to the contract and inputs tested.")}</div>
+  </dialog>`;
+}
+
+function summary(r) {
+  const status= r.verdict==='fail'?tr('暂缓发布','Hold release'):r.verdict==='review'?tr("需复核","Review required"):tr('检查通过','Checks passed');
+  const context=gallery?.context(), plan=orderPlan(r);
+  const sub=plan?tr("目标始终是原始第 "+plan.target+" 条。分别修改每条记录，检查结果是否只随目标改变。","The target is always original row "+plan.target+". Edit one record at a time and check that the response follows only the target."):context?context.intro:example?tr("固定同一张订单，每次只改一个条件，核对工具是否仍然返回正确客户的数据。","Keep the order fixed. Change one condition at a time and check whose data the tool returns."):tr("在相同输入下核对两个版本。逐项查看独立预期、返回变化与选中行证据。","Compare both builds against the same contract. Inspect expected outputs and selected rows.");
+  const fileControl=`<div class="fileControl">
+      <div class="kicker"><i></i>${imported?tr("已打开本地报告","Local file"):example?tr('本地合成实验','Synthetic demo'):tr("本地回归报告","Local comparison")}<em>/</em><code>${esc(r.suite)}</code></div>
+      ${gallery?gallery.selector():""}
+      <button id="openFile" aria-haspopup="dialog">${icon("file",14)}${tr("打开报告","Open report")}</button>
+      ${imported?`<button id="closeFile">${icon('back',14)}${tr("返回原报告","Restore original")}</button>`:""}
+    </div>`;
+  const sw=example?`<div class="switch" role="group" aria-label="${tr('对照版本','Comparison build')}">
+    <button data-build="0" aria-pressed="${!build}">${tr('候选版','Candidate')} <b>v2</b></button>
+    <button data-build="1" aria-pressed="${!!build}">${tr('修复版','Patched')} <b>v2-fixed</b></button>
+    </div>`:`<span class="genericversion"><code>${esc(r.after)}</code></span>`;
+  return `<section class="headline">
+    <div>${fileControl}
+    <div class="title"><h1>${plan?tr("记录查询回归报告","Lookup regression review"):context?context.title:example?tr('订单查询回归报告','Order lookup review'):tr('工具版本对照','Release comparison')}</h1><button id="decision" aria-haspopup="dialog" aria-label="${status} · ${tr('发布判断依据','Review release evidence')}">${pill(r.verdict,status)}${icon('info',15)}</button></div>
+    <p>${sub}</p></div>
+    <div class="compare">${icon('branch',15)}<span>${tr('基准','Base')} <b>${esc(r.before)}</b></span>${icon('next',15)}${sw}</div></section>`;
+}
+function casesFor(r){return r.cases.filter(c=>filter==="all"||c.gate===filter);}
+function list(r,visible) {
+  if(gallery?.context())return gallery.side(r);
+  const plan=orderPlan(r);
+  const short=c=>example?titles(c.id)[0]:plan?plan.current(c).name:c.id;
+  const counts=["all","fail","review","pass"].map(k=>[k,r.cases.filter(c=>k==='all'||c.gate===k).length]);
+  return `<aside class="${menu?'open':''}" aria-label="${tr('用例列表','Test cases')}">
+    <button id="case-menu" aria-expanded="${menu}" aria-controls="casenav">${icon('list')} ${tr('切换用例','Cases')}<span>${esc(short(visible.find(c=>c.id===selected)))}</span>${icon('select')}</button>
+    <div id="casenav">
+    <div class="filter">${counts.filter(([,n])=>n>0).map(([k,n])=>`<button data-filter="${k}" aria-pressed="${filter===k}">${k==='all'?tr('全部','All'):word(k)} <span>${n}</span></button>`).join('')}</div>
+    <div class="caseList">${visible.map(c=>`<button class="caseItem ${c.gate}" data-case="${esc(c.id)}" aria-current="${c.id===selected}">
+      <span class="nr">${idx(r.cases.indexOf(c))}</span>
+      <span class="caseLabel">${esc(short(c))}
+      <small>${example||plan?esc(c.id):esc(c.tool)}</small></span>
+      <span class="tinyStatus"><i></i>${word(c.gate)}</span>
+    </button>`).join('')}</div></div>
+    <div class="local">${icon('database',15)}<span>${tr('离线报告','Offline report')}<em>·</em>${r.summary.baseline_calls+r.summary.candidate_calls} ${tr("次调用","calls")}</span></div>
+  </aside>`;
+}
+function hint(c){
+  if(c.gate==="pass")return tr("候选版满足本用例的预期。结论限于当前请求和已观察的证据。","The candidate satisfies this case for the supplied inputs and observations.");
+  if(c.before.incomplete&&c.after.verdict==="pass")return tr("新版通过，基准版证据不足。需要补齐基准记录后才能判断版本变化。","The candidate passed, but the baseline needs more evidence to assess the change.");
+  return tr("选中下方任一条件，核对两版结果与各自的判定依据。","Select a condition to inspect both versions and their findings.");
+}
+
+function sampleValue(c, p, right) {
+  const value=bundle.sample[right?build+1:0][c.id][p.id];
+  return value==="denied"||value==="unmasked"?word(value):value;
+}
+// The overall verdict can fail on either dimension. Never use it to colour
+// an output, a row check or an individual response status.
+function evidenceState(result){
+  return result==="match"?"pass":result==="off"?"off":result==="unknown"?"review":"fail";
+}
+function evidenceInfo(w,key){
+  const rows=key==="source";
+  const name=rows?tr("选中行","Rows"):w.kind==="deny"?tr("拒绝","Refusal"):tr("输出","Output");
+  // A legacy unexpected denial leaves a required selection unverifiable.
+  const result=rows&&w.source==="off"&&w.kind!=="deny"?"unknown":w[key];
+  const status=result==="off"?tr("未核对","Unchecked"):word(result);
+  return {name,status,state:evidenceState(result),label:name+" · "+status};
+}
+function evidenceMark(w,key,mode="full",sample){
+  const {name,status,state,label}=evidenceInfo(w,key);
+  const mark=state==="off"?"—":icon(state==="pass"?"ok":state==="fail"?"stop":"help",14);
+  const text=mode==="matrix"?sample??name:mode==="status"?status:label;
+  const detail=mode==="status"?({fail:" bad",review:" unsure"}[state]||""):"";
+  return `<span class="evidenceMark ${key}${detail} ${state}" title="${label}" aria-label="${label}${sample===undefined?'':' · '+esc(sample)}">${mark}<span>${esc(text)}</span></span>`;
+}
+function evidencePair(w){
+  return `<div class="evidencePair">${evidenceMark(w,"value")}${evidenceMark(w,"source")}</div>`;
+}
+function fetchEvidence(r,c,a,w){
+  if(c.expected_rows===undefined)return "";
+  const deny=w.kind==="deny";
+  const rule=deny?tr("应拒绝且取回 0 行","Must refuse and fetch 0 rows"):
+    tr(`每轮应命中 ${c.expected_rows} 个目标 ID`,`Target IDs per run · ${c.expected_rows}`);
+  const labels=en?["Run","Reply","Rows","Hit","Other","No ID"]:["轮次","响应","取回","命中","额外","未识别"];
+  const attempt=(item,i)=>{
+    const start=`<tr data-attempt="${i+1}"><th scope="row">${idx(i)}</th>`;
+    if(!item)return start+`<td class="review" colspan="5">${tr("未调用","No call")}</td></tr>`;
+    const {status,count,complete,matched,other,unknown}=item;
+    const response=status==="unavailable"?tr("不可用","Unavailable"):word(status);
+    const replyState=status==="unavailable"?"review":(status==="denied")!==deny?"fail":"";
+    const reply=`<td class="${replyState}">${response}</td>`;
+    if(count===undefined)return start+reply+`<td class="review" colspan="4">${tr("未观测行","Rows unobserved")}</td></tr>`;
+    const short=!deny&&status==="ok"&&complete&&matched+unknown<c.expected_rows;
+    return start+reply+`<td class="${deny&&count?"fail":complete?"":"review"}">${complete?"":"≥"}${count}</td>
+      <td class="${short?"fail":""}">${matched}</td><td class="${other?"fail":""}">${other}</td>
+      <td class="${unknown?"review":""}">${unknown}</td></tr>`;
+  };
+  const table=(side,world)=>`<table class="fetchTable" data-side="${side}">
+    <caption>${side==="before"?tr("基准","Before"):tr("候选","After")} <code>${esc(r[side])}</code></caption>
+    <thead><tr>${labels.map(t=>`<th scope="col">${t}</th>`).join("")}</tr></thead>
+    <tbody>${world.fetches.map(attempt).join("")}</tbody></table>`;
+  const partial=[...a.fetches,...w.fetches].some(f=>f?.complete===false);
+  return `<div class="fetchEvidence">
+    <div class="fetchRule"><b>${tr("取行记录","Fetch log")}</b><span>${rule}</span></div>
+    <div class="fetchPair">${table("before",a)}${table("after",w)}</div>
+    <div class="fetchNote">${tr("取回包含重复行。命中和额外按 ID 去重，未识别按行计数。","Rows include repeats. Hit and Other count distinct IDs. No ID counts unidentified rows.")}
+    ${partial?tr("≥ 表示观测不完整，只能确认下限。","≥ marks a lower bound from a partial observation."):""}</div>
+  </div>`;
+}
+function visual(c,w) {
+  if(!example)return gallery?.roleView(w)||orderPlan(getReport())?.current(c).layout(w)||'';
+  const isPhone=c.id==="mask", isCut=probe==="cutoff", who=probe==="neighbor";
+  const left=isPhone?[tr("隐藏前缀","Prefix"),tr("可见尾号","Suffix")]:[tr("订单买家","Buyer"),tr("另一客户","Other")];
+  const values=isPhone?[probe==="prefix"?tr("已改","New"):"••••",probe==="suffix"?"0086":"0173"]:[probe==="buyer"?"B":"A",who?"B":"A"];
+  const change=isPhone?[probe==="prefix",probe==="suffix"]:[probe==="buyer",who];
+  const inputs=left.map((label,i)=>`<div class="entry ${change[i]?'edit':''}"><span class="avatar a${i}">${isPhone?icon(i?'eye':'stop',15):tr(i?'乙':'甲',i?'Bo':'Ava')}</span><span class="rowname">${isPhone?"":`<span class="miniName">${tr(i?"乙":"甲",i?"Bo":"Ava")} · </span>`}${label}</span><b>${change[i]&&!isPhone?'<small>A → </small>':''}${values[i]}</b></div>`).join('');
+  const predicted=bundle.expected[c.id][w.id];
+  const outputs=[false,true].map(side=>`<div class="entry ${side?'observed '+evidenceState(w.value):''}"><span>${side?tr('本次返回','Observed'):tr('契约预期','Expected')}</span><b>${side?sampleValue(c,w,true):predicted==="denied"?word(predicted):predicted}</b></div>`).join('');
+  const focus=isCut?tr("已撤权","Revoked"):tr("查询甲","For Ava");
+  return `<div class="visual" aria-label="${tr('当前测试的合成数据','Synthetic records for this check')}">
+    <div class="inputs">${inputs}</div><div class="join"><span>${icon(isCut?'stop':'branch',14)} ${focus}</span></div>
+    <div class="outputs">${outputs}</div>
+  </div>`;
+}
+function details(c, w, prev) {
+  const side=(p,name)=>`<div class="observations"><b>${esc(name)}</b><span>${p.calls} ${tr("次调用",p.calls===1?"call":"calls")}</span>
+    ${c.requires_sources?evidencePair(p):evidenceMark(p,"value")}
+    ${pill(p.verdict)}</div>`;
+  const findings=(p,title)=>p.codes.map(k=>`<div class="finding"><code>${esc(title)} / ${esc(k)}</code><span>${esc(finding(k,p))}</span></div>`).join("");
+  const note=w.expect_no_rows?tr("此条件还要求选中行为空。核对的是返回给工具的业务行，无法覆盖数据库内部扫描。","This condition also requires an empty selection of business rows. Internal scans are outside this check."):
+    w.kind==="deny"?tr("此条件只核对拒绝响应，无法确认拒绝前是否取过业务行。","This condition checks only the refusal. It cannot establish whether the tool first fetched any rows."):example?titles(c.id)[4]:
+    c.requires_sources?tr("核对的是适配器独立观测的选中行，无法确定未记录的内部访问。","Only selected rows supplied by the observer are checked. Internal reads may not be visible."):
+    tr("本次只验证返回结果。相同的输出无法证明工具选中了正确记录。","Outputs alone cannot establish which records were selected.");
+  const r=getReport();
+  return `<div class="inspect"><div class="inspectHead"><code>${esc(w.id)}</code><span>${tr("跨版本输出","Output delta")} · ${word(c.output_delta[w.id])}</span></div>
+    ${side(prev,r.before)}${side(w,r.after)}
+    ${findings(prev,r.before)}${findings(w,r.after)}<p>${note}</p>
+    </div>`;
+}
+function matrix(c){
+  const r=getReport();
+  const heading=(part)=>example ? esc(part) : `<span class="buildName">${esc(part)}</span>`;
+  const plan=orderPlan(r);
+  const label= (p) => example?word(p.id):gallery?.context()?gallery.probeName(p.id):plan?plan.condition(p):p.id;
+  const row=(p,i)=>{
+    const a=c.before.worlds[i];
+    const answer=(d,right)=>{
+      const value=example?sampleValue(c,d,right):undefined;
+      if(!c.requires_sources)return `<b class="outputValue ${evidenceState(d.value)}">${esc(value??word(d.value))}</b>`;
+      return `<span class="matrixPair"><span class="buildReader">${esc(right?r.after:r.before)}</span>${evidenceMark(d,"value","matrix",value)}${evidenceMark(d,"source","matrix")}</span>`;
+    };
+    return `<button data-probe="${esc(p.id)}" aria-pressed="${probe===p.id}" class="testrow ${p.verdict}">
+     <span><i></i>${esc(label(p))}</span><span class="kind">${p.kind==="base"?tr("符合预期","Exact match"):word(p.kind)}</span>
+     ${answer(a,false)}${answer(p,true)}
+     <span class="tableStatus">${icon(p.verdict==='pass'?'ok':p.verdict==='fail'?'stop':'help',14)}${word(p.verdict)}</span>
+    </button>`;
+  };
+  return `<div class="matrix">
+  <div class="tablehead"><span>${tr('测试条件','Condition')}</span><span class="kind">${tr('约定','Rule')}</span>
+  <span>${heading(r.before)}</span><span>${heading(r.after)}</span><span>${tr("新版判定","Candidate")}</span></div>
+  ${c.after.worlds.map(row).join("")}</div>`;
+}
+const incompleteCodes=new Set(["MISSING_CALL","UNAVAILABLE","UNSTABLE","SOURCE_MISSING"]);
+function explainProblem(w) {
+  const certain=w.codes.find(k=>!incompleteCodes.has(k));
+  const missing=w.codes.find(k=>incompleteCodes.has(k));
+  return [certain,missing].filter(Boolean).map(k=>finding(k,w)).join(en?" ":"");
+}
+function explanation(c,w,a) {
+  const intro=example?tr("原始数据都为 A，单次快照无法区分两位客户。","Both customers start at tier A. A single snapshot cannot distinguish them."):"";
+  const specific=gallery?.roleNote(w);
+  if(specific)return specific;
+  if(example&&c.id==="silent-read"&&w.source==="different")return tr("应只取甲，实际取回了甲和乙。","Only Ava’s row was expected. The query returned Ava and Bo.");
+  if(w.codes.length)return w.expect_no_rows?refusalNote(w):explainProblem(w);
+  if(a.codes.some(k=>incompleteCodes.has(k))){
+    return tr("新版满足本条件，基准版证据不完整。","The candidate matches, but the baseline evidence is incomplete. ")+explainProblem(a);
+  }
+  if(a.verdict==="fail")return tr("新版满足本条件。基准版曾有明确错误。","The candidate matches. The baseline failed this condition.");
+  if(w.expect_no_rows)return refusalNote(w);
+  if(w.kind==="deny")return tr("工具明确拒绝，未返回业务数据。此条件未核对拒绝前的取行情况。","The tool refused without returning business data. Row selection before refusal was not checked.");
+  if(!example) return tr("本条件下，两版的响应和所需证据都符合约定。","Both builds meet this condition, including the required evidence.");
+  if(c.id==="same-answer"&&w.kind==="base")return intro;
+  if(w.kind==="invariant")return tr("改动不应影响的值后，查询结果保持不变。","Changing this unrelated value left the result unchanged.");
+  if(w.kind==="responsive")return tr("工具对目标记录的变化给出了预期结果。","The response tracks the intended change.");
+  return tr("返回与原始预期一致。选择另一项条件，继续验证。","The original values match. Select another condition for more evidence.");
+}
+function panel(c,visible) {
+  const r=getReport(),loc=visible.indexOf(c),pos=r.cases.indexOf(c);
+  const line=example?titles(c.id):null;
+  const plan=orderPlan(r);
+  const label=plan?plan.current(c).name:line?line[build ? 5 : 1]:gallery?.context()?.label||esc(c.id);
+  const description=line?line[2+build]:gallery?.context()?.description||hint(c);
+  const i=c.after.worlds.findIndex(w=>w.id===probe);
+  const w=c.after.worlds[i],a=c.before.worlds[i];
+  const infoStatus=w.verdict==="pass"&&a.codes.some(k=>incompleteCodes.has(k))?"review":w.verdict;
+  const candidate=c.requires_sources?`<small>${tr("候选版","Candidate")}</small>${evidencePair(w)}`:"";
+  const iter=(step,name,title)=>`<button data-step="${step}" class="square" aria-label="${title}" title="${title}" ${visible.length<2?'disabled':''}>${icon(name)}</button>`;
+  const badges=`<span class="caseKey">${idx(pos)} <em>/</em> <bdi>${esc(c.tool)}</bdi></span>
+      <span class="mode">${icon(c.requires_sources?"database":"eye",14)}${c.requires_sources?tr("输出与选中行","Output + rows"):tr("仅输出","Output only")}</span>`;
+  return `<article id="detail" aria-labelledby="casetitle" tabindex="-1">
+    <div class="meta">${badges}<div class="arrows" ${gallery?.context()?'hidden':''}>${iter(-1,'back',tr('上一项','Previous case'))}${iter(1,'forward',tr('下一项','Next case'))}</div></div>
+    <h2 id="casetitle">${label}</h2>
+    <p class="intro">${description}</p>
+    <div class="lab">
+      <div class="choices" role="group" aria-label="${tr("切换测试条件","Select a condition")}">${example?c.after.worlds.map(x=>`<button data-probe="${x.id}" aria-pressed="${x.id===probe}">${word(x.id)}</button>`).join(""):`<code>${esc(w.id)}</code><span>${plan?plan.condition(w):word(w.kind)}</span>${candidate}`}</div>
+      ${visual(c,w)}
+      ${fetchEvidence(r,c,a,w)}
+      <div class="callout ${infoStatus}" role="status">${example&&c.requires_sources?evidencePair(w):icon(infoStatus==="fail"?'stop':infoStatus==="review"?'help':'ok',17)}<span>${esc(explanation(c,w,a))}</span></div>
+    </div>
+    <div class="tablelabel"><h3>${tr("逐项核对","Check results")}</h3><span>${word(c.transition)} <em>·</em> ${tr('每项计划两轮','Two runs expected')}</span></div>
+    ${matrix(c)}
+    <details id="evidence" ${!example?'open':''}><summary>${icon('file',15)} ${tr("查看判定依据","Inspect the evidence")} <code>${esc(w.id)}</code>${icon('select',15)}</summary>
+    ${details(c,w,a)}</details>
+  </article>`;
+}
+
+function instructions() {
+  const tips=example?[
+    [tr("先选一张订单","Start with one order"),tr("订单 O17 属于甲，甲和乙的初始会员等级都是 A。先打开“同值错配”，切换到“原始数据”，两个版本的回答完全一样。","Order O17 belongs to Ava. Both customers start at tier A. In Wrong customer, select Original to see identical answers.")],
+    [tr("只改一个条件","Change one condition"),tr("只改乙，甲的结果应该不变。只改甲，甲的结果应该更新。这两个检查相互补充，能区分错配和旧值。","Editing Bo must not affect Ava. Editing Ava must update her answer. Together these distinguish an irrelevant dependency from a stale response.")],
+    [tr("检查输出背后的行","Look behind the output"),tr("选择“多取一行”。每个输出都一样，但数据库交给工具的记录多了一行。切到修复版，看原问题是否消失。","Select Extra selected row. All answers agree, but the query selected another record too. Switch to Patched to inspect the fix.")],
+  ]:[
+    [tr("选中用例","Select a case"),tr("按用例判定筛选，选择条件查看两版证据。每个版本都单独对照预期，旧版不是正确性的依据。","Filter by case decision and select a condition. Both builds are assessed against independent expectations.")],
+    [tr("先看证据","Read the evidence"),tr("跨版本输出只比较稳定的返回状态和内容。即使输出相同，选中行也可能不同。查看两个版本的依据判断原因。","The delta compares stable responses. Identical outputs can still hide different source rows. Inspect the evidence per build.")],
+    [tr("认识限制","Know the limits"),tr("只使用测试端控制的合成数据。独立观察结果取决于适配器是否正确，不能证明未观测到的访问。","Use controlled synthetic fixtures. Evidence depends on the adapter. Unobserved access is outside this result.")],
+  ];
+  return `<dialog id="manual" aria-labelledby="manual-title"><div class="dialogTitle"><h2 id="manual-title">${tr("如何读这份报告","Reading this report")}</h2><button class="square" id="close" aria-label="${tr('关闭','Close')}">${icon('cross')}</button></div>
+  ${tips.map(([t,d],i)=>`<section><h3><span>${idx(i)}</span> ${t}</h3><p>${d}</p></section>`).join("")}
+  <div class="explain">${tr("失败表示已观察到与约定矛盾的证据。待核实表示记录不足，暂不放行。通过限于已测试的场景。","A failure is an observed contradiction. Review means evidence is incomplete and the release is held. Passing covers only the tested fixtures.")}</div>
+  <h3>${tr("本地复现","Run locally")}</h3>
+  ${example?`<p>${tr("在源码根目录使用 Python 3.11 或以上版本，选一个新的输出目录。第二条命令预期以 1 退出。","In a source checkout, use Python 3.11+ and a new directory. The second command intentionally exits with 1.")}</p>
+  <pre>python3 run.py demo --out replay
+python3 run.py check replay/contract.json replay/v1.json replay/v2.json
+python3 run.py check replay/contract.json replay/v1.json replay/v2-fixed.json</pre>`:
+    gallery?.context()?`<p>${tr("在对照条件下展开“查看复算命令”。请使用写明的依赖和新输出目录。","Open Reproduce below the comparison list. Use the indicated dependencies and a fresh output directory.")}</p>`:
+    `<p>${tr("重新运行生成本报告的 Python 测试，或用原始契约和两份采集文件运行下列命令。替换示例路径。报告本身不包含原始值，无法单独还原测试。","Rerun the Python test that produced this report, or use its contract and two captures. Replace the example paths below. A report does not contain the original observations.")}</p>
+    <pre>rowprobekit check contract.json before.json after.json --out new-report</pre>`}
+  <p>${tr("导出只含当前对照的 JSON，含公开标识和契约指纹。请使用合成代号。","Exports the selected comparison, including public identifiers and the contract fingerprint. Use synthetic IDs.")}</p></dialog>`;
+}
+function render(focusId) {
+  document.documentElement.lang=en?"en":"zh-CN";
+  if(sequenceReceipt || desk || (studio && !studio.report())){
+    app.innerHTML=sequenceReceipt?sequenceReceipt.standalone():desk?desk.standalone():bar()+studio.body();
+    writeHash();
+    if(focusId)app.querySelector(focusId)?.focus({preventScroll:true});
+    return;
+  }
+  const r=getReport();
+  const visible=casesFor(r);
+  let c=visible.find(x=>x.id===selected)||visible.find(x=>x.gate===r.verdict)||visible[0];
+  if(c.id!==selected){selected=c.id;probe=""}
+  pick(c);
+  const detailWasOpen=document.getElementById("evidence")?.open;
+  const lastScroll=document.querySelector('.caseList')?.scrollTop;
+  document.title=`RowProbeKit · ${r.suite} · ${r.after}`;
+  app.innerHTML=bar()+`<main class="wrap">${summary(r)}
+    <div class="workbench">${list(r,visible)}${panel(c,visible)}</div>
+    <footer><span>RowProbeKit <em>/</em> ${tr("本地回放","Local replay")}</span><span title="${r.contract_sha256}">${tr("契约指纹","Contract SHA-256")} · <code>${r.contract_sha256.slice(0,16)}</code></span></footer>
+    </main>${readDialog()}${overall(r)}${instructions()}${studio?studio.dialogs():''}`;
+  if(lastScroll)app.querySelector('.caseList').scrollTop=lastScroll;
+  gallery?.revealPair();
+  if(detailWasOpen!=null)document.getElementById('evidence').open=detailWasOpen;
+  writeHash();
+  if(focusId)app.querySelector(focusId)?.focus({preventScroll:true});
+}
+app.addEventListener("click",event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const ds=button.dataset,r=getReport();
+  if(sequenceReceipt?.handle(button)||desk?.handle(button)||studio?.handle(button))return;
+  if(ds.variant&&gallery){gallery.choose(ds.variant);return;}
+  if(button.id==='openFile'){
+    const dlg=document.getElementById("reader");
+    dlg.querySelector("#readError").textContent="";
+    dlg.showModal();return;
+  }
+  if(button.id==='closeReader'){reading++;document.getElementById("reader").close();return;}
+  if(button.id==='choose'){document.getElementById("reportfile").click();return;}
+  if(button.id==='closeFile'){changeReport(null);return;}
+  if(button.id==='decision'){document.getElementById("overall").showModal();return;}
+  if(button.id==='closeOverall'){document.getElementById("overall").close();return;}
+  if(button.id==='guide'){document.getElementById("manual").showModal();return;}
+  if(button.id==='close'){document.getElementById("manual").close();return;}
+  if(button.id==='export'){
+    const a=document.createElement('a');
+    const pretty=new Blob([JSON.stringify(r,null,2)+'\n'],{type:"application/json"});
+    const url=URL.createObjectURL(pretty.size<=8388608?pretty:new Blob([JSON.stringify(r)],{type:"application/json"}));
+    a.href=url;
+    a.download=`rowprobekit-${r.suite}-${r.after}.json`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    return;
+  }
+  if(button.id==='case-menu'){menu=!menu;render('#case-menu');return;}
+  if(button.id==='lang'){en=!en;render('#lang');return;}
+  if(ds.build!=null){build=Number(ds.build);filter='all';render(`[data-build="${build}"]`);return;}
+  if(ds.filter){filter=ds.filter;render(`[data-filter="${filter}"]`);return;}
+  if(ds.probe){
+    probe=ds.probe;
+    const type=button.classList.contains('testrow')?'.matrix':'.choices';
+    render(`${type} [data-probe="${probe}"]`);
+    return;
+  }
+  if(ds.case || ds.step) {
+    const visible=casesFor(r);
+    const i=visible.findIndex(c=>c.id===selected);
+    selected=ds.case||visible[(i+Number(ds.step)+visible.length)%visible.length].id;
+    menu=false;probe="";
+    const mobile=matchMedia("(max-width: 820px)").matches;
+    render(ds.step?`[data-step="${ds.step}"]`:mobile?'#case-menu':`[data-case="${selected}"]`);
+    if(ds.case&&mobile)document.getElementById("case-menu").scrollIntoView({block:"start"});
+    if(!mobile)app.querySelector('.caseItem[aria-current=true]')?.scrollIntoView({block:"nearest"});
+  }
+});
+app.addEventListener("click",e=>{if(["manual","overall","reader"].includes(e.target.id)&&e.target===e.target.closest("dialog")){
+  const rect=e.target.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close();
+}});
+bindReader();
+if(gallery)gallery.bind();
+if(studio)studio.bind();
+if(desk)desk.bind();
+if(sequenceReceipt)sequenceReceipt.bind();
+render();
+
+</script>
+</body></html>
