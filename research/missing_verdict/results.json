@@ -1,0 +1,2550 @@
+{
+  "clean": [
+    "v03",
+    "v07",
+    "v12"
+  ],
+  "faults": [
+    "v01",
+    "v04",
+    "v05",
+    "v06",
+    "v08",
+    "v10",
+    "v11",
+    "v13",
+    "v14"
+  ],
+  "format": "missing-verdict/study-v1",
+  "four": [
+    "v05",
+    "v06",
+    "v10",
+    "v14"
+  ],
+  "gaps": [
+    "v02",
+    "v09"
+  ],
+  "plans": {
+    "extension": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "11": 1,
+        "13": 6,
+        "15": 1,
+        "2": 11,
+        "4": 17,
+        "6": 6,
+        "8": 2,
+        "9": 1
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 11,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 12,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 13,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 14,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 15,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 7,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 16,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 17,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 18,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 19,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 20,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 21,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 6,
+          "unresolved": []
+        }
+      ],
+      "four_scores": [
+        4,
+        4
+      ],
+      "fragile_pairs": [],
+      "lost_events": {},
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A2F",
+          "B1F",
+          "A2F"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "B1F",
+          "A1F"
+        ]
+      ],
+      "signatures": {
+        "v01": "000000000000010000010",
+        "v02": "00000000000??0?000?0?",
+        "v03": "000000000000000000000",
+        "v04": "101010101011111101111",
+        "v05": "000000000010000001000",
+        "v06": "000000000000100000001",
+        "v07": "000000000000000000000",
+        "v08": "000000000010101001000",
+        "v09": "?0?0?0?0?0??????0????",
+        "v10": "000000000000001000001",
+        "v11": "001000100010101001000",
+        "v12": "000000000000000000000",
+        "v13": "000000000000011000000",
+        "v14": "000000000001000000100"
+      },
+      "summary": {
+        "calls": 21,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 1,
+        "minimum_distance": 2,
+        "preserves_all": true,
+        "safe_positions": 21,
+        "sessions": 10,
+        "unsafe_positions": [],
+        "worst_detected": 9,
+        "worst_separated": 36
+      }
+    },
+    "lexicographic": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "10": 1,
+        "12": 7,
+        "14": 1,
+        "2": 15,
+        "4": 17,
+        "6": 4
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 11,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 12,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 13,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 14,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 15,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 16,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 17,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 18,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 19,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 7,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 20,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 8,
+          "unresolved": []
+        }
+      ],
+      "four_scores": [
+        2,
+        6
+      ],
+      "fragile_pairs": [],
+      "lost_events": {},
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "B1F",
+          "A2F",
+          "B1F",
+          "A1F",
+          "A1F",
+          "A1F"
+        ]
+      ],
+      "signatures": {
+        "v01": "00000000000000101000",
+        "v02": "00000000000?0000????",
+        "v03": "00000000000000000000",
+        "v04": "10101010101110111111",
+        "v05": "00000000001000100000",
+        "v06": "00000000000000000011",
+        "v07": "00000000000000000000",
+        "v08": "00000000001000010000",
+        "v09": "?0?0?0?0?0???0??????",
+        "v10": "00000000000000001100",
+        "v11": "00100010001000010000",
+        "v12": "00000000000000000000",
+        "v13": "00000000000000011000",
+        "v14": "00000000000100000100"
+      },
+      "summary": {
+        "calls": 20,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 1,
+        "minimum_distance": 2,
+        "preserves_all": true,
+        "safe_positions": 20,
+        "sessions": 10,
+        "unsafe_positions": [],
+        "worst_detected": 9,
+        "worst_separated": 36
+      }
+    },
+    "neighbor": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "1": 2,
+        "10": 1,
+        "11": 3,
+        "12": 2,
+        "13": 1,
+        "14": 1,
+        "2": 5,
+        "3": 9,
+        "4": 6,
+        "5": 6,
+        "6": 4,
+        "7": 3,
+        "8": 2
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 11,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 12,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 13,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 14,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 15,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 16,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 17,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 18,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 19,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v06"
+          ],
+          "position": 20,
+          "request": "A2F",
+          "safe": false,
+          "separated": 35,
+          "session": 10,
+          "step": 6,
+          "unresolved": [
+            [
+              "v10",
+              "v14"
+            ]
+          ]
+        }
+      ],
+      "four_scores": [
+        4,
+        4
+      ],
+      "fragile_pairs": [
+        {
+          "pair": [
+            "<all-pass>",
+            "v06"
+          ],
+          "witnesses": [
+            20
+          ]
+        },
+        {
+          "pair": [
+            "v10",
+            "v14"
+          ],
+          "witnesses": [
+            20
+          ]
+        }
+      ],
+      "lost_events": {
+        "20": {
+          "expected": [
+            "ok",
+            27612,
+            "o00684"
+          ],
+          "failures": {
+            "v04": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v06": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v08": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v10": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "v11": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v13": [
+              "ok",
+              7560,
+              "o00683"
+            ]
+          }
+        }
+      },
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1D",
+          "B1F",
+          "A1F"
+        ],
+        [
+          "A1F",
+          "A2F",
+          "B2F",
+          "A1F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "signatures": {
+        "v01": "00000000000010001010",
+        "v02": "0000000000000?000?0?",
+        "v03": "00000000000000000000",
+        "v04": "10101010101011111111",
+        "v05": "00000000001010000000",
+        "v06": "00000000000000000001",
+        "v07": "00000000000000000000",
+        "v08": "00000000001000010011",
+        "v09": "?0?0?0?0?0?0????????",
+        "v10": "00000000000001000101",
+        "v11": "00100010001000011001",
+        "v12": "00000000000000000000",
+        "v13": "00000000000010000101",
+        "v14": "00000000000001000100"
+      },
+      "summary": {
+        "calls": 20,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 0,
+        "minimum_distance": 1,
+        "preserves_all": false,
+        "safe_positions": 19,
+        "sessions": 10,
+        "unsafe_positions": [
+          20
+        ],
+        "worst_detected": 8,
+        "worst_separated": 35
+      }
+    },
+    "nominal": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "1": 7,
+        "10": 1,
+        "2": 15,
+        "3": 5,
+        "4": 5,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 5
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v05"
+          ],
+          "position": 11,
+          "request": "A2F",
+          "safe": false,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v14"
+          ],
+          "position": 12,
+          "request": "A1F",
+          "safe": false,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v06"
+          ],
+          "position": 13,
+          "request": "A2F",
+          "safe": false,
+          "separated": 36,
+          "session": 9,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v01"
+          ],
+          "position": 14,
+          "request": "B1F",
+          "safe": false,
+          "separated": 35,
+          "session": 9,
+          "step": 6,
+          "unresolved": [
+            [
+              "v10",
+              "v13"
+            ]
+          ]
+        },
+        {
+          "detected": 8,
+          "missed": [
+            "v10"
+          ],
+          "position": 15,
+          "request": "A2F",
+          "safe": false,
+          "separated": 35,
+          "session": 9,
+          "step": 7,
+          "unresolved": [
+            [
+              "v01",
+              "v13"
+            ]
+          ]
+        }
+      ],
+      "four_scores": [
+        4
+      ],
+      "fragile_pairs": [
+        {
+          "pair": [
+            "<all-pass>",
+            "v01"
+          ],
+          "witnesses": [
+            14
+          ]
+        },
+        {
+          "pair": [
+            "<all-pass>",
+            "v05"
+          ],
+          "witnesses": [
+            11
+          ]
+        },
+        {
+          "pair": [
+            "<all-pass>",
+            "v06"
+          ],
+          "witnesses": [
+            13
+          ]
+        },
+        {
+          "pair": [
+            "<all-pass>",
+            "v10"
+          ],
+          "witnesses": [
+            15
+          ]
+        },
+        {
+          "pair": [
+            "<all-pass>",
+            "v14"
+          ],
+          "witnesses": [
+            12
+          ]
+        },
+        {
+          "pair": [
+            "v01",
+            "v13"
+          ],
+          "witnesses": [
+            15
+          ]
+        },
+        {
+          "pair": [
+            "v10",
+            "v13"
+          ],
+          "witnesses": [
+            14
+          ]
+        }
+      ],
+      "lost_events": {
+        "11": {
+          "expected": [
+            "ok",
+            27612,
+            "o00684"
+          ],
+          "failures": {
+            "v04": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v05": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v08": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v11": [
+              "ok",
+              7560,
+              "o00683"
+            ]
+          }
+        },
+        "12": {
+          "expected": [
+            "ok",
+            7560,
+            "o00683"
+          ],
+          "failures": {
+            "v04": [
+              "ok",
+              27612,
+              "o00684"
+            ],
+            "v14": [
+              "ok",
+              27612,
+              "o00684"
+            ]
+          }
+        },
+        "13": {
+          "expected": [
+            "ok",
+            27612,
+            "o00684"
+          ],
+          "failures": {
+            "v04": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v06": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v08": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v11": [
+              "ok",
+              7560,
+              "o00683"
+            ]
+          }
+        },
+        "14": {
+          "expected": [
+            "ok",
+            7560,
+            "o00892"
+          ],
+          "failures": {
+            "v01": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v04": [
+              "ok",
+              48611,
+              "o00893"
+            ],
+            "v13": [
+              "ok",
+              48611,
+              "o00893"
+            ]
+          }
+        },
+        "15": {
+          "expected": [
+            "ok",
+            27612,
+            "o00684"
+          ],
+          "failures": {
+            "v04": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v08": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v10": [
+              "ok",
+              7560,
+              "o00892"
+            ],
+            "v11": [
+              "ok",
+              7560,
+              "o00683"
+            ],
+            "v13": [
+              "ok",
+              7560,
+              "o00683"
+            ]
+          }
+        }
+      },
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A2F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "signatures": {
+        "v01": "000000000000010",
+        "v02": "00000000000??0?",
+        "v03": "000000000000000",
+        "v04": "101010101011111",
+        "v05": "000000000010000",
+        "v06": "000000000000100",
+        "v07": "000000000000000",
+        "v08": "000000000010101",
+        "v09": "?0?0?0?0?0?????",
+        "v10": "000000000000001",
+        "v11": "001000100010101",
+        "v12": "000000000000000",
+        "v13": "000000000000011",
+        "v14": "000000000001000"
+      },
+      "summary": {
+        "calls": 15,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 0,
+        "minimum_distance": 1,
+        "preserves_all": false,
+        "safe_positions": 10,
+        "sessions": 9,
+        "unsafe_positions": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "worst_detected": 8,
+        "worst_separated": 35
+      }
+    },
+    "repeat": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "10": 3,
+        "12": 1,
+        "14": 5,
+        "16": 1,
+        "2": 8,
+        "4": 14,
+        "6": 8,
+        "8": 5
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 11,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 12,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 13,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 14,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 15,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 7,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 16,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 17,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 18,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 19,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 20,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 21,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 22,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 7,
+          "unresolved": []
+        }
+      ],
+      "four_scores": [
+        4,
+        4
+      ],
+      "fragile_pairs": [],
+      "lost_events": {},
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A2F",
+          "B1F",
+          "A2F"
+        ],
+        [
+          "A1F",
+          "A2D",
+          "A2F",
+          "A1F",
+          "A2F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "signatures": {
+        "v01": "0000000000000100000010",
+        "v02": "00000000000??0?000??0?",
+        "v03": "0000000000000000000000",
+        "v04": "1010101010111111011111",
+        "v05": "0000000000100000010000",
+        "v06": "0000000000001000000100",
+        "v07": "0000000000000000000000",
+        "v08": "0000000000101010010101",
+        "v09": "?0?0?0?0?0??????0?????",
+        "v10": "0000000000000010000001",
+        "v11": "0010001000101010010101",
+        "v12": "0000000000000000000000",
+        "v13": "0000000000000110000011",
+        "v14": "0000000000010000001000"
+      },
+      "summary": {
+        "calls": 22,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 1,
+        "minimum_distance": 2,
+        "preserves_all": true,
+        "safe_positions": 22,
+        "sessions": 10,
+        "unsafe_positions": [],
+        "worst_detected": 9,
+        "worst_separated": 36
+      }
+    },
+    "robust": {
+      "baseline": {
+        "detected": 9,
+        "missed": [],
+        "safe": true,
+        "separated": 36,
+        "unresolved": []
+      },
+      "distance_histogram": {
+        "11": 1,
+        "12": 6,
+        "14": 1,
+        "2": 14,
+        "3": 5,
+        "4": 8,
+        "5": 7,
+        "7": 2,
+        "9": 1
+      },
+      "erasures": [
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 1,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 1,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 2,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 2,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 3,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 3,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 4,
+          "request": "A2D",
+          "safe": true,
+          "separated": 36,
+          "session": 4,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 5,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 5,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 6,
+          "request": "B1D",
+          "safe": true,
+          "separated": 36,
+          "session": 6,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 7,
+          "request": "B2F",
+          "safe": true,
+          "separated": 36,
+          "session": 7,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 8,
+          "request": "B2D",
+          "safe": true,
+          "separated": 36,
+          "session": 8,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 9,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 10,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 11,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 12,
+          "request": "A1D",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 13,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 14,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 9,
+          "step": 6,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 15,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 1,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 16,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 2,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 17,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 3,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 18,
+          "request": "A1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 4,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 19,
+          "request": "B1F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 5,
+          "unresolved": []
+        },
+        {
+          "detected": 9,
+          "missed": [],
+          "position": 20,
+          "request": "A2F",
+          "safe": true,
+          "separated": 36,
+          "session": 10,
+          "step": 6,
+          "unresolved": []
+        }
+      ],
+      "four_scores": [
+        4,
+        4
+      ],
+      "fragile_pairs": [],
+      "lost_events": {},
+      "paths": [
+        [
+          "A1F"
+        ],
+        [
+          "A1D"
+        ],
+        [
+          "A2F"
+        ],
+        [
+          "A2D"
+        ],
+        [
+          "B1F"
+        ],
+        [
+          "B1D"
+        ],
+        [
+          "B2F"
+        ],
+        [
+          "B2D"
+        ],
+        [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1D",
+          "B1F",
+          "A1F"
+        ],
+        [
+          "A1F",
+          "A2F",
+          "A1F",
+          "A1F",
+          "B1F",
+          "A2F"
+        ]
+      ],
+      "signatures": {
+        "v01": "00000000000010000010",
+        "v02": "0000000000000?00??0?",
+        "v03": "00000000000000000000",
+        "v04": "10101010101011111111",
+        "v05": "00000000001010000000",
+        "v06": "00000000000000000101",
+        "v07": "00000000000000000000",
+        "v08": "00000000001000010001",
+        "v09": "?0?0?0?0?0?0????????",
+        "v10": "00000000000001000001",
+        "v11": "00100010001000010001",
+        "v12": "00000000000000000000",
+        "v13": "00000000000010000001",
+        "v14": "00000000000001001000"
+      },
+      "summary": {
+        "calls": 20,
+        "fault_pairs": 36,
+        "faults": 9,
+        "guaranteed_erasures": 1,
+        "minimum_distance": 2,
+        "preserves_all": true,
+        "safe_positions": 20,
+        "sessions": 10,
+        "unsafe_positions": [],
+        "worst_detected": 9,
+        "worst_separated": 36
+      }
+    }
+  },
+  "population": {
+    "by_length": [
+      {
+        "canonical": 5,
+        "four_counts": {
+          "0": 8
+        },
+        "length": 1,
+        "maximum_four_score": 0,
+        "profiles": 1,
+        "represented": 8
+      },
+      {
+        "canonical": 25,
+        "four_counts": {
+          "0": 64
+        },
+        "length": 2,
+        "maximum_four_score": 0,
+        "profiles": 4,
+        "represented": 64
+      },
+      {
+        "canonical": 125,
+        "four_counts": {
+          "0": 454,
+          "1": 58
+        },
+        "length": 3,
+        "maximum_four_score": 1,
+        "profiles": 16,
+        "represented": 512
+      },
+      {
+        "canonical": 625,
+        "four_counts": {
+          "0": 2952,
+          "1": 1054,
+          "2": 90
+        },
+        "length": 4,
+        "maximum_four_score": 2,
+        "profiles": 67,
+        "represented": 4096
+      },
+      {
+        "canonical": 3125,
+        "four_counts": {
+          "0": 18182,
+          "1": 11486,
+          "2": 2948,
+          "3": 152
+        },
+        "length": 5,
+        "maximum_four_score": 3,
+        "profiles": 289,
+        "represented": 32768
+      },
+      {
+        "canonical": 15625,
+        "four_counts": {
+          "0": 108230,
+          "1": 98942,
+          "2": 46618,
+          "3": 7336,
+          "4": 1018
+        },
+        "length": 6,
+        "maximum_four_score": 4,
+        "profiles": 1162,
+        "represented": 262144
+      },
+      {
+        "canonical": 78125,
+        "four_counts": {
+          "0": 629694,
+          "1": 747590,
+          "2": 528318,
+          "3": 149870,
+          "4": 35816,
+          "5": 5864
+        },
+        "length": 7,
+        "maximum_four_score": 5,
+        "profiles": 3917,
+        "represented": 2097152
+      },
+      {
+        "canonical": 390625,
+        "four_counts": {
+          "0": 3604708,
+          "1": 5204942,
+          "2": 4971948,
+          "3": 2077208,
+          "4": 687434,
+          "5": 204302,
+          "6": 26674
+        },
+        "length": 8,
+        "maximum_four_score": 6,
+        "profiles": 10376,
+        "represented": 16777216
+      }
+    ],
+    "canonical_paths": 488280,
+    "digest": "dffd1c72d15bceaa561fe1033624f8f14df9351ddb25efc003fafd43bfbed6dc",
+    "erasure_profiles": 10376,
+    "nominal_partitions": 506,
+    "represented_paths": 19173960
+  },
+  "prior_sha256": {
+    "catalog.json": "32ba69e884875a5264968933b38d2195774b9635683a0099576623dc906ee2b0",
+    "catalog.py": "8db13dd3b8cbf7d665973541d91faae8428c0303d86c1178e7b712e40db3a2ae",
+    "native.py": "51998d142f48fae062ae1eae6732a5a9fd740f43208c8f4087523e805d52b4be",
+    "results.json": "665ae4cb2d2fcee15579ac82ba0e41939138608b30f2cbaaaa1df25e637d9602"
+  },
+  "receipts": {
+    "matched": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "8169e2a7e97b71696b771443caa08717b08f9ae64e078ee587f8e333360f429e"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "31daa4c2b5a1d17e31dbe42b8653d5593f76bc3b6bf9f0ba67e0c8cc53d3c658"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "f3dc5b38a35498589e4bf261b514bfe067f31ae033284ab5f2e63dcead657be0"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "368431da6b20647a269dcbe932a0b2afc001bb05c53273491e1607dc3e84ecf1"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "86a756aea7861b0f00d3f83ea0a3e6b1d1cf6b32fade7bbcd4aad693e610c899"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "94c161ee8099047293c5476521bccb35049b2d0a9afdc7e173b114488c18d4df"
+      }
+    },
+    "regular": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "25d25e093ae786c6b123073ad28d7e8d33d55d4319157da1db96c536536eb391"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "bb93b7d4a9364bf0bb4727ddd9b4f90c9d2109ac25ea698fe50500962cb9f542"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "60e975d889748b6ccd043b25c2692711990144305f67d6c35f1f21778f8f5f6e"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "b2fb07fe66be3990020c7842fcca373e5e93dc1c05a04aa94f155113ef88fd1d"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "0193291eba56e79863e122438d427c07ae81395d320135611feef8243ab72a37"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "86e91665c0fa32bdd5ed9bf6390c604083b70fea97113848cb9f97d9a960647e"
+      }
+    },
+    "rotated": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "6174a851a1f1370344f949b1c6ea6b3bfad28d223acc742d7f9b92d93a07034c"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "406e461fd58870f63b9b9dd5561be923ee69c05b2241675a2fa70f5825480e80"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "352eb910caf616b46e36b39bd7357848f1f9cd565c005b9bb09a4baa3c59d14a"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "d7d324c32f0ec90b6adba962c0506c0748113306a24aa85fba70e2df69c5f4cc"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "ff3e0deed6fe360e6aa9ba00c161f1aa2187090e9e25a2ab06ca299b1532be61"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "370aedea89e3004518b687dfd63c2b5928f378ddb5e31a7cd7e31280af950e68"
+      }
+    }
+  },
+  "search": {
+    "extension": [
+      {
+        "extra_calls": 0,
+        "profile_multisets": 1,
+        "successful": 0
+      },
+      {
+        "extra_calls": 1,
+        "profile_multisets": 0,
+        "successful": 0
+      },
+      {
+        "extra_calls": 2,
+        "profile_multisets": 3,
+        "successful": 0
+      },
+      {
+        "extra_calls": 3,
+        "profile_multisets": 12,
+        "successful": 0
+      },
+      {
+        "extra_calls": 4,
+        "profile_multisets": 57,
+        "successful": 0
+      },
+      {
+        "extra_calls": 5,
+        "profile_multisets": 258,
+        "successful": 0
+      },
+      {
+        "extra_calls": 6,
+        "profile_multisets": 1114,
+        "successful": 8
+      }
+    ],
+    "robust": [
+      {
+        "extra_calls": 0,
+        "profile_multisets": 1,
+        "successful": 0
+      },
+      {
+        "extra_calls": 1,
+        "profile_multisets": 0,
+        "successful": 0
+      },
+      {
+        "extra_calls": 2,
+        "profile_multisets": 3,
+        "successful": 0
+      },
+      {
+        "extra_calls": 3,
+        "profile_multisets": 12,
+        "successful": 0
+      },
+      {
+        "extra_calls": 4,
+        "profile_multisets": 57,
+        "successful": 0
+      },
+      {
+        "extra_calls": 5,
+        "profile_multisets": 258,
+        "successful": 0
+      },
+      {
+        "extra_calls": 6,
+        "profile_multisets": 1114,
+        "successful": 0
+      },
+      {
+        "extra_calls": 7,
+        "profile_multisets": 4105,
+        "successful": 0
+      },
+      {
+        "extra_calls": 8,
+        "profile_multisets": 13623,
+        "successful": 0
+      },
+      {
+        "extra_calls": 9,
+        "profile_multisets": 33715,
+        "successful": 0
+      },
+      {
+        "extra_calls": 10,
+        "profile_multisets": 143898,
+        "successful": 0
+      },
+      {
+        "extra_calls": 11,
+        "profile_multisets": 534135,
+        "successful": 0
+      },
+      {
+        "extra_calls": 12,
+        "profile_multisets": 1943208,
+        "successful": 759
+      }
+    ]
+  },
+  "uniform": {
+    "replanned": [
+      {
+        "detect_all": 88448,
+        "diagnose_all": 20416,
+        "lengths": [
+          4,
+          8
+        ],
+        "raw_suites": 68719476736
+      },
+      {
+        "detect_all": 128384,
+        "diagnose_all": 33152,
+        "lengths": [
+          5,
+          7
+        ],
+        "raw_suites": 68719476736
+      },
+      {
+        "detect_all": 69720,
+        "diagnose_all": 10048,
+        "lengths": [
+          6,
+          6
+        ],
+        "raw_suites": 34359607296
+      }
+    ],
+    "retained": {
+      "diagnose_all": 64,
+      "length": 6,
+      "raw_additions": 262144
+    }
+  }
+}

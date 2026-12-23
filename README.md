@@ -32,6 +32,12 @@ python3 -I -S -B research/minimum_replay/run.py
 python3 -I -S -B research/minimum_replay/audit.py --deep
 ```
 
+## Lose just one verdict
+
+The 15-call plan misses one fault and confuses two others if verdict 14 is erased. Requiring every single loss to be safe raises the exact minimum to **20 calls**, or **21** if the existing path must stay. These bounds apply to the nine injected faults under the published reset and logging rules.
+
+[Erase a verdict](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#faults) · [Check the lower bound](research/missing_verdict/) · [Use your own test matrix](research/missing_verdict/INPUT.md)
+
 ## Reproduce a cache regression
 
 Python 3.11 or later. The [SQLite example](examples/cached_orders.py) uses the standard library. Run each command from a checkout.

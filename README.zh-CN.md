@@ -25,6 +25,12 @@ python3 -I -S -B research/minimum_replay/run.py
 python3 -I -S -B research/minimum_replay/audit.py --deep
 ```
 
+## 少了一条日志，还能分清故障吗？
+
+原来的 15 次方案丢失第 14 条判定时，会漏掉一个故障，另有两个故障无法区分。如果要容忍任意一条判定缺失，在相同的九个注入故障、会话长度和重置约束下，最少需要 **20 次调用**。保留已有路径再补测，最少需要 **21 次**。
+
+[亲手删一条判定](https://bryanxu3.github.io/BryanXu3/tools.html?lang=zh#faults) · [独立下界验证](research/missing_verdict/) · [用自己的测试矩阵](research/missing_verdict/INPUT.md)
+
 ## 追踪两笔同额订单
 
 [同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [真实列表与列范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交与回滚](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [漏检分析](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)

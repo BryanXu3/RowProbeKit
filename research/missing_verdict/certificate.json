@@ -1,0 +1,235 @@
+{
+  "checks": {
+    "extension": {
+      "calls": 21,
+      "safe": 21
+    },
+    "lexicographic": {
+      "calls": 20,
+      "safe": 20
+    },
+    "neighbor": {
+      "calls": 20,
+      "safe": 19
+    },
+    "nominal": {
+      "calls": 15,
+      "safe": 10
+    },
+    "repeat": {
+      "calls": 22,
+      "safe": 22
+    },
+    "robust": {
+      "calls": 20,
+      "safe": 20
+    }
+  },
+  "core": [
+    "v05",
+    "v06",
+    "v10",
+    "v14"
+  ],
+  "maxima": [
+    {
+      "example": {
+        "clipped": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "word": [
+          "A1D"
+        ]
+      },
+      "length": 1,
+      "maximum": 0,
+      "raw_score_counts": {
+        "0": 8
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "word": [
+          "A1D",
+          "A1D"
+        ]
+      },
+      "length": 2,
+      "maximum": 0,
+      "raw_score_counts": {
+        "0": 64
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F"
+        ]
+      },
+      "length": 3,
+      "maximum": 1,
+      "raw_score_counts": {
+        "0": 454,
+        "1": 58
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F"
+        ]
+      },
+      "length": 4,
+      "maximum": 2,
+      "raw_score_counts": {
+        "0": 2952,
+        "1": 1054,
+        "2": 90
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1F",
+          "A1F"
+        ]
+      },
+      "length": 5,
+      "maximum": 3,
+      "raw_score_counts": {
+        "0": 18182,
+        "1": 11486,
+        "2": 2948,
+        "3": 152
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1D",
+          "B1F",
+          "A1F"
+        ]
+      },
+      "length": 6,
+      "maximum": 4,
+      "raw_score_counts": {
+        "0": 108230,
+        "1": 98942,
+        "2": 46618,
+        "3": 7336,
+        "4": 1018
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1D",
+          "B1F",
+          "A1F",
+          "A1F"
+        ]
+      },
+      "length": 7,
+      "maximum": 5,
+      "raw_score_counts": {
+        "0": 629694,
+        "1": 747590,
+        "2": 528318,
+        "3": 149870,
+        "4": 35816,
+        "5": 5864
+      }
+    },
+    {
+      "example": {
+        "clipped": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "word": [
+          "A1F",
+          "A1D",
+          "A2F",
+          "A1D",
+          "B1F",
+          "A1F",
+          "A1F",
+          "A1F"
+        ]
+      },
+      "length": 8,
+      "maximum": 6,
+      "raw_score_counts": {
+        "0": 3604708,
+        "1": 5204942,
+        "2": 4971948,
+        "3": 2077208,
+        "4": 687434,
+        "5": 204302,
+        "6": 26674
+      }
+    }
+  ],
+  "minimum_calls": 20,
+  "minimum_calls_retaining_nominal": 21,
+  "minimum_extra_sessions": 2,
+  "optimum_raw_extensions": 64,
+  "optimum_raw_suites": 63616,
+  "results_sha256": "3d4fdd65a5d8812e05bc6e06d9b70530b09f39d24425e1893f18286ae8c85aa1"
+}

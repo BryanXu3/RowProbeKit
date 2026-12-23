@@ -37,3 +37,9 @@ jobs:
           python -I -S -B research/minimum_replay/test_minimum_replay.py
           python -I -S -B research/minimum_replay/run.py --check
           python -I -S -B research/minimum_replay/audit.py --deep
+      - name: Check missing verdicts and the cheapest one-loss replay
+        run: |
+          python -I -S -B research/missing_verdict/test_missing.py
+          python -I -S -B research/missing_verdict/run.py --check
+          python -I -S -B research/missing_verdict/audit.py
+          python -I -S -B research/missing_verdict/frontier.py

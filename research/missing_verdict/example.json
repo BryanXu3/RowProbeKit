@@ -1,0 +1,17 @@
+{
+  "format": "missing-verdict/suite-v1",
+  "faults": ["stale", "swapped", "carry"],
+  "clean": ["fixed"],
+  "gaps": ["untraced"],
+  "paths": [
+    ["open", "pause", "resume"],
+    ["open", "switch"]
+  ],
+  "signatures": {
+    "stale": "00101",
+    "swapped": "11000",
+    "carry": "00?11",
+    "fixed": "00000",
+    "untraced": "??0?0"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "order_selects": {
+    "matched": {
+      "extension": 372,
+      "lexicographic": 336,
+      "neighbor": 364,
+      "nominal": 256,
+      "repeat": 392,
+      "robust": 352
+    },
+    "regular": {
+      "extension": 372,
+      "lexicographic": 336,
+      "neighbor": 364,
+      "nominal": 256,
+      "repeat": 392,
+      "robust": 352
+    },
+    "rotated": {
+      "extension": 372,
+      "lexicographic": 336,
+      "neighbor": 364,
+      "nominal": 256,
+      "repeat": 392,
+      "robust": 352
+    }
+  },
+  "receipts": {
+    "matched": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "8169e2a7e97b71696b771443caa08717b08f9ae64e078ee587f8e333360f429e"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "31daa4c2b5a1d17e31dbe42b8653d5593f76bc3b6bf9f0ba67e0c8cc53d3c658"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "f3dc5b38a35498589e4bf261b514bfe067f31ae033284ab5f2e63dcead657be0"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "368431da6b20647a269dcbe932a0b2afc001bb05c53273491e1607dc3e84ecf1"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "86a756aea7861b0f00d3f83ea0a3e6b1d1cf6b32fade7bbcd4aad693e610c899"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "94c161ee8099047293c5476521bccb35049b2d0a9afdc7e173b114488c18d4df"
+      }
+    },
+    "regular": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "25d25e093ae786c6b123073ad28d7e8d33d55d4319157da1db96c536536eb391"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "bb93b7d4a9364bf0bb4727ddd9b4f90c9d2109ac25ea698fe50500962cb9f542"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "60e975d889748b6ccd043b25c2692711990144305f67d6c35f1f21778f8f5f6e"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "b2fb07fe66be3990020c7842fcca373e5e93dc1c05a04aa94f155113ef88fd1d"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "0193291eba56e79863e122438d427c07ae81395d320135611feef8243ab72a37"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "86e91665c0fa32bdd5ed9bf6390c604083b70fea97113848cb9f97d9a960647e"
+      }
+    },
+    "rotated": {
+      "extension": {
+        "actual_calls": 630,
+        "events_sha256": "6174a851a1f1370344f949b1c6ea6b3bfad28d223acc742d7f9b92d93a07034c"
+      },
+      "lexicographic": {
+        "actual_calls": 600,
+        "events_sha256": "406e461fd58870f63b9b9dd5561be923ee69c05b2241675a2fa70f5825480e80"
+      },
+      "neighbor": {
+        "actual_calls": 600,
+        "events_sha256": "352eb910caf616b46e36b39bd7357848f1f9cd565c005b9bb09a4baa3c59d14a"
+      },
+      "nominal": {
+        "actual_calls": 450,
+        "events_sha256": "d7d324c32f0ec90b6adba962c0506c0748113306a24aa85fba70e2df69c5f4cc"
+      },
+      "repeat": {
+        "actual_calls": 660,
+        "events_sha256": "ff3e0deed6fe360e6aa9ba00c161f1aa2187090e9e25a2ab06ca299b1532be61"
+      },
+      "robust": {
+        "actual_calls": 600,
+        "events_sha256": "370aedea89e3004518b687dfd63c2b5928f378ddb5e31a7cd7e31280af950e68"
+      }
+    }
+  }
+}

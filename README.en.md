@@ -10,6 +10,8 @@ A small Python library for deterministic, read-only functions and agent tools. G
 
 For offline use, extract the [portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) and open `index.html`. The accompanying guide in `project-docs/index.html` links to local examples.
 
+[Replay minimization](research/minimum_replay/) and [missing log experiments](research/missing_verdict/) are available on the main branch. [Remove a verdict](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#faults) to see exactly which seeded faults become ambiguous.
+
 ## A support agent looks up two £75.60 orders
 
 A new customer asks for their latest invoice. The reply matches, but a rank-only cache serves the previous customer’s order. Switch between [amount and origin checks](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en), then try [order updates](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time&lang=en), [overlapping reads and commits](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit&lang=en), [detection](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&lang=en) and [cost](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&lang=en).
