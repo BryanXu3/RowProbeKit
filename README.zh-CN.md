@@ -1,35 +1,16 @@
 # RowProbeKit
 
-[订单回放](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=zh) · [会话对照实验](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count-zh) · [English](README.md)
+[项目演示](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
 **查甲的订单，系统却取了乙的记录。两笔订单都是“已送达”，常规快照能看出来吗？**
 
 RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地回归测试库。它在不同数据快照和调用顺序下运行同一请求，核对回复、拒绝和记录来源。使用 SQLite 适配器还可确认应用实际收到了哪些行。核心只使用 Python 3.11+ 标准库。MCP 支持可选。
 
-[连续调用实验](https://bryanxu3.github.io/RowProbeKit/#view=history) · [图文手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#history) · [生成自己的测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) · [示例报告](https://bryanxu3.github.io/RowProbeKit/demo/) · [开发与研究指南](project-docs/README.md) · [English guide](README.en.md)
+[会话对照实验](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count-zh) · [图文手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#history) · [生成自己的测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) · [示例报告](https://bryanxu3.github.io/RowProbeKit/demo/) · [开发与研究指南](project-docs/README.md)
 
 **版本 0.5.0**　[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
 
 离线使用时，解压[便携版](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)，直接打开 `index.html`。配套手册在 `project-docs/index.html`，可以从章节跳回对应实验。
-
-## 检出了九个故障，能区分是哪一个吗？
-
-给同一发票接口注入九种已知故障。只保留每个会话是否失败时，最少 14 次调用就能全部检出，但其中七个故障给出的判定序列完全相同。要区分全部 36 对故障，需要 22 次调用。如果失败后继续执行并保留每一步的判定，只需 15 次。
-
-这里固定八条必测冷启动，每个会话最多八步，重置成本为零。独立程序验证了成本下界，并在本地 Django Oscar 上通过 4,590 次调用逐步对照。每次拿掉一个故障重新设计检测方案，九次只命中五个被拿掉的故障。故障来自实验处理器，不能据此推断 Oscar 或未知故障的情况。
-
-[比较两个故障](https://bryanxu3.github.io/BryanXu3/?lang=zh#minimum) · [最优性验证](research/minimum_replay/) · [用自己的回放结果求解](research/minimum_replay/INPUT.md)
-
-```sh
-python3 -I -S -B research/minimum_replay/run.py
-python3 -I -S -B research/minimum_replay/audit.py --deep
-```
-
-## 少了一条日志，还能分清故障吗？
-
-原来的 15 次方案丢失第 14 条判定时，会漏掉一个故障，另有两个故障无法区分。如果要容忍任意一条判定缺失，在相同的九个注入故障、会话长度和重置约束下，最少需要 **20 次调用**。保留已有路径再补测，最少需要 **21 次**。
-
-[亲手删一条判定](https://bryanxu3.github.io/BryanXu3/tools.html?lang=zh#faults) · [独立下界验证](research/missing_verdict/) · [用自己的测试矩阵](research/missing_verdict/INPUT.md)
 
 ## 追踪两笔同额订单
 
@@ -236,6 +217,29 @@ save_report(result, "lookup-report")
 - [字段保护变化与 MCP 回放](integrations/catalog_mcp/README.md) 核对工具定义不变时的脱敏变化
 - [归属和撤权对照](experiments/boundaries/README.md) 列出两项外部合成实验的证据范围，不计入复算套件
 - [相关论文与开源工具](project-docs/RESEARCH.md) 说明已有方法、差异、反例和仍需验证的问题
+
+## 主分支上的两项后续研究
+
+以下实验在 v0.5.0 发布后加入，请在 `main` 分支的源码根目录运行。
+
+### 检出了九个故障，能区分是哪一个吗？
+
+给同一发票接口注入九种已知故障。只保留每个会话是否失败时，最少 14 次调用就能全部检出，但其中七个故障给出的判定序列完全相同。要区分全部 36 对故障，需要 22 次调用。如果失败后继续执行并保留每一步的判定，只需 15 次。
+
+这里固定八条必测冷启动，每个会话最多八步，重置成本为零。独立程序验证了成本下界。另一次[本地 Django Oscar 回放](research/minimum_replay/oscar.json)逐步核对了 4,590 次调用的结果。每次拿掉一个故障重新设计检测方案，九次只命中五个被拿掉的故障。故障来自实验处理器，不能据此推断 Oscar 或未知故障的情况。
+
+[对照七种故障的判定序列](research/minimum_replay/README.md#the-seven-way-collision) · [最优性验证](research/minimum_replay/PROTOCOL.md) · [用自己的回放结果求解](research/minimum_replay/INPUT.md)
+
+```sh
+python3 -I -S -B research/minimum_replay/run.py
+python3 -I -S -B research/minimum_replay/audit.py --deep
+```
+
+### 少了一条判定，还能分清故障吗？
+
+原来的 15 次方案丢失第 14 条判定时，会漏掉一个故障，另有两个故障无法区分。如果要容忍任意一条判定缺失，在相同的九个注入故障、会话长度和重置约束下，最少需要 **20 次调用**。保留已有路径再补测，最少需要 **21 次**。
+
+[在本地移除第 14 条判定](research/missing_verdict/README.md#inspect-one-missing-result) · [独立下界验证](research/missing_verdict/METHOD.md) · [用自己的测试矩阵](research/missing_verdict/INPUT.md)
 
 ## 安装与验证
 

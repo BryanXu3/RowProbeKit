@@ -1,5 +1,7 @@
 # What does a single session verdict cost?
 
+[RowProbeKit](../../README.md) · [Order demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [English guide](../../README.en.md) · [中文指南](../../README.zh-CN.md)
+
 A regression test can turn red for every known fault and still give an engineer very little help deciding which fault returned. Here, **seven different order-display bugs produce the same failure signature** on a minimum detection suite.
 
 We measured nine seeded faults, three correct implementations and two incomplete-evidence cases. All three solutions below start with the same eight mandatory cold controls. Each remaining line of requests starts a fresh session. A call costs one unit per implementation per pass, including denials.
@@ -116,4 +118,4 @@ study](../session_boundaries/) holds that coverage fixed. The present
 optimization instead counts which faults the observations can distinguish,
 under an explicit reset and reporting rule.
 
-[Compare signatures](https://bryanxu3.github.io/BryanXu3/?lang=en#minimum) · [中文交互实验](https://bryanxu3.github.io/BryanXu3/?lang=zh#minimum)
+[Compare the seven signatures](#the-seven-way-collision) · [Replay a missing verdict](../missing_verdict/README.md#inspect-one-missing-result)

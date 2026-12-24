@@ -1,16 +1,16 @@
 # RowProbeKit
 
+[Project overview](README.md) · [Interactive demo](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md)
+
 **Can your regression test spot a lookup that returns the right answer from the wrong record?**
 
 A small Python library for deterministic, read-only functions and agent tools. Give it controlled records and independent expectations. It edits the target and unrelated records separately, repeats every condition, and compares two builds. If the test harness can observe the selected rows, it can check those too. Python 3.11+, no mandatory dependencies.
 
-[Sequence lab](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Data lab](https://bryanxu3.github.io/RowProbeKit/#view=lab&lang=en) · [Build a test](https://bryanxu3.github.io/RowProbeKit/#view=builder&lang=en) · [Sample report](https://bryanxu3.github.io/RowProbeKit/demo/#lang=en) · [MCP example](integrations/mcp_sdk/README.md) · [中文](README.zh-CN.md)
+[Data lab](https://bryanxu3.github.io/RowProbeKit/#view=lab&lang=en) · [Build a test](https://bryanxu3.github.io/RowProbeKit/#view=builder&lang=en) · [Sample report](https://bryanxu3.github.io/RowProbeKit/demo/#lang=en) · [MCP example](integrations/mcp_sdk/README.md)
 
 **Version 0.5.0** · [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
 
 For offline use, extract the [portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) and open `index.html`. The accompanying guide in `project-docs/index.html` links to local examples.
-
-[Replay minimization](research/minimum_replay/) and [missing log experiments](research/missing_verdict/) are available on the main branch. [Remove a verdict](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#faults) to see exactly which seeded faults become ambiguous.
 
 ## A support agent looks up two £75.60 orders
 
@@ -181,6 +181,10 @@ PYTHONPATH=src python3 -B experiments/sensitivity/study.py
 ```
 
 The portable suite runs offline without other repositories. Add `--mcp` when the optional SDK is installed. The [MCP masking example](integrations/catalog_mcp/README.md) uses the bundled synthetic SQLite fixture.
+
+### Follow-up studies on the main branch
+
+The [replay minimization study](research/minimum_replay/README.md) compares the cost of detecting nine injected faults with the cost of telling them apart. [Remove one recorded verdict](research/missing_verdict/README.md#inspect-one-missing-result) to see which faults become indistinguishable. Both studies were added after v0.5.0.
 
 ## License and data
 

@@ -1,85 +1,53 @@
 # RowProbeKit
 
-Regression tests for the records behind a tool response. Change one record, replay a sequence of requests, or compare the rows a query actually read.
+Regression tests for read-only Python lookups and agent tools. Catch a reply that comes from the wrong record, a cache that mixes tenants, or a query that fetches extra rows.
 
-[Interactive replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [Python guide](README.en.md) · [中文](README.zh-CN.md) · [Study](https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries)
+[Interactive demo](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md) · [English guide](README.en.md) · [Offline demo and source · v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)
 
-## Two orders, one amount
+## Same amount, wrong expense
 
-A support agent looks up the latest invoice for customer A, then B. Both orders cost **£75.60**. The shared cache uses the invoice rank as its only key. B gets A's order, even though the amount is right.
+North and South each have an expense `R17` marked `posted` for ¥4,200. Look up North first, then South. The [example cache](src/rowprobekit/history_demo.py) keys entries by expense number and view. South gets North’s record `n17` instead of `s17`. Every field in the reply still matches.
 
-[![The same amount appears on two invoices. The returned order belongs to the previous customer.](site/preview.shop.en.png)](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en)
-
-The fixture selects 24 pairs with equal totals. For this particular cache and request order, comparing amounts flags **0 of 24** pairs. Checking the returned order ID flags **24 of 24**. [Rotate the buyers](https://bryanxu3.github.io/RowProbeKit/#view=shop&group=rotated&lang=en) to break the equal-total condition, or inspect the [sampling protocol](integrations/oscar_orders/PROTOCOL.md).
-
-## Once a failure is visible, which fault caused it?
-
-Nine deliberately faulty handlers share the same invoice interface. A test can catch every fault and still leave seven of them looking identical. Choose how much of a session the report retains.
-
-| Smallest plan under each objective | Calls | Faults caught | Pairs distinguished |
-| --- | ---: | ---: | ---: |
-| Detect all, one verdict per session | 14 | 9/9 | 15/36 |
-| Distinguish all, one verdict per session | 22 | 9/9 | 36/36 |
-| Distinguish all, keep every step | **15** | 9/9 | **36/36** |
-
-The search includes eight required cold controls and sessions of up to eight calls, with zero reset cost. An independent enumerator checks the lower bounds. Local Django Oscar replays verified each step in 4,590 calls. Designing for eight faults at a time caught the omitted fault only **5/9** times. These results apply to the injected handlers.
-
-[Compare two faults](https://bryanxu3.github.io/BryanXu3/?lang=en#minimum) · [Read the proof](research/minimum_replay/) · [Import a history report](research/minimum_replay/INPUT.md)
+From the repository root, run each line separately with Python 3.11+. No installation is required. The second command writes a report and a test file, so use new output names.
 
 ```sh
-# From the main branch with Python 3.11+
-python3 -I -S -B research/minimum_replay/run.py
-python3 -I -S -B research/minimum_replay/audit.py --deep
+python3 -B run.py history --method shared --path north south --outputs-only
+python3 -B run.py history --method shared --path north south --out expense-report --test test_expense.py
+python3 -B run.py history --method safe --path north south
 ```
 
-## Lose just one verdict
+| Run | What changes | Expected result |
+| --- | --- | --- |
+| 1 | Check replies and refusals only | `PASS` · exit 0 |
+| 2 | Also check the record ID stored with the cached reply | `FAIL` · exit 1 |
+| 3 | Include the tenant in the cache key and keep both checks | `PASS` · exit 0 |
 
-The 15-call plan misses one fault and confuses two others if verdict 14 is erased. Requiring every single loss to be safe raises the exact minimum to **20 calls**, or **21** if the existing path must stay. These bounds apply to the nine injected faults under the published reset and logging rules.
+All [five isolated requests](tests/test_history_cli.py) pass. The second run flags `north → south` with **“reply matched, wrong record origin.”** Open `expense-report/index.html` to inspect both attempts. The directory also contains JSON, Markdown and JUnit XML.
 
-[Erase a verdict](https://bryanxu3.github.io/BryanXu3/tools.html?lang=en#faults) · [Check the lower bound](research/missing_verdict/) · [Use your own test matrix](research/missing_verdict/INPUT.md)
+[![South’s expense viewed alone and after a North lookup. Both totals match, but the cache hit points to North.](site/preview.history.en.png)](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en)
 
-## Reproduce a cache regression
+## Test your own lookup
 
-Python 3.11 or later. The [SQLite example](examples/cached_orders.py) uses the standard library. Run each command from a checkout.
+The second command also saves the sequence as `test_expense.py`. Run `PYTHONPATH=src python3 -B test_expense.py --check-only` on macOS or Linux. It reproduces the failure. Change `METHOD` to `"safe"` and rerun to check the fix.
 
-```sh
-PYTHONPATH=src python3 -B examples/cached_orders.py
-```
+1. Write `PLAN` independently of the code under test. Give each request an expected reply or refusal and any required record IDs.
+2. Replace `reference()` and `candidate()` with factories for your two builds. [HistoryTrial](src/rowprobekit/history.py) runs each sequence twice, calling each factory once per run. Create a fresh cache in the factory and reuse it within the sequence.
+3. Return [`ok(data, sources=[record_id])`](src/rowprobekit/record.py) with the ID from the actual lookup or cache entry. Copying it from the request can hide the bug. If required evidence is missing and no failure is confirmed, the [report](src/rowprobekit/history_report.py) returns `REVIEW` (exit 3).
 
-The first run exits with status 1. All nine single requests pass, but eight paths fail when requests share a cache. Put the tenant in the key and repeat.
+Use controlled data and deterministic handlers. Keep generated tests and raw captures private.
 
-```sh
-PYTHONPATH=src python3 -B examples/cached_orders.py --fixed
-```
-
-All 27 paths now pass. For your own tool, start with the [history adapter](project-docs/HISTORY.md) or the [MCP example](integrations/mcp_sdk/README.md).
-
-## What the tests can observe
-
-| Question | Evidence |
+| What you can observe | Where to start |
 | --- | --- |
-| Does an unrelated edit change the answer? | [Matched record edits](project-docs/HANDLERS.md) against two builds |
-| Did the result come from the expected order? | [Order IDs](integrations/oscar_orders/README.md) recorded at the lookup boundary |
-| Were additional rows fetched and discarded? | [Observed read sets](integrations/oscar_reads/README.md) compared with a required and optional scope |
-| Does the transport affect the result? | [In-process and MCP stdio traces](integrations/oscar_stdio/README.md) matched call by call |
+| Replies only | [Change one record at a time](examples/cached_orders.py) to test whether another tenant’s order affects the answer. |
+| Rows fetched into Python | [SQLiteTrial](src/rowprobekit/sqlite_handler.py) tracks rows delivered through the supplied connection. [This example](examples/sqlite_service.py) catches an extra row discarded before the reply. Internal scans and other connections are outside its scope. |
+| MCP tool calls | [Replay the same expense lookup](integrations/history_mcp/README.md) with the optional Python SDK and [compare it with direct calls](integrations/history_mcp/run.py). |
 
-A correct reply cannot establish which rows were read. Origin checks need a trustworthy observation point. Missing required evidence yields a review. Use controlled data and deterministic, read-only handlers.
+## Evidence and scope
 
-## Does transition coverage suffice?
+The [retail demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) replays local Django Oscar order lookups. For [24 buyer pairs selected for equal totals](integrations/oscar_orders/PROTOCOL.md), a deliberately faulty cache served the first buyer’s order to the second. [Amount checks flagged 0 pairs and order IDs flagged all 24](integrations/oscar_orders/results.json). The fault is in the [local test handler](integrations/oscar_orders/business.py). These counts describe that fixture only.
 
-Two suites exercise every ordered pair of eight requests exactly once. Each costs 82 calls per build per pass. Exchanging the last call of two sessions exposes a stale invoice that the first suite missed.
+[Compare two test suites](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count) that cover the same transitions yet miss different faults. Two studies added to `main` after v0.5.0 examine [how many calls distinguish nine injected faults](research/minimum_replay/README.md) and [what happens if one verdict is lost](research/missing_verdict/README.md).
 
-[Compare the two traces](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/) · [Method and results](https://github.com/BryanXu3/RowProbeKit/tree/main/research/session_boundaries) · [Independent check](https://github.com/BryanXu3/RowProbeKit/blob/main/research/session_boundaries/audit.py)
+Run `python3 -I -S -B scripts/verify.py` for the portable test suite. Each study lists its own reproduction commands.
 
-```sh
-python3 -I -S -B scripts/verify.py
-# From the main branch, run the study and a separate implementation.
-python3 -I -S -B research/session_boundaries/run.py --check
-python3 -I -S -B research/session_boundaries/audit.py
-```
-
-## Data and license
-
-The Oscar case uses a relabelled extract of D. Chen's [Online Retail](https://doi.org/10.24432/C5BW33), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Requests and cache faults are test fixtures. The results describe these fixtures and make no finding about Django Oscar or a deployed service.
-
-[MIT license](LICENSE) · [Data transformations and third-party notices](THIRD_PARTY_NOTICES.md)
+[MIT license](LICENSE) · Oscar data adapted from D. Chen’s [Online Retail](https://doi.org/10.24432/C5BW33), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Data transformations and notices](THIRD_PARTY_NOTICES.md)
