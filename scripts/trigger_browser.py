@@ -370,6 +370,24 @@ def display(page, url, snapshot, width, lang):
         "https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection/single",
     )
     expect(page.locator(".read-tabs [aria-current]")).to_have_attribute("href", "#display" + suffix)
+    expect(page.locator("#home")).to_have_attribute("href", "../../index.html#view=shop&lang=" + lang)
+    page.locator("#display-timing summary").click()
+    expect(page.locator(".d-plot i")).to_have_count(10)
+    check(
+        page.locator(".d-clocks").evaluate(
+            """box => {
+              const table = box.querySelector("table");
+              const bounds = box.getBoundingClientRect();
+              const rect = table.getBoundingClientRect();
+              return rect.left >= bounds.left && rect.right <= bounds.right &&
+                [...table.querySelectorAll('th,td')].every(c => c.scrollWidth <= c.clientWidth + 1);
+            }"""
+        ),
+        f"Clipped timing table at {width} in {lang}",
+    )
+    expect(page.locator(".d-clocks tbody tr")).to_have_count(4)
+    expect(page.locator(".d-clocks tbody tr td:nth-child(2)")).to_have_text(["2", "3", "3", "6"])
+    expect(page.locator(".d-delta strong")).to_have_text(["+7.9 μs", "+3.9 μs"])
     page.locator("#display-notes summary").click()
     page.locator("#replay summary").click()
     length = page.evaluate("history.length")
@@ -403,6 +421,7 @@ def display(page, url, snapshot, width, lang):
     check(page.evaluate("history.length") == length, "Display edits added history")
     page.locator("#d-mode").select_option("hidden")
     expect(page.locator("#d-mode")).to_be_focused()
+    expect(page.locator("#display-timing[open]")).to_have_count(1)
     page.locator("#lang").click()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
@@ -448,6 +467,10 @@ def run(page, root):
     checks = 0
     for lang in ("en", "zh"):
         suffix = "-zh" if lang == "zh" else ""
+        page.goto((root / "index.html").as_uri() + "#view=shop&lang=" + lang)
+        page.locator(".osCardStudy").click()
+        expect(page).to_have_url(url + "#display" + suffix + "-equal-wrong_display")
+        expect(page.locator(".d-lab")).to_be_visible()
         home = (root / "index.html").as_uri() + "#view=history&lang=" + lang
         page.goto(home)
         page.locator("[data-sx-triggers]").click()

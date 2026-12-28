@@ -61,7 +61,7 @@
   const word=p=>p.join(' ');
   const data=snapshot?.data;
   function validate() {
-    if(data?.schema!=='trigger-view/7') return false;
+    if(data?.schema!=='trigger-view/8') return false;
     let hash=2166136261;
     for(const c of JSON.stringify(data)) hash=Math.imul(hash^c.charCodeAt(0),16777619);
     if((hash>>>0)!==snapshot.stamp) return false;
@@ -418,6 +418,13 @@
   const cardModes=['normal','honest_old','wrong_display','wrong_claim','missing_rows','reuse','substitute','hidden','broken'];
   let displayPick=['equal','wrong_display'];
   function checkDisplay(d){
+    const t=d.timing;
+    if(t.launches!==5 || t.blocks_per_launch!==24 || !equal(t.queries,[2,3,3,6]))return false;
+    for(const mode of ['normal','wrong_display']){
+      const r=t.controls[mode],items=[...r.deltas,...r.medians];
+      if(r.deltas.length!==5||r.medians.length!==4||!items.every(Number.isFinite)||
+         r.medians.some(x=>x<=0))return false;
+    }
     const cost=c=>[c.sessions,c.first,c.writer,c.lookup,c.probe,c.marker,c.marker_renders,c.total_selects];
     if(!equal(cost(d.costs.single),[36,72,36,64,28,0,0,200])||
        !equal(cost(d.costs.paired),[72,144,72,128,48,0,64,392]))return false;
@@ -452,6 +459,39 @@
         r.paired===['error','fail','review','pass'].find(g=>[r.declared.verdict,r.observed.verdict].includes(g));
     });
   }
+  function cardTimings(t){
+    const {normal,wrong_display:wrong}=t.controls;
+    const labels=[tr('Read only','仅业务查询'),tr('Claim only','只查声明'),tr('Both at once','同次核对'),tr('Two runs','分开重放')];
+    const timingRow=(label,i)=>`<tr><th scope="row">${label}</th><td>${t.queries[i]}</td>
+      <td>${normal.medians[i].toFixed(1)}</td><td>${wrong.medians[i].toFixed(1)}</td></tr>`;
+    const extent=Math.max(10,Math.ceil(Math.max(...normal.deltas.map(Math.abs),...wrong.deltas.map(Math.abs))/10)*10);
+    const delta=(list,label)=>{
+      const mid=[...list].sort((a,b)=>a-b)[2];
+      const formatted=v=>(v>0?'+':'')+v.toFixed(1);
+      return `<div class="d-delta">
+        <div><b>${label}</b><strong>${formatted(mid)} μs</strong></div>
+        <div class="d-plot" aria-hidden="true">${list.map((v,i)=>
+          `<i style="--y:${5+i*6}px;--x:${50+47.5*(v/extent)}%"></i>`).join('')}</div>
+        <small>${list.map(formatted).join(' · ')}</small>
+      </div>`;
+    };
+    const a=tr('Correct order','显示新单'), b=tr('Older order','显示旧单');
+    return `<details class="card fold d-clocks" id="display-timing">
+      <summary><span>${svg('next')}${tr('What does one more check cost?','再核对最终对象，多花多少时间？')}</span></summary>
+      <p>${tr('Two separate £42 controls on SQLite. Each of five Python processes ran all 24 orderings of the four methods. Times cover the second read through its decision. Each column reports the median of the five process medians in microseconds.',
+        '另取两组同价对照，每笔均为 £42。5 个 Python 进程分别跑完四种方法的 24 种先后顺序。计时从第二次读取到判定结束，每列取 5 个进程中位数的中位数，单位为微秒。')}</p>
+      <table><thead><tr><th scope="col">${tr('Method','核对方式')}</th><th scope="col">SELECT</th>
+        <th scope="col">${a}</th><th scope="col">${b}</th></tr></thead><tbody>${labels.map(timingRow).join('')}</tbody></table>
+      <h3>${tr('Increment over checking the claim alone','同次核对与只查声明的耗时差')}</h3>
+      <p>${tr('Subtract times within each matched block first. Each dot is one process median. Left of zero is faster, right is slower. The mixed signs suggest caution when interpreting small gaps.',
+        '先在同一组中计算耗时差，再取中位数。每个点代表一个进程，竖线左侧为更快，右侧为更慢。两侧都有观测值，微小差异要谨慎解读。')}</p>
+      <div class="d-pairs">${delta(normal.deltas,a)}${delta(wrong.deltas,b)}</div>
+      <p>${tr(`Same scale, −${extent} to +${extent} μs. Timings exclude database setup, initial reads, writes and marker replays. The bare read gives no verdict. All runs used local synthetic records with no network.`,
+        `两图范围相同，均为 −${extent} 至 +${extent} 微秒。仅查询时没有检查结论。计时不含建库、首次读取、写入及标记重放。实验使用本机 SQLite 合成数据，无网络链路。`)}</p>
+      <a href="https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection/cost">${tr('Timing method and observations','计时方法与原始观测')} ↗</a>
+    </details>`;
+  }
+
   function renderDisplay(){
     const [change,mode]=displayPick, d=data.display;
     const r=d.rows.find(row=>row.case===change&&row.mode===mode);
@@ -552,9 +592,10 @@
         <div class="panel-top"><h2 id="d-cost-title">${tr('Does it need a second run?','需要把业务再跑一遍吗？')}</h2><span>${tr('Total SELECTs','SELECT 总数')}</span></div>
         ${bar('paired',tr('Separate runs','分开重放'))}
         ${bar('single',tr('Shared read','同次核对'))}
-        <p>${tr('Both methods agreed on all 18 controls. Across two passes, sharing each read took 36 sessions instead of 72. Counts include the initial read, writer check, lookup and probe. Latency was not measured.',
-          '18 组对照的结论全部一致。每组重复两轮，同一次读取核对两处来源共用 36 个会话，分开重放需要 72 个。统计包括首次读取、写端确认、再次查询和探针，未测耗时。')}</p>
+        <p>${tr('Both methods agreed on all 18 controls. Across two passes, sharing each read took 36 sessions instead of 72. Counts include the initial read, writer check, lookup and probe.',
+          '18 组对照的结论全部一致。每组重复两轮，同一次读取核对两处来源共用 36 个会话，分开重放需要 72 个。统计包括首次读取、写端确认、再次查询和探针。')}</p>
       </section>
+      ${cardTimings(d.timing)}
       <details class="card fold" id="display-notes"><summary><span>${svg('next')}${tr('Can an observer change the query?','观察器本身会改变查询吗？')}</span></summary>
         <p>${tr('Yes. Indexing the lazy Oscar page used two SELECTs and fetched one order. Scanning again after rendering took the total to three SELECTs and three rows. The same key now referred to another Python object. Loading the page up front took two SELECTs and two rows and preserved object identity.',
         '会。直接按下标访问 Oscar 惰性分页，执行 2 次 SELECT，取回 1 行。渲染后再遍历，总计 3 次 SELECT、3 行，同一主键对应的对象已经变了。先物化整页需 2 次 SELECT、2 行，随后按原对象核对。')}</p>
@@ -807,7 +848,7 @@
     $('#lang').textContent=tr('中文','English');
     $('#lang').lang=zh?'en':'zh-CN';
     $('#lab').textContent=tr('Workbench','回到工作台');
-    $('#home').href=$('#lab').href='../../index.html#view=history&lang='+(zh?'zh':'en');
+    $('#home').href=$('#lab').href='../../index.html#view='+(['orders','display'].includes(key)?'shop':'history')+'&lang='+(zh?'zh':'en');
     $('#foot').textContent=tr('Recorded examples · No connection to a live shop','离线实验 · 未连接在线商店');
     $('#source').textContent=tr('Source on GitHub ↗','源码与方法 ↗');
     $('#source').href=key==='display'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection/single':key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');

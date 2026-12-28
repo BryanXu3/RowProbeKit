@@ -1,0 +1,120 @@
+{
+  "format": "oscar-page-sources-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "sample": {
+    "buyers": 176,
+    "orders": 926,
+    "pages": 181,
+    "empty_pages": 0,
+    "single_row_pages": 1,
+    "later_pages": 5,
+    "within_page_pairs": {
+      "equal": 7,
+      "different": 3383
+    }
+  },
+  "arms": {
+    "native": {
+      "pages": 181,
+      "expected_rows": 926,
+      "missing_tables": 0,
+      "empty_tables": 0,
+      "pages_matching_ledger": 181,
+      "pages_matching_planned_display": 181,
+      "page_verdicts": {
+        "pass": 181,
+        "fail": 0,
+        "unknown": 0
+      },
+      "row_verdicts": {
+        "pass": 926,
+        "fail": 0,
+        "unknown": 0
+      },
+      "bound_sources": 926,
+      "confirmed_swapped_cells": 0,
+      "failure_reasons": {},
+      "unknown_reasons": {},
+      "sql": {
+        "requests_each": 362,
+        "plain_selects": 6196,
+        "observed_selects": 6196,
+        "max_plain_selects": 32,
+        "max_observed_selects": 32,
+        "pairs_with_delta": 0,
+        "total_delta": 0,
+        "max_delta": 0
+      }
+    },
+    "equal_swap": {
+      "pages": 6,
+      "expected_rows": 47,
+      "missing_tables": 0,
+      "empty_tables": 0,
+      "pages_matching_ledger": 6,
+      "pages_matching_planned_display": 6,
+      "page_verdicts": {
+        "pass": 0,
+        "fail": 6,
+        "unknown": 0
+      },
+      "row_verdicts": {
+        "pass": 35,
+        "fail": 12,
+        "unknown": 0
+      },
+      "bound_sources": 47,
+      "confirmed_swapped_cells": 12,
+      "failure_reasons": {
+        "wrong_source": 12
+      },
+      "unknown_reasons": {},
+      "sql": {
+        "requests_each": 12,
+        "plain_selects": 238,
+        "observed_selects": 238,
+        "max_plain_selects": 23,
+        "max_observed_selects": 23,
+        "pairs_with_delta": 0,
+        "total_delta": 0,
+        "max_delta": 0
+      }
+    },
+    "different_swap": {
+      "pages": 180,
+      "expected_rows": 925,
+      "missing_tables": 0,
+      "empty_tables": 0,
+      "pages_matching_ledger": 0,
+      "pages_matching_planned_display": 180,
+      "page_verdicts": {
+        "pass": 0,
+        "fail": 180,
+        "unknown": 0
+      },
+      "row_verdicts": {
+        "pass": 565,
+        "fail": 360,
+        "unknown": 0
+      },
+      "bound_sources": 925,
+      "confirmed_swapped_cells": 360,
+      "failure_reasons": {
+        "wrong_source": 360
+      },
+      "unknown_reasons": {},
+      "sql": {
+        "requests_each": 360,
+        "plain_selects": 6170,
+        "observed_selects": 6170,
+        "max_plain_selects": 32,
+        "max_observed_selects": 32,
+        "pairs_with_delta": 0,
+        "total_delta": 0,
+        "max_delta": 0
+      }
+    }
+  }
+}

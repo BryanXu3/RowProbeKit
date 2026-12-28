@@ -90,6 +90,11 @@ jobs:
           python -IB integrations/oscar_visibility/selection/test_selection.py
           python -IB integrations/oscar_visibility/selection/run.py --check
           python -IB integrations/oscar_visibility/selection/single/test_single.py
+          python -IB integrations/oscar_visibility/selection/cost/test_cost.py
+          python -IB integrations/oscar_page/amounts/test_native.py
+          python -IB integrations/oscar_page/amounts/test_ledger.py
+          python -IB integrations/oscar_page/amounts/run.py --check
+          python -IB integrations/oscar_page/amounts/ledger_study.py --check
           cp examples/django_selection.py integrations/oscar_visibility/selection/single/test_example.py "$RUNNER_TEMP/"
           python -IB "$RUNNER_TEMP/test_example.py"
           python -IB integrations/oscar_visibility/selection/single/run.py --check

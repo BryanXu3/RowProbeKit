@@ -129,6 +129,10 @@ python -IB examples/django_selection.py wrong-display
 
 The last command intentionally exits 1 with `wrong_selection`. The two prices match. The observed model is the earlier order.
 
+[Measure the second read](integrations/oscar_visibility/selection/cost/README.md). Across the two £42 controls the declared and joint checks used three SELECTs each, including one independent reader probe. A second session raised this to six. Five process launches show why the small timing differences deserve caution.
+
+[Trace two identical £42 amounts](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) through the installed Oscar order-list template. All 181 unmodified pages in a [frozen ledger replay](integrations/oscar_page/amounts/LEDGER.md) matched the ledger. The test swapped equal-price sources on six pages. All six tables still matched, but the [observer](integrations/oscar_page/amounts/README.md) located all 12 switched cells.
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.

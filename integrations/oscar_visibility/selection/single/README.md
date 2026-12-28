@@ -75,3 +75,5 @@ All 18 verdicts agreed. Two passed, nine failed, five required review and two ra
 | Total SELECTs | 392 | 200 |
 
 The reference also performs 64 marker renders with zero SQL. Counts exclude migrations and seeding. The measurements cover these injected controls only. The checker trusts the cursor, the terminal binding and the commit evidence. It cannot authenticate instrumentation or detect edits made after observation.
+
+[How much work is inside one post-commit decision?](../cost/README.md) Compare lookup only, declared, single and paired runs with the same two prices. The data separate query budgets from timing variation across processes.

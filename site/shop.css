@@ -489,3 +489,11 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
  .osTotals .osChoice button{font-size:12px}
 }
 @media print{.osGroupSlots i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.osRelated{flex:none;display:grid;justify-items:end;gap:12px}
+.osCardStudy{display:inline-flex;align-items:center;gap:5px;color:var(--os);font-size:13px;font-weight:580}
+.osCardStudy:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  .osRelated{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:9px}
+  .osRelated .osLink{margin:0}
+}
+@media print{.osRelated{display:none}}

@@ -68,6 +68,12 @@ The [18 configurations](research/trigger_sets/visibility/README.md) test a lates
 
 [Check both in a single lookup](integrations/oscar_visibility/selection/single/README.md). The 18 verdicts matched the paired reference. Two passes used 200 SELECTs across 36 sessions, down from 392 across 72. [Try the Django example](examples/django_selection.py) from the current checkout with `python -m pip install . Django==5.2.20`, then `python -IB examples/django_selection.py wrong-display`. The expected exit is 1 with `wrong_selection`.
 
+[Measure the extra work](integrations/oscar_visibility/selection/cost/README.md). On the two-order card, checking the claim and the selected object together used the same three post-commit SELECTs as checking the claim alone. Replaying both checks separately used six. The five process estimates vary in both directions for the small extra time of checking the object.
+
+### Would you notice two identical prices trading places?
+
+[Follow the two £42 cells](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en). In a [separate replay of 926 orders](integrations/oscar_page/amounts/LEDGER.md), all 181 unmodified Django Oscar pages matched the ledger. Six pages had an equal-price pair. When the test exchanged one pair of amount sources on each, all six tables still matched. Following each rendered amount back to its order located all 12 substitutions. The test introduced the swaps.
+
 ## Evidence and scope
 
 The [retail demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) replays local Django Oscar order lookups. For [24 buyer pairs selected for equal totals](integrations/oscar_orders/PROTOCOL.md), a deliberately faulty cache served the first buyer’s order to the second. [Amount checks flagged 0 pairs and order IDs flagged all 24](integrations/oscar_orders/results.json). The fault is in the [local test handler](integrations/oscar_orders/business.py). These counts describe that fixture only.

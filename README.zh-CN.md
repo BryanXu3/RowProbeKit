@@ -140,6 +140,12 @@ python -IB examples/django_selection.py wrong-display
 
 正常情况退出码为 0。最后一条命令故意显示同价旧单，退出码为 1，原因是 `wrong_selection`。换成 `wrong-claim`，页面正确，控制器却记录了旧单。换成 `hidden`，无法确定格式化函数是否提供了最终内容，退出码为 3，留待复核。
 
+[多核对一个对象，实际要花多少代价？](integrations/oscar_visibility/selection/cost/README.md) 在两笔同为 £42 的本地订单上，只查声明、同次核对声明与展示对象，都执行了 3 次 SELECT，包括一次独立复查。分两轮核对用了 6 次。5 个进程内分别配对计时，正常展示和显示旧单时，同次核对相对只查声明的耗时差中位数分别为 +7.9 和 +3.9 微秒。两组都有快有慢，不能据此承诺线上延迟。
+
+### 两笔订单都是 £42，金额拿反了能看出来吗？
+
+[切换原生页面和同价互换](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh)，看每一格金额来自哪笔订单。另一次[固定账本回放](integrations/oscar_page/amounts/LEDGER.md)覆盖 926 笔订单，原生 Django Oscar 的 181 页全部与账本一致。6 页含有同价订单。实验在每页人为交换一对金额来源，6 页的显示仍完全正确，[追踪模板取值](integrations/oscar_page/amounts/README.md)则定位了全部 12 个错位单元格。
+
 ## 看见一条没有出现在回复里的记录
 
 北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。

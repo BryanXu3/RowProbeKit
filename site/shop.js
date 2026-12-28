@@ -4,7 +4,9 @@
 // view only chooses a verified receipt. It cannot open a database or call a server.
 function createShop(data, initial) {
   const sections = ["pair","reads","time","commit","plans","cost"];
-  const surfaces = ["service","list","fields","totals"];
+  const surfaces = ["service","list","amounts","fields","totals"];
+  const sheets=["2","1"];
+  const bindings=["native","exchange","reorder","detached","input_only","missing_event","missing_receipt","different"];
   const aggregates = ["sum","count","history"];
   const contracts = ["page","latest_only","next_required","next_optional","load_strict","load_optional"];
   const methods = ["original","batched","lean"];
@@ -44,6 +46,9 @@ function createShop(data, initial) {
     state.n=Number.isInteger(n)&&n>0&&n<=data.focus.groups[state.group].length?n:1;
     state.flow=choose(flows,q.get("flow"));
     state.surface=choose(surfaces,q.get("surface"));
+    state.sheet=choose(sheets,q.get("sheet"));
+    state.binding=choose(bindings,q.get("binding"),"exchange");
+    if(state.sheet==="2"&&state.binding==="different")state.binding="exchange";
     state.contract=choose(contracts,q.get("contract"));
     state.method=choose(methods,q.get("method"),"lean");
     state.aggregate=choose(aggregates,q.get("aggregate"));
@@ -74,6 +79,7 @@ function createShop(data, initial) {
       else{
         q.set("surface",state.surface);
         if(state.surface==="list")q.set("contract",state.contract);
+        else if(state.surface==="amounts"){q.set("sheet",state.sheet);q.set("binding",state.binding);}
         else if(state.surface==="totals")q.set("aggregate",state.aggregate);
         else q.set("method",state.method);
       }
@@ -116,7 +122,9 @@ function createShop(data, initial) {
     return ({
       pair:[tr("同样的金额，查的是谁的订单？","Whose order is behind the amount?"),
         tr("客服先查顾客 A 的最新订单，再为顾客 B 做同样的查询。切换核对方式，看看第二次查询能否通过。","An agent looks up the latest order for A, then B. Check whether the second call passes.")],
-      reads:state.surface==="totals"?[tr("只显示总件数，还要取回每行明细吗？","Does an item total need every line?"),
+      reads:state.surface==="amounts"?[tr("两单同价，页面能看出金额取错了吗？","Can a correct total come from the wrong order?"),
+          tr("在 Oscar 原生订单页，对照从数据库取回的对象和模板实际用来显示金额的对象。","Compare the objects loaded for an Oscar order page with the objects its installed template used to render each total.")]:
+        state.surface==="totals"?[tr("只显示总件数，还要取回每行明细吗？","Does an item total need every line?"),
           tr("把求和交给数据库。在同一张订单列表上，分别检查件数算得对不对、应用收到了哪些订单的汇总。","Let the database sum the quantities. Check both the displayed item counts and which orders the application received.")]:
         state.surface==="fields"?[tr("算一笔订单的件数，需要取回几列？","How many columns does an item count need?"),
           tr("同样的顾客、订单和模板。先把同一页的明细查询合并，再只取需要的字段。观察查询次数、读取范围和页面内容如何变化。","Same customers, orders and template. Batch the detail queries, then narrow the selected fields. Compare calls, data and displayed results.")]:
@@ -142,11 +150,14 @@ function createShop(data, initial) {
     return `<main class="wrap studio osShop" id="osMain">
       <div class="osIntro"><div><div class="osEyebrow">${xicon("cart",16)} ${tr("客服查单","Order support")} <span>/</span> Django Oscar <span>×</span> UCI Online Retail</div>
       <h1 id="osHeadline">${heading}</h1><p>${sub}</p></div>
-      <a class="osLink" href="project-docs/index.html#orders">${icon("book",16)}${tr("读接入手册","Read the guide")} ${xicon("launch",14)}</a></div>
+      <div class="osRelated">
+        <a class="osLink" href="project-docs/index.html#orders">${icon("book",16)}${tr("读接入手册","Read the guide")} ${xicon("launch",14)}</a>
+        <a class="osCardStudy" href="research/trigger_sets/index.html#display${tr("-zh","")}-equal-wrong_display">${tr("核对模板显示的订单","Check the order card")} ${xicon("launch",14)}</a>
+      </div></div>
       <nav class="osBar" aria-label="${tr('实测内容','Replay sections')}">${sections.map(k=>`<button data-os="page" data-val="${k}" aria-current="${state.page===k?'page':'false'}">${xicon(k)}${tileName(k)}</button>`).join("")}</nav>
       ${state.page==="cost"?menu("channel",[["local",tr("接入与计时","Local integration")],["stdio",tr("跨进程 MCP","MCP over stdio")]],tr("运行方式","Transport"),"osChannels"):""}
-      ${state.page==="reads"?menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces"):""}
-      ${({pair:pairPage,reads:({service:readPage,list:listPage,fields:fieldPage,totals:totalPage})[state.surface],time:timePage,commit:commitPage,plans:planPage,cost:state.channel==="stdio"?wirePage:costPage})[state.page]()}
+      ${state.page==="reads"?menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["amounts",tr("金额来源","Price source")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces"):""}
+      ${({pair:pairPage,reads:({service:readPage,list:listPage,amounts:()=>showOscarSources(data.amounts,state,menu),fields:fieldPage,totals:totalPage})[state.surface],time:timePage,commit:commitPage,plans:planPage,cost:state.channel==="stdio"?wirePage:costPage})[state.page]()}
       <div class="osFoot"><div><span>${tr("数据来源","Data")}</span> <a href="https://doi.org/10.24432/C5BW33" target="_blank" rel="noreferrer">Chen, D. · Online Retail</a> <span>·</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
       <div>${tr("发票经筛选和重新编号。订单查询在本地执行，错误加入自有适配器。","Filtered, relabelled invoices. Local queries with faults seeded in our own adapter.")}</div></div>
     </main>`;
@@ -814,6 +825,14 @@ ${run}oscar_orders ${args} --out "$result"`]);
       if(strategy==="pinned"&&code==="v13")rows.push([tr("补两步","Add two steps"),tr("同时换顾客与顺位，按来源复核。预期退出 1，原 29 次的分数保持不变。","Change buyer and rank together. Check origins and expect exit 1. The 29-call score stays unchanged."),run+"oscar_orders "+args.replace(" --outputs-only","")+" --require-path A2F B1F"]);
       if(!pair)rows.push([tr("对照复算","Controls"),tr("用内存账单复查 64 种排列和两类随机期望。","Check the original 64 orders and both exact controls on the in-memory ledger."),run+"oscar_orders.conditional --check"]);
       if(!pair&&code==="v06")rows.push([tr("追查漏检","Revisit"),tr("独立复测，穷举第一对的短路径，不进入原分数。","Enumerate short paths for regular pair 1 separately. The first score is unchanged."),run+"oscar_orders.revisit --check"]);
+    }else if(state.page==="reads"&&state.surface==="amounts"){
+      const base="python -IB integrations/oscar_page/amounts/";
+      const choice=data.amounts.synthetic.rows.find(r=>String(r.page)===state.sheet&&r.mode===state.binding);
+      const exit={pass:0,fail:1,unknown:3}[choice.verdict];
+      rows.push([tr("本页核验","Check this page"),tr(`合成对照，预期退出 ${exit}。`,`Synthetic control. Expect exit ${exit}.`),
+        base+`run.py --case ${state.sheet} ${state.binding}`]);
+      rows.push([tr("全部对照","All controls"),tr("重放 15 组条件，含主动注入的错误。","Replay 15 conditions including injected faults."),base+"run.py --check"]);
+      rows.push([tr("整份账本","Frozen ledger"),tr("按预先选定的规则做两轮配对。","Run two paired passes under the selection rule."),base+"ledger_study.py --check"]);
     }else if(state.page==="reads"&&state.surface!=="service"){
       const isFields=state.surface==="fields",isTotals=state.surface==="totals";
       const mod=run+(isFields?"oscar_page.fields":isTotals?"oscar_page.rollup":"oscar_page");
@@ -869,13 +888,14 @@ ${run}oscar_orders ${args} --out "$result"`]);
       const n=data.focus.groups[state.group].length;
       state.n=1+(state.n-1+(x==="-1"?-1:1)+n)%n;
     }else{
-      const options={page:sections,surface:surfaces,contract:contracts,method:methods,aggregate:aggregates,flow:flows,group:groups,mode:["reply","full"],code:["v01","v12"],rule:policies,notice:notices,clock:times,order:orders,write:writes,relay:relays,plan:strategies,channel:channels,subset:subsets,baseline:baselines,inspect:Object.keys(data.truth)};
+      const options={page:sections,surface:surfaces,sheet:sheets,binding:bindings,contract:contracts,method:methods,aggregate:aggregates,flow:flows,group:groups,mode:["reply","full"],code:["v01","v12"],rule:policies,notice:notices,clock:times,order:orders,write:writes,relay:relays,plan:strategies,channel:channels,subset:subsets,baseline:baselines,inspect:Object.keys(data.truth)};
       if(!Object.hasOwn(options,key)||!options[key].includes(x)||state[key]===x)return true;
       if(key==="page"||key==="channel"||key==="surface")pushCurrentRoute();
       if(key==="page"){
         state.group=x==="plans"?"regular":"matched";state.n=1;
       }
       if(key==="group")state.n=1;
+      if(key==="sheet"&&x==="2"&&state.binding==="different")state.binding="exchange";
       state[key]=x;
     }
     render(`[data-os="${key}"][data-val="${x}"]`);

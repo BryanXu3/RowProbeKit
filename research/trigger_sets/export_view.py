@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from integrations.oscar_orders.variants import make
+from integrations.oscar_visibility.selection.cost import repeat
 from research.trigger_sets.audit import Orders, check
 from research.trigger_sets.run import EXAMPLES, constructed, example, pick
 from research.trigger_sets.transfer import run as transfer
@@ -397,6 +398,30 @@ def single_check(source, rows, pairs):
     return costs
 
 
+def timing_view():
+    """Only display the two measured controls and the five within-launch differences."""
+    timings = json.loads(repeat.OUTPUT.read_bytes())
+    repeat.verify(timings)
+
+    # The browser serializes 340.0 as 340 when it checks the saved stamp.
+    def micros(value):
+        return int(value) if value == int(value) else value
+
+    labels = repeat.METHODS
+    result = {}
+    for label, entry in timings["summary"].items():
+        result[label] = {
+            "medians": [micros(entry["median_us"][key]) for key in labels],
+            "deltas": [micros(v) for v in entry["per_launch_paired_delta_us"]["single_minus_declared"]],
+        }
+    return {
+        "controls": result,
+        "queries": [sum(timings["settings"]["selects"][k][f] for f in ("lookup", "probe")) for k in labels],
+        "launches": len(timings["seeds"]),
+        "blocks_per_launch": len(timings["nanoseconds"][0]["normal"]),
+    }
+
+
 def display_view():
     """Reconcile the public display decisions with the two independent gate runs."""
     source = HERE.parents[1] / "integrations/oscar_visibility/selection/results.json"
@@ -513,7 +538,14 @@ def display_view():
     check(controls == raw["indexing_control"], "Lazy page control differs")
     costs = single_check(source, rows, pairs)
     check(costs["paired"]["total_selects"] == total, "Reference totals differ")
-    return {"rows": rows, "indexing": controls, "costs": costs, "passed": passed, "moved": dict(moved)}
+    return {
+        "rows": rows,
+        "indexing": controls,
+        "costs": costs,
+        "timing": timing_view(),
+        "passed": passed,
+        "moved": dict(moved),
+    }
 
 
 def render():
@@ -522,7 +554,7 @@ def render():
     check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
     cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
     data = {
-        "schema": "trigger-view/7",
+        "schema": "trigger-view/8",
         "display": display_view(),
         "orders": order_view(),
         "visibility": visibility(),

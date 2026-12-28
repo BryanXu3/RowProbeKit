@@ -1,0 +1,29 @@
+{
+  "format": "native-order-sources-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "conditions": 15,
+  "verdicts": {
+    "pass": 2,
+    "fail": 5,
+    "unknown": 8
+  },
+  "rows": [
+    {"page": 1, "mode": "native", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "pass", "counts": {"pass": 20}, "issues": {}, "source_slots": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "exchange", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "fail", "counts": {"fail": 2, "pass": 18}, "issues": {"wrong_source": 2}, "source_slots": [2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "reorder", "rows": 20, "visible_match": false, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "fail", "counts": {"fail": 2, "pass": 18}, "issues": {"row_order": 2}, "source_slots": [2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "detached", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "unknown", "counts": {"unknown": 1, "pass": 19}, "issues": {"unbound_object": 1}, "source_slots": [null, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "input_only", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "unknown", "counts": {"unknown": 1, "pass": 19}, "issues": {"filter_input": 1}, "source_slots": [null, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "missing_event", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "unknown", "counts": {"unknown": 1, "pass": 19}, "issues": {"event_count": 1}, "source_slots": [null, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 1, "mode": "missing_receipt", "rows": 20, "visible_match": true, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "unknown", "counts": {"unknown": 20}, "issues": {"receipt": 20}, "source_slots": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]},
+    {"page": 1, "mode": "different", "rows": 20, "visible_match": false, "plain_selects": 32, "observed_selects": 32, "order_selects": 2, "line_selects": 20, "verdict": "fail", "counts": {"fail": 1, "pass": 19}, "issues": {"wrong_source": 1}, "source_slots": [3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+    {"page": 2, "mode": "native", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "pass", "counts": {"pass": 2}, "issues": {}, "source_slots": [1, 2]},
+    {"page": 2, "mode": "exchange", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "fail", "counts": {"fail": 2}, "issues": {"wrong_source": 2}, "source_slots": [2, 1]},
+    {"page": 2, "mode": "reorder", "rows": 2, "visible_match": false, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "fail", "counts": {"fail": 2}, "issues": {"row_order": 2}, "source_slots": [2, 1]},
+    {"page": 2, "mode": "detached", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "unknown", "counts": {"unknown": 1, "pass": 1}, "issues": {"unbound_object": 1}, "source_slots": [null, 2]},
+    {"page": 2, "mode": "input_only", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "unknown", "counts": {"unknown": 1, "pass": 1}, "issues": {"filter_input": 1}, "source_slots": [null, 2]},
+    {"page": 2, "mode": "missing_event", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "unknown", "counts": {"unknown": 1, "pass": 1}, "issues": {"event_count": 1}, "source_slots": [null, 2]},
+    {"page": 2, "mode": "missing_receipt", "rows": 2, "visible_match": true, "plain_selects": 14, "observed_selects": 14, "order_selects": 2, "line_selects": 2, "verdict": "unknown", "counts": {"unknown": 2}, "issues": {"receipt": 2}, "source_slots": [null, null]}
+  ]
+}
