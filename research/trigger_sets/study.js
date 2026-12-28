@@ -20,13 +20,15 @@
   };
   const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`;
   const ids=['v05','v10','v13','repeat','constructed','uncertain'];
-  const menuIds=[...ids,'transfer'];
+  const menuIds=[...ids,'transfer','visibility'];
   const names=()=>({
+    visibility:tr('Read snapshot','读事务'),
     transfer:tr('Regression','回归测试'),
     v05:tr('After a denial','拒绝后串单'),v10:tr('Stale panel','面板未刷新'),v13:tr('Wrong rank','订单次序'),
     repeat:tr('Repeat cache','重复后缓存'),constructed:tr('Two minima','两种极小路径'),uncertain:tr('Missing trace','来源缺失')
   });
   const titles=()=>({
+    visibility:tr('Why does the old order come back?','重新查询，为什么还是旧订单？'),
     transfer:tr('What do shorter tests miss?','把测试缩短，会漏掉什么？'),
     v05:tr('Same amount, wrong order','金额相同，订单却串了'),
     v10:tr('The previous buyer stays on screen','切换买家后，面板停在上一笔订单'),
@@ -57,11 +59,11 @@
   const word=p=>p.join(' ');
   const data=snapshot?.data;
   function validate() {
-    if(data?.schema!=='trigger-view/2') return false;
+    if(data?.schema!=='trigger-view/3') return false;
     let hash=2166136261;
     for(const c of JSON.stringify(data)) hash=Math.imul(hash^c.charCodeAt(0),16777619);
     if((hash>>>0)!==snapshot.stamp) return false;
-    return validateTransfer(data.transfer) && ids.every(k=>{
+    return checkVisibility(data.visibility) && validateTransfer(data.transfer) && ids.every(k=>{
       const study=data.cases[k],n=study?.prefix.length;
       if(!Number.isInteger(n)||n<2||n>8||study.prefix.some(a=>!/^[a-zA-Z0-9]+$/.test(a))) return false;
       const counts=new Map();
@@ -90,7 +92,7 @@
     return c.sequences.find(s=>equal(path,s.path));
   }
   const full=()=> '1'.repeat(data.cases[key].prefix.length-1);
-  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
+  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='visibility'?'-'+selection.join('-'):key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
   function textOf(a){
     if(!a) return tr('Denied','已拒绝');
     if(a==='missing') return tr('Missing','缺失');
@@ -376,6 +378,107 @@
         <div class="command"><code id="cli">${cmd}</code><button type="button" data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
         <p class="copied" role="status"></p></details>`;
   }
+  const changes=['equal','different','unchanged'],queries=['reuse','clone','fresh'],transactions=['session','call'];
+  let selection=['equal','clone','session'];
+  const matchesRow=(r,[c,q,t])=>r.case===c && r.query===q && r.transaction===t;
+  function checkVisibility(v){
+    if(v?.format!=='rowprobekit/visibility-v1'||v.rows.length!==18||v.initial_pence!==4200||
+        v.passes!==2||v.cold_gates.pass!==36||v.counts.candidate.selects!==132||
+        !equal(changes.map(k=>v.insert_pence[k]),[4200,5700,null]))return false;
+    return changes.every(c=>queries.every(q=>transactions.every(t=>{
+      const r=v.rows.find(entry=>matchesRow(entry,[c,q,t]));
+      const last=c==='unchanged'?1:2,visible=t==='call'?last:1,reuse=q==='reuse',order=reuse?1:visible;
+      const old=order!==last,amountDiffers=old&&c==='different';
+      return r&&r.same_object===reuse&&equal(r.selects,[1,reuse?0:1])&&equal(r.orders,[1,order])&&
+        r.reader===visible&&r.writer===last&&r.released===last&&r.commits===last-1&&
+        r.reply===(amountDiffers?'different':'match')&&r.origin===(old?'different':'match')&&
+        r.gate===(old?'fail':'pass')&&r.reply_gate===(amountDiffers?'fail':'pass');
+    })));
+  }
+  function renderVisibility(){
+    const v=data.visibility,[change,query,tx]=selection,r=v.rows.find(entry=>matchesRow(entry,selection));
+    const labels={
+      equal:tr('Same amount','同额新单'),different:tr('New amount','异额新单'),unchanged:tr('No insert','不插入'),
+      reuse:tr('Reuse result','复用结果'),clone:'.all()',fresh:tr('New query','新建查询'),
+      session:tr('One transaction','共享事务'),call:tr('One per call','每次独立')
+    };
+    const money=id=>'£'+((id===1?v.initial_pence:v.insert_pence[change])/100).toFixed(2);
+    const order=id=>tr('Order ','订单 ')+id;
+    const [old,after]=r.orders;
+    const oldOrder=r.gate==='fail',reused=r.same_object,shared=tx==='session';
+    const controls=(name,index,values)=>`<fieldset><legend>${name}</legend><div>${values.map(k=>
+      `<button data-vpick="${k}" aria-pressed="${selection[index]===k}">${labels[k]}</button>`).join('')}</div></fieldset>`;
+    const step=(name,id,note,stale=false)=>`<li class="${stale?'v-old':''}"><span>${name}</span><b>${order(id)}</b>
+      <em>${money(id)}</em><small>${note}</small></li>`;
+    const code=`python -IB research/trigger_sets/visibility/run.py --case ${selection.join(' ')}`;
+    const title=!r.commits?tr('No newer order exists','没有新订单'):
+      reused?tr('No second SELECT','第二次没有执行 SELECT'):
+      shared?tr('New object, old snapshot','对象换了，读到的快照没变'):
+      tr('The second call sees order 2','第二次看到了订单 2');
+    const explain=!r.commits?
+      tr('All six configurations return the only order. This control cannot show whether a later insert would become visible.',
+        '六种设置都返回唯一的订单。没有写入时，单看金额和来源无法区分它们。'):
+      reused?(shared?
+        tr('The evaluated QuerySet returned the very same object. A fresh query alone would still see the old snapshot. Compare a new transaction and a fresh query.',
+          '查询集已求值，第二次沿用了同一个对象。只重新查询也会读到旧快照。试试同时换成独立事务和新查询。'):
+        tr('The reader can see order 2. The tool reused the result of an evaluated QuerySet, so it never asked the database again.',
+          '读连接已经能看到订单 2。工具沿用了已求值的 QuerySet，第二次没有再问数据库。')):
+      shared?tr('A second SELECT built another object from order 1. The read transaction kept its earlier snapshot until it closed. Compare a separate transaction per call.',
+        '第二次 SELECT 构造了另一个对象，但它仍来自订单 1。两次读取共用一个事务，直到事务结束才看得到订单 2。'):
+      tr('A new SELECT runs after the writer commits, in a new read transaction. Both the amount and order match.',
+        '写连接提交后，工具在新的读事务中重新查询。金额和来源都与最新订单一致。');
+    const check=(name,gate)=>`<div class="v-check ${gate}" data-result="${gate}"><span>${name}</span><b>${svg(gate==='fail'?'same':'pass')}${gate==='pass'?tr('Pass','通过'):tr('Fail','未通过')}</b></div>`;
+    const probe=(label,id)=>`<div><dt>${label}</dt><dd>${order(id)}</dd></div>`;
+    const group=v.rows.filter(o=>o.case===change),failed=group.filter(o=>o.gate==='fail');
+    const matrix=transactions.map(t=>`<div><span>${labels[t]}</span>${queries.map(q=>{
+      const sample=group.find(o=>o.query===q&&o.transaction===t);
+      const name=labels[t]+' · '+labels[q];
+      return `<button class="${sample.gate}" data-vpair="${q}-${t}" aria-label="${name} · ${order(sample.orders[1])}"
+        aria-pressed="${sample===r}">${svg(sample.gate==='fail'?'same':'pass')}${order(sample.orders[1])}</button>`;
+    }).join('')}</div>`).join('');
+    return `<div class="intro"><div class="kicker"><span>Django QuerySet</span><i></i>SQLite WAL</div>
+      <h1>${titles().visibility}</h1><p>${tr('One buyer, two calls. Each call should read the latest committed order. Change the write, the query or the transaction and check which order actually came back.',
+        '同一个买家查两次，每次都应返回调用前已提交的最新订单。改变写入、查询或事务，看第二次究竟拿到哪一笔。')}</p></div>
+      ${menu()}
+      <section class="card interactive v-lab">
+        <div class="v-controls">
+          <h2>${tr('Run conditions','复现实验')}</h2>
+          ${controls(tr('Between calls','两次调用之间'),0,changes)}
+          ${controls(tr('Second QuerySet','第二次查询'),1,queries)}
+          ${controls(tr('Read transaction','读事务边界'),2,transactions)}
+        </div>
+        <div class="v-trace" aria-live="polite" data-measurement="${selection.join('-')}">
+          <div class="panel-top"><h2>${title}</h2><span>${tr('Expected','预期')} · ${order(r.writer)}</span></div>
+          <ol class="v-path">${step(tr('First read','首次读取'),old,'1 SELECT')}
+            ${step(tr('Writer','写连接'),r.writer,r.commits?'COMMIT':tr('No insert','未写入'))}
+            ${step(tr('Second read','第二次读取'),after,r.selects[1]+' SELECT',oldOrder)}</ol>
+          <div class="v-checks">${check(tr('Amount only','只核对金额'),r.reply_gate)}${check(tr('Amount + source','金额与来源'),r.gate)}</div>
+          <p>${explain}</p>
+        </div>
+      </section>
+      <div class="v-notes">
+        <section class="card">
+          <h2>${tr('What did each connection see?','直接查数据库，各自能读到哪笔？')}</h2>
+          <p>${tr('Three direct reads after the second call. The last probe runs outside the read transaction.',
+            '第二次调用完成后才进行三次独立查询。最后一次确保读事务已结束。')}</p>
+          <dl class="v-probe">${probe(tr('Writer','写连接'),r.writer)}${probe(tr('Reader','读连接'),r.reader)}${probe(tr('After close','事务结束后'),r.released)}</dl>
+          <p>${tr('If the contract requires one consistent snapshot for both calls, the earlier order may be correct.',
+            '这里要求每次都读最新记录。如果业务要求整段流程使用同一个快照，返回旧单可能符合约定。')}</p>
+        </section>
+        <section class="card">
+          <h2>${tr('Compare all six reads','对照六种读法')}</h2>
+          <p>${tr(`${labels[change]}. ${failed.length} of 6 return an older order. Amount checks miss ${failed.filter(x=>x.reply_gate==='pass').length}. Select a cell to inspect it.`,
+            `${labels[change]}时，6 种读法中有 ${failed.length} 种返回旧单，只看金额漏掉 ${failed.filter(x=>x.reply_gate==='pass').length} 种。点选格子可复核。`)}</p>
+          <div class="v-matrix"><div><span></span>${queries.map(k=>`<span>${labels[k]}</span>`).join('')}</div>${matrix}</div>
+        </section>
+      </div>
+      <details class="card fold" id="replay"><summary>${tr('Replay this observation','在本机重跑这组对照')}<span>Django 5.2 ${svg('next')}</span></summary>
+        <p>${tr('Run from the source root in a fresh Python process with Django 5.2. It replays the 18 local cases and 36 cold controls, then prints the selected row. The buyer and amounts are synthetic.',
+          '在安装了 Django 5.2 的独立 Python 环境中，从源码根目录运行。程序会重建 18 组本地实验及 36 组冷启动对照，打印选中的结果。买家与金额均为合成数据。')}</p>
+        <div class="command"><code id="cli">${code}</code><button type="button" data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
+        <p class="copied" role="status"></p></details>`;
+  }
+
   function render(focus,keepDetails=true){
     const expanded=keepDetails?[...view.querySelectorAll('details[open]')].map(d=>d.id):[];
     const c=data.cases[key],current=c?find(bits):null;
@@ -388,10 +491,10 @@
     $('#home').href=$('#lab').href='../../index.html#view=history&lang='+(zh?'zh':'en');
     $('#foot').textContent=tr('Recorded examples · No connection to a live shop','离线实验 · 未连接在线商店');
     $('#source').textContent=tr('Source on GitHub ↗','源码与方法 ↗');
-    $('#source').href='https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/transfer');
+    $('#source').href='https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key);
     const kind={order:tr('Order lookup','订单查询'),expense:tr('Expense lookup','报销查询'),constructed:tr('Constructed example','独立构造例')}[c?.kind];
     view.hidden=false;
-    view.innerHTML=key==='transfer'?renderTransfer():`<div class="intro">
+    view.innerHTML=key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
       <div class="kicker"><span>${kind}</span><i></i>${key.toUpperCase()}</div>
       <h1>${titles()[key]}</h1><p>${intro()[key]}</p></div>
       ${menu()}
@@ -404,10 +507,38 @@
     if(focus) $(focus)?.focus({preventScroll:true});
   }
   function paint(focus,keep=true){
-    try{history.replaceState(null,'',fragment());}catch{/* Still works as a local file. */}
+    syncSelection(fragment());
     render(focus,keep);
   }
-  function read(){
+  // A rapid series of edits can exhaust the browser's history update budget.
+  // Replacing just the fragment also dispatches hashchange. Keep the current
+  // controls, focus and preview when the event reflects our own edit.
+  const editedLinks=[];
+  function syncSelection(hash){
+    $('#route-warning').hidden=true;
+    if(location.hash===hash)return;
+    try { history.replaceState(history.state,'',hash); } catch { /* Same-document fallback below. */ }
+    if(location.hash===hash)return;
+    const oldURL=location.href;
+    try { location.replace(hash); } catch { /* Some local viewers disable navigation. */ }
+    if(location.hash===hash) editedLinks.push([oldURL,location.href]);
+    else $('#route-warning').hidden=false;
+  }
+  function ownEdit(event){
+    if(!event)return false;
+    const i=editedLinks.findIndex(([a,b])=>event.oldURL===a && event.newURL===b);
+    if(i<0)return false;
+    editedLinks.splice(0,i+1);
+    return true;
+  }
+  function read(event){
+    if(ownEdit(event))return;
+    $('#route-warning').hidden=true;
+    const observation=/^#visibility(-zh)?(?:-(equal|different|unchanged)-(reuse|clone|fresh)-(session|call))?$/.exec(location.hash);
+    if(observation){
+      key='visibility';zh=!!observation[1];selection=observation[2]?observation.slice(2):['equal','clone','session'];
+      render(null,false);return;
+    }
     const alternate=/^#transfer(-zh)?(?:-(original|shortest|minimal|combined|focused_trial|minimal_trial))?$/.exec(location.hash);
     if(alternate){
       key='transfer';zh=!!alternate[1];strategy=alternate[2]||'minimal';render(null,false);return;
@@ -440,7 +571,15 @@
       }
       return;
     }
-    if(key==='transfer' && Object.hasOwn(plans(),info.policy)) strategy=info.policy;
+    if(key==='visibility' && info.vpick){
+      const field=[changes,queries,transactions].findIndex(options=>options.includes(info.vpick));
+      if(field<0)return;
+      selection[field]=info.vpick;
+    }else if(key==='visibility' && info.vpair){
+      const [query,tx]=info.vpair.split('-');
+      if(!queries.includes(query)||!transactions.includes(tx))return;
+      selection=[selection[0],query,tx];
+    }else if(key==='transfer' && Object.hasOwn(plans(),info.policy)) strategy=info.policy;
     else if(info.op==='reset') bits=full();
     else if(info.step!==undefined||info.edit!==undefined) flip(Number(info.step??info.edit));
     else if(info.min!==undefined) bits=maskFor(c.minimal[+info.min]);
@@ -450,6 +589,7 @@
     else return;
     const keyName=Object.keys(info)[0];
     paint(`[data-${keyName}="${info[keyName]}"]`);
+    if(info.vpair!==undefined) $('.v-trace').scrollIntoView({block:'nearest'});
     if(info.row!==undefined || ((info.mask||info.edit!==undefined||info.min!==undefined) &&
         $('.interactive').getBoundingClientRect().bottom<118)){
       $('.interactive').scrollIntoView({block:'start'});

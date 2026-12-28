@@ -1,0 +1,51 @@
+{
+  "format": "rowprobekit/visibility-v1",
+  "initial_pence": 4200,
+  "insert_pence": {
+    "equal": 4200,
+    "different": 5700,
+    "unchanged": null
+  },
+  "passes": 2,
+  "cold_gates": {
+    "pass": 36,
+    "review": 0,
+    "fail": 0
+  },
+  "counts": {
+    "reference": {
+      "sessions": 18,
+      "cold_sessions": 12,
+      "update_commits": 8,
+      "lookups": 24,
+      "selects": 24
+    },
+    "candidate": {
+      "sessions": 108,
+      "cold_sessions": 72,
+      "update_commits": 48,
+      "lookups": 144,
+      "selects": 132
+    }
+  },
+  "rows": [
+    {"case": "equal", "query": "reuse", "transaction": "session", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "match", "origin": "different", "gate": "fail", "reply_gate": "pass"},
+    {"case": "equal", "query": "reuse", "transaction": "call", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "match", "origin": "different", "gate": "fail", "reply_gate": "pass"},
+    {"case": "equal", "query": "clone", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "match", "origin": "different", "gate": "fail", "reply_gate": "pass"},
+    {"case": "equal", "query": "clone", "transaction": "call", "selects": [1, 1], "orders": [1, 2], "same_object": false, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "equal", "query": "fresh", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "match", "origin": "different", "gate": "fail", "reply_gate": "pass"},
+    {"case": "equal", "query": "fresh", "transaction": "call", "selects": [1, 1], "orders": [1, 2], "same_object": false, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "different", "query": "reuse", "transaction": "session", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "different", "origin": "different", "gate": "fail", "reply_gate": "fail"},
+    {"case": "different", "query": "reuse", "transaction": "call", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "different", "origin": "different", "gate": "fail", "reply_gate": "fail"},
+    {"case": "different", "query": "clone", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "different", "origin": "different", "gate": "fail", "reply_gate": "fail"},
+    {"case": "different", "query": "clone", "transaction": "call", "selects": [1, 1], "orders": [1, 2], "same_object": false, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "different", "query": "fresh", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 1, "writer": 2, "reader": 1, "released": 2, "reply": "different", "origin": "different", "gate": "fail", "reply_gate": "fail"},
+    {"case": "different", "query": "fresh", "transaction": "call", "selects": [1, 1], "orders": [1, 2], "same_object": false, "commits": 1, "writer": 2, "reader": 2, "released": 2, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "reuse", "transaction": "session", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "reuse", "transaction": "call", "selects": [1, 0], "orders": [1, 1], "same_object": true, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "clone", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "clone", "transaction": "call", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "fresh", "transaction": "session", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"},
+    {"case": "unchanged", "query": "fresh", "transaction": "call", "selects": [1, 1], "orders": [1, 1], "same_object": false, "commits": 0, "writer": 1, "reader": 1, "released": 1, "reply": "match", "origin": "match", "gate": "pass", "reply_gate": "pass"}
+  ]
+}

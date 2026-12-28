@@ -16,6 +16,8 @@ From the repository root, `python3 -B run.py history --triggers --method repeat 
 
 The CLI accepts one built-in expense path. `--json` describes the search, while `--out` and `--verify` retain the full receipt. No live replay is possible from private logs alone. The research commands below also support order handlers and constructed examples.
 
+For an independent database example, [compare an evaluated QuerySet with an earlier SQLite snapshot](visibility/README.md). The [interactive replay](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility) separates an application cache hit from a second SELECT on an older read snapshot. Recomputing those measurements needs Django 5.2. The portable exporter checks the 18 stored observations without importing Django.
+
 ## Try one order session
 
 Run from this checkout with Python 3.11+ and the standard library. Each command runs fresh local sessions.

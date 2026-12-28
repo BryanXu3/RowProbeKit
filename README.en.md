@@ -78,6 +78,20 @@ The cache only writes after a repeated read. Removing the denial still exposes t
 
 [Compare six test policies](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#transfer). We selected paths on one failing handler and tested each on the 13 others. Full sessions caught 23,056 failures. Using all minimal paths in their place with the same controls caught 9,274. Keeping both preserved all verdicts and cost 441,896 extra calls if run separately. The [64,870 comparisons](research/trigger_sets/transfer/README.md) reuse sessions and injected faults. They measure these fixtures only.
 
+### A second SELECT can return the old order
+
+The [read visibility experiment](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility) uses two real SQLite connections in WAL mode. An independent writer commits a second order between lookups. Both orders cost £42. The test requires the latest committed order on each call.
+
+- Reuse an evaluated Django QuerySet in a new transaction. The second lookup runs zero SELECTs and returns the same object.
+- Clone it with `.all()` inside one shared transaction. A second SELECT returns a different Python object representing the same old order.
+- Change both conditions. The second query returns order 2. The amount remains £42 in all three cases.
+
+Use [the local runner](research/trigger_sets/visibility/README.md) with Django 5.2 installed. It measures the queries inside each lookup separately from the later diagnostic reads. The following command replays the complete matrix and prints the shared-transaction case.
+
+```sh
+python -IB research/trigger_sets/visibility/run.py --case equal clone session
+```
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.

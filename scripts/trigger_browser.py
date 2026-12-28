@@ -193,12 +193,87 @@ def transfer(page, url, records, width, lang):
     expect(page.locator("#gate")).to_have_count(0)
 
 
+def visibility(page, url, snapshot, width, lang):
+    suffix = "-zh" if lang == "zh" else ""
+    base = url + "#visibility" + suffix
+    page.goto(url + "#v05" + suffix)
+    if page.locator("select[name=fixture]").is_visible():
+        page.select_option("select[name=fixture]", "visibility")
+    else:
+        page.locator(f".casebar a[href='#visibility{suffix}']").click()
+    expect(page).to_have_url(base)
+    expect(page.locator(".v-trace")).to_have_attribute("data-measurement", "equal-clone-session")
+    expect(page.locator("#source")).to_have_attribute(
+        "href", "https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets/visibility"
+    )
+    page.locator("#replay summary").click()
+    word = "订单" if lang == "zh" else "Order"
+    rows = snapshot["rows"]
+    check(len(rows) == 18, "Incomplete visibility fixture")
+    for r in rows:
+        picks = r["case"], r["query"], r["transaction"]
+        for value in picks:
+            option = page.locator(f'button[data-vpick="{value}"]')
+            if option.get_attribute("aria-pressed") != "true":
+                option.click()
+        expect(page.locator(".v-controls [aria-pressed=true]")).to_have_count(3)
+        name = "-".join(picks)
+        expect(page.locator(".v-trace")).to_have_attribute("data-measurement", name)
+        expect(page).to_have_url(base + "-" + name)
+        expect(page.locator(".v-path b")).to_have_text(
+            [f"{word} {i}" for i in (1, r["writer"], r["orders"][1])]
+        )
+        prices = {1: "£42.00", 2: "£57.00" if r["case"] == "different" else "£42.00"}
+        expect(page.locator(".v-path em")).to_have_text(
+            [prices[i] for i in (1, r["writer"], r["orders"][1])]
+        )
+        expect(page.locator(".v-path small").last).to_have_text(f"{r['selects'][1]} SELECT")
+        expect(page.locator(".v-check").first).to_have_attribute("data-result", r["reply_gate"])
+        expect(page.locator(".v-check").last).to_have_attribute("data-result", r["gate"])
+        expect(page.locator(".v-probe dd")).to_have_text(
+            [f"{word} {r[k]}" for k in ("writer", "reader", "released")]
+        )
+        expect(page.locator(".v-matrix button[aria-pressed=true]")).to_have_attribute(
+            "data-vpair", "-".join(picks[1:])
+        )
+        expect(page.locator("#cli")).to_have_text(
+            "python -IB research/trigger_sets/visibility/run.py --case " + " ".join(picks)
+        )
+        expect(page.locator("#cli")).to_be_visible()
+        assert_layout(page, (width, lang, name))
+    page.locator("[data-vpick=equal]").click()
+    # Simulate a browser refusing a burst of History API edits.
+    page.evaluate(
+        """() => {
+            history.replaceState = () => { throw new DOMException("Busy", "SecurityError"); };
+        }"""
+    )
+    length = page.evaluate("history.length")
+    page.locator('[data-vpair="reuse-call"]').click()
+    expect(page).to_have_url(base + "-equal-reuse-call")
+    expect(page.locator("#cli")).to_be_visible()
+    check(page.evaluate("history.length") == length, "Fragment edit created a new entry")
+    expect(page.locator(".v-trace")).to_have_attribute("data-measurement", "equal-reuse-call")
+    page.locator("#lang").click()
+    page.reload()
+    expect(page.locator(".v-trace")).to_have_attribute("data-measurement", "equal-reuse-call")
+    expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
+    for malformed in ("-equal-clone", "-equal-old-call", "-equal-fresh-session-1"):
+        page.goto(base + malformed)
+        expect(page.locator(".unavailable")).to_be_visible()
+        expect(page.locator(".v-trace")).to_have_count(0)
+
+
 def corrupted(page, study):
     with TemporaryDirectory() as tmp:
         for name in ("index.html", "study.js", "study.css"):
             copyfile(study / name, Path(tmp) / name)
         evidence = (study / "evidence.js").read_text()
-        for bad in ("", evidence.replace('"A1F"', '"B2F"', 1)):
+        for bad in (
+            "",
+            evidence.replace('"A1F"', '"B2F"', 1),
+            evidence.replace('"writer":2', '"writer":1', 1),
+        ):
             (Path(tmp) / "evidence.js").write_text(bad)
             page.goto("about:blank")
             page.goto((Path(tmp) / "index.html").as_uri())
@@ -226,6 +301,7 @@ def run(page, root):
         for width in WIDTHS:
             interactions(page, url, data, width, lang)
             transfer(page, url, data["transfer"], width, lang)
+            visibility(page, url, data["visibility"], width, lang)
     corrupted(page, study)
     return checks
 
@@ -254,7 +330,7 @@ def main():
         browser.close()
     check(not errors, errors)
     print(
-        f"Offline trigger replay passed: {checks} selections, six regression plans, two languages, "
+        f"Offline trigger replay passed: {checks} selections, six regression plans, 18 read schedules, two languages, "
         f"{len(WIDTHS)} widths and drift controls."
     )
 

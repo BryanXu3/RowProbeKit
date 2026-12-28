@@ -57,6 +57,10 @@ REPLAY_FILES = {
     "research/trigger_sets/transfer/results.json",
     "research/trigger_sets/transfer/run.py",
     "research/trigger_sets/transfer/test_transfer.py",
+    "research/trigger_sets/visibility/README.md",
+    "research/trigger_sets/visibility/run.py",
+    "research/trigger_sets/visibility/results.json",
+    "research/trigger_sets/visibility/test_visibility.py",
 }
 TYPES = {
     "demo": (".json", ".xml", ".html"),

@@ -54,6 +54,12 @@ python3 -B run.py history --method repeat --path north revoked north south --tri
 
 The [comparison across handlers](research/trigger_sets/transfer/README.md) measures the coverage lost by replacing a session and the extra cost of keeping both. These commands require the current checkout. The v0.5.0 download predates `--triggers`.
 
+## Can a fresh query still return an old order?
+
+[Inspect two consecutive reads](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility). A second SQLite connection commits order 2 between calls. Both orders cost £42. A repeated SELECT in the same read transaction still returns order 1. Reusing the evaluated Django QuerySet also returns order 1, without issuing that second SELECT.
+
+The [18 configurations](research/trigger_sets/visibility/README.md) test a latest-at-each-call contract. For same-price inserts, amount checks missed all four stale reads. Requiring one consistent snapshot for the entire session would change the contract.
+
 ## Evidence and scope
 
 The [retail demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) replays local Django Oscar order lookups. For [24 buyer pairs selected for equal totals](integrations/oscar_orders/PROTOCOL.md), a deliberately faulty cache served the first buyer’s order to the second. [Amount checks flagged 0 pairs and order IDs flagged all 24](integrations/oscar_orders/results.json). The fault is in the [local test handler](integrations/oscar_orders/business.py). These counts describe that fixture only.

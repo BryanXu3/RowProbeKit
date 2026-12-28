@@ -85,6 +85,24 @@ python3 -B run.py history --triggers --method repeat --path north revoked north 
 
 在[这批本地用例](research/trigger_sets/transfer/README.md)中，保持单步对照不变，完整流程检出 23,056 组错误，只运行全部极小路径检出 9,274 组。保留原流程并补上极小路径，判定全部保留，分别执行时多调用 441,896 次。64,870 组对照共用了会话，且包含人为设置的错误，不能据此推算线上漏检率。
 
+### 明明重新查过，为什么拿到的还是旧订单？
+
+[切换查询与事务](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility-zh)。同一个买家查两次订单。两次调用之间，另一个 SQLite 连接提交了第 2 单，两笔都付了 42 英镑。约定是每次调用都返回当时已经提交的最新订单。
+
+| 第二次怎么读 | 工具内的 SELECT 次数 | 拿到的订单 | 同一连接随后直接查库 |
+| --- | ---: | ---: | ---: |
+| 复用查过的 QuerySet，每次独立事务 | 0 | 1 | 2 |
+| 用 `.all()` 重新查询，两次共用事务 | 1 | 1 | 1 |
+| 用 `.all()` 重新查询，每次独立事务 | 1 | 2 | 2 |
+
+第一行沿用了缓存对象。第二行虽然拿到一个新对象，它仍然来自事务里较早的快照。第三行金额没有变化，记录来源已经不同。如果业务要求整段流程保持同一快照，需要按该约定重新定义预期。
+
+安装 Django 5.2 后，从主分支源码根目录运行。程序复算[全部 18 种配置](research/trigger_sets/visibility/README.md)，只打印表中第二行对应的记录。`writer`、`reader`、`released` 分别是两次工具调用结束后，写连接、读连接和事务结束后的读连接直接查询到的订单编号。
+
+```sh
+python -IB research/trigger_sets/visibility/run.py --case equal clone session
+```
+
 ## 看见一条没有出现在回复里的记录
 
 北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。

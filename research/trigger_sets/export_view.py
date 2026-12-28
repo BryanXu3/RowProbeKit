@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -182,13 +182,64 @@ def transfer_comparison(orders, summary):
     }
 
 
+def visibility():
+    """Derive the complete expected matrix without importing Django or running a database."""
+    saved = json.loads((HERE / "visibility/results.json").read_bytes())
+    amounts = {"equal": 4200, "different": 5700, "unchanged": None}
+    check(saved["format"] == "rowprobekit/visibility-v1", "Unexpected visibility study")
+    check(saved["initial_pence"] == 4200 and saved["insert_pence"] == amounts, "Wrong prices")
+    check(saved["passes"] == 2, "Expected two independent passes")
+    check(saved["cold_gates"] == {"pass": 36, "review": 0, "fail": 0}, "Cold controls failed")
+    expected = []
+    for change, query, tx in product(amounts, ("reuse", "clone", "fresh"), ("session", "call")):
+        changed = change != "unchanged"
+        latest = 2 if changed else 1
+        reader = 1 if tx == "session" else latest
+        order = 1 if query == "reuse" else reader
+        different = change == "different" and order != latest
+        expected.append(
+            {
+                "case": change,
+                "query": query,
+                "transaction": tx,
+                "selects": [1, int(query != "reuse")],
+                "orders": [1, order],
+                "same_object": query == "reuse",
+                "commits": int(changed),
+                "writer": latest,
+                "reader": reader,
+                "released": latest,
+                "reply": "different" if different else "match",
+                "origin": "different" if order != latest else "match",
+                "gate": "fail" if order != latest else "pass",
+                "reply_gate": "fail" if different else "pass",
+            }
+        )
+    check(saved["rows"] == expected, "Missing or inconsistent visibility observation")
+    # Each plan runs two one-step controls and the two-step path twice.
+    for name, subset in [("candidate", expected), ("reference", expected[5::6])]:
+        check(
+            saved["counts"][name]
+            == {
+                "sessions": 6 * len(subset),
+                "cold_sessions": 4 * len(subset),
+                "update_commits": sum(4 * r["commits"] for r in subset),
+                "lookups": 8 * len(subset),
+                "selects": sum(4 + 2 * sum(r["selects"]) for r in subset),
+            },
+            "Unexpected statement or session counts",
+        )
+    return saved
+
+
 def render():
     orders = Orders()
     report = json.loads((HERE / "results.json").read_bytes())
     check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
     cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
     data = {
-        "schema": "trigger-view/2",
+        "schema": "trigger-view/3",
+        "visibility": visibility(),
         "transfer": transfer_comparison(orders, report["summary"]),
         "cases": cases,
         "summary": report["summary"],
