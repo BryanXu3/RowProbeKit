@@ -42,11 +42,23 @@ Use controlled data and deterministic handlers. Keep generated tests and raw cap
 | Rows fetched into Python | [SQLiteTrial](src/rowprobekit/sqlite_handler.py) tracks rows delivered through the supplied connection. [This example](examples/sqlite_service.py) catches an extra row discarded before the reply. Internal scans and other connections are outside its scope. |
 | MCP tool calls | [Replay the same expense lookup](integrations/history_mcp/README.md) with the optional Python SDK and [compare it with direct calls](integrations/history_mcp/run.py). |
 
+## How short should a regression test be?
+
+[Remove calls from a session](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#v05) and two different three-call paths reproduce the same wrong order. [Switch the implementation](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#transfer) and both short tests pass. The original session catches the next wrong order on call seven.
+
+On `main`, `--triggers` finds the minimal paths for one expense session. The example below fails as expected, with `north → north → south` as the shortest reproduction. A generated test retains the full session, its controls and every proven minimum after a complete search.
+
+```sh
+python3 -B run.py history --method repeat --path north revoked north south --triggers --test test_repeat.py
+```
+
+The [comparison across handlers](research/trigger_sets/transfer/README.md) measures the coverage lost by replacing a session and the extra cost of keeping both. These commands require the current checkout. The v0.5.0 download predates `--triggers`.
+
 ## Evidence and scope
 
 The [retail demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) replays local Django Oscar order lookups. For [24 buyer pairs selected for equal totals](integrations/oscar_orders/PROTOCOL.md), a deliberately faulty cache served the first buyer’s order to the second. [Amount checks flagged 0 pairs and order IDs flagged all 24](integrations/oscar_orders/results.json). The fault is in the [local test handler](integrations/oscar_orders/business.py). These counts describe that fixture only.
 
-[Compare two test suites](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count) that cover the same transitions yet miss different faults. Two studies added to `main` after v0.5.0 examine [how many calls distinguish nine injected faults](research/minimum_replay/README.md) and [what happens if one verdict is lost](research/missing_verdict/README.md).
+[Compare two test suites](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count) that cover the same transitions yet miss different faults. Two related studies examine [how many calls distinguish nine injected faults](research/minimum_replay/README.md) and [what happens if one verdict is lost](research/missing_verdict/README.md).
 
 Run `python3 -I -S -B scripts/verify.py` for the portable test suite. Each study lists its own reproduction commands.
 

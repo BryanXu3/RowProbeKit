@@ -16,6 +16,7 @@ from .history_output import history_summary, save_history
 from .isolate import Reproduction, isolate_history
 from .lookup_sequence import LookupSequence
 from .spec import LIMIT, canonical, freeze, load, loads, require
+from .triggers import TriggerSets, trigger_sets
 
 
 def add_history(subs) -> None:
@@ -44,6 +45,18 @@ def add_history(subs) -> None:
         "--shrink",
         action="store_true",
         help="For one --path, retry ordered subsets. Only --test uses a confirmed shorter sequence. The report stays complete.",
+    )
+    cmd.add_argument(
+        "--triggers",
+        action="store_true",
+        help="For one expense --path, enumerate minimal reproductions. --json prints the search, "
+        "--out keeps the full receipt. --test retains the original plan and adds all minima after a complete search.",
+    )
+    cmd.add_argument(
+        "--max-sequences",
+        type=int,
+        metavar="N",
+        help="With --triggers, try up to N distinct endpoint sequences per sweep (1–128).",
     )
     cmd.add_argument("--expect-plan", metavar="SHA256", help="Require this exact canonical plan digest")
     cmd.add_argument(
@@ -117,6 +130,58 @@ def _explain_search(result: Reproduction, zh: bool) -> str:
     return "\n" + headline + "\n" + stats + "\n" + caveat
 
 
+def _explain_triggers(search: TriggerSets, zh: bool, test: bool) -> str:
+    join = " → ".join
+    notes = {
+        "complete": ("Search complete.", "已核完固定终点的所有不同子序列。"),
+        "no_failure": ("No stable discrepancy on this path.", "所选路径没有稳定的差异。"),
+        "incomplete": ("Some evidence is missing or unstable.", "有证据缺失或结果不稳定。"),
+        "limit": ("The projected plan exceeds the replay limit.", "派生计划超出重放限制。"),
+        "interrupted": ("A replay was interrupted.", "重放中断。"),
+        "changed": ("The original discrepancy did not repeat.", "原始差异没有复现。"),
+        "budget": ("Sequence budget reached.", "已到子序列试验上限。"),
+    }
+    lines = [notes[search.reason][zh]]
+    if search.prefix:
+        lines.append(("固定终点 · " if zh else "Target prefix · ") + join(search.prefix))
+    if search.total:
+        lines.append(
+            f"已核对 {search.tested}/{search.total} 条，不确定 {search.unknown} 条。"
+            if zh
+            else f"Checked {search.tested}/{search.total} sequences. Inconclusive: {search.unknown}."
+        )
+    if search.calls is not None:
+        lines.append(
+            f"两版共调用 {search.calls} 次，包含原计划和重放。"
+            if zh
+            else f"{search.calls} calls across both builds, including the original plan and replays."
+        )
+    for path in search.minimal:
+        if path in search.shortest:
+            label = "最短复现" if zh else "Shortest"
+        else:
+            label = "极小复现" if zh else "Minimal"
+        lines.append(f"{label} · {join(path)}")
+    if search.required is not None:
+        aliases = ", ".join(search.required) or ("无" if zh else "none")
+        lines.append(
+            ("共同前置请求（计次数，不计顺序） · " if zh else "Shared earlier calls (with multiplicity) · ")
+            + aliases
+        )
+    elif search.total:
+        lines.append("证据不足，不能断定哪些请求必需。" if zh else "The required calls are unresolved.")
+    if test:
+        if search.complete:
+            lines.append(
+                "测试保留原计划，并补齐全部极小复现路径。"
+                if zh
+                else "The test keeps the original plan and includes all minimal reproductions."
+            )
+        else:
+            lines.append("测试保留原计划。" if zh else "The test keeps the original plan.")
+    return "\n" + "\n".join(lines)
+
+
 def _read_input(path: Path, hashes: dict, role: str):
     # Evaluate and fingerprint the same read. Retain no path or private label.
     with path.open("rb") as stream:
@@ -126,8 +191,35 @@ def _read_input(path: Path, hashes: dict, role: str):
     return data
 
 
+def _check_private_destination(path: Path, output: Path | None, kind: str) -> None:
+    """Keep private artifacts out of both new and previously generated receipts."""
+    target = path.resolve()
+    message = f"Keep the {kind} outside the report directory"
+    if output:
+        require(not target.is_relative_to(output.resolve()), message)
+        # An empty output directory may also have a case-insensitive alias.
+        if output.is_dir() and target.parent.is_dir():
+            require(not target.parent.samefile(output), message)
+    for parent in target.parents:
+        if (parent / "history.json").is_file():
+            # A single copied receipt can live beside an unrelated site's index.html.
+            companions = ("index.html", "junit.xml", "summary.md")
+            require(sum((parent / name).is_file() for name in companions) < 2, message)
+
+
 def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
     result = None
+    search = None
+    require(args.triggers or args.max_sequences is None, "Use --max-sequences with --triggers")
+    if args.triggers:
+        require(
+            not args.shrink
+            and not args.inputs
+            and not args.keys
+            and args.path is not None
+            and len(args.path) == 1,
+            "Use --triggers with exactly one expense --path and without --shrink",
+        )
     hashes = {"format": "rowprobekit/history-inputs-v1"}
     if args.expect_lock or args.write_lock:
         require(len(args.inputs) == 3, "An input lock requires PLAN BEFORE AFTER")
@@ -136,10 +228,6 @@ def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
         require(
             path.suffix == ".json" and not path.exists() and not path.is_symlink(),
             "Use a new .json path for the private input lock",
-        )
-        require(
-            not args.out or not path.resolve().is_relative_to(args.out.resolve()),
-            "Keep the input lock outside the report directory",
         )
     if args.shrink:
         require(
@@ -153,11 +241,10 @@ def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
             and (not args.out.exists() or args.out.is_dir() and not any(args.out.iterdir())),
             "Use a new or empty history report directory",
         )
-        if args.test:
-            require(
-                not args.test.resolve().is_relative_to(args.out.resolve()),
-                "Keep the test file outside the report directory",
-            )
+    if args.test:
+        _check_private_destination(args.test, args.out, "test file")
+    if args.write_lock:
+        _check_private_destination(args.write_lock, args.out, "input lock")
     example = None
     if args.keys:
         require(
@@ -191,7 +278,21 @@ def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
         example = HistoryExample(trial, args.method or "shared", args.outputs_only)
     if args.expect_plan is not None:
         require(args.expect_plan == trial.digest, "Unexpected history plan digest")
-    if args.shrink:
+    if args.triggers:
+        search = trigger_sets(
+            trial,
+            args.path[0],
+            expense_factory("control"),
+            expense_factory(example.method),
+            before="control",
+            after=example.method,
+            outputs_only=args.outputs_only,
+            max_sequences=128 if args.max_sequences is None else args.max_sequences,
+        )
+        report = search.report
+        if args.test and search.complete:
+            example = HistoryExample(search.regression_trial(trial), example.method, args.outputs_only)
+    elif args.shrink:
         result = isolate_history(
             trial,
             args.path[0],
@@ -238,7 +339,7 @@ def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
         if args.out:
             save_history(report, args.out)
     if args.json:
-        print(canonical(report).decode("utf-8"))
+        print(canonical(search.to_dict() if search is not None else report).decode("utf-8"))
     else:
         if args.write_lock:
             print(
@@ -261,4 +362,6 @@ def execute_history(args: argparse.Namespace, write_test, write_private) -> int:
         print(history_summary(report, zh=args.lang == "zh"), end="")
         if result is not None:
             print(_explain_search(result, args.lang == "zh"))
+        if search is not None:
+            print(_explain_triggers(search, args.lang == "zh", args.test is not None))
     return EXIT[report["verdict"]]

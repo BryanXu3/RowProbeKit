@@ -24,9 +24,10 @@ from .scope import diff_grants, parse_grants
 from .spec import InputError, bind_fixture, canonical, load, loads, validate
 from .sqlite_handler import LookupRefused, LookupUnavailable, SQLiteTrial, check_sqlite_handler
 from .sqlite_lookup import check_sqlite
+from .triggers import TriggerSets, trigger_sets, trigger_sets_async
 from .twins import check_pair, check_records
 
-__version__ = "0.5.0"
+__version__ = "0.6.0.dev1"
 
 
 def save_report(report, out_dir):
@@ -53,6 +54,7 @@ __all__ = [
     "QueryExample",
     "Reproduction",
     "SQLiteTrial",
+    "TriggerSets",
     "alias_pair",
     "audit_keys",
     "bind_fixture",
@@ -90,6 +92,8 @@ __all__ = [
     "save_report",
     "save_review",
     "schedule_history",
+    "trigger_sets",
+    "trigger_sets_async",
     "unavailable",
     "validate",
     "validate_history",

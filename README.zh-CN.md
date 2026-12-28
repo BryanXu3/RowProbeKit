@@ -8,7 +8,7 @@ RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地�
 
 [会话对照实验](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count-zh) · [图文手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#history) · [生成自己的测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) · [示例报告](https://bryanxu3.github.io/RowProbeKit/demo/) · [开发与研究指南](project-docs/README.md)
 
-**版本 0.5.0**　[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
+**发布版 0.5.0 · 主分支 0.6.0.dev1**　[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
 
 离线使用时，解压[便携版](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)，直接打开 `index.html`。配套手册在 `project-docs/index.html`，可以从章节跳回对应实验。
 
@@ -64,6 +64,26 @@ python3 -B run.py coverage history-shared/history.json --lang zh
 `history-shared/index.html` 是可单独打开的报告。展开“哪些顺序还没测”检查缺口。`coverage` 只列出测试范围。要接自己的工具，读[连续调用手册](project-docs/HISTORY.md)，或用 `python3 -B run.py init --history --out my-history` 生成包含两个工厂和独立预期的单元测试。
 
 **可以复核的证据**　[合成预约对照](experiments/histories/README.md)在相同 1,062 次候选调用下，每步清空状态发现 3/8 个错误版本，保留前序状态发现 7/8。另有 4 个正确版本全部通过。已知漏检后才设计的[办公室切换补测](https://bryanxu3.github.io/RowProbeKit/#view=history&study=office&detail=1)单独保留。还可以[把八步缩成三步](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat)，或通过[进程内 MCP](integrations/history_mcp/README.md)重跑。所有结论限于给定样本和顺序。
+
+### 定位旧问题之后，还要保留完整流程吗？
+
+在[交互页面](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#repeat-zh)中，先查北区，再经历一次拒绝，接着查北区和南区。这个例子要重复读取才写缓存。删掉拒绝那步仍会串单，删掉任意一次北区查询却会通过。要排查的线索是两次读取之间保留了什么状态。
+
+以下命令需要 `main` 源码，已发布的 v0.5.0 不含 `--triggers`。请选择新的本地测试文件名。
+
+```sh
+python3 -B run.py history --triggers --method repeat --path north revoked north south --test test_repeat.py --lang zh
+```
+
+预期得到 `FAIL`，退出码 1。固定出错的最后一步，剩下的步骤保持原顺序，去重后共有 7 条路径。加上初始检查、两版各自的独立对照和重跑，共调用 196 次。最短复现是 `north → north → south`。
+
+- `--json` 显示搜索结果，`--out` 和 `--verify` 仍以原计划的完整报告为准。包含输入的测试脚本和输入锁应单独保管，避免随报告公开。
+- `--max-sequences 4` 限制每轮搜索量。路径没查完或证据有缺口时，生成的测试保留原计划。查完后，`--triggers --test` 还会补上缺失的极小路径。原有 `--shrink --test` 适合单独导出一条已确认的短复现。
+- 自己的工具需要能重置状态、只读运行。可对照[同步和异步接口](research/trigger_sets/README.md)及[本地 MCP 验证](research/trigger_sets/mcp/README.md)。只有历史报告时，无法知道被删减的路径会发生什么。
+
+打开[回归对照实验](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#transfer-zh)，把“所有极小路径”切到“完整流程与极小路径”。旧实现的第 6 步串单，换到另一个实现后，真正取错订单的是第 7 步。两条短路径都在这之前结束，因而全部通过。
+
+在[这批本地用例](research/trigger_sets/transfer/README.md)中，保持单步对照不变，完整流程检出 23,056 组错误，只运行全部极小路径检出 9,274 组。保留原流程并补上极小路径，判定全部保留，分别执行时多调用 441,896 次。64,870 组对照共用了会话，且包含人为设置的错误，不能据此推算线上漏检率。
 
 ## 看见一条没有出现在回复里的记录
 
@@ -218,7 +238,7 @@ save_report(result, "lookup-report")
 - [归属和撤权对照](experiments/boundaries/README.md) 列出两项外部合成实验的证据范围，不计入复算套件
 - [相关论文与开源工具](project-docs/RESEARCH.md) 说明已有方法、差异、反例和仍需验证的问题
 
-## 主分支上的两项后续研究
+## 主分支上的后续研究
 
 以下实验在 v0.5.0 发布后加入，请在 `main` 分支的源码根目录运行。
 
@@ -243,7 +263,7 @@ python3 -I -S -B research/minimum_replay/audit.py --deep
 
 ## 安装与验证
 
-使用独立虚拟环境在源码根目录执行 `python -m pip install .`。可选的 `python -m pip install '.[mcp]'` 安装经过验证的 SDK 版本。安装构建依赖可能需要联网。执行 `python -m pip wheel --no-deps --wheel-dir dist .` 构建 wheel 后，可在虚拟环境中执行 `python -m pip install --no-index --no-deps dist/rowprobekit-0.5.0-py3-none-any.whl`。安装后可将 `python3 -B run.py` 换成 `rowprobekit`。
+使用独立虚拟环境在源码根目录执行 `python -m pip install .`。可选的 `python -m pip install '.[mcp]'` 安装经过验证的 SDK 版本。安装构建依赖可能需要联网。执行 `python -m pip wheel --no-deps --wheel-dir dist .` 构建 wheel 后，可在虚拟环境中执行 `python -m pip install --no-index --no-deps dist/rowprobekit-0.6.0.dev1-py3-none-any.whl`。安装后可将 `python3 -B run.py` 换成 `rowprobekit`。
 
 ```sh
 python3 -B scripts/verify.py

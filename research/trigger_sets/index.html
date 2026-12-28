@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Drop individual requests from six recorded sessions. Test which histories still reproduce a wrong lookup, which hide it, and where the evidence runs out.">
+  <title>Reproducing a wrong lookup · RowProbeKit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164e42'/%3E%3Cpath d='M7 8h12a4 4 0 0 1 4 4v2H14a3 3 0 0 0-3 3v7H7Z' fill='white'/%3E%3Cpath d='M14 17h6l5 7h-6z' fill='%23a8e2c0'/%3E%3Ccircle cx='24' cy='8' r='2.5' fill='%23f6b473'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="evidence.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a href="../../index.html#view=history&amp;lang=en" class="brand" id="home">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#164e42"/>
+          <path d="M7 8h12a4 4 0 0 1 4 4v2H14a3 3 0 0 0-3 3v7H7Z" fill="#fff"/>
+          <path d="M14 17h6l5 7h-6z" fill="#a8e2c0"/><circle cx="24" cy="8" r="2.5" fill="#f6b473"/>
+        </svg>RowProbeKit
+      </a>
+      <span class="crumb" id="crumb">Session research</span>
+      <nav>
+        <a href="../../index.html#view=history&amp;lang=en" id="lab">Workbench</a>
+        <button id="lang" type="button" lang="zh-CN">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <noscript>Enable JavaScript to replay the bundled examples. 请启用 JavaScript 打开离线案例。</noscript>
+    <div id="error" role="alert" hidden>Evidence unavailable. Check the files for this build. 请核对与本页配套的实验记录。</div>
+    <div id="view" hidden></div>
+  </main>
+  <footer class="shell"><span id="foot"></span><a href="https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets" id="source" rel="noreferrer">Source on GitHub ↗</a></footer>
+</body>
+</html>

@@ -51,6 +51,86 @@ def same_files(reference, output, names):
 
 
 HISTORY = ("history.json", "junit.xml", "summary.md", "index.html")
+TRIGGERS = {
+    # reason: (candidate, options, original gate exit, tested sequences, unresolved sequences)
+    "complete": ("repeat", (), 1, 7, 0),
+    "budget": ("repeat", ("--max-sequences", "6"), 1, 6, 1),
+    "incomplete": ("untraced", (), 3, 0, 0),
+}
+
+
+def history_snapshot(directory):
+    if {path.name for path in directory.iterdir()} != set(HISTORY):
+        raise SystemExit("Unexpected files in the public history receipt")
+    return {name: (directory / name).read_bytes() for name in HISTORY}
+
+
+def check_triggers(run, command, generator, root):
+    # The failure precedes the last request. Keep the suffix in every regression.
+    path = ["north", "revoked", "north", "south", "other"]
+    minimum = ["north", "north", "south"]
+    for reason, (method, options, status, tested, unknown) in TRIGGERS.items():
+        folder = root / reason
+        folder.mkdir(parents=True)
+        receipt, generated = folder / "receipt", folder / "generated"
+        script = folder / "test_history.py"
+        plain = (*command, "history", "--method", method, "--path", *path, "--json")
+        search = (*plain, "--triggers", *options)
+        raw = run(*search, "--test", script, "--out", receipt, expected=status)
+        (folder / "search.json").write_text(raw, encoding="utf-8")
+        saved = history_snapshot(receipt)
+        verify = ("--verify", receipt / "history.json")
+        original = json.loads(run(*plain, *verify, expected=status))
+        if original != json.loads(saved["history.json"]) or run(*search, *verify, expected=status) != raw:
+            raise SystemExit(f"Trigger search changed the original receipt or verification for {reason}")
+        result = json.loads(raw)
+        complete = reason == "complete"
+        if (
+            result["verdict"] != original["verdict"]
+            or result["plan_sha256"] != original["plan_sha256"]
+            or result["path"] != path
+            or result["complete"] is not complete
+            or (result["reason"], result["tested"], result["unknown"]) != (reason, tested, unknown)
+            or result["minimal"] != ([minimum] if tested else [])
+            or result["required"] != (minimum[:-1] if complete else None)
+        ):
+            raise SystemExit(f"Unexpected trigger evidence for {reason}")
+
+        # Even the capped search proved one minimum. Only a complete search may add it.
+        run(*generator, script, "--out", generated, expected=status)
+        replay = history_snapshot(generated)
+        if complete:
+            exported = json.loads(replay["history.json"])["paths"]
+            expected_paths = [row["path"] for row in original["paths"]] + [minimum]
+            if [row["path"] for row in exported] != expected_paths:
+                raise SystemExit("Expected the original paths followed by the minimal reproduction")
+            run(*plain, "--path", *minimum, "--verify", generated / "history.json", expected=status)
+            run(
+                *search,
+                "--verify",
+                generated / "history.json",
+                expected=2,
+                error="Stored history report differs from evaluation",
+            )
+            fixed = folder / "fixed.py"
+            fixed.write_text(
+                script.read_text(encoding="utf-8").replace('METHOD = "repeat"', 'METHOD = "safe"'),
+                encoding="utf-8",
+            )
+            run(*generator, fixed, "--check-only")
+        elif replay != saved:
+            raise SystemExit("Partial trigger evidence changed the exported regression plan")
+        for verification in ((), verify):
+            run(
+                *search,
+                *verification,
+                "--test",
+                receipt / "private.py",
+                expected=2,
+                error="Keep the test file outside the report directory",
+            )
+            if history_snapshot(receipt) != saved:
+                raise SystemExit("Rejected private test changed an existing public receipt")
 
 
 def check_history(run, command, generator, root):
@@ -66,6 +146,7 @@ def check_history(run, command, generator, root):
         brief = run(*command, "explain", folder / "history.json", "--lang", "zh", expected=status)
         (folder / "brief.md").write_text(brief, encoding="utf-8")
     same_files(starter / "script", starter / "shared", HISTORY)
+    check_triggers(run, command, generator, starter / "triggers")
     run(
         *command,
         "history",
@@ -248,11 +329,12 @@ def verify(wheel, work):
     }
     env.update(PIP_CONFIG_FILE=os.devnull, PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
 
-    def run(*args, expected=0):
+    def run(*args, expected=0, error=None):
         proc = subprocess.run(
             args, cwd=work, env=env, capture_output=True, text=True, check=False, timeout=120
         )
-        if proc.returncode != expected or (expected and proc.stderr):
+        stderr = f"rowprobekit: {error}\n" if error else ""
+        if proc.returncode != expected or (expected and proc.stderr != stderr) or (error and proc.stdout):
             raise SystemExit(
                 f"Expected exit {expected}, got {proc.returncode} for {subprocess.list2cmdline(args)}\n"
                 f"{proc.stdout}{proc.stderr}"
@@ -400,8 +482,13 @@ def verify(wheel, work):
         **dict.fromkeys(REVIEWS, (*REVIEW_FILES, "brief.md")),
         **{f"access-{name}": ACCESS_FILES for name in ACCESS},
     }
+    for reason in TRIGGERS:
+        folder = f"history/triggers/{reason}"
+        outputs[folder] = ("search.json", "test_history.py")
+        outputs[f"{folder}/receipt"] = outputs[f"{folder}/generated"] = HISTORY
     for folder, files in outputs.items():
         same_files(work / "source" / folder, work / "wheel" / folder, files)
+    print("OK · complete, capped and inconclusive trigger searches, regression plans and receipt isolation")
     print("OK · cold and warm checks, standalone receipts, generated tests and briefs match")
     same_files(ROOT / "demo", work / "wheel" / "demo", DEMO)
     print("OK · demo, v2 (exit 1) and v2-fixed (exit 0) match source HTML, JSON and JUnit")

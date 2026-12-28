@@ -107,6 +107,29 @@ class PortableBundleTests(TestCase):
         files[INFO + "RECORD"] = ("".join(rows) + INFO + "RECORD,,\n").encode()
         self.wheel.write_bytes(zipped(files, extra))
 
+    def test_versioned_source_accepts_unreleased_builds_with_a_distinct_number(self):
+        for version in ("0.5.0", "0.6.0.dev1", "1.0.1.dev23"):
+            root = "rowprobekit-" + version
+            self.assertEqual(bundle.split_root({root + "/a": b"a"}), (root, {"a": b"a"}))
+        for version in ("0.6.0-dev", "0.6.0.dev", "0.6.0.dev03", "0.6.0.devil", "0.6.0.dev1.zip"):
+            with self.assertRaises(ValueError):
+                bundle.split_root({"rowprobekit-" + version + "/a": b"a"})
+
+    def test_linked_study_is_complete_and_explicitly_bounded(self):
+        files = dict(self.source)
+        files.pop("PKG-INFO", None)
+        files["index.html"] = b'<a href="research/trigger_sets/index.html#v05">Try it</a>'
+        with self.assertRaisesRegex(ValueError, "Incomplete offline"):
+            bundle.check_source(files, ROOT)
+        files.update({f: b"{}" if f.endswith(".json") else b"ok" for f in bundle.REPLAY_FILES})
+        bundle.check_source(files, ROOT)
+        for missing in bundle.REPLAY_FILES:
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "Incomplete offline"):
+                bundle.check_source({k: v for k, v in files.items() if k != missing}, ROOT)
+        files["research/trigger_sets/operator.json"] = b"{}"
+        with self.assertRaisesRegex(ValueError, "Unexpected source file"):
+            bundle.check_source(files, ROOT)
+
     def test_reproducible_single_root_and_independent_manifest(self):
         data = bundle.build(self.sdist, self.wheel)
         self.source = dict(reversed(self.source.items()))

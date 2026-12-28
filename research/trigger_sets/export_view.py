@@ -1,0 +1,221 @@
+"""Replay the six public fixtures and project logical aliases only. No private log input."""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from integrations.oscar_orders.variants import make
+from research.trigger_sets.audit import Orders, check
+from research.trigger_sets.run import EXAMPLES, constructed, example, pick
+from research.trigger_sets.transfer import run as transfer
+from rowprobekit.history_demo import expense_factory, expense_plan
+
+HERE = Path(__file__).resolve().parent
+TARGET = HERE / "evidence.js"
+
+
+def events(orders, key, path):
+    """One extra public trace per distinct sequence, outside both search cost figures."""
+    if key.startswith("v"):
+        read = make(key, orders.lookup)
+        labels = {r[2]: k[:2] for k, r in orders.expected.items() if k.endswith("F")}
+        labels[None] = None
+        for action in path:
+            wanted = orders.expected[action]
+            got = read(orders.requests[action])
+            yield [wanted[:2] == got[:2], labels[wanted[2]], labels[got[2]]]
+    else:
+        if key == "repeat":
+            steps = expense_plan()["steps"]
+            ref, read = expense_factory("control")(), expense_factory(key)()
+            labels = {"n17": "north", "s17": "south"}
+        else:
+            plan, old, new = constructed(key)
+            steps, ref, read = plan["steps"], old(), new()
+            labels = {"fixture": "fixture", "other": "other"}
+        requests = {s["id"]: s["request"] for s in steps}
+
+        def label(row):
+            if row["status"] == "denied":
+                return None
+            if "sources" not in row:
+                return "missing"
+            (name,) = row["sources"]
+            return labels[name]
+
+        for action in path:
+            wanted, got = ref(requests[action]), read(requests[action])
+            yield [
+                (wanted["status"], wanted.get("data")) == (got["status"], got.get("data")),
+                label(wanted),
+                label(got),
+            ]
+
+
+def view_case(orders, key, record):
+    path = tuple(EXAMPLES[key].split())
+    fresh = example(orders, key, path)
+    check(fresh == record and list(path) == record["prefix"], "Case changed")
+    sizes = Counter(
+        selected + path[-1:] for n in range(len(path)) for selected in combinations(path[:-1], n)
+    )
+    check(len(sizes) == record["total"], "Missing ordered subsequences")
+    original = list(path)
+    for bits in range(1 << (len(path) - 1)):
+        keep = format(bits, f"0{len(path) - 1}b")
+        row = pick(fresh, keep)
+        expected = [name for i, name in enumerate(original) if i == len(path) - 1 or keep[i] == "1"]
+        check(row["path"] == expected, "Command-line replay selection differs")
+        check(row["case"] == key and row["original"] == "fail", "Unexpected selection origin")
+    projected = []
+    for row in record["sequences"]:
+        word = tuple(row["path"])
+        trace = list(events(orders, key, word))
+        mismatch = [i for i, (reply, goal, source) in enumerate(trace) if not reply or goal != source]
+        outcome = row["outcome"]
+        check(bool(mismatch) == (outcome != "pass"), "Visible fixture disagrees with result")
+        if mismatch:
+            check((mismatch[0] < len(trace) - 1) == (outcome == "earlier"), "Unexpected failure point")
+            check((trace[mismatch[0]][2] == "missing") == (outcome == "unknown"), "Unexpected gap")
+        projected.append({**row, "trace": trace, "positions": sizes[word]})
+    keep = (
+        "prefix",
+        "minimal",
+        "shortest",
+        "required",
+        "calls",
+        "shrink",
+        "shrink_calls",
+        "complete",
+        "kind",
+    )
+    return {**{k: record[k] for k in keep}, "sequences": projected}
+
+
+def oscar_results(cases):
+    saved = json.loads((HERE / "oscar.json").read_bytes())
+    check(saved["format"] == "rowprobekit/trigger-oscar-v1", "Oscar result version")
+    runs = saved["runs"]
+    for name, result in saved["summary"].items():
+        rows = [r for r in runs if r["method"] == name]
+        check(len(rows) == 9, "Oscar comparison size")
+        for field, value in result.items():
+            check(value == sum(r[field] for r in rows), "Oscar totals")
+    selected = {}
+    for row in runs:
+        check(row["event_differences"] == 0 and row["equal_result"], "Oscar event disagreement")
+        if row["group"] != "matched":
+            continue
+        key, method = row["case"], row["method"]
+        check(saved["paths"][key] == cases[key]["prefix"], "Order path differs")
+        field = "calls" if method == "trigger_sets" else "shrink_calls"
+        check(row["calls"] == cases[key][field], "Order counts differ")
+        selected.setdefault(key, {})[method] = {k: row[k] for k in ("calls", "sessions", "order_selects")}
+    check(set(selected) == {"v05", "v10", "v13"}, "Missing Oscar example")
+    return selected
+
+
+def mcp_results(orders, cases):
+    saved = json.loads((HERE / "mcp/results.json").read_bytes())
+    check(saved["format"] == "rowprobekit/trigger-mcp-v1", "MCP result version")
+    check(saved["path"] == cases["repeat"]["prefix"], "Different MCP path")
+    selected = {}
+    for label in ("budget_4", "budget_6", "repeat", "reply_only", "untraced"):
+        row = saved[label]
+        method = label if label == "untraced" else "repeat"
+        direct = example(
+            orders,
+            method,
+            tuple(saved["path"]),
+            outputs_only=row["outputs_only"],
+            max_sequences=row["max_sequences"],
+        )
+        keys = ("calls", "verdict", "tested", "total", "minimal", "required", "unknown", "reason")
+        check(all(direct[k] == row[k] for k in keys), "MCP summary differs from direct calls")
+        check(row["opened"] == row["exits"] == row["exit_returns"], "Incomplete SDK sessions")
+        selected[label] = {k: row[k] for k in (*keys, "opened", "max_sequences")}
+    return selected
+
+
+def transfer_comparison(orders, summary):
+    saved = json.loads(transfer.SNAPSHOT.read_bytes())
+    check(saved["format"] == "rowprobekit/trigger-transfer-v1", "Wrong transfer version")
+    check(saved["training_failures"] == summary["fail"], "Transfer population differs")
+    check(saved["comparisons"] == summary["fail"] * (summary["handlers"] - 1), "Held-out count")
+    sample = transfer.example(orders, *transfer.EXAMPLE)
+    check(sample == saved["example"], "Displayed missing-failure example changed")
+    selection = transfer.choose(orders, transfer.EXAMPLE[0], transfer.EXAMPLE[2])
+    plans = transfer.plans(selection)
+    check(tuple(saved["policies"]) == transfer.POLICIES, "Missing test policy")
+    original = saved["policies"]["original"]
+    for key, row in saved["policies"].items():
+        check(sum(row[s] for s in ("fail", "review", "pass")) == saved["comparisons"], "Totals")
+        for state in ("fail", "review", "pass"):
+            others = [n for n in ("fail", "review", "pass") if n != state]
+            delta = sum(row[f"{n}_to_{state}"] - row[f"{state}_to_{n}"] for n in others)
+            check(original[state] + delta == row[state], "Verdict transition count")
+        kept = plans[key]
+        count = sample["results"][key]["calls"]
+        check(sum(map(len, kept)) * 4 == count, "Call cost differs")
+        sample["results"][key]["controls"] = sum(len(p) == 1 for p in kept)
+        sample["results"][key]["selected"] = [p for p in kept if len(p) > 1]
+    sample["traces"] = {
+        code: list(events(orders, code, sample["session"])) for code in transfer.EXAMPLE[:2]
+    }
+    for key, pos in [(sample["training"], 6), (sample["held"], 7)]:
+        first = next(i for i, (ok, a, b) in enumerate(sample["traces"][key], 1) if not ok or a != b)
+        check(first == pos, "Failure position changed")
+    check(sample["traces"]["v01"][-1] == [True, "A1", "B1"], "The final order changed")
+    return {
+        "example": sample,
+        "comparisons": saved["comparisons"],
+        "policies": saved["policies"],
+        "pooled": saved["pooled"],
+        "pooled_comparisons": saved["pooled_comparisons"],
+        "sensitivity": saved["non_singleton_training_and_clean_held_controls"],
+    }
+
+
+def render():
+    orders = Orders()
+    report = json.loads((HERE / "results.json").read_bytes())
+    check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
+    cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
+    data = {
+        "schema": "trigger-view/2",
+        "transfer": transfer_comparison(orders, report["summary"]),
+        "cases": cases,
+        "summary": report["summary"],
+        "oscar": oscar_results(cases),
+        "mcp": mcp_results(orders, cases),
+    }
+    encoded = json.dumps(data, allow_nan=False, separators=(",", ":"))
+    check(encoded.isascii() and "<" not in encoded, "Unexpected alias")
+    stamp = 2166136261
+    for byte in encoded.encode("ascii"):
+        stamp = ((stamp ^ byte) * 16777619) & 0xFFFFFFFF
+    return f"globalThis.TRIGGER_VIEW = {{data:{encoded},stamp:{stamp}}};\n".encode()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    output = render()
+    if args.write:
+        TARGET.write_bytes(output)
+    elif TARGET.read_bytes() != output:
+        raise SystemExit("Stale trigger view. Verify current results before --write.")
+    print(f"Verified {TARGET.name}: {len(output):,} bytes")
+
+
+if __name__ == "__main__":
+    main()

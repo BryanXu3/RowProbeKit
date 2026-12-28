@@ -43,3 +43,13 @@ jobs:
           python -I -S -B research/missing_verdict/run.py --check
           python -I -S -B research/missing_verdict/audit.py
           python -I -S -B research/missing_verdict/frontier.py
+      - name: Verify all minimal histories and their offline replay
+        run: |
+          python -I -S -B research/trigger_sets/run.py --check
+          python -I -S -B research/trigger_sets/export_view.py --check
+          node --check research/trigger_sets/evidence.js
+          node --check research/trigger_sets/study.js
+      - name: Verify what focused tests miss on different handlers
+        run: |
+          python -I -S -B research/trigger_sets/transfer/test_transfer.py
+          python -I -S -B research/trigger_sets/transfer/run.py --check

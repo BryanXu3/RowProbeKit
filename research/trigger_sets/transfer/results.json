@@ -1,0 +1,92 @@
+{
+  "format": "rowprobekit/trigger-transfer-v1",
+  "inputs_sha256": {"integrations/oscar_orders/frozen.json": "a091f2c7970ebfea2eff44ce0f2ea0b0d26aea6051a5b03066cf53c6c9c382a0", "research/session_boundaries/design.py": "740d86359514f94bda1a0d641a76271abcfd66691cc44e2e516d9f22703f6a1a"},
+  "cohort": "matched",
+  "pair": 1,
+  "training_sessions": 1024,
+  "handlers": 14,
+  "training_failures": 4990,
+  "selection_sha256": "dba8d9324bd3d8ed6b0b529659e0a740c46be750746d97f6ba6d521c5e3004e0",
+  "selection_cross_checks": 20,
+  "distinct_held_sessions": 15336,
+  "batched_history_calls": 439680,
+  "comparisons": 64870,
+  "cold_only": {"fail": 8087, "pass": 51793, "review": 4990},
+  "non_singleton_training_and_clean_held_controls": {"comparisons": 30970, "original_fail": 8954, "minimal_fail": 1187},
+  "original_fail_before_last_only": 10351,
+  "minimal_misses_by_first_failure": {"after": 8586, "at": 2341, "before": 2855},
+  "shortest_minimal_disagreements": 0,
+  "minimal_costlier_than_full_training_cases": 80,
+  "policies": {
+    "original": {"fail": 23056, "review": 8842, "pass": 32972, "calls": 4028648, "fail_to_pass": 0, "fail_to_review": 0, "review_to_pass": 0, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "shortest": {"fail": 9274, "review": 5423, "pass": 50173, "calls": 2460796, "fail_to_pass": 13782, "fail_to_review": 0, "review_to_pass": 3419, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "minimal": {"fail": 9274, "review": 5423, "pass": 50173, "calls": 2517736, "fail_to_pass": 13782, "fail_to_review": 0, "review_to_pass": 3419, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "combined": {"fail": 23056, "review": 8842, "pass": 32972, "calls": 4470544, "fail_to_pass": 0, "fail_to_review": 0, "review_to_pass": 0, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "focused_trial": {"fail": 8215, "review": 5423, "pass": 51232, "calls": 842556, "fail_to_pass": 14841, "fail_to_review": 0, "review_to_pass": 3419, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "minimal_trial": {"fail": 8215, "review": 5423, "pass": 51232, "calls": 918476, "fail_to_pass": 14841, "fail_to_review": 0, "review_to_pass": 3419, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0}
+  },
+  "by_training_handler": {
+    "v01": {"sessions": 751, "prefixes": 348, "comparisons": 9763, "original_fail": 3466, "shortest_fail": 1502, "minimal_fail": 1502, "combined_fail": 3466, "focused_trial_fail": 1125, "minimal_trial_fail": 1125},
+    "v04": {"sessions": 1018, "prefixes": 124, "comparisons": 13234, "original_fail": 4115, "shortest_fail": 1018, "minimal_fail": 1018, "combined_fail": 4115, "focused_trial_fail": 524, "minimal_trial_fail": 524},
+    "v05": {"sessions": 713, "prefixes": 364, "comparisons": 9269, "original_fail": 3322, "shortest_fail": 2139, "minimal_fail": 2139, "combined_fail": 3322, "focused_trial_fail": 2012, "minimal_trial_fail": 2012},
+    "v06": {"sessions": 63, "prefixes": 39, "comparisons": 819, "original_fail": 393, "shortest_fail": 230, "minimal_fail": 230, "combined_fail": 393, "focused_trial_fail": 230, "minimal_trial_fail": 230},
+    "v08": {"sessions": 689, "prefixes": 322, "comparisons": 8957, "original_fail": 3287, "shortest_fail": 1378, "minimal_fail": 1378, "combined_fail": 3287, "focused_trial_fail": 1378, "minimal_trial_fail": 1378},
+    "v10": {"sessions": 283, "prefixes": 160, "comparisons": 3679, "original_fail": 1566, "shortest_fail": 849, "minimal_fail": 849, "combined_fail": 1566, "focused_trial_fail": 788, "minimal_trial_fail": 788},
+    "v11": {"sessions": 875, "prefixes": 210, "comparisons": 11375, "original_fail": 3793, "shortest_fail": 875, "minimal_fail": 875, "combined_fail": 3793, "focused_trial_fail": 875, "minimal_trial_fail": 875},
+    "v13": {"sessions": 511, "prefixes": 228, "comparisons": 6643, "original_fail": 2573, "shortest_fail": 1022, "minimal_fail": 1022, "combined_fail": 2573, "focused_trial_fail": 1022, "minimal_trial_fail": 1022},
+    "v14": {"sessions": 87, "prefixes": 52, "comparisons": 1131, "original_fail": 541, "shortest_fail": 261, "minimal_fail": 261, "combined_fail": 541, "focused_trial_fail": 261, "minimal_trial_fail": 261}
+  },
+  "pooled_comparisons": 117,
+  "pooled": {
+    "original": {"fail": 72, "review": 18, "pass": 27, "calls": 1958632, "fail_to_pass": 0, "fail_to_review": 0, "review_to_pass": 0, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "shortest": {"fail": 24, "review": 12, "pass": 81, "calls": 15704, "fail_to_pass": 48, "fail_to_review": 0, "review_to_pass": 6, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "minimal": {"fail": 24, "review": 12, "pass": 81, "calls": 15704, "fail_to_pass": 48, "fail_to_review": 0, "review_to_pass": 6, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "combined": {"fail": 72, "review": 18, "pass": 27, "calls": 1971008, "fail_to_pass": 0, "fail_to_review": 0, "review_to_pass": 0, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "focused_trial": {"fail": 24, "review": 12, "pass": 81, "calls": 13936, "fail_to_pass": 48, "fail_to_review": 0, "review_to_pass": 6, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0},
+    "minimal_trial": {"fail": 24, "review": 12, "pass": 81, "calls": 13936, "fail_to_pass": 48, "fail_to_review": 0, "review_to_pass": 6, "review_to_fail": 0, "pass_to_fail": 0, "pass_to_review": 0}
+  },
+  "example": {
+    "training": "v05",
+    "held": "v01",
+    "session": ["A1D", "A2F", "A1D", "B1D", "A1D", "B1F", "A1F"],
+    "training_first_failure": 6,
+    "shortest": ["A2F", "A1D", "B1F"],
+    "minimal": [["A2F", "A1D", "B1F"], ["A2F", "B1D", "B1F"]],
+    "results": {
+      "original": {
+        "gate": "fail",
+        "calls": 60,
+        "findings": [
+          {"path": ["A1D", "A2F", "A1D", "B1D", "A1D", "B1F", "A1F"], "at": 7, "reply": "match", "origin": "different"}
+        ]
+      },
+      "shortest": {
+        "gate": "pass",
+        "calls": 44,
+        "findings": []
+      },
+      "minimal": {
+        "gate": "pass",
+        "calls": 56,
+        "findings": []
+      },
+      "combined": {
+        "gate": "fail",
+        "calls": 84,
+        "findings": [
+          {"path": ["A1D", "A2F", "A1D", "B1D", "A1D", "B1F", "A1F"], "at": 7, "reply": "match", "origin": "different"}
+        ]
+      },
+      "focused_trial": {
+        "gate": "pass",
+        "calls": 24,
+        "findings": []
+      },
+      "minimal_trial": {
+        "gate": "pass",
+        "calls": 40,
+        "findings": []
+      }
+    }
+  }
+}

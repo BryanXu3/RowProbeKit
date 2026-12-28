@@ -2,13 +2,17 @@
 
 [连续调用](HISTORY.md) · [发布复核](https://bryanxu3.github.io/RowProbeKit/#view=release) · [权限清单](https://bryanxu3.github.io/RowProbeKit/#view=access) · [样本检查](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=keys&fixture=same_before) · [实验记录](../experiments/adoption/README.md)
 
-RowProbeKit 0.5.0 在本地运行。直接打开根目录 `index.html` 即可切换示例，不需要账号。下面的命令使用 Python 3.11 或以上版本，在解压后的源码根目录逐行运行，输出放在新目录。
+RowProbeKit 在本地运行。直接打开根目录 `index.html` 即可切换示例，不需要账号。下面的命令使用 Python 3.11 或以上版本，在解压后的源码根目录逐行运行，输出放在新目录。
 
 ## 发布前先确认有没有跨请求状态
 
 缓存、长连接和角色切换会使前一次调用改变后一次结果。建议把[连续调用回归](HISTORY.md)作为并列检查，用相同版本和可信测试身份单独运行。`history.json` 保留有序路径、逐轮判定与计划摘要，`review.json` 处理现有的发布复核，两份文件格式与判断范围各自独立。没有自动将顺序报告合入发布审批。出现待核实结论时，应追查哪个版本、哪一轮的证据中断。
 
 分享顺序报告前检查别名与场景标签。若要复核采集输入本身，另行保留 `--write-lock` 生成的私有清单。把它和原始日志交给有权复算的人，通过 `--expect-lock` 核对三个输入文件的字节摘要。清单与待验文件都能被同时修改时，无法凭它证明来源。实际项目应使用已有的可信制品仓库和访问控制。
+
+### 短路径用于排查，完整路径保留在回归测试中
+
+主分支的[会话实验](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#transfer-zh)演示了两条短测试都通过，原流程却能发现另一次串单的情况。运行 `python3 -B run.py history --triggers --method repeat --path north revoked north south --lang zh` 可以在本地复现重复读取后写入缓存的问题，预期退出码为 1。加上 `--test test_repeat.py` 会在新文件里保留原计划，搜索完整时还会补上缺失的极小路径。请将测试文件放在报告目录之外。v0.5.0 尚无此选项。
 
 ## 从一个看起来正确的查询开始
 

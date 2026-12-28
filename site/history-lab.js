@@ -276,7 +276,8 @@ function createHistoryLab(data) {
         <p>${tr(`另一组实验先固定 8 条短序列，再对照 15 个合成版本。相同的 ${money(data.study.short.calls)} 次候选调用，逐次清空状态发现 3 个错误版本，保留状态发现 7 个。`,
           `An eight-sequence plan was fixed before scoring 15 synthetic versions. For the same ${money(data.study.short.calls)} candidate calls, resets exposed 3 faulty versions and stateful runs exposed 7.`)}</p>
         <p>${tr("短清单漏掉了 c09。连续两次查同一预约再换办公室，第三次才出现差异。三步枚举发现了它，调用量也大幅增加。","The short list missed c09. It takes two identical reads and an office switch. Exhaustive triples exposed it at much greater cost.")}</p>
-        <div><a class="hxLink" href="project-docs/index.html#history-s8">${tr("方法与漏检案例","Method and missed case")} ${icon("next",14)}</a>
+        <div><a class="hxLink" data-sx-triggers href="research/trigger_sets/index.html#v05${en?"":"-zh"}">${tr("删减一次查询，重现串单","Find a minimal trigger")} ${icon("next",14)}</a>
+        <a class="hxLink" href="project-docs/index.html#history-s8">${tr("方法与漏检案例","Method and missed case")} ${icon("next",14)}</a>
         <a class="hxLink" href="project-docs/index.html#history">${tr("连续调用手册","Guide (中文)")} ${icon("next",14)}</a></div>
       </div>
       <div class="sxCompare">

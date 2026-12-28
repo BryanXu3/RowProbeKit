@@ -17,6 +17,16 @@ from .history_spec import PathIds
 from .spec import InputError, Obj, canonical, require, valid_id
 
 
+def _choose_path(trial: HistoryTrial, path: PathIds | list[str]) -> PathIds:
+    require(
+        type(path) in (list, tuple) and 2 <= len(path) <= 8 and all(valid_id(x) for x in path),
+        "Choose a named sequence of two to eight steps",
+    )
+    selected = tuple(path)
+    require(selected in trial.paths, "The selected sequence is outside this plan")
+    return selected
+
+
 def _project(trial: HistoryTrial, paths: tuple[PathIds, ...]) -> HistoryTrial:
     aliases = {alias for path in paths for alias in path}
     plan = trial.plan
@@ -76,12 +86,7 @@ class _Search:
         self, trial: HistoryTrial, path: PathIds | list[str], before: str, after: str, outputs_only: bool
     ):
         _identifiers(before, after, outputs_only)
-        require(
-            type(path) in (list, tuple) and 2 <= len(path) <= 8 and all(valid_id(x) for x in path),
-            "Choose a named sequence of two to eight steps",
-        )
-        self.path = tuple(path)
-        require(self.path in trial.paths, "The selected sequence is outside this plan")
+        self.path = _choose_path(trial, path)
         self.original = trial
         self.active: HistoryTrial | None = trial
         self.before, self.after = before, after

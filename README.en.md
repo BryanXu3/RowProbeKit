@@ -8,7 +8,7 @@ A small Python library for deterministic, read-only functions and agent tools. G
 
 [Data lab](https://bryanxu3.github.io/RowProbeKit/#view=lab&lang=en) · [Build a test](https://bryanxu3.github.io/RowProbeKit/#view=builder&lang=en) · [Sample report](https://bryanxu3.github.io/RowProbeKit/demo/#lang=en) · [MCP example](integrations/mcp_sdk/README.md)
 
-**Version 0.5.0** · [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
+**Release 0.5.0 · main 0.6.0.dev1** · [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
 
 For offline use, extract the [portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) and open `index.html`. The accompanying guide in `project-docs/index.html` links to local examples.
 
@@ -62,6 +62,22 @@ Open `history-shared/index.html` offline. Coverage lists planned and observed pr
 
 With 1,062 candidate calls per condition, the [synthetic reservation study](experiments/histories/README.md) found 3 of 8 faulty versions with a reset between calls and 7 of 8 when state survived within a sequence. Four correct controls passed. The [office-change follow-up](https://bryanxu3.github.io/RowProbeKit/#view=history&study=office&detail=1&lang=en) was designed after inspecting the miss. See also [a confirmed three-call reproduction](https://bryanxu3.github.io/RowProbeKit/#view=history&scenario=repeat&lang=en) and the [in-process MCP example](integrations/history_mcp/README.md). The counts apply only to these fixtures.
 
+### Explain a failed session without weakening the next test
+
+Run in the current checkout, using a new private filename. The stable v0.5.0 download predates this command.
+
+```sh
+python3 -B run.py history --triggers --method repeat --path north revoked north south --test test_repeat.py
+```
+
+The cache only writes after a repeated read. Removing the denial still exposes the bad cache key. Removing either North lookup makes this example pass. The command checks seven distinct ordered subsequences in 196 calls, counting both builds, repeats and controls. The original verdict is `FAIL` (exit 1).
+
+- [Toggle requests](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#repeat) or use `--json` for the search. `--out` and `--verify` use the original report. Keep private test files and input locks separate from shared reports.
+- `--max-sequences 4` caps each search sweep. Unresolved or omitted paths leave the original test intact. With a complete search, `--triggers --test` adds missing minima to it. The older `--shrink --test` writes a focused diagnostic when it confirms a shorter replay.
+- [Run the synchronous or async API](research/trigger_sets/README.md) on resettable, read-only handlers. Stored receipts cannot provide fresh observations. A [local MCP replay](research/trigger_sets/mcp/README.md) counts fresh sessions and calls.
+
+[Compare six test policies](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#transfer). We selected paths on one failing handler and tested each on the 13 others. Full sessions caught 23,056 failures. Using all minimal paths in their place with the same controls caught 9,274. Keeping both preserved all verdicts and cost 441,896 extra calls if run separately. The [64,870 comparisons](research/trigger_sets/transfer/README.md) reuse sessions and injected faults. They measure these fixtures only.
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.
@@ -85,7 +101,7 @@ Open `pickup-wide/index.html` for both attempts. `explain` reads either a report
 - Run `python3 -B run.py init --sqlite --out my-check` to generate a private, editable test. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py` on macOS or Linux. Use `PYTHONPATH=src python3 -B my-check/test_rowprobe_sqlite.py --check-only` in CI to run exactly this file without writing reports. The initial test reproduces the extra row. Replace the candidate with your own read-only function. The test file embeds synthetic values.
 - For an existing handler, use `SQLiteTrial.compare` or `await trial.compare_async(...)`. The observer sees result rows delivered to Python by the injected connection. Internal scans and other connections remain out of scope. A missing observation cannot establish that zero rows were fetched.
 
-To build a wheel from the checkout, run `python -m pip wheel --no-deps --wheel-dir dist .`. Building may require a package index. Install the resulting file offline in a fresh environment with `python -m pip install --no-index --no-deps dist/rowprobekit-0.5.0-py3-none-any.whl`. The installed command is `rowprobekit`.
+To build a wheel from the checkout, run `python -m pip wheel --no-deps --wheel-dir dist .`. Building may require a package index. Install the resulting file offline in a fresh environment with `python -m pip install --no-index --no-deps dist/rowprobekit-0.6.0.dev1-py3-none-any.whl`. The installed command is `rowprobekit`.
 
 ## Review a tool change
 

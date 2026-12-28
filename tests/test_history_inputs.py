@@ -100,6 +100,43 @@ class HistoryInputsTests(TestCase):
         self.call("--expect-lock", self.lock, status=3)
         self.assertFalse(self.out.exists())
 
+    def test_private_lock_stays_outside_existing_reports(self):
+        self.call("--out", self.out)
+        saved = {p: p.read_bytes() for p in self.out.iterdir()}
+        child = self.out / "private-child"
+        child.mkdir()
+        later = self.out.with_name("later")
+        for folder, options in (
+            (self.out, ("--verify", self.report)),
+            (child, ()),
+            (child, ("--out", later)),
+        ):
+            with self.subTest(folder=folder, options=options):
+                lock = folder / "private-lock.json"
+                self.call(*options, "--write-lock", lock, status=2)
+                self.assertFalse(lock.exists())
+                self.assertFalse(later.exists())
+        self.assertEqual(set(self.out.rglob("*")), {*saved, child})
+        for path, original in saved.items():
+            self.assertTrue(path.read_bytes() == original, path.name)
+
+    def test_lock_rejects_an_alias_of_an_existing_report(self):
+        self.call("--out", self.out)
+        alias = self.out.with_name("shortcut")
+        try:
+            alias.symlink_to(self.out, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            alias = self.out / ".." / self.out.name
+        self.call("--verify", alias / "history.json", "--write-lock", alias / "lock.json", status=2)
+        self.assertFalse((self.out / "lock.json").exists())
+
+    def test_lock_next_to_a_copied_history_file_is_allowed(self):
+        self.call("--out", self.out)
+        copy = self.lock.with_name("history.json")
+        copy.write_bytes(self.report.read_bytes())
+        self.call("--verify", copy, "--write-lock", self.lock)
+        self.call("--verify", copy, "--expect-lock", self.lock)
+
     def test_private_lock_needs_replay_inputs_and_an_exclusive_destination(self):
         self.call("--write-lock", self.lock, replay=False, status=2)
         self.assertFalse(self.lock.exists())

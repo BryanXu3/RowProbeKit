@@ -1,0 +1,37 @@
+{
+  "format": "rowprobekit/trigger-oscar-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "pair": 1,
+  "by_alias_columns": ["calls", "order_selects"],
+  "target_columns": ["reply", "origin"],
+  "paths": {
+    "v05": ["A1F", "A1D", "A1F", "B2D", "B1F"],
+    "v10": ["A1F", "B2F", "A2F", "A1F", "B2F"],
+    "v13": ["A1F", "A2F", "A1F", "B2F"]
+  },
+  "summary": {
+    "shrink": {"calls": 2004, "sessions": 960, "order_selects": 1452, "event_differences": 0},
+    "trigger_sets": {"calls": 3192, "sessions": 1356, "order_selects": 2352, "event_differences": 0}
+  },
+  "runs": [
+    {"case": "v05", "group": "matched", "method": "shrink", "calls": 260, "sessions": 120, "order_selects": 138, "by_alias": {"A1D": [52, 0], "A1F": [80, 74], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [72, 56], "B2D": [40, 0], "B2F": [4, 4]}, "target": ["match", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v05", "group": "matched", "method": "trigger_sets", "calls": 420, "sessions": 172, "order_selects": 224, "by_alias": {"A1D": [80, 0], "A1F": [132, 122], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [120, 94], "B2D": [72, 0], "B2F": [4, 4]}, "target": ["match", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v05", "group": "regular", "method": "shrink", "calls": 260, "sessions": 120, "order_selects": 138, "by_alias": {"A1D": [52, 0], "A1F": [80, 74], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [72, 56], "B2D": [40, 0], "B2F": [4, 4]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v05", "group": "regular", "method": "trigger_sets", "calls": 420, "sessions": 172, "order_selects": 224, "by_alias": {"A1D": [80, 0], "A1F": [132, 122], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [120, 94], "B2D": [72, 0], "B2F": [4, 4]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v05", "group": "rotated", "method": "shrink", "calls": 260, "sessions": 120, "order_selects": 138, "by_alias": {"A1D": [52, 0], "A1F": [80, 74], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [72, 56], "B2D": [40, 0], "B2F": [4, 4]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v05", "group": "rotated", "method": "trigger_sets", "calls": 420, "sessions": 172, "order_selects": 224, "by_alias": {"A1D": [80, 0], "A1F": [132, 122], "A2D": [4, 0], "A2F": [4, 4], "B1D": [4, 0], "B1F": [120, 94], "B2D": [72, 0], "B2F": [4, 4]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "matched", "method": "shrink", "calls": 264, "sessions": 116, "order_selects": 218, "by_alias": {"A1D": [4, 0], "A1F": [84, 74], "A2D": [4, 0], "A2F": [44, 44], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [116, 96]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "matched", "method": "trigger_sets", "calls": 436, "sessions": 172, "order_selects": 368, "by_alias": {"A1D": [4, 0], "A1F": [140, 122], "A2D": [4, 0], "A2F": [80, 80], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [196, 162]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "regular", "method": "shrink", "calls": 264, "sessions": 116, "order_selects": 218, "by_alias": {"A1D": [4, 0], "A1F": [84, 74], "A2D": [4, 0], "A2F": [44, 44], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [116, 96]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "regular", "method": "trigger_sets", "calls": 436, "sessions": 172, "order_selects": 368, "by_alias": {"A1D": [4, 0], "A1F": [140, 122], "A2D": [4, 0], "A2F": [80, 80], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [196, 162]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "rotated", "method": "shrink", "calls": 264, "sessions": 116, "order_selects": 218, "by_alias": {"A1D": [4, 0], "A1F": [84, 74], "A2D": [4, 0], "A2F": [44, 44], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [116, 96]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v10", "group": "rotated", "method": "trigger_sets", "calls": 436, "sessions": 172, "order_selects": 368, "by_alias": {"A1D": [4, 0], "A1F": [140, 122], "A2D": [4, 0], "A2F": [80, 80], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [196, 162]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "matched", "method": "shrink", "calls": 144, "sessions": 84, "order_selects": 128, "by_alias": {"A1D": [4, 0], "A1F": [52, 52], "A2D": [4, 0], "A2F": [28, 28], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [44, 44]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "matched", "method": "trigger_sets", "calls": 208, "sessions": 108, "order_selects": 192, "by_alias": {"A1D": [4, 0], "A1F": [76, 76], "A2D": [4, 0], "A2F": [48, 48], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [64, 64]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "regular", "method": "shrink", "calls": 144, "sessions": 84, "order_selects": 128, "by_alias": {"A1D": [4, 0], "A1F": [52, 52], "A2D": [4, 0], "A2F": [28, 28], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [44, 44]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "regular", "method": "trigger_sets", "calls": 208, "sessions": 108, "order_selects": 192, "by_alias": {"A1D": [4, 0], "A1F": [76, 76], "A2D": [4, 0], "A2F": [48, 48], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [64, 64]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "rotated", "method": "shrink", "calls": 144, "sessions": 84, "order_selects": 128, "by_alias": {"A1D": [4, 0], "A1F": [52, 52], "A2D": [4, 0], "A2F": [28, 28], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [44, 44]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true},
+    {"case": "v13", "group": "rotated", "method": "trigger_sets", "calls": 208, "sessions": 108, "order_selects": 192, "by_alias": {"A1D": [4, 0], "A1F": [76, 76], "A2D": [4, 0], "A2F": [48, 48], "B1D": [4, 0], "B1F": [4, 4], "B2D": [4, 0], "B2F": [64, 64]}, "target": ["different", "different"], "event_differences": 0, "equal_result": true, "same_paths_as_matched": true}
+  ]
+}

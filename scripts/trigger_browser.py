@@ -1,0 +1,263 @@
+"""Offline acceptance of the linked study, from a checkout or an unpacked static site.
+
+Run with Python 3.11+, Playwright and a local browser. Only open a trusted build.
+No external calls, browser storage or captures are required.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from itertools import product
+from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+WIDTHS = (1440, 981, 810, 390, 320)
+
+
+def check(ok, message):
+    if not ok:
+        raise AssertionError(message)
+
+
+def labels(name, lang):
+    words = {
+        None: ("Denied", "已拒绝"),
+        "north": ("North", "北区"),
+        "south": ("South", "南区"),
+        "fixture": ("Fixture", "样例记录"),
+        "other": ("Other", "其他记录"),
+        "missing": ("Missing", "缺失"),
+    }
+    return words[name][lang == "zh"] if name in words else name
+
+
+def assert_layout(page, name):
+    errors = page.evaluate("""() => {
+      const issues = [];
+      if (document.documentElement.scrollWidth > innerWidth + 1) issues.push("page");
+      for (const el of document.querySelectorAll('button, h1, h2, .pair, .step, .badge, summary, .tape, .facts')) {
+        if (el.clientWidth && el.scrollWidth > el.clientWidth+2 && getComputedStyle(el).overflowX!=='auto')
+          issues.push([el.tagName, el.className, el.textContent.slice(0,36),el.scrollWidth-el.clientWidth]);
+      }
+      return issues;
+    }""")
+    check(not errors, (name, errors))
+
+
+def assert_record(page, path, sample, lang):
+    # Compare the UI to an independent positional projection of the saved evidence.
+    first = next((i for i, (ok, a, b) in enumerate(sample["trace"]) if not ok or a != b), len(path) - 1)
+    _, expected, observed = sample["trace"][first]
+    expect(page.locator(".answer-top code")).to_have_text(path[first])
+    expect(page.locator(".pair strong")).to_have_text([labels(i, lang) for i in (expected, observed)])
+    expect(page.locator(".answer." + sample["outcome"])).to_be_visible()
+    expect(page.locator(".tape [aria-pressed=true] b, .tape .last b")).to_have_text(list(path))
+    expect(page.locator("#trace tbody th code")).to_have_text(list(path))
+    expect(page.locator("#catalog [aria-pressed=true] code")).to_have_text(list(path))
+
+
+def masks(page, base, key, case, lang):
+    n = len(case["prefix"]) - 1
+    by_path = {tuple(x["path"]): x for x in case["sequences"]}
+    counts = dict.fromkeys(by_path, 0)
+    for mask in product("01", repeat=n):
+        path = tuple(k for k, keep in zip(case["prefix"], (*mask, "1"), strict=True) if keep == "1")
+        counts[path] += 1
+        page.goto(base + "-" + "".join(mask))
+        expect(page.locator("html")).to_have_attribute("lang", "zh-CN" if lang == "zh" else "en")
+        expect(page.locator(".casebar nav [aria-current]")).to_have_attribute(
+            "href", "#" + base.split("#")[1]
+        )
+        expect(page.locator("[data-step]")).to_have_count(n)
+        selected = page.locator("[data-step]").evaluate_all(
+            "rows => rows.map(r => r.getAttribute('aria-pressed')==='true'?'1':'0').join('')"
+        )
+        check(selected == "".join(mask), (key, selected, mask))
+        expect(page.locator("#cli")).to_have_text(
+            f"python3 -I -S -B research/trigger_sets/run.py --case {key} --keep {''.join(mask)}"
+        )
+        assert_record(page, path, by_path[path], lang)
+        expect(page.locator("[data-min][aria-pressed=true]")).to_have_count(
+            int(list(path) in case["minimal"])
+        )
+        for pos in range(n):
+            other = list(mask)
+            other[pos] = "0" if mask[pos] == "1" else "1"
+            alt = tuple(a for a, keep in zip(case["prefix"], (*other, "1"), strict=True) if keep == "1")
+            expect(page.locator(f"[data-edit='{pos}'] .badge.{by_path[alt]['outcome']}")).to_have_count(1)
+    check(all(counts[p] == v["positions"] for p, v in by_path.items()), "Position count mismatch")
+    return sum(counts.values())
+
+
+def interactions(page, base, data, width, lang):
+    suffix = "-zh" if lang == "zh" else ""
+    page.set_viewport_size({"width": width, "height": 920})
+    for key, case in data["cases"].items():
+        page.goto(base + "#" + key + suffix)
+        expect(page.locator(".answer.same")).to_be_visible()
+        expect(page.locator("#catalog [data-row]")).to_have_count(len(case["sequences"]))
+        for el in page.locator("details > summary").all():
+            el.click()
+        assert_layout(page, (width, lang, key))
+    page.goto(base + "#v05" + suffix)
+    page.locator("[data-min='0']").click()
+    expect(page.locator("[data-min='0']")).to_have_attribute("aria-pressed", "true")
+    check(page.url.endswith(suffix + "-1100"), page.url)
+    page.locator("[data-edit='2']").click()
+    expect(page.locator(".answer.pass")).to_be_visible()
+    page.locator("[data-step='2']").click()
+    expect(page.locator(".answer.same")).to_be_visible()
+    page.locator("#lang").click()
+    check(page.url.endswith(("-zh" if not suffix else "") + "-1100"), page.url)
+    page.reload()
+    expect(page.locator("[data-min='0']")).to_have_attribute("aria-pressed", "true")
+    page.locator("#lang").click()
+    page.locator("[data-op=reset]").click()
+    expect(page.locator(".tape [aria-pressed=true]")).to_have_count(4)
+    page.locator("#catalog summary").click()
+    page.locator("[data-row='0']").click()
+    expect(page.locator(".answer.pass")).to_be_visible()
+    expect(page.locator("#catalog[open]")).to_have_count(1)
+    if page.locator("select[name=fixture]").is_visible():
+        page.select_option("select[name=fixture]", "repeat")
+    else:
+        page.locator(f".casebar a[href='#repeat{suffix}']").click()
+    for name, row in data["mcp"].items():
+        page.locator(f"[data-budget='{name}']").click()
+        values = [row["verdict"].upper(), str(row["opened"]), str(row["calls"])]
+        expect(page.locator(".budget-metrics b").nth(2)).to_have_text(values[2])
+        check(page.locator(".budget-metrics b").all_text_contents()[:3] == values, (name, values))
+        assert_layout(page, (name, width, lang))
+    page.goto(base + "#uncertain" + suffix)
+    page.locator("[data-mask]").click()
+    expect(page.locator(".answer.unknown")).to_be_visible()
+    expect(page.locator("[data-min]")).to_have_count(0)
+    page.goto(base + "#v05" + suffix + "-001")
+    expect(page.locator(".unavailable")).to_be_visible()
+    expect(page.locator(".answer")).to_have_count(0)
+
+
+def transfer(page, url, records, width, lang):
+    suffix = "-zh" if lang == "zh" else ""
+    base = url + "#transfer" + suffix
+    case = records["example"]
+    page.goto(url + "#v05" + suffix)
+    if page.locator("select[name=fixture]").is_visible():
+        page.select_option("select[name=fixture]", "transfer")
+    else:
+        page.locator(f".casebar a[href='#transfer{suffix}']").click()
+    expect(page).to_have_url(base)
+    expect(page.locator("[data-policy=minimal]")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".trial-table tbody code")).to_have_text(case["session"])
+    for col, impl in enumerate((case["training"], case["held"]), start=2):
+        for row, (ok, wanted, actual) in enumerate(case["traces"][impl], start=1):
+            cell = page.locator(f".trial-table tbody tr:nth-child({row}) td:nth-child({col})")
+            if ok and wanted == actual:
+                expect(cell).to_have_text(labels(actual, lang))
+                expect(cell.locator("b")).to_have_count(0)
+            else:
+                expect(cell.locator("b")).to_have_text(actual)
+                expect(cell.locator("span")).to_contain_text(wanted)
+    page.locator("#replay summary").click()
+    expect(page.locator("#cli")).to_contain_text("--case v05 v01 --path " + " ".join(case["session"]))
+    for key, choice in case["results"].items():
+        button = page.locator(f"[data-policy='{key}']")
+        button.click()
+        expect(page).to_have_url(base + "-" + key)
+        expect(button).to_be_focused()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#gate")).to_have_text(choice["gate"].upper())
+        expect(page.locator("#calls")).to_have_text(str(choice["calls"]))
+        expect(page.locator("#controls")).to_have_text(str(choice["controls"]))
+        expect(page.locator(".trial-paths .tokens")).to_have_count(len(choice["selected"]))
+        for idx, path in enumerate(choice["selected"]):
+            expect(page.locator(".trial-paths .tokens").nth(idx).locator("code")).to_have_text(path)
+        stats = records["policies"][key]
+        expect(page.locator("#transfer-metrics strong")).to_have_text(
+            [f"{stats[k]:,}" for k in ("fail", "review", "pass", "calls")]
+        )
+        expect(page.locator("#lost")).to_contain_text(f"{stats['fail_to_pass']:,}")
+        expect(page.locator("#cli")).to_be_visible()
+        assert_layout(page, ("transfer", key, width, lang))
+    page.locator("#lang").click()
+    page.reload()
+    expect(page.locator("[data-policy=minimal_trial]")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
+    page.goto(base + "-novel")
+    expect(page.locator(".unavailable")).to_be_visible()
+    expect(page.locator("#gate")).to_have_count(0)
+
+
+def corrupted(page, study):
+    with TemporaryDirectory() as tmp:
+        for name in ("index.html", "study.js", "study.css"):
+            copyfile(study / name, Path(tmp) / name)
+        evidence = (study / "evidence.js").read_text()
+        for bad in ("", evidence.replace('"A1F"', '"B2F"', 1)):
+            (Path(tmp) / "evidence.js").write_text(bad)
+            page.goto("about:blank")
+            page.goto((Path(tmp) / "index.html").as_uri())
+            expect(page.locator("#error")).to_be_visible()
+            expect(page.locator("#view")).to_be_hidden()
+
+
+def run(page, root):
+    study = root / "research/trigger_sets"
+    saved = (study / "evidence.js").read_text().partition("{data:")[2]
+    data, _ = json.JSONDecoder().raw_decode(saved)
+    url = (study / "index.html").as_uri()
+    checks = 0
+    for lang in ("en", "zh"):
+        suffix = "-zh" if lang == "zh" else ""
+        home = (root / "index.html").as_uri() + "#view=history&lang=" + lang
+        page.goto(home)
+        page.locator("[data-sx-triggers]").click()
+        expect(page).to_have_url(url + "#v05" + suffix)
+        expect(page.locator("#home")).to_have_attribute(
+            "href", "../../index.html#view=history&lang=" + lang
+        )
+        for key, case in data["cases"].items():
+            checks += masks(page, url + "#" + key + suffix, key, case, lang)
+        for width in WIDTHS:
+            interactions(page, url, data, width, lang)
+            transfer(page, url, data["transfer"], width, lang)
+    corrupted(page, study)
+    return checks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, default=ROOT)
+    parser.add_argument("--browser", choices=["chrome", "chromium", "webkit", "firefox"], default="chrome")
+    args = parser.parse_args()
+    errors = []
+    with sync_playwright() as pw:
+        browser = (
+            pw.chromium.launch(channel="chrome")
+            if args.browser == "chrome"
+            else getattr(pw, args.browser).launch()
+        )
+        context = browser.new_context(offline=True, reduced_motion="reduce")
+        page = context.new_page()
+        page.set_default_timeout(4500)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on(
+            "request",
+            lambda r: errors.append("external request") if r.url.startswith(("http:", "https:")) else None,
+        )
+        checks = run(page, args.site.resolve())
+        browser.close()
+    check(not errors, errors)
+    print(
+        f"Offline trigger replay passed: {checks} selections, six regression plans, two languages, "
+        f"{len(WIDTHS)} widths and drift controls."
+    )
+
+
+if __name__ == "__main__":
+    main()

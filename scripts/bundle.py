@@ -33,6 +33,31 @@ ROOT_FILES = {
     "pyproject.toml",
     "run.py",
 }
+# This one linked study is part of the offline workbench. Other research trees
+# can contain local results and stay outside the portable source distribution.
+REPLAY_FILES = {
+    "research/session_boundaries/design.py",
+    "research/trigger_sets/index.html",
+    "research/trigger_sets/study.css",
+    "research/trigger_sets/study.js",
+    "research/trigger_sets/evidence.js",
+    "research/trigger_sets/run.py",
+    "research/trigger_sets/audit.py",
+    "research/trigger_sets/results.json",
+    "research/trigger_sets/export_view.py",
+    "research/trigger_sets/oscar.json",
+    "research/trigger_sets/oscar_replay.py",
+    "research/trigger_sets/README.md",
+    "research/trigger_sets/mcp/results.json",
+    "research/trigger_sets/mcp/session.py",
+    "research/trigger_sets/mcp/run.py",
+    "research/trigger_sets/mcp/README.md",
+    "research/trigger_sets/transfer/README.md",
+    "research/trigger_sets/transfer/oracle.py",
+    "research/trigger_sets/transfer/results.json",
+    "research/trigger_sets/transfer/run.py",
+    "research/trigger_sets/transfer/test_transfer.py",
+}
 TYPES = {
     "demo": (".json", ".xml", ".html"),
     "examples": (".py", ".md", ".csv", ".json"),
@@ -114,7 +139,9 @@ def read_zip(data):
 
 def split_root(files):
     roots = {name.partition("/")[0] for name in files}
-    if len(roots) != 1 or not re.fullmatch(r"rowprobekit-[0-9]+\.[0-9]+\.[0-9]+", root := roots.pop()):
+    if len(roots) != 1 or not re.fullmatch(
+        r"rowprobekit-[0-9]+\.[0-9]+\.[0-9]+(?:\.dev[1-9][0-9]*)?", root := roots.pop()
+    ):
         raise ValueError("Expected a single versioned RowProbeKit directory")
     return root, {name.partition("/")[2]: data for name, data in files.items()}
 
@@ -152,7 +179,12 @@ GENERATED_INPUTS = (
 
 def check_source(files, root):
     for name, data in files.items():
-        allowed = name in ROOT_FILES or name == "project-docs/index.html" or PREVIEW.fullmatch(name)
+        allowed = (
+            name in ROOT_FILES
+            or name in REPLAY_FILES
+            or name == "project-docs/index.html"
+            or PREVIEW.fullmatch(name)
+        )
         if OMIT.search(name) or not (
             allowed
             or any(name.startswith(folder + "/") and name.endswith(ext) for folder, ext in TYPES.items())
@@ -171,6 +203,9 @@ def check_source(files, root):
             else:
                 json.loads(data.decode(), object_hook=public_json)
     required = ROOT_FILES - {".gitignore"} | {"scripts/bundle.py", "scripts/verify.py", "demo/index.html"}
+    # Earlier bundles predate the interactive study and remain verifiable.
+    if b"research/trigger_sets/index.html" in files.get("index.html", b"") or REPLAY_FILES & files.keys():
+        required |= REPLAY_FILES
     if not (
         required <= files.keys()
         and any(name.startswith("tests/test_") for name in files)

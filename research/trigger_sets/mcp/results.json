@@ -1,0 +1,147 @@
+{
+  "format": "rowprobekit/trigger-mcp-v1",
+  "mcp": "2.1.1",
+  "path": [
+    "north",
+    "revoked",
+    "north",
+    "south"
+  ],
+  "repeat": {
+    "opened": 96,
+    "listings": 96,
+    "calls": 196,
+    "exits": 96,
+    "exit_returns": 96,
+    "session_cleared": 96,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "direct_calls": 196,
+    "max_sequences": 128,
+    "outputs_only": false,
+    "verdict": "fail",
+    "reason": "complete",
+    "tested": 7,
+    "total": 7,
+    "unknown": 0,
+    "minimal": [
+      [
+        "north",
+        "north",
+        "south"
+      ]
+    ],
+    "required": [
+      "north",
+      "north"
+    ]
+  },
+  "budget_4": {
+    "opened": 72,
+    "listings": 72,
+    "calls": 124,
+    "exits": 72,
+    "exit_returns": 72,
+    "session_cleared": 72,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "direct_calls": 124,
+    "max_sequences": 4,
+    "outputs_only": false,
+    "verdict": "fail",
+    "reason": "budget",
+    "tested": 4,
+    "total": 7,
+    "unknown": 3,
+    "minimal": [],
+    "required": null
+  },
+  "budget_6": {
+    "opened": 88,
+    "listings": 88,
+    "calls": 172,
+    "exits": 88,
+    "exit_returns": 88,
+    "session_cleared": 88,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "direct_calls": 172,
+    "max_sequences": 6,
+    "outputs_only": false,
+    "verdict": "fail",
+    "reason": "budget",
+    "tested": 6,
+    "total": 7,
+    "unknown": 1,
+    "minimal": [
+      [
+        "north",
+        "north",
+        "south"
+      ]
+    ],
+    "required": null
+  },
+  "reply_only": {
+    "opened": 24,
+    "listings": 24,
+    "calls": 36,
+    "exits": 24,
+    "exit_returns": 24,
+    "session_cleared": 24,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "direct_calls": 36,
+    "max_sequences": 128,
+    "outputs_only": true,
+    "verdict": "pass",
+    "reason": "no_failure",
+    "tested": 0,
+    "total": 0,
+    "unknown": 0,
+    "minimal": [],
+    "required": null
+  },
+  "untraced": {
+    "opened": 24,
+    "listings": 24,
+    "calls": 36,
+    "exits": 24,
+    "exit_returns": 24,
+    "session_cleared": 24,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "direct_calls": 36,
+    "max_sequences": 128,
+    "outputs_only": false,
+    "verdict": "review",
+    "reason": "incomplete",
+    "tested": 0,
+    "total": 0,
+    "unknown": 0,
+    "minimal": [],
+    "required": null
+  },
+  "plain_cancel": {
+    "opened": 25,
+    "listings": 25,
+    "calls": 37,
+    "exits": 25,
+    "exit_returns": 24,
+    "session_cleared": 24,
+    "pending_tasks": 0,
+    "session_visible": 1,
+    "cancelled": true
+  },
+  "guarded_cancel": {
+    "opened": 25,
+    "listings": 25,
+    "calls": 37,
+    "exits": 25,
+    "exit_returns": 25,
+    "session_cleared": 25,
+    "pending_tasks": 0,
+    "session_visible": 0,
+    "cancelled": true
+  }
+}
