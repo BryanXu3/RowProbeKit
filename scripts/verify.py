@@ -246,8 +246,14 @@ def main():
     count += suite("integrations/oscar_commits", modules=() if args.oscar else ("slots", "study"))
     if args.oscar:
         run("-I", "research/trigger_sets/visibility/run.py", "--check")
-        run("-I", "research/trigger_sets/visibility/test_visibility.py")
-        print("  Django QuerySet and SQLite snapshot controls verified")
+        count += suite("research/trigger_sets/visibility", modules=("visibility",))
+        count += suite("integrations/django_visibility")
+        run("-I", "integrations/django_visibility/sample.py")
+        count += suite("integrations/oscar_visibility")
+        run("-I", "integrations/oscar_visibility/run.py", "--with-rows", "--check")
+        for mode, expected in (("fresh", 0), ("reuse-count", 1), ("unknown", 3)):
+            run("examples/django_visibility.py", mode, expected=expected)
+        print("  Django QuerySet, Oscar order rows, independent probes and statement controls verified")
         count += suite("integrations/oscar_freshness")
         if args.mcp:
             # The live SDK test runs --check and verifies every session and database read.

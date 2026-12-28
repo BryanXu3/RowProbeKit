@@ -241,6 +241,42 @@ def visibility(page, url, snapshot, width, lang):
         )
         expect(page.locator("#cli")).to_be_visible()
         assert_layout(page, (width, lang, name))
+    for level, observations in snapshot["postgres"].items():
+        page.locator(f'[data-engine="{level}"]').click()
+        for row in observations:
+            picks = row["case"], row["query"], row["transaction"]
+            key = "-".join(picks)
+            target = base + "-" + key + "-" + level
+            page.goto(target)
+            expect(page.locator("#v-db")).to_have_value(level)
+            expect(page.locator(".v-engine-grid [aria-pressed=true]")).to_have_attribute(
+                "data-engine", level
+            )
+            expect(page.locator(".v-path b").last).to_have_text(f"{word} {row['orders'][1]}")
+            expect(page.locator(".v-path small").last).to_have_text(f"{row['selects'][1]} SELECT")
+            expect(page.locator(".v-check").first).to_have_attribute("data-result", row["reply_gate"])
+            expect(page.locator(".v-check").last).to_have_attribute("data-result", row["gate"])
+            expect(page.locator(".v-probe dd")).to_have_text(
+                [f"{word} {row[k]}" for k in ("writer", "reader", "released")]
+            )
+            expect(page.locator("#cli")).to_have_text(
+                f"python3 -ISB research/trigger_sets/visibility/postgres/run.py --case {level} "
+                + " ".join(picks)
+            )
+            expect(page.locator("#source")).to_have_attribute(
+                "href",
+                "https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets/visibility/postgres",
+            )
+            assert_layout(page, (width, lang, key, level))
+    page.goto(base + "-equal-clone-session-rc")
+    expect(page.locator(".v-path b").last).to_have_text(f"{word} 2")
+    page.locator("[data-engine=rr]").click()
+    expect(page).to_have_url(base + "-equal-clone-session-rr")
+    page.reload()
+    expect(page.locator(".v-path b").last).to_have_text(f"{word} 1")
+    page.select_option("#v-db", "wal")
+    expect(page).to_have_url(base + "-equal-clone-session")
+    page.locator("#replay summary").click()
     page.locator("[data-vpick=equal]").click()
     # Simulate a browser refusing a burst of History API edits.
     page.evaluate(
@@ -258,10 +294,69 @@ def visibility(page, url, snapshot, width, lang):
     page.reload()
     expect(page.locator(".v-trace")).to_have_attribute("data-measurement", "equal-reuse-call")
     expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
-    for malformed in ("-equal-clone", "-equal-old-call", "-equal-fresh-session-1"):
+    for malformed in (
+        "-equal-clone",
+        "-equal-old-call",
+        "-equal-fresh-session-1",
+        "-equal-reuse-call-rc-rr",
+    ):
         page.goto(base + malformed)
         expect(page.locator(".unavailable")).to_be_visible()
         expect(page.locator(".v-trace")).to_have_count(0)
+
+
+def orders(page, url, snapshot, width, lang):
+    suffix = "-zh" if lang == "zh" else ""
+    page.goto(url + "#visibility" + suffix)
+    base = url + "#orders" + suffix
+    page.locator(f".read-tabs a[href='#orders{suffix}']").click()
+    expect(page.locator(".o-result")).to_have_attribute("data-order", "equal-reuse_count-rows")
+    expect(page.locator("#source")).to_have_attribute(
+        "href", "https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility"
+    )
+    page.locator("#replay summary").click()
+    page.locator("#order-notes summary").click()
+    length = page.evaluate("history.length")
+    for row in snapshot["rows"]:
+        case, mode = row["case"], row["mode"]
+        for action in (case, mode):
+            page.locator(f'[data-shop="{action}"]').click()
+        for setting in ("statements", "rows"):
+            track = f"{case}-{mode}-{setting}"
+            page.locator(f'[data-shop="{setting}"]').click()
+            expect(page).to_have_url(base + "-" + track)
+            expect(page.locator(".o-result")).to_have_attribute("data-order", track)
+            expect(page.locator(".o-result")).to_have_attribute("data-verdict", row["verdict"])
+            expect(page.locator(".o-finding code")).to_have_text(
+                row["finding" if setting == "statements" else "with_rows"]
+            )
+            expect(page.locator(".o-numbers dd").first).to_have_text(str(row["selects"]))
+            expect(page.locator(".o-numbers dd").nth(1)).to_have_text(str(row["page_rows"][1]))
+            expect(page.locator(".o-row b").last).to_contain_text("2" if row["returned"] == "new" else "1")
+            amounts = page.locator(".o-row strong").all_inner_texts()
+            check((amounts[1] == amounts[2]) == (row["reply"] == "match"), "Unexpected amount")
+            cli = f"python -IB integrations/oscar_visibility/run.py --case {case} {mode}"
+            expect(page.locator("#cli")).to_have_text(cli + (" --with-rows" if setting == "rows" else ""))
+            assert_layout(page, track)
+    check(page.evaluate("history.length") == length, "Order edits added browser history")
+    page.locator('[data-shop="different"]').click()
+    page.locator('[data-shop="reuse_count"]').click()
+    page.locator("#lang").click()
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
+    expect(page.locator(".o-result")).to_have_attribute("data-order", "different-reuse_count-rows")
+    for bad in ("-equal-reuse", "-invalid", "-equal-native-unknown", "-unchanged-constructor-rows"):
+        page.goto(base + bad)
+        expect(page.locator(".unavailable")).to_be_visible()
+        expect(page.locator(".o-result")).to_have_count(0)
+    if width == 320:
+        page.goto(base)
+        expect(page.locator(".o-result")).to_be_visible()
+        page.evaluate("TRIGGER_VIEW.data.orders.rows[0].selects=0")
+        page.locator('[data-shop="native"]').click()
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#view")).to_be_hidden()
+        page.reload()
 
 
 def corrupted(page, study):
@@ -302,6 +397,7 @@ def run(page, root):
             interactions(page, url, data, width, lang)
             transfer(page, url, data["transfer"], width, lang)
             visibility(page, url, data["visibility"], width, lang)
+            orders(page, url, data["orders"], width, lang)
     corrupted(page, study)
     return checks
 
@@ -330,7 +426,7 @@ def main():
         browser.close()
     check(not errors, errors)
     print(
-        f"Offline trigger replay passed: {checks} selections, six regression plans, 18 read schedules, two languages, "
+        f"Offline trigger replay passed: {checks} selections, six regression plans, 72 read schedules, 30 Oscar conditions, two languages, "
         f"{len(WIDTHS)} widths and drift controls."
     )
 

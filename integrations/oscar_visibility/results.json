@@ -1,0 +1,37 @@
+{
+  "format": "rowprobekit/oscar-visibility-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "verdicts": {
+    "pass": 6,
+    "fail": 6,
+    "review": 3
+  },
+  "counts": {
+    "sessions": 30,
+    "updates": 20,
+    "first_selects": 60,
+    "selects": 42,
+    "probe_selects": 24,
+    "writer_selects": 30,
+    "released_selects": 30
+  },
+  "rows": [
+    {"case": "equal", "mode": "native", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 2], "writer_selects": 1, "released_selects": 1, "returned": "new", "released": "new", "same_object": false, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "equal", "mode": "held", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 1], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": false, "verdict": "fail", "finding": "reader_behind", "commit": "match", "origin": "different", "reply": "match", "reader": "previous", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "equal", "mode": "reuse", "updates": 1, "first_selects": 2, "order_counts": [1, 0], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": true, "verdict": "fail", "finding": "reuse_possible", "commit": "match", "origin": "different", "reply": "match", "reader": "current", "selects": 0, "probe_selects": 1, "corroboration": "match"},
+    {"case": "equal", "mode": "reuse_count", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": true, "verdict": "fail", "finding": "wrong_origin", "commit": "match", "origin": "different", "reply": "match", "reader": "current", "selects": 1, "probe_selects": 1, "corroboration": "match"},
+    {"case": "equal", "mode": "missing_origin", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 2], "writer_selects": 1, "released_selects": 1, "returned": "new", "released": "new", "same_object": false, "verdict": "review", "finding": "lookup_unknown", "commit": "match", "origin": "unknown", "reply": "match", "reader": "unknown", "selects": 2, "probe_selects": null, "corroboration": "unknown"},
+    {"case": "different", "mode": "native", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 2], "writer_selects": 1, "released_selects": 1, "returned": "new", "released": "new", "same_object": false, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "different", "mode": "held", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 1], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": false, "verdict": "fail", "finding": "reader_behind", "commit": "match", "origin": "different", "reply": "different", "reader": "previous", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "different", "mode": "reuse", "updates": 1, "first_selects": 2, "order_counts": [1, 0], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": true, "verdict": "fail", "finding": "reuse_possible", "commit": "match", "origin": "different", "reply": "different", "reader": "current", "selects": 0, "probe_selects": 1, "corroboration": "match"},
+    {"case": "different", "mode": "reuse_count", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "new", "same_object": true, "verdict": "fail", "finding": "wrong_origin", "commit": "match", "origin": "different", "reply": "different", "reader": "current", "selects": 1, "probe_selects": 1, "corroboration": "match"},
+    {"case": "different", "mode": "missing_origin", "updates": 1, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 2], "writer_selects": 1, "released_selects": 1, "returned": "new", "released": "new", "same_object": false, "verdict": "review", "finding": "lookup_unknown", "commit": "match", "origin": "unknown", "reply": "match", "reader": "unknown", "selects": 2, "probe_selects": null, "corroboration": "unknown"},
+    {"case": "unchanged", "mode": "native", "updates": 0, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 1], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "prior", "same_object": false, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "unchanged", "mode": "held", "updates": 0, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 1], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "prior", "same_object": false, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 2, "probe_selects": 1, "corroboration": "match"},
+    {"case": "unchanged", "mode": "reuse", "updates": 0, "first_selects": 2, "order_counts": [1, 0], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "prior", "same_object": true, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 0, "probe_selects": 1, "corroboration": "match"},
+    {"case": "unchanged", "mode": "reuse_count", "updates": 0, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 0], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "prior", "same_object": true, "verdict": "pass", "finding": "current", "commit": "match", "origin": "match", "reply": "match", "reader": "current", "selects": 1, "probe_selects": 1, "corroboration": "match"},
+    {"case": "unchanged", "mode": "missing_origin", "updates": 0, "first_selects": 2, "order_counts": [1, 1], "page_rows": [1, 1], "writer_selects": 1, "released_selects": 1, "returned": "prior", "released": "prior", "same_object": false, "verdict": "review", "finding": "lookup_unknown", "commit": "match", "origin": "unknown", "reply": "match", "reader": "unknown", "selects": 2, "probe_selects": null, "corroboration": "unknown"}
+  ]
+}

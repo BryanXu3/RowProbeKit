@@ -30,6 +30,11 @@ root = Path(sys.argv[1]).resolve()
 package = Path(rowprobekit.__file__).resolve()
 if Path(sys.prefix).resolve() != root or not package.is_relative_to(root):
     raise SystemExit(f"Unexpected import outside the temporary venv: {package}")
+from rowprobekit import django_visibility
+if not Path(django_visibility.__file__).resolve().is_relative_to(root) or "django" in sys.modules:
+    raise SystemExit("Visibility module must load from the wheel without Django")
+if not callable(django_visibility.check_visibility):
+    raise SystemExit("Missing visibility checker")
 if rowprobekit.__version__ != version("rowprobekit"):
     raise SystemExit("Package and distribution versions disagree")
 print("RowProbeKit", rowprobekit.__version__)

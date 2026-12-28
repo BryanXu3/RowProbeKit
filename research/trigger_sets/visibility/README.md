@@ -54,3 +54,7 @@ Every path starts with a new file in SQLite WAL mode, a fixture writer and a sep
 All 36 cold gates passed. Across both passes the candidates made 144 lookups with 132 SELECTs, plus 24 reference lookups with 24 SELECTs. The [tests](test_visibility.py) also count statements through Django's execution wrapper. The 126 sessions include 56 committed updates and 378 diagnostic SELECTs. Initial table setup and insertion of order 1 are separate.
 
 The [earlier clock study](../../../integrations/oscar_freshness/PROTOCOL.md) filters preloaded history at chosen times. This experiment commits an actual insert between reads. Its fixed interleaving measures these local configurations only. It gives no estimate of real traffic, replica lag or other database engines.
+
+## Related checks
+
+[Compare the same lookup at three PostgreSQL isolation levels](postgres/README.md). A new SELECT under Read Committed can see the newer order while the same transaction at Repeatable Read keeps the earlier snapshot. [Apply the observer to another Django test](../../../integrations/django_visibility/README.md) with one explicit probe and no SQL capture in the report.

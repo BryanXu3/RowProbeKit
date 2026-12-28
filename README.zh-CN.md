@@ -103,6 +103,25 @@ python3 -B run.py history --triggers --method repeat --path north revoked north 
 python -IB research/trigger_sets/visibility/run.py --case equal clone session
 ```
 
+保持 `.all()` 和同一个读事务，改用 [PostgreSQL 17](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility-zh-equal-clone-session-rc)。读已提交级别第二次返回订单 2，可重复读和可串行化仍返回订单 1。对于复用旧对象的查询，三种级别都没有再执行 SELECT。此时即便返回结果相同，独立读探针仍可能看到不同的订单。
+
+[跨数据库对照](research/trigger_sets/visibility/postgres/README.md)包括 54 种 PostgreSQL 设置。若希望在自己的 Django 测试中定位原因，可接入[单次读取检查器](integrations/django_visibility/README.md)。探针会额外查询一次，放在最后一个被测操作之后。缺少可信的提交记录时，检查器会提示复核。
+
+### 查了订单，还是只数了条数？
+
+[打开 Django Oscar 订单页的回放](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#orders-zh-equal-reuse_count-rows)。原版视图的三组对照都能正确返回最新订单。在本地故意复用旧页面、只重新执行 COUNT 时，监测能看到一次 SELECT，却没有拿到任何订单行。[15 组成对实验](integrations/oscar_visibility/README.md)中，有 2 组凭这条证据把原因缩小到“可能复用旧结果”，通过与否没有变化。
+
+新建虚拟环境后，在当前源码的根目录逐条运行。每次都会创建独立的临时数据库。
+
+```sh
+python -m pip install . "Django==5.2.20"
+python -IB examples/django_visibility.py fresh
+python -IB examples/django_visibility.py reuse-count
+python -IB examples/django_visibility.py unknown
+```
+
+三次分别通过、失败、需复核，退出码为 0、1、3。接入已有测试时，从 `rowprobekit.django_visibility` 导入 `check_visibility`。只有在独立观察到全部目标行时才传入 `fetched_keys`。取回两条记录，仍不能证明应用最终选了哪条。该接口在当前源码中提供，旧版 v0.5.0 下载包没有这个接口。
+
 ## 看见一条没有出现在回复里的记录
 
 北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。

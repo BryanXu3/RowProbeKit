@@ -92,6 +92,25 @@ Use [the local runner](research/trigger_sets/visibility/README.md) with Django 5
 python -IB research/trigger_sets/visibility/run.py --case equal clone session
 ```
 
+Take the [same query to PostgreSQL 17](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility-equal-clone-session-rc). Under Read Committed the second SELECT inside the transaction sees order 2. Under Repeatable Read and Serializable it sees order 1. [The comparison](research/trigger_sets/visibility/postgres/README.md) isolates the order of the first read and the commit. Do not use these counts to choose an isolation level without checking the required business semantics.
+
+The [Django test adapter](integrations/django_visibility/README.md) wraps a single lookup and one independent final probe. It emits a diagnosis and counts, without returning the private key, price or SQL. Without credible evidence of the commit it asks for review.
+
+### Did the page fetch orders or only count them?
+
+[Replay a Django Oscar order page](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#orders-equal-reuse_count-rows). The unmodified view returns the latest order in all three controls. Our wrapper calls COUNT and reuses the previous page. A statement counter sees a fresh SELECT. The cursor observes zero order rows. In [2 of 15 paired cases](integrations/oscar_visibility/README.md), the extra evidence narrows the finding to possible reuse without changing the verdict.
+
+In a new virtual environment, install this checkout and run the [standalone example](examples/django_visibility.py). Run the commands separately. Each uses its own disposable SQLite database.
+
+```sh
+python -m pip install . "Django==5.2.20"
+python -IB examples/django_visibility.py fresh
+python -IB examples/django_visibility.py reuse-count
+python -IB examples/django_visibility.py unknown
+```
+
+Expect pass (0), failure (1) and review (3). Import `check_visibility` from `rowprobekit.django_visibility` for an existing test. Supply `fetched_keys` only with a complete, independent log of the target rows. Fetching two orders cannot establish which one the application used. This helper requires the current source, beyond the v0.5.0 download.
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.

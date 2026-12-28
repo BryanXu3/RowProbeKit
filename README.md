@@ -58,7 +58,11 @@ The [comparison across handlers](research/trigger_sets/transfer/README.md) measu
 
 [Inspect two consecutive reads](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility). A second SQLite connection commits order 2 between calls. Both orders cost £42. A repeated SELECT in the same read transaction still returns order 1. Reusing the evaluated Django QuerySet also returns order 1, without issuing that second SELECT.
 
-The [18 configurations](research/trigger_sets/visibility/README.md) test a latest-at-each-call contract. For same-price inserts, amount checks missed all four stale reads. Requiring one consistent snapshot for the entire session would change the contract.
+The [18 configurations](research/trigger_sets/visibility/README.md) test a latest-at-each-call contract. For same-price inserts, amount checks missed all four stale reads. [Switch the same query to PostgreSQL](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility-equal-clone-session-rc). Read Committed sees the insert on the second SELECT. Repeatable Read keeps the earlier snapshot. Requiring one consistent snapshot for the entire session would change the contract.
+
+[Add the Django observer](integrations/django_visibility/README.md) to an isolated test. It compares the tool result to an independent read on the same connection. The probe costs one extra SELECT and belongs after the last lookup under test.
+
+[Inspect a Django Oscar order page](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#orders-equal-reuse_count-rows). A fresh COUNT runs one SELECT, fetches **zero order rows** and can accompany an old cached page. Recording fetched keys refines the diagnosis in [2 of 15 paired cases](integrations/oscar_visibility/README.md). The normal Oscar view passed all three controls. The stale behavior comes from a local wrapper.
 
 ## Evidence and scope
 

@@ -1,0 +1,33 @@
+{
+  "format": "rowprobekit/oscar-row-evidence-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes_per_mode": 2,
+  "counts_per_mode": {
+    "sessions": 30,
+    "updates": 20,
+    "first_selects": 60,
+    "selects": 42,
+    "probe_selects": 24,
+    "writer_selects": 30,
+    "released_selects": 30
+  },
+  "changed": 2,
+  "rows": [
+    {"case": "equal", "mode": "native", "selects": 2, "fetched_rows": 2, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "equal", "mode": "held", "selects": 2, "fetched_rows": 1, "verdict": "fail", "without_rows": "reader_behind", "with_rows": "reader_behind"},
+    {"case": "equal", "mode": "reuse", "selects": 0, "fetched_rows": 0, "verdict": "fail", "without_rows": "reuse_possible", "with_rows": "reuse_possible"},
+    {"case": "equal", "mode": "reuse_count", "selects": 1, "fetched_rows": 0, "verdict": "fail", "without_rows": "wrong_origin", "with_rows": "reuse_possible"},
+    {"case": "equal", "mode": "missing_origin", "selects": 2, "fetched_rows": 2, "verdict": "review", "without_rows": "lookup_unknown", "with_rows": "lookup_unknown"},
+    {"case": "different", "mode": "native", "selects": 2, "fetched_rows": 2, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "different", "mode": "held", "selects": 2, "fetched_rows": 1, "verdict": "fail", "without_rows": "reader_behind", "with_rows": "reader_behind"},
+    {"case": "different", "mode": "reuse", "selects": 0, "fetched_rows": 0, "verdict": "fail", "without_rows": "reuse_possible", "with_rows": "reuse_possible"},
+    {"case": "different", "mode": "reuse_count", "selects": 1, "fetched_rows": 0, "verdict": "fail", "without_rows": "wrong_origin", "with_rows": "reuse_possible"},
+    {"case": "different", "mode": "missing_origin", "selects": 2, "fetched_rows": 2, "verdict": "review", "without_rows": "lookup_unknown", "with_rows": "lookup_unknown"},
+    {"case": "unchanged", "mode": "native", "selects": 2, "fetched_rows": 1, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "unchanged", "mode": "held", "selects": 2, "fetched_rows": 1, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "unchanged", "mode": "reuse", "selects": 0, "fetched_rows": 0, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "unchanged", "mode": "reuse_count", "selects": 1, "fetched_rows": 0, "verdict": "pass", "without_rows": "current", "with_rows": "current"},
+    {"case": "unchanged", "mode": "missing_origin", "selects": 2, "fetched_rows": 1, "verdict": "review", "without_rows": "lookup_unknown", "with_rows": "lookup_unknown"}
+  ]
+}

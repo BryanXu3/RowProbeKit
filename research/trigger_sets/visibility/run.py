@@ -12,14 +12,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
-from rowprobekit import HistoryTrial, ok
+from rowprobekit import HistoryTrial, ok  # noqa: E402
 
 try:
     import django
     from django.conf import settings
-    from django.db import connection, models, transaction
+    from django.db import connection, transaction
 except ModuleNotFoundError as exc:
     raise SystemExit(
         "Use a fresh interpreter with Django 5.2 installed and site packages enabled."
@@ -33,44 +35,18 @@ settings.configure(
 )
 django.setup()
 
+from research.trigger_sets.visibility import lookup  # noqa: E402
+
+QUERIES, Order, latest_tool = lookup.QUERIES, lookup.Order, lookup.latest_tool
 SNAPSHOT = Path(__file__).with_name("results.json")
 OLD = 4200
 CASES = {"equal": OLD, "different": 5700, "unchanged": None}
-QUERIES = ("reuse", "clone", "fresh")
 BOUNDARIES = ("session", "call")
 
 
 def check(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-class Order(models.Model):
-    id = models.IntegerField(primary_key=True)
-    pence = models.IntegerField()
-
-    class Meta:
-        app_label = "visibility"
-        db_table = "orders"
-        managed = False
-
-
-def latest_tool(strategy):
-    """The read-only tool receives neither a phase nor the writer."""
-    check(strategy in QUERIES, "Unknown query strategy")
-    query = None
-
-    def latest():
-        nonlocal query
-        if query is None or strategy == "fresh":
-            query = Order.objects.order_by("-id")[:1]
-        elif strategy == "clone":
-            query = query.all()
-        # Iteration evaluates this very QuerySet. Indexing an unevaluated one may clone it.
-        (order,) = query
-        return order
-
-    return latest
 
 
 class Row(NamedTuple):

@@ -14,6 +14,7 @@ from integrations.oscar_orders.variants import make
 from research.trigger_sets.audit import Orders, check
 from research.trigger_sets.run import EXAMPLES, constructed, example, pick
 from research.trigger_sets.transfer import run as transfer
+from research.trigger_sets.visibility.postgres import model as pg_model
 from rowprobekit.history_demo import expense_factory, expense_plan
 
 HERE = Path(__file__).resolve().parent
@@ -77,11 +78,15 @@ def view_case(orders, key, record):
     for row in record["sequences"]:
         word = tuple(row["path"])
         trace = list(events(orders, key, word))
-        mismatch = [i for i, (reply, goal, source) in enumerate(trace) if not reply or goal != source]
+        mismatch = [
+            i for i, (reply, goal, source) in enumerate(trace) if not reply or goal != source
+        ]
         outcome = row["outcome"]
         check(bool(mismatch) == (outcome != "pass"), "Visible fixture disagrees with result")
         if mismatch:
-            check((mismatch[0] < len(trace) - 1) == (outcome == "earlier"), "Unexpected failure point")
+            check(
+                (mismatch[0] < len(trace) - 1) == (outcome == "earlier"), "Unexpected failure point"
+            )
             check((trace[mismatch[0]][2] == "missing") == (outcome == "unknown"), "Unexpected gap")
         projected.append({**row, "trace": trace, "positions": sizes[word]})
     keep = (
@@ -116,7 +121,9 @@ def oscar_results(cases):
         check(saved["paths"][key] == cases[key]["prefix"], "Order path differs")
         field = "calls" if method == "trigger_sets" else "shrink_calls"
         check(row["calls"] == cases[key][field], "Order counts differ")
-        selected.setdefault(key, {})[method] = {k: row[k] for k in ("calls", "sessions", "order_selects")}
+        selected.setdefault(key, {})[method] = {
+            k: row[k] for k in ("calls", "sessions", "order_selects")
+        }
     check(set(selected) == {"v05", "v10", "v13"}, "Missing Oscar example")
     return selected
 
@@ -229,7 +236,111 @@ def visibility():
             },
             "Unexpected statement or session counts",
         )
+    pg = json.loads((HERE / "visibility/postgres/results.json").read_bytes())
+    pg_model.verify(pg, saved)
+    saved["postgres"] = {
+        level: [
+            {
+                **row,
+                "commits": int(row["case"] != "unchanged"),
+                "reply_gate": "pass" if row["reply"] == "match" else "fail",
+            }
+            for row in pg["rows"]
+            if row["isolation"] == level
+        ]
+        for level in pg_model.ISOLATION
+    }
     return saved
+
+
+def order_view():
+    """Publish bounded categories and costs from two independently captured runs."""
+    root = HERE.parents[1] / "integrations/oscar_visibility"
+    base = json.loads((root / "results.json").read_bytes())
+    other = json.loads((root / "row_evidence.json").read_bytes())
+    check(
+        base["format"] == "rowprobekit/oscar-visibility-v1"
+        and other["format"] == "rowprobekit/oscar-row-evidence-v1"
+        and base["passes"] == other["passes_per_mode"] == 2
+        and base["django"] == other["django"] == "5.2.20"
+        and base["django_oscar"] == other["django_oscar"] == "4.2.1"
+        and base["counts"] == other["counts_per_mode"]
+        and base["verdicts"] == {"pass": 6, "fail": 6, "review": 3},
+        "Different order history settings",
+    )
+    projected = []
+    modes = ("native", "held", "reuse", "reuse_count", "missing_origin")
+    combinations = product(("equal", "different", "unchanged"), modes)
+    for (insert, mode), row, paired in zip(combinations, base["rows"], other["rows"], strict=True):
+        changed = insert != "unchanged"
+        fresh = mode in ("native", "missing_origin")
+        masked = mode == "missing_origin"
+        stale = changed and not fresh
+        cached = mode in ("reuse", "reuse_count")
+        verdict = "review" if masked else "fail" if stale else "pass"
+        if masked:
+            reason = "lookup_unknown"
+        elif not stale:
+            reason = "current"
+        elif mode == "held":
+            reason = "reader_behind"
+        else:
+            reason = "wrong_origin" if mode == "reuse_count" else "reuse_possible"
+        actual_reason = "reuse_possible" if stale and cached else reason
+        expected = {
+            "case": insert,
+            "mode": mode,
+            "updates": int(changed),
+            "first_selects": 2,
+            "selects": 1 if mode == "reuse_count" else 0 if cached else 2,
+            "order_counts": [1, int(mode != "reuse")],
+            "page_rows": [1, 0 if cached else 1 + int(changed and fresh)],
+            "returned": "new" if changed and fresh else "prior",
+            "released": "new" if changed else "prior",
+            "same_object": cached,
+            "verdict": verdict,
+            "finding": reason,
+            "origin": "unknown" if masked else "different" if stale else "match",
+            "reply": "different" if stale and insert == "different" else "match",
+            "reader": "unknown"
+            if masked
+            else "previous"
+            if changed and mode == "held"
+            else "current",
+            "probe_selects": None if masked else 1,
+        }
+        check(all(row[k] == value for k, value in expected.items()), "Unexpected page outcome")
+        check(
+            paired
+            == {
+                "case": insert,
+                "mode": mode,
+                "verdict": verdict,
+                "selects": row["selects"],
+                "fetched_rows": row["page_rows"][1],
+                "without_rows": reason,
+                "with_rows": actual_reason,
+            },
+            "Order page and fetch evidence disagree",
+        )
+        projected.append(expected | {"with_rows": actual_reason})
+    counts = {"sessions": 2 * len(projected)}
+    for field in (
+        "updates",
+        "first_selects",
+        "selects",
+        "probe_selects",
+        "writer_selects",
+        "released_selects",
+    ):
+        counts[field] = 2 * sum(row[field] or 0 for row in base["rows"])
+    check(
+        counts == base["counts"]
+        and sum(n for k, n in counts.items() if k.endswith("selects")) == 186
+        and sum(r["finding"] != r["with_rows"] for r in projected) == other["changed"] == 2,
+        "Order view cost or finding changed",
+    )
+    return {"rows": projected, "counts": counts}
 
 
 def render():
@@ -238,7 +349,8 @@ def render():
     check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
     cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
     data = {
-        "schema": "trigger-view/3",
+        "schema": "trigger-view/5",
+        "orders": order_view(),
         "visibility": visibility(),
         "transfer": transfer_comparison(orders, report["summary"]),
         "cases": cases,
