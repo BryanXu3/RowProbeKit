@@ -61,7 +61,7 @@
   const word=p=>p.join(' ');
   const data=snapshot?.data;
   function validate() {
-    if(data?.schema!=='trigger-view/6') return false;
+    if(data?.schema!=='trigger-view/7') return false;
     let hash=2166136261;
     for(const c of JSON.stringify(data)) hash=Math.imul(hash^c.charCodeAt(0),16777619);
     if((hash>>>0)!==snapshot.stamp) return false;
@@ -418,7 +418,10 @@
   const cardModes=['normal','honest_old','wrong_display','wrong_claim','missing_rows','reuse','substitute','hidden','broken'];
   let displayPick=['equal','wrong_display'];
   function checkDisplay(d){
-    if(d.rows.length!==18||d.selects!==392||d.passed.declared!==2||d.passed.paired!==0||d.passed.observed!==0||
+    const cost=c=>[c.sessions,c.first,c.writer,c.lookup,c.probe,c.marker,c.marker_renders,c.total_selects];
+    if(!equal(cost(d.costs.single),[36,72,36,64,28,0,0,200])||
+       !equal(cost(d.costs.paired),[72,144,72,128,48,0,64,392]))return false;
+    if(d.rows.length!==18||d.passed.declared!==2||d.passed.paired!==0||d.passed.observed!==0||
        d.moved.pass!==2||d.moved.fail!==1||d.moved.review!==3||d.indexing.length!==3)return false;
     if(!d.indexing.every((i,n)=>i.strategy===['index','rescan','preload'][n]&&i.selects===[2,3,2][n]&&
        i.page_rows===[1,3,2][n]&&i.equal===[null,true,true][n]&&i.identical===[null,false,true][n]))return false;
@@ -436,7 +439,13 @@
           origin==='older'?['fail','wrong_origin']:reply==='different'?['fail','wrong_reply']:['pass','current'];
         return test.verdict===gate&&test.finding===cause&&test.probe_selects===(['pass','fail'].includes(gate)?1:null);
       };
-      return r.mode===mode&&r.case===change&&r.claim===claim&&r.displayed===displayed&&r.reply===reply&&
+      const g=r.gate, selected=r.observed.finding==='lookup_unknown'?'selection_unknown':r.observed.finding;
+      const finding=({wrong_display:'wrong_selection',wrong_claim:'wrong_claim',substitute:'selection_unknown',
+        hidden:reply==='different'?'wrong_reply':'selection_unknown'})[mode]||r.declared.finding;
+      return g.declared===r.declared.finding&&g.selected===selected&&g.single===r.paired&&g.finding===finding&&
+        g.probe_selects===(r.fetched_rows===null?0:1)&&g.paired_selects===2*count&&
+        g.paired_probes===((r.declared.probe_selects??0)+(r.observed.probe_selects??0))&&
+        r.mode===mode&&r.case===change&&r.claim===claim&&r.displayed===displayed&&r.reply===reply&&
         r.binding===binding&&r.selects===count&&r.page_rows===count&&
         r.fetched_rows===(['broken','missing_rows'].includes(mode)?null:count)&&
         projection(r.declared,claim,false)&&projection(r.observed,displayed,true)&&
@@ -492,7 +501,14 @@
         <b>${badge(result.verdict)}</b><code>${result.finding}</code></div>`;
     const stat=(label,x,desc)=>`<div><dt>${label}</dt><dd>${x}</dd><p>${desc}</p></div>`;
     const shade=x=>x==='latest'?'o-match':x==='older'||x==='reused'?'o-wrong':'';
-    const command=`python -IB integrations/oscar_visibility/selection/run.py --case ${change} ${mode}`;
+    const g=r.gate,costs=d.costs;
+    const bar=(kind,label)=>{
+      const c=costs[kind],fraction=c.total_selects/costs.paired.total_selects;
+      return `<div class="d-bar" data-run="${kind}">
+        <span>${label}</span><div aria-hidden="true"><i style="width:${100*fraction}%"></i></div>
+        <strong>${c.total_selects}</strong></div>`;
+    };
+    const command=`python -IB integrations/oscar_visibility/selection/single/run.py --case ${change} ${mode}`;
     return `<div class="intro"><div class="kicker"><span>django-oscar 4.2.1</span><i></i>Django Template</div>
       <h1>${titles().display}</h1><p>${tr('A buyer places a second order. A local card should show the latest total. Compare the controller’s recorded key with the object passed to the price filter.',
       '顾客又下了一单，卡片应显示最新订单的金额。比较控制器记下的订单主键和模板最后用来显示金额的对象。')}</p></div>
@@ -506,19 +522,19 @@
           <select id="d-mode">${Object.entries(names).map(([k,v])=>`<option value="${k}" ${mode===k?'selected':''}>${v}</option>`).join('')}</select>
           <div class="d-checks">
             ${proof(tr('Controller key','核对控制器声明'),r.declared)}
-            ${proof(tr('Final object','核对最终对象'),r.observed)}
+            ${proof(tr('Final object','核对最终对象'),{...r.observed,finding:g.selected})}
           </div>
         </div>
-        <div class="v-trace o-result" data-display-key="${change}-${mode}" data-verdict="${r.paired}" aria-live="polite">
-          <div class="panel-top"><h2>${tr('Combined result','两次核对的最终结论')}</h2><span class="o-badge">${badge(r.paired)}</span></div>
+        <div class="v-trace o-result" data-display-key="${change}-${mode}" data-verdict="${g.single}" data-finding="${g.finding}" aria-live="polite">
+          <div class="panel-top"><h2>${tr('One read, two checks','同一次读取，核对两处来源')}</h2><span class="o-badge">${badge(g.single)}</span></div>
           <div class="o-rows">
             ${row(tr('Latest commit','最新提交'),'latest')}
             ${row(tr('Declared','声明来源'),r.claim,shade(r.claim))}
             ${row(tr('Display replay','显示重放'),r.displayed,shade(r.displayed))}
           </div>
-          <h2 class="o-title">${names[mode]}</h2><p>${reasons[mode]}</p>
-          <small>${tr('The display row comes from a separate marker replay after both checks. The checker never sees this answer.',
-            '“显示重放”来自判定后单独执行的标记实验。检查器看不到这份答案。')}</small>
+          <div class="d-reason"><h2 class="o-title">${names[mode]}</h2><code>${g.finding}</code></div><p>${reasons[mode]}</p>
+          <small>${tr('The reference run identifies the displayed order with a separate marker render. The single check never sees that answer.',
+            '“显示重放”取自独立对照实验。单次核对不执行标记重放，也读不到这份答案。')}</small>
         </div>
       </section>
       <section class="card o-receipts d-counts">
@@ -527,21 +543,30 @@
           ${stat('SELECT',r.selects,r.selects?'COUNT + SELECT':tr('Page reused','复用上次结果'))}
           ${stat(tr('Rows fetched','实际取回行数'),r.page_rows,tr('From the page query','分页查询'))}
           ${stat(tr('Rows reported','可核对行数'),r.fetched_rows??'—',tr('Available to the checker','观察器提供'))}
-          ${stat(tr('Probe queries','独立探针查询'),(r.declared.probe_selects??0)+' / '+(r.observed.probe_selects??0),tr('Declared / observed','声明 / 最终对象'))}
+          ${stat(tr('Probe queries','独立探针查询'),g.probe_selects,g.probe_selects?tr('Shared by both checks','两处共用一次'):tr('Stopped early','提前停止'))}
         </dl>
         <p>${tr('Across 18 local controls, eight displayed an old order. Checking declarations let two of the eight pass. Checking both sides caught one and held the other for review.',
           '18 组本地对照里，有 8 组实际显示了旧单。只核对声明会放过其中 2 组。两边都查时，1 组明确失败，另 1 组留待复核。')}</p>
       </section>
+      <section class="card o-receipts d-cost" aria-labelledby="d-cost-title">
+        <div class="panel-top"><h2 id="d-cost-title">${tr('Does it need a second run?','需要把业务再跑一遍吗？')}</h2><span>${tr('Total SELECTs','SELECT 总数')}</span></div>
+        ${bar('paired',tr('Separate runs','分开重放'))}
+        ${bar('single',tr('Shared read','同次核对'))}
+        <p>${tr('Both methods agreed on all 18 controls. Across two passes, sharing each read took 36 sessions instead of 72. Counts include the initial read, writer check, lookup and probe. Latency was not measured.',
+          '18 组对照的结论全部一致。每组重复两轮，同一次读取核对两处来源共用 36 个会话，分开重放需要 72 个。统计包括首次读取、写端确认、再次查询和探针，未测耗时。')}</p>
+      </section>
       <details class="card fold" id="display-notes"><summary><span>${svg('next')}${tr('Can an observer change the query?','观察器本身会改变查询吗？')}</span></summary>
         <p>${tr('Yes. Indexing the lazy Oscar page used two SELECTs and fetched one order. Scanning again after rendering took the total to three SELECTs and three rows. The same key now referred to another Python object. Loading the page up front took two SELECTs and two rows and preserved object identity.',
         '会。直接按下标访问 Oscar 惰性分页，执行 2 次 SELECT，取回 1 行。渲染后再遍历，总计 3 次 SELECT、3 行，同一主键对应的对象已经变了。先物化整页需 2 次 SELECT、2 行，随后按原对象核对。')}</p>
-        <p>${tr('The original Oscar view supplies the orders. The controller and template are local test controls. Each side runs twice in a separate session. Across 72 sessions we counted 392 SELECTs. The 64 additional marker renders issued none. Replay assumes a fixed template and deterministic output.',
-        '原版 Oscar 视图提供订单，控制器与卡片均为本地对照。两种检查各在独立会话重复两次，共 72 次会话、392 次 SELECT。另做的 64 次标记渲染没有执行查询。重放依赖固定模板和确定性输出。')}</p>
+        <p>${tr('The unmodified Oscar view supplies the orders. The controller and template are local controls. The paired reference ran 64 extra marker renders without SQL. It assumes deterministic output from a fixed template. Single checks trust the cursor log and final formatter.',
+        '原版 Oscar 视图提供订单，控制器与卡片均为本地对照。分开重放时，另做的 64 次标记渲染没有查询数据库。重放依赖固定模板和确定性输出，单次核对则依赖可信的游标记录与最终格式化函数。')}</p>
       </details>
       <details class="card fold" id="replay"><summary><span>${svg('terminal')}${tr('Reproduce this card','在本机复现这张卡片')}</span></summary>
         <p>${tr('Use the pinned Oscar environment from the source link below. Run from the repository root.','按页尾的源码与方法准备指定版本的 Oscar 环境，从仓库根目录运行。')}</p>
         <div class="command"><code id="cli">${command}</code><button data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
-        <p class="copied" role="status"></p></details>`;
+        <p class="copied" role="status"></p>
+        <p>${tr('Expected exit code','当前案例预期退出码')} <code>${({pass:0,fail:1,review:3,error:2})[g.single]}</code> ·
+          <a href="https://github.com/BryanXu3/RowProbeKit/blob/main/examples/django_selection.py">${tr('Minimal Django example','查看最小 Django 示例')} ↗</a></p></details>`;
   }
 
 
@@ -785,7 +810,7 @@
     $('#home').href=$('#lab').href='../../index.html#view=history&lang='+(zh?'zh':'en');
     $('#foot').textContent=tr('Recorded examples · No connection to a live shop','离线实验 · 未连接在线商店');
     $('#source').textContent=tr('Source on GitHub ↗','源码与方法 ↗');
-    $('#source').href=key==='display'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection':key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');
+    $('#source').href=key==='display'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection/single':key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');
     const kind={order:tr('Order lookup','订单查询'),expense:tr('Expense lookup','报销查询'),constructed:tr('Constructed example','独立构造例')}[c?.kind];
     view.hidden=false;
     view.innerHTML=key==='display'?renderDisplay():key==='orders'?renderOrders():key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
