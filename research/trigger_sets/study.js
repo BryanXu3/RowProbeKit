@@ -28,6 +28,7 @@
     repeat:tr('Repeat cache','重复后缓存'),constructed:tr('Two minima','两种极小路径'),uncertain:tr('Missing trace','来源缺失')
   });
   const titles=()=>({
+    display:tr('Which order set the price?', '卡片上的金额来自哪一单？'),
     orders:tr('A query ran. Did it fetch an order?','执行过查询，就取回了订单吗？'),
     visibility:tr('Why does the old order come back?','重新查询，为什么还是旧订单？'),
     transfer:tr('What do shorter tests miss?','把测试缩短，会漏掉什么？'),
@@ -60,11 +61,11 @@
   const word=p=>p.join(' ');
   const data=snapshot?.data;
   function validate() {
-    if(data?.schema!=='trigger-view/5') return false;
+    if(data?.schema!=='trigger-view/6') return false;
     let hash=2166136261;
     for(const c of JSON.stringify(data)) hash=Math.imul(hash^c.charCodeAt(0),16777619);
     if((hash>>>0)!==snapshot.stamp) return false;
-    return checkOrders(data.orders) && checkVisibility(data.visibility) && validateTransfer(data.transfer) && ids.every(k=>{
+    return checkDisplay(data.display) && checkOrders(data.orders) && checkVisibility(data.visibility) && validateTransfer(data.transfer) && ids.every(k=>{
       const study=data.cases[k],n=study?.prefix.length;
       if(!Number.isInteger(n)||n<2||n>8||study.prefix.some(a=>!/^[a-zA-Z0-9]+$/.test(a))) return false;
       const counts=new Map();
@@ -93,7 +94,7 @@
     return c.sequences.find(s=>equal(path,s.path));
   }
   const full=()=> '1'.repeat(data.cases[key].prefix.length-1);
-  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='orders'?'-'+orderPick.join('-'):key==='visibility'?'-'+selection.join('-')+enginePath():key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
+  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='display'?'-'+displayPick.join('-'):key==='orders'?'-'+orderPick.join('-'):key==='visibility'?'-'+selection.join('-')+enginePath():key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
   function textOf(a){
     if(!a) return tr('Denied','已拒绝');
     if(a==='missing') return tr('Missing','缺失');
@@ -113,7 +114,7 @@
   }
   const tokens=path=>`<span class="tokens">${path.map(a=>`<code class="${a.endsWith('D')||a==='revoked'?'blocked':''}">${a}</code>`).join(svg('next'))}</span>`;
   function menu() {
-    const active=key==='orders'?'visibility':key;
+    const active=['orders','display'].includes(key)?'visibility':key;
     return `<div class="casebar"><nav aria-label="${tr('Recorded examples','切换记录')}">
       ${menuIds.map(k=>`<a href="#${k}${zh?'-zh':''}" ${k===active?'aria-current="page"':''}>${names()[k]}</a>`).join('')}
       </nav><label>${tr('Example','切换案例')}<select name="fixture">
@@ -411,7 +412,139 @@
   let orderPick=['equal','reuse_count','rows'];
   const readTabs=()=>`<nav class="read-tabs" aria-label="${tr('Read experiment','选择读实验')}">
     <a href="#visibility${zh?'-zh':''}" ${key==='visibility'?'aria-current="page"':''}>Django QuerySet</a>
-    <a href="#orders${zh?'-zh':''}" ${key==='orders'?'aria-current="page"':''}>${tr('Oscar order history','Oscar 订单历史')}</a></nav>`;
+    <a href="#orders${zh?'-zh':''}" ${key==='orders'?'aria-current="page"':''}>${tr('Oscar order history','Oscar 订单历史')}</a>
+    <a href="#display${zh?'-zh':''}" ${key==='display'?'aria-current="page"':''}>${tr('Order card','卡片显示')}</a></nav>`;
+  // Both validators use independent replays. The marker is a held-out oracle.
+  const cardModes=['normal','honest_old','wrong_display','wrong_claim','missing_rows','reuse','substitute','hidden','broken'];
+  let displayPick=['equal','wrong_display'];
+  function checkDisplay(d){
+    if(d.rows.length!==18||d.selects!==392||d.passed.declared!==2||d.passed.paired!==0||d.passed.observed!==0||
+       d.moved.pass!==2||d.moved.fail!==1||d.moved.review!==3||d.indexing.length!==3)return false;
+    if(!d.indexing.every((i,n)=>i.strategy===['index','rescan','preload'][n]&&i.selects===[2,3,2][n]&&
+       i.page_rows===[1,3,2][n]&&i.equal===[null,true,true][n]&&i.identical===[null,false,true][n]))return false;
+    return d.rows.every((r,i)=>{
+      const mode=cardModes[i%9],change=i<9?'equal':'different';
+      const claim=['honest_old','wrong_claim','reuse'].includes(mode)?'older':'latest';
+      const displayed=({honest_old:'older',wrong_display:'older',hidden:'older',reuse:'reused',
+        substitute:'detached',broken:'error'})[mode]||'latest';
+      const binding=mode==='broken'?null:mode==='hidden'?'unbound_output':mode==='substitute'?'unbound_object':'bound';
+      const reply=mode==='broken'?'unknown':change==='different'&&['older','reused'].includes(displayed)?'different':'match';
+      const count=mode==='reuse'?0:2;
+      const projection=(test,origin,observed)=>{
+        const [gate,cause]=mode==='broken'?['error','lookup_error']:mode==='missing_rows'?['review','fetch_unknown']:
+          observed&&binding!=='bound'?['review','lookup_unknown']:mode==='reuse'?['fail','reuse_possible']:
+          origin==='older'?['fail','wrong_origin']:reply==='different'?['fail','wrong_reply']:['pass','current'];
+        return test.verdict===gate&&test.finding===cause&&test.probe_selects===(['pass','fail'].includes(gate)?1:null);
+      };
+      return r.mode===mode&&r.case===change&&r.claim===claim&&r.displayed===displayed&&r.reply===reply&&
+        r.binding===binding&&r.selects===count&&r.page_rows===count&&
+        r.fetched_rows===(['broken','missing_rows'].includes(mode)?null:count)&&
+        projection(r.declared,claim,false)&&projection(r.observed,displayed,true)&&
+        r.paired===['error','fail','review','pass'].find(g=>[r.declared.verdict,r.observed.verdict].includes(g));
+    });
+  }
+  function renderDisplay(){
+    const [change,mode]=displayPick, d=data.display;
+    const r=d.rows.find(row=>row.case===change&&row.mode===mode);
+    const names={
+      normal:tr('Both use the latest order','声明与显示都用新单'),
+      wrong_display:tr('Show the older order','声明新单，显示旧单'),
+      wrong_claim:tr('Declare the older order','声明旧单，显示新单'),
+      honest_old:tr('Both use the older order','声明与显示都用旧单'),
+      reuse:tr('Reuse the previous card','复用上次的订单对象'),
+      missing_rows:tr('Withhold cursor evidence','不提供取行证据'),
+      substitute:tr('Use a copy with the same key','换成同主键的新对象'),
+      hidden:tr('Observe an unused expression','记录一次未显示的调用'),
+      broken:tr('Raise a rendering error','模拟渲染异常')
+    };
+    const reasons={
+      normal:tr('The page contains the chosen order. The controller declares it and the final filter displays it. Both checks agree with the independent receipt.',
+        '选中的订单来自本次查询页，控制器声明的订单和最终格式化的订单都与写入回执一致。'),
+      honest_old:tr('The controller and template agree with each other. Both point to the earlier order, which disagrees with the committed receipt.',
+        '控制器和模板意见一致，却一起指向了旧单。独立的写入回执能发现两边都选错了。'),
+      wrong_display:change==='equal'?tr('Both orders cost £42. A valid key in the fetch log and the correct amount let the declaration pass. The final price filter received the older object.',
+        '两笔都是 £42。新单确实被取回，金额也正确，单看声明就会通过。最终格式化金额的过滤器拿到的却是旧单。'):
+        tr('Now the two prices differ. Even the declaration check catches the stale total. Switch to the same price to see why the last object matters.',
+        '改价后，旧单金额对不上，单看声明也会发现异常。切回同价，就能看到核对最终对象的作用。'),
+      wrong_claim:tr('The card displays the right order. The controller still points to the old key. Checking just the final output would miss a false audit record.',
+        '卡片确实显示了新单，但控制器留下的是旧单主键。只看最终显示会漏掉这条错误的审计记录。'),
+      missing_rows:tr('The fixture knows which rows arrived, but it withheld that evidence from both checks. A correct price cannot fill the gap.',
+        '样例记录了取回的行，但两次检查都没有拿到这份证据。金额正确也无法据此放行。'),
+      reuse:tr('The card uses the previous object. The second lookup returned no fresh rows. The independent reader can already see the new order.',
+        '卡片沿用了上一次的对象。第二次没有取回新行，独立读端已经能看到新订单。'),
+      substitute:tr('A copy has the same key and price as the new order. It is a different Python object from every row in this page. The observer cannot bind it to this read.',
+        '副本的主键和金额都和新单一致，却不是这批取回的 Python 对象之一。观察器无法确认它来自本次读取。'),
+      hidden:tr('The filter sees the new order in an unused expression. A separate formatter supplies the visible price. The observer abstains. A later marker replay identifies the old order.',
+        '过滤器在未使用的表达式里见过新单，实际金额由另一处输出。观察器无法确认来源，事后标记重放才认出旧单。'),
+      broken:tr('Rendering stopped before a price reached the card. Neither check has a completed response to validate. The error stays separate from a wrong order.',
+        '渲染在输出金额前中断，两次检查都没有完整响应可核对。这里单独记为运行异常。')
+    };
+    const gate=g=>({pass:tr('Pass','通过'),fail:tr('Fail','不通过'),review:tr('Review','需复核'),error:tr('Error','运行异常')})[g];
+    const badge=g=>svg(g==='review'?'unknown':g==='pass'?'pass':'same')+gate(g);
+    const latest=change==='equal'?'£42.00':'£57.00';
+    const row=(label,id,style='')=>{
+      const early=id==='older'||id==='reused',missing=id==='error';
+      const item=missing?tr('No card','无输出'):id==='detached'?tr('Copy of #2','新单副本'):
+        early?tr('Order #1','旧单 #1'):tr('Order #2','新单 #2');
+      return `<div class="o-row ${style}"><span>${label}</span><b>${item}</b><strong>${missing?'—':early?'£42.00':latest}</strong></div>`;
+    };
+    const proof=(label,result)=>`<div class="d-proof" data-outcome="${result.verdict}"><span>${label}</span>
+        <b>${badge(result.verdict)}</b><code>${result.finding}</code></div>`;
+    const stat=(label,x,desc)=>`<div><dt>${label}</dt><dd>${x}</dd><p>${desc}</p></div>`;
+    const shade=x=>x==='latest'?'o-match':x==='older'||x==='reused'?'o-wrong':'';
+    const command=`python -IB integrations/oscar_visibility/selection/run.py --case ${change} ${mode}`;
+    return `<div class="intro"><div class="kicker"><span>django-oscar 4.2.1</span><i></i>Django Template</div>
+      <h1>${titles().display}</h1><p>${tr('A buyer places a second order. A local card should show the latest total. Compare the controller’s recorded key with the object passed to the price filter.',
+      '顾客又下了一单，卡片应显示最新订单的金额。比较控制器记下的订单主键和模板最后用来显示金额的对象。')}</p></div>
+      ${menu()}${readTabs()}
+      <section class="card interactive v-lab d-lab">
+        <div class="v-controls">
+          <fieldset><legend>${tr('Price of the second order','第二笔订单金额')}</legend>
+            <div>${['equal','different'].map((v,i)=>`<button data-display="${v}" aria-pressed="${v===change}">${i?tr('£57 · different','£57 · 改价'):tr('£42 · same','£42 · 同价')}</button>`).join('')}</div>
+          </fieldset>
+          <label for="d-mode">${tr('Card behavior','订单卡片行为')}</label>
+          <select id="d-mode">${Object.entries(names).map(([k,v])=>`<option value="${k}" ${mode===k?'selected':''}>${v}</option>`).join('')}</select>
+          <div class="d-checks">
+            ${proof(tr('Controller key','核对控制器声明'),r.declared)}
+            ${proof(tr('Final object','核对最终对象'),r.observed)}
+          </div>
+        </div>
+        <div class="v-trace o-result" data-display-key="${change}-${mode}" data-verdict="${r.paired}" aria-live="polite">
+          <div class="panel-top"><h2>${tr('Combined result','两次核对的最终结论')}</h2><span class="o-badge">${badge(r.paired)}</span></div>
+          <div class="o-rows">
+            ${row(tr('Latest commit','最新提交'),'latest')}
+            ${row(tr('Declared','声明来源'),r.claim,shade(r.claim))}
+            ${row(tr('Display replay','显示重放'),r.displayed,shade(r.displayed))}
+          </div>
+          <h2 class="o-title">${names[mode]}</h2><p>${reasons[mode]}</p>
+          <small>${tr('The display row comes from a separate marker replay after both checks. The checker never sees this answer.',
+            '“显示重放”来自判定后单独执行的标记实验。检查器看不到这份答案。')}</small>
+        </div>
+      </section>
+      <section class="card o-receipts d-counts">
+        <div class="panel-top"><h2>${tr('What the second read recorded','第二次读取留下的证据')}</h2><span>${tr('Per session','每次独立运行')}</span></div>
+        <dl class="o-numbers">
+          ${stat('SELECT',r.selects,r.selects?'COUNT + SELECT':tr('Page reused','复用上次结果'))}
+          ${stat(tr('Rows fetched','实际取回行数'),r.page_rows,tr('From the page query','分页查询'))}
+          ${stat(tr('Rows reported','可核对行数'),r.fetched_rows??'—',tr('Available to the checker','观察器提供'))}
+          ${stat(tr('Probe queries','独立探针查询'),(r.declared.probe_selects??0)+' / '+(r.observed.probe_selects??0),tr('Declared / observed','声明 / 最终对象'))}
+        </dl>
+        <p>${tr('Across 18 local controls, eight displayed an old order. Checking declarations let two of the eight pass. Checking both sides caught one and held the other for review.',
+          '18 组本地对照里，有 8 组实际显示了旧单。只核对声明会放过其中 2 组。两边都查时，1 组明确失败，另 1 组留待复核。')}</p>
+      </section>
+      <details class="card fold" id="display-notes"><summary><span>${svg('next')}${tr('Can an observer change the query?','观察器本身会改变查询吗？')}</span></summary>
+        <p>${tr('Yes. Indexing the lazy Oscar page used two SELECTs and fetched one order. Scanning again after rendering took the total to three SELECTs and three rows. The same key now referred to another Python object. Loading the page up front took two SELECTs and two rows and preserved object identity.',
+        '会。直接按下标访问 Oscar 惰性分页，执行 2 次 SELECT，取回 1 行。渲染后再遍历，总计 3 次 SELECT、3 行，同一主键对应的对象已经变了。先物化整页需 2 次 SELECT、2 行，随后按原对象核对。')}</p>
+        <p>${tr('The original Oscar view supplies the orders. The controller and template are local test controls. Each side runs twice in a separate session. Across 72 sessions we counted 392 SELECTs. The 64 additional marker renders issued none. Replay assumes a fixed template and deterministic output.',
+        '原版 Oscar 视图提供订单，控制器与卡片均为本地对照。两种检查各在独立会话重复两次，共 72 次会话、392 次 SELECT。另做的 64 次标记渲染没有执行查询。重放依赖固定模板和确定性输出。')}</p>
+      </details>
+      <details class="card fold" id="replay"><summary><span>${svg('terminal')}${tr('Reproduce this card','在本机复现这张卡片')}</span></summary>
+        <p>${tr('Use the pinned Oscar environment from the source link below. Run from the repository root.','按页尾的源码与方法准备指定版本的 Oscar 环境，从仓库根目录运行。')}</p>
+        <div class="command"><code id="cli">${command}</code><button data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
+        <p class="copied" role="status"></p></details>`;
+  }
+
+
   function checkOrders(report) {
     const {rows,counts}=report;
     if(rows.length!==15||counts.sessions!==30||counts.updates!==20||counts.first_selects!==60||
@@ -652,10 +785,10 @@
     $('#home').href=$('#lab').href='../../index.html#view=history&lang='+(zh?'zh':'en');
     $('#foot').textContent=tr('Recorded examples · No connection to a live shop','离线实验 · 未连接在线商店');
     $('#source').textContent=tr('Source on GitHub ↗','源码与方法 ↗');
-    $('#source').href=key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');
+    $('#source').href=key==='display'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection':key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');
     const kind={order:tr('Order lookup','订单查询'),expense:tr('Expense lookup','报销查询'),constructed:tr('Constructed example','独立构造例')}[c?.kind];
     view.hidden=false;
-    view.innerHTML=key==='orders'?renderOrders():key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
+    view.innerHTML=key==='display'?renderDisplay():key==='orders'?renderOrders():key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
       <div class="kicker"><span>${kind}</span><i></i>${key.toUpperCase()}</div>
       <h1>${titles()[key]}</h1><p>${intro()[key]}</p></div>
       ${menu()}
@@ -695,6 +828,11 @@
   function read(event){
     if(ownEdit(event)||!trusted())return;
     $('#route-warning').hidden=true;
+    const display=/^#display(-zh)?(?:-(equal|different)-([a-z_]+))?$/.exec(location.hash);
+    if(display&&(!display[3]||cardModes.includes(display[3]))){
+      key='display';zh=!!display[1];displayPick=display[2]?display.slice(2):['equal','wrong_display'];
+      render(null,false);return;
+    }
     const orders=/^#orders(-zh)?(?:-(equal|different|unchanged)-(native|held|reuse|reuse_count|missing_origin)-(rows|statements))?$/.exec(location.hash);
     if(orders){
       key='orders';zh=!!orders[1];orderPick=orders[2]?orders.slice(2):['equal','reuse_count','rows'];
@@ -737,7 +875,9 @@
       }
       return;
     }
-    if(key==='orders'&&info.shop){
+    if(key==='display'&&['equal','different'].includes(info.display)){
+      displayPick[0]=info.display;
+    }else if(key==='orders'&&info.shop){
       const idx=[changes,orderModes,['statements','rows']].findIndex(opts=>opts.includes(info.shop));
       if(idx<0)return;
       orderPick[idx]=info.shop;
@@ -768,6 +908,9 @@
     }
   });
   view.addEventListener('change',event=>{
+    if(key==='display'&&event.target.id==='d-mode'&&cardModes.includes(event.target.value)){
+      displayPick[1]=event.target.value;paint('#d-mode');return;
+    }
     if(key==='visibility' && event.target.id==='v-db' && engines.includes(event.target.value)){
       dialect=event.target.value;paint('#v-db');return;
     }
