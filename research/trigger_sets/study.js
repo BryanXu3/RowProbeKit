@@ -28,6 +28,7 @@
     repeat:tr('Repeat cache','重复后缓存'),constructed:tr('Two minima','两种极小路径'),uncertain:tr('Missing trace','来源缺失')
   });
   const titles=()=>({
+    orders:tr('A query ran. Did it fetch an order?','执行过查询，就取回了订单吗？'),
     visibility:tr('Why does the old order come back?','重新查询，为什么还是旧订单？'),
     transfer:tr('What do shorter tests miss?','把测试缩短，会漏掉什么？'),
     v05:tr('Same amount, wrong order','金额相同，订单却串了'),
@@ -59,11 +60,11 @@
   const word=p=>p.join(' ');
   const data=snapshot?.data;
   function validate() {
-    if(data?.schema!=='trigger-view/3') return false;
+    if(data?.schema!=='trigger-view/5') return false;
     let hash=2166136261;
     for(const c of JSON.stringify(data)) hash=Math.imul(hash^c.charCodeAt(0),16777619);
     if((hash>>>0)!==snapshot.stamp) return false;
-    return checkVisibility(data.visibility) && validateTransfer(data.transfer) && ids.every(k=>{
+    return checkOrders(data.orders) && checkVisibility(data.visibility) && validateTransfer(data.transfer) && ids.every(k=>{
       const study=data.cases[k],n=study?.prefix.length;
       if(!Number.isInteger(n)||n<2||n>8||study.prefix.some(a=>!/^[a-zA-Z0-9]+$/.test(a))) return false;
       const counts=new Map();
@@ -92,7 +93,7 @@
     return c.sequences.find(s=>equal(path,s.path));
   }
   const full=()=> '1'.repeat(data.cases[key].prefix.length-1);
-  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='visibility'?'-'+selection.join('-'):key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
+  const fragment=()=> '#'+key+(zh?'-zh':'')+(key==='orders'?'-'+orderPick.join('-'):key==='visibility'?'-'+selection.join('-')+enginePath():key==='transfer'?'-'+strategy:bits===full()?'':'-'+bits);
   function textOf(a){
     if(!a) return tr('Denied','已拒绝');
     if(a==='missing') return tr('Missing','缺失');
@@ -112,10 +113,11 @@
   }
   const tokens=path=>`<span class="tokens">${path.map(a=>`<code class="${a.endsWith('D')||a==='revoked'?'blocked':''}">${a}</code>`).join(svg('next'))}</span>`;
   function menu() {
+    const active=key==='orders'?'visibility':key;
     return `<div class="casebar"><nav aria-label="${tr('Recorded examples','切换记录')}">
-      ${menuIds.map(k=>`<a href="#${k}${zh?'-zh':''}" ${k===key?'aria-current="page"':''}>${names()[k]}</a>`).join('')}
+      ${menuIds.map(k=>`<a href="#${k}${zh?'-zh':''}" ${k===active?'aria-current="page"':''}>${names()[k]}</a>`).join('')}
       </nav><label>${tr('Example','切换案例')}<select name="fixture">
-        ${menuIds.map(k=>`<option value="${k}" ${key===k?'selected':''}>${names()[k]}</option>`).join('')}
+        ${menuIds.map(k=>`<option value="${k}" ${active===k?'selected':''}>${names()[k]}</option>`).join('')}
       </select></label></div>`;
   }
   function stepBar(c){
@@ -379,24 +381,150 @@
         <p class="copied" role="status"></p></details>`;
   }
   const changes=['equal','different','unchanged'],queries=['reuse','clone','fresh'],transactions=['session','call'];
-  let selection=['equal','clone','session'];
+  const engines=['wal','rc','rr','serial'];
+  let dialect='wal',selection=['equal','clone','session'];
+  const readRows=(v,k)=>k==='wal'?v.rows:v.postgres[k];
+  const engineLabel=k=>({
+    wal:'SQLite WAL',rc:tr('Read Committed','读已提交'),
+    rr:tr('Repeatable Read','可重复读'),serial:tr('Serializable','可串行化')
+  })[k];
+  const dbLabel=k=>k==='wal'?'SQLite WAL':'PostgreSQL 17 · '+engineLabel(k);
+  const enginePath=()=>dialect==='wal'?'':'-'+dialect;
   const matchesRow=(r,[c,q,t])=>r.case===c && r.query===q && r.transaction===t;
   function checkVisibility(v){
     if(v?.format!=='rowprobekit/visibility-v1'||v.rows.length!==18||v.initial_pence!==4200||
         v.passes!==2||v.cold_gates.pass!==36||v.counts.candidate.selects!==132||
         !equal(changes.map(k=>v.insert_pence[k]),[4200,5700,null]))return false;
-    return changes.every(c=>queries.every(q=>transactions.every(t=>{
-      const r=v.rows.find(entry=>matchesRow(entry,[c,q,t]));
-      const last=c==='unchanged'?1:2,visible=t==='call'?last:1,reuse=q==='reuse',order=reuse?1:visible;
+    return engines.every(k=>readRows(v,k).length===18 && changes.every(c=>queries.every(q=>transactions.every(t=>{
+      const r=readRows(v,k).find(entry=>matchesRow(entry,[c,q,t]));
+      const last=c==='unchanged'?1:2,visible=t==='call'||k==='rc'?last:1,reuse=q==='reuse',order=reuse?1:visible;
       const old=order!==last,amountDiffers=old&&c==='different';
+      if(k!=='wal'&&(!r||r.isolation!==k||r.finding!==(!old?'current':visible!==last?'reader_behind':'reuse_possible'))) return false;
       return r&&r.same_object===reuse&&equal(r.selects,[1,reuse?0:1])&&equal(r.orders,[1,order])&&
         r.reader===visible&&r.writer===last&&r.released===last&&r.commits===last-1&&
         r.reply===(amountDiffers?'different':'match')&&r.origin===(old?'different':'match')&&
         r.gate===(old?'fail':'pass')&&r.reply_gate===(amountDiffers?'fail':'pass');
-    })));
+    }))));
   }
+  // The normal storefront and wrapper controls share the original Oscar view.
+  const orderModes=['native','held','reuse','reuse_count','missing_origin'];
+  let orderPick=['equal','reuse_count','rows'];
+  const readTabs=()=>`<nav class="read-tabs" aria-label="${tr('Read experiment','选择读实验')}">
+    <a href="#visibility${zh?'-zh':''}" ${key==='visibility'?'aria-current="page"':''}>Django QuerySet</a>
+    <a href="#orders${zh?'-zh':''}" ${key==='orders'?'aria-current="page"':''}>${tr('Oscar order history','Oscar 订单历史')}</a></nav>`;
+  function checkOrders(report) {
+    const {rows,counts}=report;
+    if(rows.length!==15||counts.sessions!==30||counts.updates!==20||counts.first_selects!==60||
+        counts.selects!==42||counts.probe_selects!==24||counts.writer_selects!==30||counts.released_selects!==30)return false;
+    return changes.every(change=>orderModes.every(mode=>{
+      const r=rows.find(row=>row.case===change&&row.mode===mode);
+      const cached=['reuse','reuse_count'].includes(mode),hidden=mode==='missing_origin';
+      const inserted=change!=='unchanged',fresh=mode==='native'||hidden,stale=inserted&&!fresh;
+      const diagnosis=hidden?'lookup_unknown':!stale?'current':mode==='held'?'reader_behind':
+        mode==='reuse'?'reuse_possible':'wrong_origin';
+      return r&&r.first_selects===2&&r.selects===(cached?Number(mode==='reuse_count'):2)&&
+        r.updates===Number(inserted)&&equal(r.order_counts,[1,Number(mode!=='reuse')])&&
+        equal(r.page_rows,[1,cached?0:1+Number(inserted&&fresh)])&&r.same_object===cached&&
+        r.returned===(inserted&&fresh?'new':'prior')&&r.released===(inserted?'new':'prior')&&
+        r.origin===(hidden?'unknown':stale?'different':'match')&&r.reply===(stale&&change==='different'?'different':'match')&&
+        r.reader===(hidden?'unknown':inserted&&mode==='held'?'previous':'current')&&r.probe_selects===(hidden?null:1)&&
+        r.verdict===(hidden?'review':stale?'fail':'pass')&&r.finding===diagnosis&&
+        r.with_rows===(stale&&cached?'reuse_possible':diagnosis);
+    }));
+  }
+  function renderOrders(){
+    const [change,mode,evidence]=orderPick;
+    const r=data.orders.rows.find(row=>row.case===change&&row.mode===mode);
+    const full=evidence==='rows',finding=full?r.with_rows:r.finding;
+    const labels={
+      equal:tr('Same amount','同额新单'),different:tr('New amount','异额新单'),unchanged:tr('No insert','不插入'),
+      native:tr('Original view','原版视图'),held:tr('Hold an outer transaction','共用外层读事务'),
+      reuse:tr('Reuse the page','复用上次页面'),reuse_count:tr('Count, then reuse','只查总数，再用旧页面'),
+      missing_origin:tr('Withhold the order key','隐藏订单来源'),
+      statements:tr('Queries only','只计查询'),rows:tr('Include fetched rows','补充取行记录')
+    };
+    const title={
+      current:tr('The latest order matches','订单与最新记录一致'),
+      reader_behind:tr('The reader still sees the old order','读连接还停在旧订单'),
+      wrong_origin:tr('The order key is wrong','返回的订单来源不符'),
+      reuse_possible:tr('The result may have been reused','可能复用了旧结果'),
+      lookup_unknown:tr('The selected order key is missing','没有提供选中订单的来源')
+    }[finding];
+    const why={
+      current:!r.updates?tr('No new order was committed. The original order still answers the question, even if the page was reused.',
+        '没有新单提交。原订单仍然是最新一笔，即使复用页面也能答对。'):tr('The original Oscar view counted orders and fetched the updated page. Its first order matches the independent writer check.',
+        '原版 Oscar 视图先统计订单数，再取回更新后的页面。第一笔订单与写连接独立回查的结果一致。'),
+      reader_behind:tr('The fresh page query and the independent reader probe both saw the prior order. After leaving the outer transaction a new read saw the insert.',
+        '页面重新执行了查询，独立探针也只看见旧订单。退出外层读事务后再查，才能看到新单。'),
+      wrong_origin:tr('The checker detected a different order with a current reader. A statement ran, but its count alone cannot tell whether any orders were loaded. Include row evidence to see what changed.',
+        '读连接能看到新单，业务却返回旧单。执行过一次查询，单凭次数无法判断有没有取回订单。补充取行记录再看。'),
+      reuse_possible:mode==='reuse_count'?tr('The only statement counted orders. A trusted cursor recorded zero order rows. The probe saw the new order. This points to reuse without proving which cache supplied it.',
+        '唯一的查询只统计订单总数。独立游标没有取回订单行，探针却能读到新单。可以怀疑复用了旧结果，具体来自哪一层仍需排查。'):
+        tr('No SELECT ran during the second lookup, yet the separate reader probe saw the latest order. Check for reuse outside the database.',
+        '第二次查询没有执行 SELECT，读连接上的独立探针却能看到新单。先排查数据库外的结果复用。'),
+      lookup_unknown:tr('The fixture knows what was returned, but the application withheld its source key. Even a complete list of fetched rows cannot tell the checker which one supplied the reply.',
+        '实验记录知道页面返回了哪一笔。业务没有提供选中订单的来源，即使看见全部取回的行，检查器也不能代替它认定实际使用了哪一行。')
+    }[finding];
+    const field=(name,index,choices)=>`<fieldset><legend>${name}</legend><div>${choices.map(value=>
+      `<button data-shop="${value}" aria-pressed="${orderPick[index]===value}">${labels[value]}</button>`).join('')}</div></fieldset>`;
+    const sell=tr('Order ','订单 '),returned=r.returned==='new'?2:1,committed=r.updates?2:1;
+    const price=n=>n===2&&change==='different'?'£57.00':'£42.00';
+    const order=(n,tag,kind='')=>`<div class="o-row ${kind}"><span>${tag}</span><b>${sell+n}</b><strong>${price(n)}</strong></div>`;
+    const verdict=({pass:tr('Pass','通过'),fail:tr('Fail','不通过'),review:tr('Review','需复核')})[r.verdict];
+    const selected=orderPick.join('-');
+    const code=`python -IB integrations/oscar_visibility/run.py --case ${change} ${mode}${full?' --with-rows':''}`;
+    const stat=(name,value,copy)=>`<div><dt>${name}</dt><dd>${value}</dd><p>${copy}</p></div>`;
+    const status=tr('Returned','实际返回');
+    const statement=r.selects===2?'COUNT + SELECT':r.selects?'COUNT':tr('No query','没有执行');
+    return `<div class="intro"><div class="kicker"><span>django-oscar 4.2.1</span><i></i>OrderHistoryView</div>
+      <h1>${titles().orders}</h1>
+      <p>${tr('The same customer opens order history twice. Compare the original view with four local controls. The first order on the second page load should match the latest committed order.',
+      '同一位顾客两次打开历史订单。比较 Oscar 原版视图与四组本地对照，第二次打开时排在首位的订单应当是已提交的最新一笔。')}</p></div>
+      ${menu()}${readTabs()}
+      <section class="card interactive v-lab o-lab">
+        <div class="v-controls">
+          ${field(tr('Between page loads','两次打开之间'),0,changes)}
+          ${field(tr('Lookup behavior','读取方式'),1,orderModes)}
+          ${field(tr('Evidence for the checker','提供给检查器的证据'),2,['statements','rows'])}
+        </div>
+        <div class="v-trace o-result" data-order="${selected}" data-verdict="${r.verdict}" aria-live="polite">
+          <div class="panel-top"><h2>${tr('Which order came back?','页面返回了哪笔订单？')}</h2>
+          <span class="o-badge">${svg(r.verdict==='review'?'unknown':r.verdict==='pass'?'pass':'same')}${verdict}</span></div>
+          <div class="o-rows">${order(1,tr('First visit','第一次打开'))}
+            ${order(committed,tr('Expected now','本次应返回'))}
+            ${order(returned,status,returned===committed?'o-match':'o-wrong')}</div>
+          <h2 class="o-title">${title}</h2><p>${why}</p>
+          <div class="o-finding"><code>${finding}</code><small>${r.reply==='match'?tr('Amount matches','金额相同'):tr('Amount differs','金额不同')}</small></div>
+        </div>
+      </section>
+      <section class="card o-receipts">
+        <div class="panel-top"><h2>${tr('What the second lookup read','第二次打开时实际读取了什么')}</h2>
+          <span>${tr('Independent fixture log','实验端独立记录')}</span></div>
+        <dl class="o-numbers">
+          ${stat('SELECT',r.selects,statement)}
+          ${stat(tr('Order rows fetched','订单取行'),r.page_rows[1],full?tr('Shared with the checker','已交给检查器'):tr('Hidden from the checker','未交给检查器'))}
+          ${stat(tr('Same object','复用同一对象'),r.same_object?tr('Yes','是'):tr('No','否'),tr('Observed in the test','由测试代码观察'))}
+          ${stat(tr('Fresh probe','独立探针'),r.reader==='unknown'?'—':sell+(r.reader==='previous'?1:committed),
+            r.probe_selects===null?tr('Skipped','未执行'):tr('One extra SELECT','另用 1 次 SELECT'))}
+        </dl>
+        <p>${tr('Both runs check the selected source and amount. Adding row evidence changed the diagnosis in 2 of 15 cases. All pass, fail and review decisions stayed the same.',
+          '两种设置都会核对业务选中的来源和金额。补充取行记录后，15 组里有 2 组改变了原因判断，是否通过的结论都没有改变。')}</p>
+      </section>
+      <details id="order-notes" class="card fold"><summary><span>${svg('next')}${tr('Test boundary and query cost','覆盖范围与查询成本')}</span></summary>
+        <p>${tr('The unmodified Oscar order history view passed all three conditions. Holding a transaction, reusing a page or hiding a key are local controls. The test calls the view and evaluates its page without login, middleware or HTML rendering.',
+        '未改动的 Oscar 历史订单视图在三种写入条件下都通过。共用读事务、复用页面和隐藏来源由本地对照引入。实验调用视图并读取分页结果，未覆盖登录、中间件与 HTML 渲染。')}</p>
+        <p>${tr('Each evidence setting runs 15 conditions twice with a disposable SQLite WAL database. The 186 SELECTs cover 60 initial reads, 42 second reads, 24 probes, 30 writer checks and 30 final reads. Setup and fixture writes are excluded.',
+        '每种证据设置都在临时 SQLite WAL 数据库上将 15 组条件各跑两次。186 次 SELECT 包括首查 60 次、再查 42 次、探针 24 次、写端核实 30 次和退出后的复核 30 次。不计建库与构造样例。')}</p>
+      </details>
+      <details id="replay" class="card fold"><summary><span>${svg('terminal')}${tr('Run this order view','在本机复现')}</span></summary>
+        <p>${tr('Run from the checkout with the pinned Oscar environment. See the source link below for setup.','请在源码根目录使用项目指定的 Oscar 环境运行。安装方法见页尾的源码与方法。')}</p>
+        <div class="command"><code id="cli">${code}</code><button data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
+        <p class="copied" role="status"></p></details>`;
+  }
+
+
   function renderVisibility(){
-    const v=data.visibility,[change,query,tx]=selection,r=v.rows.find(entry=>matchesRow(entry,selection));
+    const v=data.visibility,[change,query,tx]=selection,rows=readRows(v,dialect),r=rows.find(entry=>matchesRow(entry,selection));
     const labels={
       equal:tr('Same amount','同额新单'),different:tr('New amount','异额新单'),unchanged:tr('No insert','不插入'),
       reuse:tr('Reuse result','复用结果'),clone:'.all()',fresh:tr('New query','新建查询'),
@@ -405,44 +533,63 @@
     const money=id=>'£'+((id===1?v.initial_pence:v.insert_pence[change])/100).toFixed(2);
     const order=id=>tr('Order ','订单 ')+id;
     const [old,after]=r.orders;
-    const oldOrder=r.gate==='fail',reused=r.same_object,shared=tx==='session';
+    const oldOrder=r.gate==='fail',reused=r.same_object,shared=tx==='session',olderProbe=r.reader!==r.writer;
     const controls=(name,index,values)=>`<fieldset><legend>${name}</legend><div>${values.map(k=>
       `<button data-vpick="${k}" aria-pressed="${selection[index]===k}">${labels[k]}</button>`).join('')}</div></fieldset>`;
     const step=(name,id,note,stale=false)=>`<li class="${stale?'v-old':''}"><span>${name}</span><b>${order(id)}</b>
       <em>${money(id)}</em><small>${note}</small></li>`;
-    const code=`python -IB research/trigger_sets/visibility/run.py --case ${selection.join(' ')}`;
+    const code=dialect==='wal'?`python -IB research/trigger_sets/visibility/run.py --case ${selection.join(' ')}`:
+      `python3 -ISB research/trigger_sets/visibility/postgres/run.py --case ${dialect} ${selection.join(' ')}`;
     const title=!r.commits?tr('No newer order exists','没有新订单'):
       reused?tr('No second SELECT','第二次没有执行 SELECT'):
-      shared?tr('New object, old snapshot','对象换了，读到的快照没变'):
+      olderProbe?tr('New object, old snapshot','对象换了，读到的快照没变'):
       tr('The second call sees order 2','第二次看到了订单 2');
     const explain=!r.commits?
       tr('All six configurations return the only order. This control cannot show whether a later insert would become visible.',
         '六种设置都返回唯一的订单。没有写入时，单看金额和来源无法区分它们。'):
-      reused?(shared?
+      reused?(olderProbe?
         tr('The evaluated QuerySet returned the very same object. A fresh query alone would still see the old snapshot. Compare a new transaction and a fresh query.',
           '查询集已求值，第二次沿用了同一个对象。只重新查询也会读到旧快照。试试同时换成独立事务和新查询。'):
         tr('The reader can see order 2. The tool reused the result of an evaluated QuerySet, so it never asked the database again.',
           '读连接已经能看到订单 2。工具沿用了已求值的 QuerySet，第二次没有再问数据库。')):
-      shared?tr('A second SELECT built another object from order 1. The read transaction kept its earlier snapshot until it closed. Compare a separate transaction per call.',
+      olderProbe?tr('A second SELECT built another object from order 1. The read transaction kept its earlier snapshot until it closed. Compare a separate transaction per call.',
         '第二次 SELECT 构造了另一个对象，但它仍来自订单 1。两次读取共用一个事务，直到事务结束才看得到订单 2。'):
+      shared?tr('The two calls share one transaction. At Read Committed the second SELECT sees the new order. Compare Repeatable Read with the same query.',
+        '两次读取共用一个事务。在读已提交级别，第二条 SELECT 能看到新提交的订单。保持查询不变，切换到可重复读再看。'):
       tr('A new SELECT runs after the writer commits, in a new read transaction. Both the amount and order match.',
         '写连接提交后，工具在新的读事务中重新查询。金额和来源都与最新订单一致。');
     const check=(name,gate)=>`<div class="v-check ${gate}" data-result="${gate}"><span>${name}</span><b>${svg(gate==='fail'?'same':'pass')}${gate==='pass'?tr('Pass','通过'):tr('Fail','未通过')}</b></div>`;
     const probe=(label,id)=>`<div><dt>${label}</dt><dd>${order(id)}</dd></div>`;
-    const group=v.rows.filter(o=>o.case===change),failed=group.filter(o=>o.gate==='fail');
+    const group=rows.filter(o=>o.case===change),failed=group.filter(o=>o.gate==='fail');
     const matrix=transactions.map(t=>`<div><span>${labels[t]}</span>${queries.map(q=>{
       const sample=group.find(o=>o.query===q&&o.transaction===t);
       const name=labels[t]+' · '+labels[q];
       return `<button class="${sample.gate}" data-vpair="${q}-${t}" aria-label="${name} · ${order(sample.orders[1])}"
         aria-pressed="${sample===r}">${svg(sample.gate==='fail'?'same':'pass')}${order(sample.orders[1])}</button>`;
     }).join('')}</div>`).join('');
-    return `<div class="intro"><div class="kicker"><span>Django QuerySet</span><i></i>SQLite WAL</div>
+    const comparison=`<div class="v-engine-grid" role="group" aria-label="${tr('Read isolation','切换读隔离级别')}">${engines.map(k=>{
+      const sample=readRows(v,k).find(o=>matchesRow(o,selection));
+      return `<button data-engine="${k}" aria-pressed="${k===dialect}" aria-label="${dbLabel(k)}">
+        <span>${k==='wal'?'SQLite':'PostgreSQL 17'}</span><b>${k==='wal'?'WAL':engineLabel(k)}</b>
+        <span class="v-evidence ${sample.gate}">${svg(sample.gate==='pass'?'pass':'same')}${tr('Returned','返回')} ${order(sample.orders[1])}</span>
+        <span>${tr('Reader','读连接')} · ${order(sample.reader)}</span></button>`;
+    }).join('')}</div>`;
+    const guidance=!r.commits?tr('Without an insert, the reader and tool agree in all four settings.',
+      '没有新写入时，四种设置下工具与读连接都看到同一笔订单。'):
+      reused?tr('All four return the same object again. A direct probe can still reveal a difference in what the connection can see.',
+        '四种设置都复用了同一对象。直接查库才有机会分清读连接能否看到新订单。'):
+      shared?tr('With these two calls in one transaction, only Read Committed returns the new order. Repeat the comparison with one transaction per call.',
+        '在这个先读、再提交、再读的顺序下，共用读事务时只有读已提交返回新单。可以再切换到每次独立事务。'):
+      tr('Each call starts a new transaction and runs a new query. All four reads now see the committed order.',
+        '独立事务中重新执行查询，四组都读到了新提交的订单。');
+    return `<div class="intro"><div class="kicker"><span>Django QuerySet</span><i></i>${dbLabel(dialect)}</div>
       <h1>${titles().visibility}</h1><p>${tr('One buyer, two calls. Each call should read the latest committed order. Change the write, the query or the transaction and check which order actually came back.',
         '同一个买家查两次，每次都应返回调用前已提交的最新订单。改变写入、查询或事务，看第二次究竟拿到哪一笔。')}</p></div>
-      ${menu()}
+      ${menu()}${readTabs()}
       <section class="card interactive v-lab">
         <div class="v-controls">
-          <h2>${tr('Run conditions','复现实验')}</h2>
+          <label for="v-db">${tr('Database and isolation','数据库与隔离级别')}</label>
+          <select id="v-db">${engines.map(k=>`<option value="${k}" ${dialect===k?'selected':''}>${dbLabel(k)}</option>`).join('')}</select>
           ${controls(tr('Between calls','两次调用之间'),0,changes)}
           ${controls(tr('Second QuerySet','第二次查询'),1,queries)}
           ${controls(tr('Read transaction','读事务边界'),2,transactions)}
@@ -456,30 +603,44 @@
           <p>${explain}</p>
         </div>
       </section>
+      <section class="card v-engines">
+        <h2>${tr('Same query, four read settings','切换数据库与隔离级别')}</h2>
+        <p>${guidance}</p>${comparison}
+      </section>
       <div class="v-notes">
         <section class="card">
           <h2>${tr('What did each connection see?','直接查数据库，各自能读到哪笔？')}</h2>
-          <p>${tr('Three direct reads after the second call. The last probe runs outside the read transaction.',
-            '第二次调用完成后才进行三次独立查询。最后一次确保读事务已结束。')}</p>
+          <p>${tr('The writer checks its commit. The reader is probed after the lookup, then again outside the transaction.',
+            '写连接确认提交结果。读连接在工具查询后直接查库，确保事务结束后再查一次。')}</p>
           <dl class="v-probe">${probe(tr('Writer','写连接'),r.writer)}${probe(tr('Reader','读连接'),r.reader)}${probe(tr('After close','事务结束后'),r.released)}</dl>
           <p>${tr('If the contract requires one consistent snapshot for both calls, the earlier order may be correct.',
             '这里要求每次都读最新记录。如果业务要求整段流程使用同一个快照，返回旧单可能符合约定。')}</p>
         </section>
         <section class="card">
-          <h2>${tr('Compare all six reads','对照六种读法')}</h2>
+          <h2>${tr('Query and transaction pairs','查询与事务的六种组合')}</h2>
           <p>${tr(`${labels[change]}. ${failed.length} of 6 return an older order. Amount checks miss ${failed.filter(x=>x.reply_gate==='pass').length}. Select a cell to inspect it.`,
             `${labels[change]}时，6 种读法中有 ${failed.length} 种返回旧单，只看金额漏掉 ${failed.filter(x=>x.reply_gate==='pass').length} 种。点选格子可复核。`)}</p>
           <div class="v-matrix"><div><span></span>${queries.map(k=>`<span>${labels[k]}</span>`).join('')}</div>${matrix}</div>
         </section>
       </div>
-      <details class="card fold" id="replay"><summary>${tr('Replay this observation','在本机重跑这组对照')}<span>Django 5.2 ${svg('next')}</span></summary>
-        <p>${tr('Run from the source root in a fresh Python process with Django 5.2. It replays the 18 local cases and 36 cold controls, then prints the selected row. The buyer and amounts are synthetic.',
-          '在安装了 Django 5.2 的独立 Python 环境中，从源码根目录运行。程序会重建 18 组本地实验及 36 组冷启动对照，打印选中的结果。买家与金额均为合成数据。')}</p>
+      <details class="card fold" id="replay"><summary>${dialect==='wal'?tr('Replay this observation','在本机重跑这组对照'):tr('Check this recorded observation','核对这条实测记录')}<span>${dialect==='wal'?'Django 5.2':'Python 3.11+'} ${svg('next')}</span></summary>
+        <p>${dialect==='wal'?tr('Use a fresh Python process with Django 5.2 in the source root. The command replays 18 local configurations and 36 cold controls, then prints the selected row.',
+          '在安装了 Django 5.2 的独立环境中，从源码根目录运行。程序重建 18 组本地实验及 36 组冷启动对照，打印选中的结果。'):
+          tr('This standard library command checks the 54 recorded PostgreSQL observations and prints the selected row. A live rerun requires a separate PostgreSQL 17 installation. See the source link below.',
+          '这条标准库命令核对 54 条 PostgreSQL 记录并打印选中的一条。若要启动临时数据库重跑，需另备 PostgreSQL 17，详见页尾的源码与方法。')}</p>
         <div class="command"><code id="cli">${code}</code><button type="button" data-op="copy">${svg('copy')}${tr('Copy','复制')}</button></div>
         <p class="copied" role="status"></p></details>`;
   }
 
+  function trusted(){
+    try { if(snapshot===globalThis.TRIGGER_VIEW&&data===snapshot.data&&validate())return true; }catch{}
+    view.hidden=true;
+    $('#error').hidden=false;
+    $('#lang').disabled=true;
+    return false;
+  }
   function render(focus,keepDetails=true){
+    if(!trusted())return;
     const expanded=keepDetails?[...view.querySelectorAll('details[open]')].map(d=>d.id):[];
     const c=data.cases[key],current=c?find(bits):null;
     document.documentElement.lang=zh?'zh-CN':'en';
@@ -491,10 +652,10 @@
     $('#home').href=$('#lab').href='../../index.html#view=history&lang='+(zh?'zh':'en');
     $('#foot').textContent=tr('Recorded examples · No connection to a live shop','离线实验 · 未连接在线商店');
     $('#source').textContent=tr('Source on GitHub ↗','源码与方法 ↗');
-    $('#source').href='https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key);
+    $('#source').href=key==='orders'?'https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility':'https://github.com/BryanXu3/RowProbeKit/tree/main/research/trigger_sets'+(c?'':'/'+key)+(key==='visibility'&&dialect!=='wal'?'/postgres':'');
     const kind={order:tr('Order lookup','订单查询'),expense:tr('Expense lookup','报销查询'),constructed:tr('Constructed example','独立构造例')}[c?.kind];
     view.hidden=false;
-    view.innerHTML=key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
+    view.innerHTML=key==='orders'?renderOrders():key==='visibility'?renderVisibility():key==='transfer'?renderTransfer():`<div class="intro">
       <div class="kicker"><span>${kind}</span><i></i>${key.toUpperCase()}</div>
       <h1>${titles()[key]}</h1><p>${intro()[key]}</p></div>
       ${menu()}
@@ -532,11 +693,16 @@
     return true;
   }
   function read(event){
-    if(ownEdit(event))return;
+    if(ownEdit(event)||!trusted())return;
     $('#route-warning').hidden=true;
-    const observation=/^#visibility(-zh)?(?:-(equal|different|unchanged)-(reuse|clone|fresh)-(session|call))?$/.exec(location.hash);
+    const orders=/^#orders(-zh)?(?:-(equal|different|unchanged)-(native|held|reuse|reuse_count|missing_origin)-(rows|statements))?$/.exec(location.hash);
+    if(orders){
+      key='orders';zh=!!orders[1];orderPick=orders[2]?orders.slice(2):['equal','reuse_count','rows'];
+      render(null,false);return;
+    }
+    const observation=/^#visibility(-zh)?(?:-(equal|different|unchanged)-(reuse|clone|fresh)-(session|call)(?:-(rc|rr|serial))?)?$/.exec(location.hash);
     if(observation){
-      key='visibility';zh=!!observation[1];selection=observation[2]?observation.slice(2):['equal','clone','session'];
+      key='visibility';zh=!!observation[1];selection=observation[2]?observation.slice(2,5):['equal','clone','session'];dialect=observation[5]||'wal';
       render(null,false);return;
     }
     const alternate=/^#transfer(-zh)?(?:-(original|shortest|minimal|combined|focused_trial|minimal_trial))?$/.exec(location.hash);
@@ -557,7 +723,7 @@
   }
   view.addEventListener('click',async e=>{
     const button=e.target.closest('button');
-    if(!button) return;
+    if(!button||!trusted()) return;
     const c=data.cases[key], info=button.dataset;
     if(info.op==='copy'){
       try{
@@ -571,7 +737,13 @@
       }
       return;
     }
-    if(key==='visibility' && info.vpick){
+    if(key==='orders'&&info.shop){
+      const idx=[changes,orderModes,['statements','rows']].findIndex(opts=>opts.includes(info.shop));
+      if(idx<0)return;
+      orderPick[idx]=info.shop;
+    }else if(key==='visibility' && engines.includes(info.engine)){
+      dialect=info.engine;
+    }else if(key==='visibility' && info.vpick){
       const field=[changes,queries,transactions].findIndex(options=>options.includes(info.vpick));
       if(field<0)return;
       selection[field]=info.vpick;
@@ -596,6 +768,9 @@
     }
   });
   view.addEventListener('change',event=>{
+    if(key==='visibility' && event.target.id==='v-db' && engines.includes(event.target.value)){
+      dialect=event.target.value;paint('#v-db');return;
+    }
     if(event.target.name==='fixture') location.hash=event.target.value+(zh?'-zh':'');
   });
   $('#lang').addEventListener('click',()=>{
@@ -603,13 +778,7 @@
     if(view.querySelector('.unavailable')){location.hash='v05-zh';return;}
     zh=!zh;paint('#lang');
   });
-  let ready=false;
-  try{ready=validate();}catch{/* A partial projection is never a verdict. */}
-  if(!ready){
-    $('#error').hidden=false;
-    $('#lang').disabled=true;
-    return;
-  }
+  if(!trusted())return;
   window.addEventListener('hashchange',read);
   read();
 })();
