@@ -107,6 +107,50 @@ class ContractTests(unittest.TestCase):
         self.assertNotRegex(json.dumps(result), "private-|123456|234567|contract_rates|SELECT|RuntimeError")
         return result
 
+    def test_manual_transaction_end_cannot_move_the_probe_to_a_new_snapshot(self):
+        for callback in ("lookup", "selected", "fetched_keys", "corroborate", "probe"):
+            for close in ("commit", "rollback"):
+                with self.subTest(stage=callback, action=close):
+                    self.writer.execute("UPDATE contract_rates SET cents=? WHERE id=2", (EXPECTED[1] - 1,))
+                    connection.set_autocommit(False)
+                    try:
+                        with connection.cursor() as cursor:
+                            cursor.execute("BEGIN")
+                        prior = probe()
+                        self.writer.execute("UPDATE contract_rates SET cents=? WHERE id=2", (EXPECTED[1],))
+                        self.assertEqual(probe(), prior)
+
+                        def stage(name, value, target=callback, end=close):
+                            if name == target:
+                                getattr(connection, end)()
+                            return value
+
+                        def lookup():
+                            # Cached amount with a key read from the original snapshot.
+                            key = Rate.objects.values_list("ref", flat=True).get(pk=2)
+                            return stage("lookup", (key, EXPECTED[1]))
+
+                        def independent():
+                            stage("probe", None)
+                            return probe()
+
+                        result = self.observe(
+                            previous=prior,
+                            lookup=lookup,
+                            selected=lambda: stage("selected", EXPECTED),
+                            fetched_keys=lambda: stage("fetched_keys", (EXPECTED[0],)),
+                            corroborate=lambda: stage("corroborate", 1),
+                            probe=independent,
+                        )
+                        self.assertEqual(
+                            (result["verdict"], result["finding"]), ("review", "reader_changed")
+                        )
+                        self.assertIsNone(result["probe_selects"])
+                        self.assertFalse(self.reader.in_transaction)
+                    finally:
+                        connection.rollback()
+                        connection.set_autocommit(True)
+
     def test_wrong_company_can_have_the_right_price(self):
         result = self.observe(lookup=lambda: quote(None))
         self.assertEqual(result["finding"], "wrong_origin")

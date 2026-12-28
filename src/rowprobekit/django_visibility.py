@@ -1,21 +1,31 @@
 """A synchronous, local regression check for an already configured Django reader."""
 
 import re
+from enum import Enum
 from inspect import iscoroutine
+from numbers import Number
 
-__all__ = ["check_visibility"]
+__all__ = ["check_visibility", "selected_row"]
 
 _SELECT = re.compile(r"\s*SELECT\b", re.ASCII | re.IGNORECASE)
+_OMITTED = object()
 
 
 class _Count:
     """Count successful plain SELECTs. Never save a statement, parameter or result."""
 
-    def __init__(self):
+    def __init__(self, raw, initial):
+        self.raw = raw
+        self.state = initial
+        self.changed = False
         self.selects = 0
         self.unknown = self.failed = False
 
     def __call__(self, execute, sql, params, many, context):
+        # A commit before execute() may be hidden by the next implicit BEGIN.
+        before = _transaction(self.raw)
+        if before != self.state:
+            self.changed = True
         if many or type(sql) is not str or not _SELECT.match(sql):
             self.unknown = True
         try:
@@ -23,6 +33,9 @@ class _Count:
         except Exception:
             self.failed = True
             raise
+        self.state = _transaction(self.raw)
+        if self.state != before and (before, self.state) != ("IDLE", "INTRANS"):
+            self.changed = True
         if not self.unknown:
             self.selects += 1
         return result
@@ -65,8 +78,86 @@ def _valid_keys(keys, target):
     )
 
 
+def selected_row(rows, events, *, rendered, direct):
+    """Bind one terminal output to one previously materialized object, without querying.
+
+    Supply private tuples of (object, loaded key) and (object, formatted reply)
+    from this lookup only. Set direct=True only for a verified terminal formatter.
+    Pass distinct, stable record objects. A shared scalar or singleton cannot
+    identify a row. The normalized reply must match the final output.
+    None means unverified.
+    """
+    if direct is not True or type(rows) is not tuple or type(events) is not tuple or len(events) != 1:
+        return None
+    event = events[0]
+    if type(event) is not tuple or len(event) != 2:
+        return None
+    chosen, value = event
+    if (
+        chosen is None
+        or chosen is Ellipsis
+        or chosen is NotImplemented
+        or issubclass(type(chosen), (str, bytes, bytearray, memoryview, Number, Enum))
+    ):
+        return None
+    result = None
+    for entry in rows:
+        if type(entry) is not tuple or len(entry) != 2:
+            return None
+        if chosen is entry[0]:
+            if result is not None:
+                return None
+            result = entry[1], value
+    if not _row(result) or type(value) is not type(rendered) or value != rendered:
+        return None
+    return result
+
+
+def _diagnose(value, issue, previous, expected, facts):
+    if issue:
+        return "review", issue
+    if facts["reader"] == "previous" and value == previous:
+        return "fail", "reader_behind"
+    if facts["reader"] != "current":
+        return "review", "reader_conflict"
+    if value == expected:
+        return "pass", "current"
+    if value == previous and (facts["selects"] == 0 or facts.get("fetched_rows") == 0):
+        return "fail", "reuse_possible"
+    return "fail", "wrong_origin" if value[0] != expected[0] else "wrong_reply"
+
+
+def _combine(declared, selected):
+    for side, other, why in ((declared, selected, "wrong_claim"), (selected, declared, "wrong_selection")):
+        if side[0] == "fail" and other[0] == "pass":
+            return "fail", why
+        if side[1] == "wrong_origin" and other[1] == "wrong_reply":
+            return "fail", why
+    return max(
+        (declared, selected), key=lambda result: ("pass", "review", "fail", "error").index(result[0])
+    )
+
+
+def _transaction(raw):
+    """Read optional driver state without querying, opening or resetting the connection."""
+    active = getattr(raw, "in_transaction", None)
+    if type(active) is bool:
+        return "INTRANS" if active else "IDLE"
+    status = getattr(getattr(raw, "info", None), "transaction_status", None)
+    return getattr(status, "name", None)
+
+
 def check_visibility(
-    connection, *, previous, expected, committed, lookup, probe, corroborate=None, fetched_keys=None
+    connection,
+    *,
+    previous,
+    expected,
+    committed,
+    lookup,
+    probe,
+    corroborate=None,
+    fetched_keys=None,
+    selected=_OMITTED,
 ):
     """Check one post-commit lookup on the caller's open reader. Only pass clears the gate.
 
@@ -77,13 +168,22 @@ def check_visibility(
     corroborate() supplies an independent SELECT count for the lookup alone.
     Optional fetched_keys() reads a trusted, complete tuple of target keys
     delivered during lookup. Return () for observed zero or None for unknown.
-    Both observers must be passive. Never reconstruct keys from application
-    output, SQL, query counts or the subsequent probe.
+    Pass selected() to check the declared pair and an independently observed
+    final (source, reply) pair in the same lookup. This requires fetched_keys.
+    Use selected_row to verify a terminal formatter. Explicit None is missing
+    evidence. Only omitting selected opts out. All observers must be passive.
+    Seal the cursor log when lookup returns. No callback may advance a live
+    iterator, end a transaction, or replace a reader. Driver state checks at
+    callback boundaries cannot detect every change within a callback.
+    Never reconstruct keys from application output, SQL, query counts or
+    the subsequent probe.
 
     Returns a redacted dictionary of labels and counts. A requested log adds
-    fetched_rows. Missing or conflicting evidence requires review. A callback
-    failure is an error. Set timeouts on your own driver or fixture.
+    fetched_rows. Requesting selection adds declared and selected diagnoses.
+    Missing evidence requires review unless the other side proves a failure.
+    A callback failure is an error. Set timeouts on your driver or fixture.
     """
+    paired = selected is not _OMITTED
     facts = {
         "commit": "unknown",
         "origin": "unknown",
@@ -93,10 +193,17 @@ def check_visibility(
         "probe_selects": None,
         "corroboration": "not_requested" if corroborate is None else "unknown",
     }
-    if fetched_keys is not None:
+    if fetched_keys is not None or paired:
         facts["fetched_rows"] = None
+    if paired:
+        for name in ("declared", "selected"):
+            facts[name] = {"origin": "unknown", "reply": "unknown"}
 
     def finish(verdict, finding):
+        if paired:
+            for name in ("declared", "selected"):
+                facts[name].setdefault("verdict", verdict)
+                facts[name].setdefault("finding", finding)
         return {"verdict": verdict, "finding": finding, **facts}
 
     if not _row(expected):
@@ -122,8 +229,11 @@ def check_visibility(
             nonlocal stage
             if not callable(callback):
                 return None, finish("review", name + "_unknown")
+            before = _transaction(raw)
+            if before not in (None, "IDLE", "INTRANS"):
+                return None, finish("review", "reader_changed")
             stage = "observer"
-            counter = _Count()
+            counter = _Count(raw, before)
             with connection.execute_wrapper(counter):
                 stage = name
                 value = _call(callback)
@@ -139,6 +249,10 @@ def check_visibility(
                 or (connection.in_atomic_block, connection.get_autocommit()) != boundary
             ):
                 return None, finish("review", "reader_changed")
+            # A state change outside an observed statement invalidates the
+            # original read boundary, even if the callback restores its settings.
+            if counter.changed or _transaction(raw) != counter.state:
+                return None, finish("review", "reader_changed")
             if field is not None:
                 facts[field] = counter.selects
             elif counter.selects:
@@ -150,6 +264,10 @@ def check_visibility(
             return stop
         facts["origin"] = _compare(observed, expected, 0)
         facts["reply"] = _compare(observed, expected, 1)
+        witnessed = None
+        if paired:
+            facts["declared"].update(origin=facts["origin"], reply=facts["reply"])
+        keys = None
         if fetched_keys is not None:
             keys, stop = observe("fetch", fetched_keys)
             if stop:
@@ -157,7 +275,17 @@ def check_visibility(
             if not _valid_keys(keys, expected):
                 return finish("review", "fetch_unknown")
             facts["fetched_rows"] = len(keys)
-        if "unknown" in (facts["origin"], facts["reply"]):
+        if paired:
+            if callable(selected):
+                witnessed, stop = observe("selection", selected)
+                if stop:
+                    return stop
+            facts["selected"].update(
+                origin=_compare(witnessed, expected, 0), reply=_compare(witnessed, expected, 1)
+            )
+            if fetched_keys is None:
+                return finish("review", "fetch_unknown")
+        if not paired and "unknown" in (facts["origin"], facts["reply"]):
             return finish("review", "lookup_unknown")
         if corroborate is not None:
             other, stop = observe("corroboration", corroborate)
@@ -169,36 +297,38 @@ def check_visibility(
                 facts["corroboration"] = "different"
                 return finish("review", "query_conflict")
             facts["corroboration"] = "match"
-        if fetched_keys is not None:
-            if keys and (not facts["selects"] or observed[0] not in keys):
-                return finish("review", "fetch_conflict")
-            if not keys and observed != previous:
-                return finish("review", "fetch_conflict")
 
-        visible, stop = observe("probe", probe, "probe_selects")
-        if stop:
-            return stop
-        if facts["probe_selects"] != 1:
-            return finish("review", "probe_unverified")
-        if not _comparable(visible, expected):
-            return finish("review", "probe_unknown")
+        def issue(value, unknown):
+            if not _comparable(value, expected):
+                return unknown
+            if keys and (not facts["selects"] or value[0] not in keys):
+                return "fetch_conflict"
+            if keys == () and value != previous:
+                return "fetch_conflict"
+            return None
+
+        claim_issue = issue(observed, "lookup_unknown")
+        selection_issue = issue(witnessed, "selection_unknown")
+        if not claim_issue or (paired and not selection_issue):
+            visible, stop = observe("probe", probe, "probe_selects")
+            if stop:
+                return stop
+            if facts["probe_selects"] != 1:
+                return finish("review", "probe_unverified")
+            if not _comparable(visible, expected):
+                return finish("review", "probe_unknown")
+            facts["reader"] = (
+                "current" if visible == expected else "previous" if visible == previous else "other"
+            )
     except TimeoutError:
         return finish("error", stage + "_timeout")
     except Exception:  # noqa: BLE001 - never expose private data carried by a driver or callback error.
         return finish("error", stage + "_error")
 
-    if visible == expected:
-        facts["reader"] = "current"
-    elif visible == previous:
-        facts["reader"] = "previous"
-        if observed != previous:
-            return finish("review", "reader_conflict")
-        return finish("fail", "reader_behind")
-    else:
-        facts["reader"] = "other"
-        return finish("review", "reader_conflict")
-    if observed == expected:
-        return finish("pass", "current")
-    if observed == previous and (facts["selects"] == 0 or facts.get("fetched_rows") == 0):
-        return finish("fail", "reuse_possible")
-    return finish("fail", "wrong_origin" if facts["origin"] == "different" else "wrong_reply")
+    claim = _diagnose(observed, claim_issue, previous, expected, facts)
+    if not paired:
+        return finish(*claim)
+    choice = _diagnose(witnessed, selection_issue, previous, expected, facts)
+    facts["declared"].update(verdict=claim[0], finding=claim[1])
+    facts["selected"].update(verdict=choice[0], finding=choice[1])
+    return finish(*_combine(claim, choice))

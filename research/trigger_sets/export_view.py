@@ -333,6 +333,70 @@ def order_view():
     return {"rows": projected, "counts": counts}
 
 
+def single_check(source, rows, pairs):
+    """Require the same controls, selected objects and verdicts in a single session."""
+    report = json.loads((source.parent / "single/results.json").read_bytes())
+    expected = []
+    for row in rows:
+        declared, observed = row["declared"], row["observed"]
+        selected = observed["finding"]
+        if selected == "lookup_unknown":
+            selected = "selection_unknown"
+        reason = {
+            "wrong_claim": "wrong_claim",
+            "wrong_display": "wrong_selection",
+            "hidden": "wrong_reply" if row["reply"] == "different" else "selection_unknown",
+            "substitute": "selection_unknown",
+        }.get(row["mode"], declared["finding"])
+        single = {
+            "single": row["paired"],
+            "finding": reason,
+            "declared": declared["finding"],
+            "selected": selected,
+            "probe_selects": int(row["fetched_rows"] is not None),
+            "paired_selects": 2 * row["selects"],
+            "paired_probes": sum(v["probe_selects"] or 0 for v in (declared, observed)),
+        }
+        expected.append(
+            {
+                **{key: row[key] for key in ("case", "mode", "paired", "selects", "fetched_rows")},
+                **single,
+            }
+        )
+        row["gate"] = single
+    costs = {}
+    for method, n in (("single", 1), ("paired", 2)):
+        probes = "paired_probes" if n == 2 else "probe_selects"
+        counts = {
+            "first": 4 * len(rows) * n,
+            "writer": 2 * len(rows) * n,
+            "lookup": 2 * n * sum(row["selects"] for row in rows),
+            "probe": 2 * sum(item[probes] for item in expected),
+            "marker": 0,
+        }
+        costs[method] = {
+            **counts,
+            "sessions": 2 * len(rows) * n,
+            "marker_renders": 64 if n == 2 else 0,
+            "total_selects": sum(counts.values()),
+        }
+    check(
+        report
+        == {
+            "format": "rowprobekit/oscar-single-v1",
+            "django": "5.2.20",
+            "django_oscar": "4.2.1",
+            "conditions": len(rows),
+            "passes": 2,
+            "verdicts": dict(pairs),
+            "costs": costs,
+            "rows": expected,
+        },
+        "Single-session evidence differs from the reference",
+    )
+    return costs
+
+
 def display_view():
     """Reconcile the public display decisions with the two independent gate runs."""
     source = HERE.parents[1] / "integrations/oscar_visibility/selection/results.json"
@@ -447,7 +511,9 @@ def display_view():
         {"strategy": "preload", "selects": 2, "page_rows": 2, "equal": True, "identical": True},
     ]
     check(controls == raw["indexing_control"], "Lazy page control differs")
-    return {"rows": rows, "indexing": controls, "selects": total, "passed": passed, "moved": dict(moved)}
+    costs = single_check(source, rows, pairs)
+    check(costs["paired"]["total_selects"] == total, "Reference totals differ")
+    return {"rows": rows, "indexing": controls, "costs": costs, "passed": passed, "moved": dict(moved)}
 
 
 def render():
@@ -456,7 +522,7 @@ def render():
     check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
     cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
     data = {
-        "schema": "trigger-view/6",
+        "schema": "trigger-view/7",
         "display": display_view(),
         "orders": order_view(),
         "visibility": visibility(),

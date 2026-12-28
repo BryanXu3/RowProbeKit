@@ -117,6 +117,18 @@ Expect pass (0), failure (1) and review (3). Import `check_visibility` from `row
 
 [Replay all 18 local controls](integrations/oscar_visibility/selection/README.md). Each side runs in an independent session. Two of the eight stale cards passed the declaration check. The combined decision failed one and held the other for review. The test changes a local card while leaving Oscar’s view intact. A successful replay includes intentional failures.
 
+[Check both in a single lookup](integrations/oscar_visibility/selection/single/README.md). Over two runs of the 18 controls, this reproduced every combined verdict with 200 SELECTs across 36 sessions. The paired reference used 392 across 72. These counts include setup reads within each trial and exclude migrations and seeding.
+
+Use a fresh Python 3.12 environment with the **current checkout** for the [Django-only example](examples/django_selection.py).
+
+```sh
+python -m pip install . Django==5.2.20
+python -IB examples/django_selection.py normal
+python -IB examples/django_selection.py wrong-display
+```
+
+The last command intentionally exits 1 with `wrong_selection`. The two prices match. The observed model is the earlier order.
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.

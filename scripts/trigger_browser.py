@@ -366,7 +366,8 @@ def display(page, url, snapshot, width, lang):
     page.locator(f".read-tabs a[href='#display{suffix}']").click()
     expect(page.locator(".o-result")).to_have_attribute("data-display-key", "equal-wrong_display")
     expect(page.locator("#source")).to_have_attribute(
-        "href", "https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection"
+        "href",
+        "https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection/single",
     )
     expect(page.locator(".read-tabs [aria-current]")).to_have_attribute("href", "#display" + suffix)
     page.locator("#display-notes summary").click()
@@ -379,11 +380,15 @@ def display(page, url, snapshot, width, lang):
         key = f"{case}-{mode}"
         expect(page).to_have_url(base + "-" + key)
         expect(page.locator(".o-result")).to_have_attribute("data-display-key", key)
-        expect(page.locator(".o-result")).to_have_attribute("data-verdict", row["paired"])
+        gate = row["gate"]
+        expect(page.locator(".o-result")).to_have_attribute("data-verdict", gate["single"])
+        expect(page.locator(".d-reason code")).to_have_text(gate["finding"])
+        expect(page.locator(".d-bar strong")).to_have_text(["392", "200"])
+        expect(page.locator(".d-counts dd").nth(3)).to_have_text(str(gate["probe_selects"]))
         for n, side in enumerate(("declared", "observed")):
             proof = page.locator(".d-proof").nth(n)
             expect(proof).to_have_attribute("data-outcome", row[side]["verdict"])
-            expect(proof.locator("code")).to_have_text(row[side]["finding"])
+            expect(proof.locator("code")).to_have_text(gate["selected" if n else "declared"])
         amounts = page.locator(".o-row strong").all_inner_texts()
         check(amounts[0] == ("£42.00" if case == "equal" else "£57.00"), "Latest amount")
         check((amounts[0] == amounts[2]) == (row["reply"] == "match"), "Display amount")
@@ -391,7 +396,7 @@ def display(page, url, snapshot, width, lang):
         rows = "—" if row["fetched_rows"] is None else str(row["fetched_rows"])
         expect(page.locator(".d-counts dd").nth(2)).to_have_text(rows)
         expect(page.locator("#cli")).to_have_text(
-            f"python -IB integrations/oscar_visibility/selection/run.py --case {case} {mode}"
+            f"python -IB integrations/oscar_visibility/selection/single/run.py --case {case} {mode}"
         )
         expect(page.locator("#replay[open], #display-notes[open]")).to_have_count(2)
         assert_layout(page, key)
@@ -425,6 +430,8 @@ def corrupted(page, study):
             "",
             evidence.replace('"A1F"', '"B2F"', 1),
             evidence.replace('"writer":2', '"writer":1', 1),
+            evidence.replace('"total_selects":200', '"total_selects":199', 1),
+            evidence.replace('"finding":"wrong_claim"', '"finding":"current"', 1),
         ):
             (Path(tmp) / "evidence.js").write_text(bad)
             page.goto("about:blank")

@@ -47,3 +47,22 @@ The [Django observer](../../../../integrations/django_visibility/README.md) runs
 The [live measurement](measure.py) repeats the 54 settings in reverse order after the forward pass. Each setting starts with a reset table and a fresh lookup object. The two passes must agree. The [portable model](model.py) derives expected outcomes independently of the database and checks them against [the recorded rows](results.json). The model does not launch a server. SQLite uses separate files and includes cold controls. The comparison pairs only two-call observations.
 
 This covers one reader, one writer, a fixed commit order and no replica. The configurations share a fixture and are not independent samples of production traffic. Changing the application contract, transaction boundary, ordering or cache invalidation rule can change the answer.
+
+## Can the probe silently start another transaction?
+
+A cache can carry the right amount for a key read on an older snapshot. If a callback ends the transaction before the probe, that probe may see newer data. Checking only the final key and amount loses this distinction.
+
+With the same live environment, run the [manual transaction fixture](boundaries.py).
+
+```sh
+python -IB research/trigger_sets/visibility/postgres/boundaries.py --postgres-bin "$(pg_config --bindir)"
+```
+
+A separate writer updates one order in place. A restricted Django reader starts with manual commit enabled, either idle or already holding a transaction. For each of the three isolation levels and both starting states, run two undisturbed controls. Then inject one commit or rollback during lookup, key observation, selected-object observation, query-count corroboration, just before the probe SELECT or after it. Use `--json` to see the labels for each schedule.
+
+| Schedules | Observed result |
+| --- | --- |
+| 12 controls | 8 current, 2 reader behind, 2 reader conflicts |
+| 72 interruptions | 72 held for review with `reader_changed` |
+
+The 84 schedules issued 36 probe SELECTs. Twelve started a new transaction at the probe despite finishing in the same apparent state. The [adapter](../../../../src/rowprobekit/django_visibility.py) observes driver state at callback and Django execution boundaries. No extra state query is needed. Fully hidden driver operations, other connections and driver types without observable state lie outside this check. These controls exercise manual transactions outside a Django `atomic()` block.

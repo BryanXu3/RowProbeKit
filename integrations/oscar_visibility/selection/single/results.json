@@ -1,0 +1,55 @@
+{
+  "format": "rowprobekit/oscar-single-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "conditions": 18,
+  "verdicts": {
+    "pass": 2,
+    "fail": 9,
+    "review": 5,
+    "error": 2
+  },
+  "costs": {
+    "paired": {
+      "sessions": 72,
+      "first": 144,
+      "writer": 72,
+      "lookup": 128,
+      "probe": 48,
+      "marker": 0,
+      "marker_renders": 64,
+      "total_selects": 392
+    },
+    "single": {
+      "sessions": 36,
+      "first": 72,
+      "writer": 36,
+      "lookup": 64,
+      "probe": 28,
+      "marker": 0,
+      "marker_renders": 0,
+      "total_selects": 200
+    }
+  },
+  "rows": [
+    {"case": "equal", "mode": "normal", "paired": "pass", "single": "pass", "finding": "current", "declared": "current", "selected": "current", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "equal", "mode": "honest_old", "paired": "fail", "single": "fail", "finding": "wrong_origin", "declared": "wrong_origin", "selected": "wrong_origin", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "equal", "mode": "wrong_display", "paired": "fail", "single": "fail", "finding": "wrong_selection", "declared": "current", "selected": "wrong_origin", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "equal", "mode": "wrong_claim", "paired": "fail", "single": "fail", "finding": "wrong_claim", "declared": "wrong_origin", "selected": "current", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "equal", "mode": "missing_rows", "paired": "review", "single": "review", "finding": "fetch_unknown", "declared": "fetch_unknown", "selected": "fetch_unknown", "selects": 2, "fetched_rows": null, "probe_selects": 0, "paired_selects": 4, "paired_probes": 0},
+    {"case": "equal", "mode": "reuse", "paired": "fail", "single": "fail", "finding": "reuse_possible", "declared": "reuse_possible", "selected": "reuse_possible", "selects": 0, "fetched_rows": 0, "probe_selects": 1, "paired_selects": 0, "paired_probes": 2},
+    {"case": "equal", "mode": "substitute", "paired": "review", "single": "review", "finding": "selection_unknown", "declared": "current", "selected": "selection_unknown", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 1},
+    {"case": "equal", "mode": "hidden", "paired": "review", "single": "review", "finding": "selection_unknown", "declared": "current", "selected": "selection_unknown", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 1},
+    {"case": "equal", "mode": "broken", "paired": "error", "single": "error", "finding": "lookup_error", "declared": "lookup_error", "selected": "lookup_error", "selects": 2, "fetched_rows": null, "probe_selects": 0, "paired_selects": 4, "paired_probes": 0},
+    {"case": "different", "mode": "normal", "paired": "pass", "single": "pass", "finding": "current", "declared": "current", "selected": "current", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "different", "mode": "honest_old", "paired": "fail", "single": "fail", "finding": "wrong_origin", "declared": "wrong_origin", "selected": "wrong_origin", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "different", "mode": "wrong_display", "paired": "fail", "single": "fail", "finding": "wrong_selection", "declared": "wrong_reply", "selected": "wrong_origin", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "different", "mode": "wrong_claim", "paired": "fail", "single": "fail", "finding": "wrong_claim", "declared": "wrong_origin", "selected": "current", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 2},
+    {"case": "different", "mode": "missing_rows", "paired": "review", "single": "review", "finding": "fetch_unknown", "declared": "fetch_unknown", "selected": "fetch_unknown", "selects": 2, "fetched_rows": null, "probe_selects": 0, "paired_selects": 4, "paired_probes": 0},
+    {"case": "different", "mode": "reuse", "paired": "fail", "single": "fail", "finding": "reuse_possible", "declared": "reuse_possible", "selected": "reuse_possible", "selects": 0, "fetched_rows": 0, "probe_selects": 1, "paired_selects": 0, "paired_probes": 2},
+    {"case": "different", "mode": "substitute", "paired": "review", "single": "review", "finding": "selection_unknown", "declared": "current", "selected": "selection_unknown", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 1},
+    {"case": "different", "mode": "hidden", "paired": "fail", "single": "fail", "finding": "wrong_reply", "declared": "wrong_reply", "selected": "selection_unknown", "selects": 2, "fetched_rows": 2, "probe_selects": 1, "paired_selects": 4, "paired_probes": 1},
+    {"case": "different", "mode": "broken", "paired": "error", "single": "error", "finding": "lookup_error", "declared": "lookup_error", "selected": "lookup_error", "selects": 2, "fetched_rows": null, "probe_selects": 0, "paired_selects": 4, "paired_probes": 0}
+  ]
+}

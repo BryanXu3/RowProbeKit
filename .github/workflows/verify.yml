@@ -89,4 +89,15 @@ jobs:
           python -IB integrations/oscar_visibility/run.py --with-rows --check
           python -IB integrations/oscar_visibility/selection/test_selection.py
           python -IB integrations/oscar_visibility/selection/run.py --check
+          python -IB integrations/oscar_visibility/selection/single/test_single.py
+          cp examples/django_selection.py integrations/oscar_visibility/selection/single/test_example.py "$RUNNER_TEMP/"
+          python -IB "$RUNNER_TEMP/test_example.py"
+          python -IB integrations/oscar_visibility/selection/single/run.py --check
+          python -IB integrations/oscar_visibility/selection/single/run.py --case equal normal
+          exit_code=0
+          python -IB integrations/oscar_visibility/selection/single/run.py --case equal wrong_display || exit_code=$?
+          test "$exit_code" -eq 1
+          exit_code=0
+          python -IB integrations/oscar_visibility/selection/single/run.py --case equal hidden || exit_code=$?
+          test "$exit_code" -eq 3
           python -IB research/trigger_sets/visibility/run.py --check

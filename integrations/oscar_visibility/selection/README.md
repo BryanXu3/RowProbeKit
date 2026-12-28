@@ -19,6 +19,8 @@ python -IB integrations/oscar_visibility/selection/test_selection.py
 
 `--check` repeats the full comparison twice and checks the [snapshot](results.json) byte for byte. Use `--json` to print the measurements. A successful replay includes deliberate failures. The `--case` exit code reports execution, not the verdict. Read `paired` in the result.
 
+For a test that returns the actual verdict as its exit status, use the [single-session checker](single/README.md). Its two observations share one lookup and one reader probe. This paired experiment supplies the independent reference and the marker replay.
+
 ## Read one pair
 
 For both `equal` and `different` prices, each side runs the [existing checker](../../django_visibility/README.md) in its own session. The same page policy, commit receipt, cursor evidence and reader probe apply. Both read the rendered amount. The declared side uses the controller's key. The observed side uses the actual model passed to the [final amount filter](card.py).

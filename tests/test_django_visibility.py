@@ -4,8 +4,9 @@ import json
 import unittest
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from io import StringIO
+from itertools import product
 
-from rowprobekit.django_visibility import check_visibility
+from rowprobekit.django_visibility import check_visibility, selected_row
 
 OLD = ("private-old", 987654)
 NEW = ("private-new", 987654)
@@ -156,6 +157,7 @@ class VisibilityTests(unittest.TestCase):
             ("lookup", "lookup"),
             ("corroborate", "corroboration"),
             ("fetched_keys", "fetch"),
+            ("selected", "selection"),
             ("probe", "probe"),
         ):
             for kind, label in ((TimeoutError, "timeout"), (RuntimeError, "error")):
@@ -167,6 +169,169 @@ class VisibilityTests(unittest.TestCase):
 
                 self.check("error", stage + "_" + label, **{name: broken})
                 self.assertEqual(calls, [1])
+
+    def test_selected_and_declared_use_the_same_lookup_and_probe(self):
+        calls = []
+
+        def call(name, result):
+            calls.append(name)
+            return self.reader.select(result)
+
+        def selected():
+            calls.append("selected")
+            return OLD
+
+        result = self.check(
+            "fail",
+            "wrong_selection",
+            lookup=lambda: call("lookup", NEW),
+            selected=selected,
+            fetched_keys=lambda: (NEW[0], OLD[0]),
+            probe=lambda: call("probe", NEW),
+        )
+        self.assertEqual(calls, ["lookup", "selected", "probe"])
+        self.assertEqual(result["declared"]["finding"], "current")
+        self.assertEqual(result["selected"]["finding"], "wrong_origin")
+        self.assertEqual(result["selected"]["reply"], "match")
+        reverse = self.check(
+            "fail",
+            "wrong_claim",
+            lookup=lambda: self.reader.select(OLD),
+            selected=lambda: NEW,
+            fetched_keys=lambda: (NEW[0], OLD[0]),
+        )
+        self.assertEqual((reverse["declared"]["verdict"], reverse["selected"]["verdict"]), ("fail", "pass"))
+
+    def test_only_omitting_selected_is_an_opt_out(self):
+        original = self.check("pass", "current")
+        self.assertFalse({"declared", "selected", "fetched_rows"} & original.keys())
+        self.check("review", "fetch_unknown", selected=lambda: NEW)
+        self.check("review", "fetch_unknown", selected=lambda: NEW, fetched_keys=lambda: None)
+        for selected in (None, False, lambda: None, lambda: (True, NEW[1]), lambda: (" ", 0)):
+            result = self.check(
+                "review", "selection_unknown", selected=selected, fetched_keys=lambda: (NEW[0],)
+            )
+            self.assertEqual(result["declared"]["verdict"], "pass")
+            self.assertEqual(result["selected"]["verdict"], "review")
+
+    def test_one_verdict_matches_the_two_separate_checks_across_2352_combinations(self):
+        other = ("private-other", NEW[1])
+        values = (OLD, NEW, (NEW[0], 11), other, None, (None, NEW[1]), (True, 0))
+        receipts = ((), (OLD[0],), (NEW[0],), (OLD[0], NEW[0]), (" ",), (None,))
+        priority = ("pass", "review", "fail", "error")
+
+        def run(value, keys, visible, execute, **options):
+            return check_visibility(
+                self.reader,
+                previous=OLD,
+                expected=NEW,
+                committed=NEW,
+                lookup=lambda: self.reader.select(value) if execute else value,
+                fetched_keys=lambda: keys,
+                probe=lambda: self.reader.select(visible),
+                **options,
+            )["verdict"]
+
+        for setup in product(receipts, (NEW, OLD, other, None), (True, False)):
+            separate = [run(value, *setup) for value in values]
+            for i, j in product(range(len(values)), repeat=2):
+                joint = run(values[i], *setup, selected=lambda index=j: values[index])
+                self.assertEqual(joint, max(separate[i], separate[j], key=priority.index))
+
+    def test_missing_one_source_does_not_erase_a_proven_failure(self):
+        options = {"fetched_keys": lambda: (OLD[0], NEW[0])}
+        self.check(
+            "fail", "wrong_origin", lookup=lambda: self.reader.select(OLD), selected=lambda: None, **options
+        )
+        self.check(
+            "fail", "wrong_origin", lookup=lambda: self.reader.select(None), selected=lambda: OLD, **options
+        )
+        self.check(
+            "review",
+            "lookup_unknown",
+            lookup=lambda: self.reader.select(None),
+            selected=lambda: NEW,
+            **options,
+        )
+        result = self.check(
+            "review", "fetch_conflict", selected=lambda: OLD, fetched_keys=lambda: (NEW[0],)
+        )
+        self.assertEqual(result["selected"]["finding"], "fetch_conflict")
+
+    def test_current_source_with_wrong_amount_and_old_reader_are_distinct(self):
+        result = self.check(
+            "fail",
+            "wrong_selection",
+            selected=lambda: (NEW[0], NEW[1] - 1),
+            fetched_keys=lambda: (NEW[0],),
+        )
+        self.assertEqual(result["selected"]["finding"], "wrong_reply")
+        options = {"lookup": lambda: OLD, "selected": lambda: OLD, "fetched_keys": lambda: ()}
+        self.check("fail", "reuse_possible", **options)
+        self.check("fail", "reader_behind", probe=lambda: self.reader.select(OLD), **options)
+
+    def test_selection_evidence_must_be_passive_on_the_original_connection(self):
+        def switch():
+            self.reader.connection = object()
+            return NEW
+
+        for fn, why in ((switch, "reader_changed"), (self.reader.select, "observer_query")):
+            result = self.check("review", why, selected=fn, fetched_keys=lambda: (NEW[0],))
+            self.assertIsNone(result["probe_selects"])
+
+    def test_fetch_log_seals_before_selection_can_advance_a_cursor(self):
+        seen = [OLD[0]]
+
+        def advances_log():
+            seen.append(NEW[0])
+            return NEW
+
+        result = self.check(
+            "review", "fetch_conflict", selected=advances_log, fetched_keys=lambda: tuple(seen)
+        )
+        self.assertEqual(result["fetched_rows"], 1)
+        self.assertEqual(len(seen), 2)
+
+    def test_flat_values_are_not_identity_tokens(self):
+        from enum import Enum
+
+        class Shared(Enum):
+            SINGLE = "common"
+
+        for row in (None, True, "A", 3, 0.5, b"a", Shared.SINGLE, Ellipsis, NotImplemented):
+            self.assertIsNone(
+                selected_row(((row, NEW[0]),), ((row, NEW[1]),), rendered=NEW[1], direct=True)
+            )
+
+    def test_terminal_binding_uses_identity_without_rendering_or_querying_a_lazy_page(self):
+        class Private:
+            def __eq__(self, other):
+                raise AssertionError("No model comparisons")
+
+            def __repr__(self):
+                raise AssertionError("No model strings")
+
+            def __iter__(self):
+                raise AssertionError("No lazy page evaluation")
+
+        row, other = Private(), Private()
+        page = ((row, NEW[0]), (other, OLD[0]))
+        events = ((row, NEW[1]),)
+        self.assertEqual(selected_row(page, events, rendered=NEW[1], direct=True), NEW)
+        for rows, observed, final, direct in (
+            (Private(), events, NEW[1], True),
+            (page, ((Private(), NEW[1]),), NEW[1], True),
+            (page + page, events, NEW[1], True),
+            (page, events * 2, NEW[1], True),
+            (page, events, NEW[1], False),
+            (page, events, NEW[1], 1),
+            (page, events, NEW[1] - 1, True),
+            (page, events, Private(), True),
+            (page, ((row, Private()),), NEW[1], True),
+            (page, (), NEW[1], True),
+            (((None, NEW[0]),), ((None, NEW[1]),), NEW[1], True),
+        ):
+            self.assertIsNone(selected_row(rows, observed, rendered=final, direct=direct))
 
 
 if __name__ == "__main__":

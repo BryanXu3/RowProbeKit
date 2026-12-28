@@ -63,6 +63,7 @@ REPLAY_FILES = {
     "research/trigger_sets/visibility/test_visibility.py",
     "research/trigger_sets/visibility/lookup.py",
     "research/trigger_sets/visibility/postgres/README.md",
+    "research/trigger_sets/visibility/postgres/boundaries.py",
     "research/trigger_sets/visibility/postgres/cluster.py",
     "research/trigger_sets/visibility/postgres/measure.py",
     "research/trigger_sets/visibility/postgres/model.py",

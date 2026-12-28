@@ -128,6 +128,18 @@ python -IB examples/django_visibility.py unknown
 
 [复现 18 组本地对照](integrations/oscar_visibility/selection/README.md)。8 组实际显示了旧单，其中 2 组只查声明会通过。再查金额过滤器最终收到的对象，1 组明确失败，1 组因无法确认哪次输出真正显示而转复核。两种检查在不同会话中完成。原版 Oscar 提供订单，错误由本地卡片引入。实验命令成功表示完成了回放，具体结论要看 `paired`。
 
+[一次业务读取，同时核对两处来源](integrations/oscar_visibility/selection/single/README.md)。18 组结论与分开重放一致。每组跑两轮，共 36 个会话、200 次 SELECT。分开重放用了 72 个会话、392 次 SELECT。统计涵盖每次试验的首次读取，不含建表、造数。查询次数无法直接换算为响应速度。
+
+在独立 Python 3.12 环境里，从**当前主分支**安装并运行[最小 Django 示例](examples/django_selection.py)。
+
+```sh
+python -m pip install . Django==5.2.20
+python -IB examples/django_selection.py normal
+python -IB examples/django_selection.py wrong-display
+```
+
+正常情况退出码为 0。最后一条命令故意显示同价旧单，退出码为 1，原因是 `wrong_selection`。换成 `wrong-claim`，页面正确，控制器却记录了旧单。换成 `hidden`，无法确定格式化函数是否提供了最终内容，退出码为 3，留待复核。
+
 ## 看见一条没有出现在回复里的记录
 
 北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。

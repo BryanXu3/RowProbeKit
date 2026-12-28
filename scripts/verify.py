@@ -251,6 +251,8 @@ def main():
         run("-I", "integrations/django_visibility/sample.py")
         count += suite("integrations/oscar_visibility")
         count += suite("integrations/oscar_visibility/selection")
+        count += suite("integrations/oscar_visibility/selection/single")
+        run("-I", "integrations/oscar_visibility/selection/single/run.py", "--check")
         run("-I", "integrations/oscar_visibility/selection/run.py", "--check")
         run("-I", "integrations/oscar_visibility/run.py", "--with-rows", "--check")
         for mode, expected in (("fresh", 0), ("reuse-count", 1), ("unknown", 3)):

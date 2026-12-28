@@ -2,6 +2,7 @@
 
 from .aliasing import alias_pair
 from .brief import format_brief
+from .django_visibility import check_visibility, selected_row
 from .engine import EXIT, compare
 from .fetches import observed
 from .grants import check_grants
@@ -67,6 +68,7 @@ __all__ = [
     "check_records",
     "check_sqlite",
     "check_sqlite_handler",
+    "check_visibility",
     "compare",
     "denied",
     "diff_grants",
@@ -92,6 +94,7 @@ __all__ = [
     "save_report",
     "save_review",
     "schedule_history",
+    "selected_row",
     "trigger_sets",
     "trigger_sets_async",
     "unavailable",

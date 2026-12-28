@@ -67,6 +67,30 @@ Omit `fetched_keys` for the original SELECT-only contract. To require a complete
 
 The checker trusts your coverage and key mapping. It cannot authenticate an observer, check authorization across the page or infer reuse from a COUNT. An unchanged pair can pass with zero rows delivered.
 
+## Check what reached the template
+
+The [standalone example](../../examples/django_selection.py) renders two orders at the same price. Pass `selected` to compare the application's declaration and the final object on the same lookup.
+
+```python
+from rowprobekit import check_visibility, selected_row
+
+result = check_visibility(
+    connection, previous=previous, expected=expected, committed=committed,
+    lookup=lookup, probe=probe, fetched_keys=trace.sealed_keys,
+    selected=lambda: selected_row(
+        trace.page, trace.events, rendered=trace.output, direct=trace.terminal
+    ),
+)
+```
+
+Save `trace.page` as a tuple of (loaded object, original key) pairs. Capture `trace.events` as a tuple of (formatted object, normalized reply) pairs. Materialize the page once. Seal the cursor log by the end of `lookup`. Only set `terminal` to true when the formatter supplies the entire result. The helper requires a unique identity match and a single event whose value equals the output. Re-evaluating a lazy page could issue SQL and create new objects.
+
+Inspect `declared` and `selected` separately. A correct claim paired with a wrong object yields `wrong_selection`. The inverse yields `wrong_claim`. Hidden output or an unbound copy cannot pass. Omitting `selected` preserves the original contract. Explicit `selected=None` requests a check with missing evidence. A requested check requires a complete fetched-key log.
+
+## Preserve the reader
+
+Keep lookup and probe in the intended reader context. Observers must never issue queries, consume lazy iterators or change a transaction. The checker reads [SQLite transaction state](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.in_transaction) or [psycopg transaction status](https://www.psycopg.org/psycopg3/docs/api/objects.html#psycopg.ConnectionInfo.transaction_status) where available. An observable interruption triggers `review / reader_changed`. Starting a transaction implicitly on the first query is allowed. A transition hidden between observations can escape detection. [Repeat the PostgreSQL checks](../../research/trigger_sets/visibility/postgres/README.md).
+
 ## Replay the controls
 
 Use a fresh interpreter with Django 5.2 installed. No network or external database is needed.
