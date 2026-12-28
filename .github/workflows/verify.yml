@@ -87,4 +87,6 @@ jobs:
           python -IB integrations/oscar_visibility/test_visibility.py
           python -IB integrations/oscar_visibility/run.py --check
           python -IB integrations/oscar_visibility/run.py --with-rows --check
+          python -IB integrations/oscar_visibility/selection/test_selection.py
+          python -IB integrations/oscar_visibility/selection/run.py --check
           python -IB research/trigger_sets/visibility/run.py --check

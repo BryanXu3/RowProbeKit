@@ -141,6 +141,10 @@ PYTHONPATH=src python3 -S -B -m unittest discover -s tests -p test_trigger_sets.
 
 [The tests](../../tests/test_trigger_sets.py) also enumerate all 128 failure assignments to the seven proper endpoint subsequences of a four-step path. The full path always fails. This tests arbitrary non-monotone patterns separately from the order fixtures.
 
+## Follow a read to the screen
+
+The [read experiments](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#visibility) cover three separate questions. Can a read transaction see the latest commit? Did the [order query](../../integrations/oscar_visibility/README.md) fetch a page or only count it? Which of those objects supplied the [rendered amount](../../integrations/oscar_visibility/selection/README.md)? The view replays independent, pinned experiments with a different fixture at each stage. It has no connection to a shop.
+
 ## Optional local Django Oscar check
 
 With [the pinned dependencies](../../integrations/oscar_orders/requirements.txt) installed, run in a fresh interpreter.

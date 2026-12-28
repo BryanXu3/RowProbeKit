@@ -78,15 +78,11 @@ def view_case(orders, key, record):
     for row in record["sequences"]:
         word = tuple(row["path"])
         trace = list(events(orders, key, word))
-        mismatch = [
-            i for i, (reply, goal, source) in enumerate(trace) if not reply or goal != source
-        ]
+        mismatch = [i for i, (reply, goal, source) in enumerate(trace) if not reply or goal != source]
         outcome = row["outcome"]
         check(bool(mismatch) == (outcome != "pass"), "Visible fixture disagrees with result")
         if mismatch:
-            check(
-                (mismatch[0] < len(trace) - 1) == (outcome == "earlier"), "Unexpected failure point"
-            )
+            check((mismatch[0] < len(trace) - 1) == (outcome == "earlier"), "Unexpected failure point")
             check((trace[mismatch[0]][2] == "missing") == (outcome == "unknown"), "Unexpected gap")
         projected.append({**row, "trace": trace, "positions": sizes[word]})
     keep = (
@@ -121,9 +117,7 @@ def oscar_results(cases):
         check(saved["paths"][key] == cases[key]["prefix"], "Order path differs")
         field = "calls" if method == "trigger_sets" else "shrink_calls"
         check(row["calls"] == cases[key][field], "Order counts differ")
-        selected.setdefault(key, {})[method] = {
-            k: row[k] for k in ("calls", "sessions", "order_selects")
-        }
+        selected.setdefault(key, {})[method] = {k: row[k] for k in ("calls", "sessions", "order_selects")}
     check(set(selected) == {"v05", "v10", "v13"}, "Missing Oscar example")
     return selected
 
@@ -302,11 +296,7 @@ def order_view():
             "finding": reason,
             "origin": "unknown" if masked else "different" if stale else "match",
             "reply": "different" if stale and insert == "different" else "match",
-            "reader": "unknown"
-            if masked
-            else "previous"
-            if changed and mode == "held"
-            else "current",
+            "reader": "unknown" if masked else "previous" if changed and mode == "held" else "current",
             "probe_selects": None if masked else 1,
         }
         check(all(row[k] == value for k, value in expected.items()), "Unexpected page outcome")
@@ -343,13 +333,131 @@ def order_view():
     return {"rows": projected, "counts": counts}
 
 
+def display_view():
+    """Reconcile the public display decisions with the two independent gate runs."""
+    source = HERE.parents[1] / "integrations/oscar_visibility/selection/results.json"
+    raw = json.loads(source.read_bytes())
+    modes = (
+        "normal",
+        "honest_old",
+        "wrong_display",
+        "wrong_claim",
+        "missing_rows",
+        "reuse",
+        "substitute",
+        "hidden",
+        "broken",
+    )
+    check(
+        raw["format"] == "rowprobekit/oscar-selection-v1"
+        and raw["passes"] == 2
+        and (raw["django"], raw["django_oscar"]) == ("5.2.20", "4.2.1"),
+        "Different rendering fixture",
+    )
+    check(
+        [(r["case"], r["mode"]) for r in raw["rows"]] == list(product(("equal", "different"), modes)),
+        "Missing or duplicate rendering control",
+    )
+    rows = []
+    for row in raw["rows"]:
+        case, mode = row["case"], row["mode"]
+        claim = "older" if mode in ("honest_old", "wrong_claim", "reuse") else "latest"
+        displayed = {
+            "honest_old": "older",
+            "wrong_display": "older",
+            "reuse": "reused",
+            "substitute": "detached",
+            "hidden": "older",
+            "broken": "error",
+        }.get(mode, "latest")
+        stale = displayed in ("older", "reused")
+        reply = "unknown" if mode == "broken" else "different" if stale and case == "different" else "match"
+        binding = {"hidden": "unbound_output", "substitute": "unbound_object", "broken": None}.get(
+            mode, "bound"
+        )
+        reads = 0 if mode == "reuse" else 2
+        fetched = None if mode in ("broken", "missing_rows") else reads
+        results = {}
+        for key in ("declared", "observed"):
+            origin = claim if key == "declared" else displayed
+            if mode == "broken":
+                gate, reason = "error", "lookup_error"
+            elif mode == "missing_rows":
+                gate, reason = "review", "fetch_unknown"
+            elif key == "observed" and binding != "bound":
+                gate, reason = "review", "lookup_unknown"
+            elif mode == "reuse":
+                gate, reason = "fail", "reuse_possible"
+            elif origin == "older":
+                gate, reason = "fail", "wrong_origin"
+            elif reply == "different":
+                gate, reason = "fail", "wrong_reply"
+            else:
+                gate, reason = "pass", "current"
+            results[key] = {
+                "verdict": gate,
+                "finding": reason,
+                "probe_selects": 1 if gate in ("pass", "fail") else None,
+            }
+        outcomes = [v["verdict"] for v in results.values()]
+        paired = next(k for k in ("error", "fail", "review", "pass") if k in outcomes)
+        expected = {
+            "case": case,
+            "mode": mode,
+            "claim": claim,
+            "displayed": displayed,
+            "reply": reply,
+            "selects": reads,
+            "page_rows": reads,
+            "fetched_rows": fetched,
+            "binding": binding,
+            **results,
+            "paired": paired,
+        }
+        check(row == expected, "Rendering observation differs from the card contract")
+        rows.append(expected)
+    stale = [item for item in rows if item["displayed"] in ("older", "reused")]
+    check(raw["conditions"] == len(rows) == 18 and raw["stale"] == len(stale) == 8, "Stale display count")
+    passed = {
+        k: sum((r[k] if k == "paired" else r[k]["verdict"]) == "pass" for r in stale)
+        for k in ("declared", "observed", "paired")
+    }
+    check(
+        passed == raw["stale_passed"] == {"declared": 2, "observed": 0, "paired": 0}, "Changed stale passes"
+    )
+    pairs = Counter(r["paired"] for r in rows)
+    moved = Counter(r["paired"] for r in rows if r["declared"]["verdict"] == "pass")
+    check(pairs == raw["paired_verdicts"] and moved == raw["from_pass"], "Paired verdict mismatch")
+    total = 0
+    for key in ("declared", "observed"):
+        counts = {
+            "first": 72,
+            "writer": 36,
+            "lookup": 2 * sum(r["selects"] for r in rows),
+            "probe": 2 * sum(r[key]["probe_selects"] or 0 for r in rows),
+            "marker": 0,
+            "marker_renders": 32,
+        }
+        check(counts == raw["costs"][key], "Rendering cost mismatch")
+        total += sum(counts.values()) - counts["marker_renders"]
+    check(total == 392, "Total SELECTs changed")
+    controls = [
+        {"strategy": "index", "selects": 2, "page_rows": 1, "equal": None, "identical": None},
+        {"strategy": "rescan", "selects": 3, "page_rows": 3, "equal": True, "identical": False},
+        {"strategy": "preload", "selects": 2, "page_rows": 2, "equal": True, "identical": True},
+    ]
+    check(controls == raw["indexing_control"], "Lazy page control differs")
+    return {"rows": rows, "indexing": controls, "selects": total, "passed": passed, "moved": dict(moved)}
+
+
 def render():
     orders = Orders()
     report = json.loads((HERE / "results.json").read_bytes())
     check(report["format"] == "rowprobekit/trigger-study-v1", "Study version changed")
     cases = {k: view_case(orders, k, report["cases"][k]) for k in EXAMPLES}
     data = {
-        "schema": "trigger-view/5",
+        "schema": "trigger-view/6",
+        "display": display_view(),
         "orders": order_view(),
         "visibility": visibility(),
         "transfer": transfer_comparison(orders, report["summary"]),

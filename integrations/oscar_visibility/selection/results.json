@@ -1,0 +1,85 @@
+{
+  "format": "rowprobekit/oscar-selection-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "conditions": 18,
+  "stale": 8,
+  "stale_passed": {
+    "declared": 2,
+    "observed": 0,
+    "paired": 0
+  },
+  "paired_verdicts": {
+    "pass": 2,
+    "fail": 9,
+    "review": 5,
+    "error": 2
+  },
+  "from_pass": {
+    "pass": 2,
+    "fail": 1,
+    "review": 3
+  },
+  "costs": {
+    "declared": {
+      "first": 72,
+      "writer": 36,
+      "lookup": 64,
+      "probe": 28,
+      "marker": 0,
+      "marker_renders": 32
+    },
+    "observed": {
+      "first": 72,
+      "writer": 36,
+      "lookup": 64,
+      "probe": 20,
+      "marker": 0,
+      "marker_renders": 32
+    }
+  },
+  "indexing_control": [
+    {
+      "strategy": "index",
+      "selects": 2,
+      "page_rows": 1,
+      "equal": null,
+      "identical": null
+    },
+    {
+      "strategy": "rescan",
+      "selects": 3,
+      "page_rows": 3,
+      "equal": true,
+      "identical": false
+    },
+    {
+      "strategy": "preload",
+      "selects": 2,
+      "page_rows": 2,
+      "equal": true,
+      "identical": true
+    }
+  ],
+  "rows": [
+    {"case": "equal", "mode": "normal", "claim": "latest", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "paired": "pass"},
+    {"case": "equal", "mode": "honest_old", "claim": "older", "displayed": "older", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "paired": "fail"},
+    {"case": "equal", "mode": "wrong_display", "claim": "latest", "displayed": "older", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "paired": "fail"},
+    {"case": "equal", "mode": "wrong_claim", "claim": "older", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "observed": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "paired": "fail"},
+    {"case": "equal", "mode": "missing_rows", "claim": "latest", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": null, "binding": "bound", "declared": {"verdict": "review", "finding": "fetch_unknown", "probe_selects": null}, "observed": {"verdict": "review", "finding": "fetch_unknown", "probe_selects": null}, "paired": "review"},
+    {"case": "equal", "mode": "reuse", "claim": "older", "displayed": "reused", "reply": "match", "selects": 0, "page_rows": 0, "fetched_rows": 0, "binding": "bound", "declared": {"verdict": "fail", "finding": "reuse_possible", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "reuse_possible", "probe_selects": 1}, "paired": "fail"},
+    {"case": "equal", "mode": "substitute", "claim": "latest", "displayed": "detached", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "unbound_object", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "review", "finding": "lookup_unknown", "probe_selects": null}, "paired": "review"},
+    {"case": "equal", "mode": "hidden", "claim": "latest", "displayed": "older", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "unbound_output", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "review", "finding": "lookup_unknown", "probe_selects": null}, "paired": "review"},
+    {"case": "equal", "mode": "broken", "claim": "latest", "displayed": "error", "reply": "unknown", "selects": 2, "page_rows": 2, "fetched_rows": null, "binding": null, "declared": {"verdict": "error", "finding": "lookup_error", "probe_selects": null}, "observed": {"verdict": "error", "finding": "lookup_error", "probe_selects": null}, "paired": "error"},
+    {"case": "different", "mode": "normal", "claim": "latest", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "paired": "pass"},
+    {"case": "different", "mode": "honest_old", "claim": "older", "displayed": "older", "reply": "different", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "paired": "fail"},
+    {"case": "different", "mode": "wrong_display", "claim": "latest", "displayed": "older", "reply": "different", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "fail", "finding": "wrong_reply", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "paired": "fail"},
+    {"case": "different", "mode": "wrong_claim", "claim": "older", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "bound", "declared": {"verdict": "fail", "finding": "wrong_origin", "probe_selects": 1}, "observed": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "paired": "fail"},
+    {"case": "different", "mode": "missing_rows", "claim": "latest", "displayed": "latest", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": null, "binding": "bound", "declared": {"verdict": "review", "finding": "fetch_unknown", "probe_selects": null}, "observed": {"verdict": "review", "finding": "fetch_unknown", "probe_selects": null}, "paired": "review"},
+    {"case": "different", "mode": "reuse", "claim": "older", "displayed": "reused", "reply": "different", "selects": 0, "page_rows": 0, "fetched_rows": 0, "binding": "bound", "declared": {"verdict": "fail", "finding": "reuse_possible", "probe_selects": 1}, "observed": {"verdict": "fail", "finding": "reuse_possible", "probe_selects": 1}, "paired": "fail"},
+    {"case": "different", "mode": "substitute", "claim": "latest", "displayed": "detached", "reply": "match", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "unbound_object", "declared": {"verdict": "pass", "finding": "current", "probe_selects": 1}, "observed": {"verdict": "review", "finding": "lookup_unknown", "probe_selects": null}, "paired": "review"},
+    {"case": "different", "mode": "hidden", "claim": "latest", "displayed": "older", "reply": "different", "selects": 2, "page_rows": 2, "fetched_rows": 2, "binding": "unbound_output", "declared": {"verdict": "fail", "finding": "wrong_reply", "probe_selects": 1}, "observed": {"verdict": "review", "finding": "lookup_unknown", "probe_selects": null}, "paired": "fail"},
+    {"case": "different", "mode": "broken", "claim": "latest", "displayed": "error", "reply": "unknown", "selects": 2, "page_rows": 2, "fetched_rows": null, "binding": null, "declared": {"verdict": "error", "finding": "lookup_error", "probe_selects": null}, "observed": {"verdict": "error", "finding": "lookup_error", "probe_selects": null}, "paired": "error"}
+  ]
+}

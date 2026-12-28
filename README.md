@@ -64,6 +64,8 @@ The [18 configurations](research/trigger_sets/visibility/README.md) test a lates
 
 [Inspect a Django Oscar order page](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#orders-equal-reuse_count-rows). A fresh COUNT runs one SELECT, fetches **zero order rows** and can accompany an old cached page. Recording fetched keys refines the diagnosis in [2 of 15 paired cases](integrations/oscar_visibility/README.md). The normal Oscar view passed all three controls. The stale behavior comes from a local wrapper.
 
+[Which of two £42 orders reached the card?](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#display-equal-wrong_display) A page can fetch both orders and declare the correct one while the template shows the other. In [18 local card controls](integrations/oscar_visibility/selection/README.md), eight showed an older order. Declaration checks passed two of those eight. Checking the final object as well caught one and sent the other for review.
+
 ## Evidence and scope
 
 The [retail demo](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) replays local Django Oscar order lookups. For [24 buyer pairs selected for equal totals](integrations/oscar_orders/PROTOCOL.md), a deliberately faulty cache served the first buyer’s order to the second. [Amount checks flagged 0 pairs and order IDs flagged all 24](integrations/oscar_orders/results.json). The fault is in the [local test handler](integrations/oscar_orders/business.py). These counts describe that fixture only.

@@ -359,6 +359,63 @@ def orders(page, url, snapshot, width, lang):
         page.reload()
 
 
+def display(page, url, snapshot, width, lang):
+    suffix = "-zh" if lang == "zh" else ""
+    page.goto(url + "#orders" + suffix)
+    base = url + "#display" + suffix
+    page.locator(f".read-tabs a[href='#display{suffix}']").click()
+    expect(page.locator(".o-result")).to_have_attribute("data-display-key", "equal-wrong_display")
+    expect(page.locator("#source")).to_have_attribute(
+        "href", "https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_visibility/selection"
+    )
+    expect(page.locator(".read-tabs [aria-current]")).to_have_attribute("href", "#display" + suffix)
+    page.locator("#display-notes summary").click()
+    page.locator("#replay summary").click()
+    length = page.evaluate("history.length")
+    for row in snapshot["rows"]:
+        case, mode = row["case"], row["mode"]
+        page.locator(f'[data-display="{case}"]').click()
+        page.locator("#d-mode").select_option(mode)
+        key = f"{case}-{mode}"
+        expect(page).to_have_url(base + "-" + key)
+        expect(page.locator(".o-result")).to_have_attribute("data-display-key", key)
+        expect(page.locator(".o-result")).to_have_attribute("data-verdict", row["paired"])
+        for n, side in enumerate(("declared", "observed")):
+            proof = page.locator(".d-proof").nth(n)
+            expect(proof).to_have_attribute("data-outcome", row[side]["verdict"])
+            expect(proof.locator("code")).to_have_text(row[side]["finding"])
+        amounts = page.locator(".o-row strong").all_inner_texts()
+        check(amounts[0] == ("£42.00" if case == "equal" else "£57.00"), "Latest amount")
+        check((amounts[0] == amounts[2]) == (row["reply"] == "match"), "Display amount")
+        check((amounts[2] == "—") == (mode == "broken"), "Missing output")
+        rows = "—" if row["fetched_rows"] is None else str(row["fetched_rows"])
+        expect(page.locator(".d-counts dd").nth(2)).to_have_text(rows)
+        expect(page.locator("#cli")).to_have_text(
+            f"python -IB integrations/oscar_visibility/selection/run.py --case {case} {mode}"
+        )
+        expect(page.locator("#replay[open], #display-notes[open]")).to_have_count(2)
+        assert_layout(page, key)
+    check(page.evaluate("history.length") == length, "Display edits added history")
+    page.locator("#d-mode").select_option("hidden")
+    expect(page.locator("#d-mode")).to_be_focused()
+    page.locator("#lang").click()
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("lang", "en" if lang == "zh" else "zh-CN")
+    expect(page.locator(".o-result")).to_have_attribute("data-display-key", "different-hidden")
+    for bad in ("-same-hidden", "-equal-normal-extra", "-equal-constructor", "-equal-__proto__"):
+        page.goto(base + bad)
+        expect(page.locator(".unavailable")).to_be_visible()
+        expect(page.locator(".o-result")).to_have_count(0)
+    if width == 320:
+        page.goto(base)
+        expect(page.locator(".o-result")).to_be_visible()
+        page.evaluate("TRIGGER_VIEW.data.display.rows[0].displayed='older'")
+        page.locator('[data-display="different"]').click()
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#view")).to_be_hidden()
+        page.reload()
+
+
 def corrupted(page, study):
     with TemporaryDirectory() as tmp:
         for name in ("index.html", "study.js", "study.css"):
@@ -398,6 +455,7 @@ def run(page, root):
             transfer(page, url, data["transfer"], width, lang)
             visibility(page, url, data["visibility"], width, lang)
             orders(page, url, data["orders"], width, lang)
+            display(page, url, data["display"], width, lang)
     corrupted(page, study)
     return checks
 
@@ -426,7 +484,7 @@ def main():
         browser.close()
     check(not errors, errors)
     print(
-        f"Offline trigger replay passed: {checks} selections, six regression plans, 72 read schedules, 30 Oscar conditions, two languages, "
+        f"Offline trigger replay passed: {checks} selections, six regression plans, 72 read schedules, 30 Oscar conditions, 18 card controls, two languages, "
         f"{len(WIDTHS)} widths and drift controls."
     )
 

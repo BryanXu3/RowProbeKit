@@ -111,6 +111,12 @@ python -IB examples/django_visibility.py unknown
 
 Expect pass (0), failure (1) and review (3). Import `check_visibility` from `rowprobekit.django_visibility` for an existing test. Supply `fetched_keys` only with a complete, independent log of the target rows. Fetching two orders cannot establish which one the application used. This helper requires the current source, beyond the v0.5.0 download.
 
+### Which object reached the price filter?
+
+[Compare the declared key and the displayed order](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#display-equal-wrong_display). Let the controller declare the latest order and display an earlier one at the same price. The key is present on the page. A trusted observer at the last filter can still see the wrong order.
+
+[Replay all 18 local controls](integrations/oscar_visibility/selection/README.md). Each side runs in an independent session. Two of the eight stale cards passed the declaration check. The combined decision failed one and held the other for review. The test changes a local card while leaving Oscar’s view intact. A successful replay includes intentional failures.
+
 ## See the row that never appeared in the reply
 
 Account A asks for ticket Q3. A change moves the ticket filter from SQL to Python. All seven replies still match, including the refusal after access was revoked. On each of the six allowed conditions, Python receives Q9 as well as Q3. The test policy permits only Q3.

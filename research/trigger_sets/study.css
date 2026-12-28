@@ -393,7 +393,7 @@ footer{padding:24px 0 41px;color:var(--muted);font-size:13px;flex-wrap:wrap}
 }
 
 .v-controls>label{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:9px}
-#v-db{display:block;width:100%;font-size:14px;font-weight:550;line-height:1.5;color:var(--ink);background:white;border:1px solid #cddbd5;padding:9px 12px;border-radius:9px}
+#v-db,#d-mode{display:block;width:100%;font-size:14px;font-weight:550;line-height:1.5;color:var(--ink);background:white;border:1px solid #cddbd5;padding:9px 12px;border-radius:9px}
 .v-controls fieldset{margin-top:15px}
 .v-engine-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:17px}
 .v-engine-grid button{display:flex;flex-direction:column;align-items:start;gap:3px;text-align:left;padding:13px 16px;
@@ -421,7 +421,7 @@ footer{padding:24px 0 41px;color:var(--muted);font-size:13px;flex-wrap:wrap}
   .v-engine-grid button b{font-size:13px}
   .v-engine-grid button>.v-evidence{font-size:11px}
   .v-engine-grid button:lang(en) b{min-height:3em}
-  #v-db{font-size:12px;padding-inline:6px}
+  #v-db,#d-mode{font-size:12px;padding-inline:6px}
 }
 
 /* A query counter, an independent order-row observer and the selected key. */
@@ -481,4 +481,35 @@ footer{padding:24px 0 41px;color:var(--muted);font-size:13px;flex-wrap:wrap}
   .o-lab .v-controls fieldset:nth-child(2) button{flex-basis:100px}
   .o-row{font-size:12px;gap:4px;padding:10px 6px}
   .o-result .panel-top .o-badge{font-size:12px;padding:4px 7px}
+}
+
+/* A price has two separate witnesses, even when both amounts are identical. */
+.d-lab .v-controls fieldset{margin:0 0 16px}
+.d-lab .v-controls>label{font-size:13px;font-weight:530;color:var(--sub)}
+#d-mode{max-width:100%;cursor:pointer}
+.d-checks{margin-top:24px;display:grid;gap:12px}
+.d-proof{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 15px;background:white;border:1px solid var(--edge);border-radius:11px}
+.d-proof span{font-size:14px;font-weight:560;letter-spacing:-.02em}
+.d-proof b{display:flex;align-items:center;gap:5px;font-size:13px;color:#99481b;font-weight:600}
+.d-proof b svg{width:16px;height:16px}
+.d-proof[data-outcome=pass] b{color:var(--pine)}
+.d-proof[data-outcome=review] b{color:#585b83}
+.d-proof code{grid-column:1/-1;font-size:12px;color:var(--sub)}
+.d-lab .o-result small{margin-top:auto;padding-top:14px;border-top:1px solid var(--edge);color:var(--sub);font-size:13px}
+.d-lab .o-rows{margin-bottom:17px}
+.d-lab .o-result p{margin:7px 0 14px}
+@media(max-width:740px){
+  .d-checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:17px}
+  .d-proof{grid-template-columns:1fr;padding:11px}
+  .d-proof span,.d-proof b{font-size:12px}
+  .d-proof code{font-size:11px;overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+  .read-tabs{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .read-tabs a{display:grid;place-items:center;height:100%;line-height:1.35;padding:6px 3px}
+  .d-lab .o-row{padding:10px;grid-template-columns:1.2fr 1fr 1fr;font-size:12px}
+  .d-lab .o-row strong{font-size:13px}
+  .d-lab .panel-top{flex-wrap:wrap}
+  .d-lab .panel-top h2{font-size:16px}
+  .d-lab .panel-top .o-badge{font-size:12px}
 }

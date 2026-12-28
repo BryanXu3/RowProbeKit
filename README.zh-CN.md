@@ -122,6 +122,12 @@ python -IB examples/django_visibility.py unknown
 
 三次分别通过、失败、需复核，退出码为 0、1、3。接入已有测试时，从 `rowprobekit.django_visibility` 导入 `check_visibility`。只有在独立观察到全部目标行时才传入 `fetched_keys`。取回两条记录，仍不能证明应用最终选了哪条。该接口在当前源码中提供，旧版 v0.5.0 下载包没有这个接口。
 
+### 订单页取回了两行，卡片到底显示了哪行？
+
+[比较两笔同价订单](https://bryanxu3.github.io/RowProbeKit/research/trigger_sets/#display-zh-equal-wrong_display)。第一笔和第二笔都是 42 英镑。控制器声明用第二笔，页面也确实查到了它。模板最终却用第一笔来显示金额。这时金额、声明和完整取行记录都可能通过。
+
+[复现 18 组本地对照](integrations/oscar_visibility/selection/README.md)。8 组实际显示了旧单，其中 2 组只查声明会通过。再查金额过滤器最终收到的对象，1 组明确失败，1 组因无法确认哪次输出真正显示而转复核。两种检查在不同会话中完成。原版 Oscar 提供订单，错误由本地卡片引入。实验命令成功表示完成了回放，具体结论要看 `paired`。
+
 ## 看见一条没有出现在回复里的记录
 
 北区账号 A 查取书单 Q3。候选实现从 SQL 中去掉了取书号，改在 Python 里过滤。七组条件下回复都没变，包括一次撤权后的拒绝。但六组允许条件中，应用每次都先拿到了同账号的 Q9。这违反了事先写下的单行读取范围。打开[查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite)，在“取回再过滤”和“精确查询”之间切换，直接看区别。

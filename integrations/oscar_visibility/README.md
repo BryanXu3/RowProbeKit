@@ -41,6 +41,10 @@ The [paired result](row_evidence.json) changes 2 of 15 findings. On both updates
 
 `--with-rows --check` runs both settings twice on fresh customers and checks both snapshots byte for byte. Each setting accounts for 30 sessions and 186 SELECTs. Use `--with-rows --json` for the paired rows or combine the flag with `--case` for one detailed diagnosis. The observer covers this fixture's two known query shapes only.
 
+## After the fetch
+
+The cursor can record both orders. [Compare the key declared by a controller with the object actually rendered](selection/README.md) in a local card. The main observer here stops at the unrendered Oscar page.
+
 ## Integration and cost
 
 [first_page](store.py) gives a Django test request a fixture user and dispatches `OrderHistoryView.as_view()` without search filters or overrides. It uses the unrendered response context. This covers the application view and default pagination. Login, URL routing, middleware and HTML rendering are outside this test.
