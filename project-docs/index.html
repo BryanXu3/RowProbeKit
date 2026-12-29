@@ -708,6 +708,16 @@ workdir=$(mktemp -d)
 python3.12 -m venv "$workdir/venv"
 "$workdir/venv/bin/python" -m pip install -r integrations/drf_orders/requirements.txt
 "$workdir/venv/bin/python" -IB integrations/drf_orders/run.py --check
+</code></pre></div>
+<h2 id="orders-s19">缓存命中后还会检查权限吗</h2>
+<p>账单看板只显示最新订单的金额。买家 A 先查，买家 B 再查。如果两人金额相同，B 即使拿到了 A 的结果，状态码和 JSON 仍然完全正确。先看<a href="../index.html#view=shop&amp;page=reads&amp;surface=cache&amp;policy=shared&amp;scenario=equal">同价换人</a>，再把命中时的来源隐藏。全部 52 次串单从确认错误变成待核实。把第二列买家轮换 13 位，每位买家在两列出现的次数不变，金额全部不同。此时只核对回复就能发现 52 次错误。</p>
+<div class="guideTable" tabindex="0" role="region" aria-label="缓存键和权限检查、同价换人时串单、撤权后返回 200、未预热且无权时的 SELECT"><table><thead><tr><th scope="col">缓存键和权限检查</th><th scope="col" data-align="right">同价换人时串单</th><th scope="col" data-align="right">撤权后返回 200</th><th scope="col" data-align="right">未预热且无权时的 SELECT</th></tr></thead><tbody><tr><td>共用缓存键，读到对象后检查</td><td data-align="right">52 / 52</td><td data-align="right">176 / 176</td><td data-align="right">176</td></tr><tr><td><a href="../index.html#view=shop&amp;page=reads&amp;surface=cache&amp;policy=scoped&amp;scenario=revoked">只按买家隔离</a></td><td data-align="right">0 / 52</td><td data-align="right">176 / 176</td><td data-align="right">176</td></tr><tr><td><a href="../index.html#view=shop&amp;page=reads&amp;surface=cache&amp;policy=guarded&amp;scenario=equal">只提前检查授权</a></td><td data-align="right">52 / 52</td><td data-align="right">0 / 176</td><td data-align="right">0</td></tr><tr><td><a href="../index.html#view=shop&amp;page=reads&amp;surface=cache&amp;policy=fixed&amp;scenario=repeat">两项同时启用</a></td><td data-align="right">0 / 52</td><td data-align="right">0 / 176</td><td data-align="right">0</td></tr></tbody></table></div>
+<p><strong>为什么隔离了买家，撤权后还是能查到金额？</strong> 本人撤权前后使用同一个缓存键。这个测试接口只在查询到订单后检查对象权限。热缓存直接返回旧结果，绕开了那次检查。把当前授权放到 DRF 的 <code>has_permission</code> 中，每次先检查再读缓存，可以挡住这组撤权访问。对于有权的本人复查，四组都保留 176 次正常命中。</p>
+<p><strong>为什么 403 还要看读取次数？</strong> 冷缓存没有预热，四组都会拒绝。等拿到对象再拒绝的两个版本各执行 176 次 SELECT。回复与来源通过，只能说明没有把金额发出去，读取范围仍需单独核对。</p>
+<p>本地接口使用 DRF、Django LocMemCache 和内存 SQLite。登录态与授权由测试预置。926 单中有 176 位买家，49 人形成 26 对最新订单同价的组合，双向切换得到 52 次请求。各组使用的买家有重叠。观察时将序列化字段实际读取的订单编号随金额写入测试缓存，命中后再取出比对，响应和公开汇总中不含编号。关闭与开启观察共 4,352 对 GET，含每侧 1,824 次预热。实验没有验证真实登录、分布式缓存或并发撤权。</p>
+<p>第一条命令仅用标准库核对结果。第二条在上一节已安装依赖的独立环境中执行原生请求。详见<a href="../integrations/drf_orders/latest/README.md">配对方法与证据边界</a>。</p>
+<div class="guideCode" data-language="sh"><pre tabindex="0"><code>python3 -ISB integrations/drf_orders/latest/audit.py --check
+python -IB integrations/drf_orders/latest/run.py --check
 </code></pre></div></div>
         <div class="sourceLinks"><a href="ORDERS.md">查看 Markdown 原文 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a href="../index.html#view=shop">打开对应实验 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>

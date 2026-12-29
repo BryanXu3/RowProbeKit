@@ -4,6 +4,23 @@ RowProbeKit tests deterministic, read-only Python functions and agent tools. It 
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
 
+## Does a buyer-specific cache key handle revocation?
+
+[Switch buyers](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal&lang=en) on a local DRF billing endpoint. All **52 equal-price switches** return the expected bytes while serving the other buyer’s order. With different prices, checking the response catches all 52.
+
+| Control | Equal-price mix-ups | HTTP 200 after revocation |
+| --- | ---: | ---: |
+| Shared key, check on a miss | 52 / 52 | 176 / 176 |
+| [Buyer key only](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=scoped&scenario=revoked&lang=en) | 0 / 52 | 176 / 176 |
+| [Early grant check only](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=guarded&scenario=equal&lang=en) | 52 / 52 | 0 / 176 |
+| [Both controls](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=fixed&scenario=repeat&lang=en) | 0 / 52 | 0 / 176 |
+
+Both controls preserve all 176 legitimate repeat hits. On a cold denial every version returns 403, but checking only on a miss still loads an order. The [paired Django cache replay](integrations/drf_orders/latest/README.md) uses preset grants and a public ledger. Verify the saved counts on `main` with Python 3.11+.
+
+```sh
+python3 -ISB integrations/drf_orders/latest/audit.py --check
+```
+
 ## What can change after the serializer finishes?
 
 Six pages, 47 prices, 12 equal-price substitutions. The final JSON is byte-for-byte identical in each pair. Move the rewrite across the response pipeline of a local Django REST Framework service.

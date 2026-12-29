@@ -8,6 +8,7 @@ from math import isfinite
 from statistics import median
 
 from integrations.drf_orders.audit import checked as check_order_api
+from integrations.drf_orders.latest.audit import checked as check_latest
 from integrations.oscar_commits.outbox import check_rows as check_outbox
 from integrations.oscar_commits.study import ROOT as TX_FOLDER
 from integrations.oscar_commits.study import check_rows
@@ -466,6 +467,7 @@ def shop_pages():
     return {
         "amounts": {"synthetic": synthetic, "aggregate": aggregate, "coverage": coverage},
         "api": check_order_api(),
+        "latest": check_latest(),
         "source": sample.stats,
         "focus": _traces(sample),
         "reads": reads,

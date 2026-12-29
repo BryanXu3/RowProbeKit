@@ -246,6 +246,8 @@ def main():
     count += suite("integrations/oscar_commits", modules=() if args.oscar else ("slots", "study"))
     count += suite("integrations/drf_orders", modules=("audit",))
     run("-I", "-S", "integrations/drf_orders/audit.py", "--check")
+    count += suite("integrations/drf_orders/latest", modules=("audit",))
+    run("-I", "-S", "integrations/drf_orders/latest/audit.py", "--check")
     count += suite("integrations/oscar_page/amounts", modules=("verify", "coverage"))
     run("-I", "-S", "integrations/oscar_page/amounts/coverage_audit.py", "--check")
     if args.oscar:

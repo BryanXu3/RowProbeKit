@@ -4,6 +4,23 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 
 [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
+## 缓存按买家隔离，撤权后还能查到金额吗？
+
+在本地 DRF 账单接口[切换同价买家](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal)。共用缓存键时，**52 次都取错了订单**，状态码和响应字节却完全吻合。改成异价对照，只看回复就能发现全部 52 次错误。
+
+| 应用策略 | 同价切换时串单 | 撤权后返回 200 |
+| --- | ---: | ---: |
+| 共用缓存键，加载订单后鉴权 | 52 / 52 | 176 / 176 |
+| [只按买家隔离](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=scoped&scenario=revoked) | 0 / 52 | 176 / 176 |
+| [只提前检查授权](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=guarded&scenario=equal) | 52 / 52 | 0 / 176 |
+| [两项同时启用](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=fixed&scenario=repeat) | 0 / 52 | 0 / 176 |
+
+两项同时启用仍能保留本人有权复查时的 176 次缓存命中。冷缓存下四组都会返回 403，后置鉴权仍会先查一单。[本地配对回放](project-docs/ORDERS.md#缓存命中后还会检查权限吗)采用公开账本和预置授权。用 Python 3.11+ 在 `main` 分支核对已保存的结果。
+
+```sh
+python3 -ISB integrations/drf_orders/latest/audit.py --check
+```
+
 ## 序列化结束以后，谁还在改金额？
 
 在本地 Django REST Framework 订单接口中，用同样六页、47 个金额做对照。12 个金额换成了另一张同价订单的值，返回的 JSON 连一个字节都没变。把改写位置往后移，判定就会变。

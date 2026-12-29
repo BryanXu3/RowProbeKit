@@ -234,6 +234,7 @@ def site() -> str:
                 "shop.css",
                 "amounts.css",
                 "drf.css",
+                "latest.css",
             )
         ),
         site_js=js
@@ -254,6 +255,7 @@ def site() -> str:
                 "key-lab.js",
                 "amounts.js",
                 "drf.js",
+                "latest.js",
                 "shop.js",
             )
         ),

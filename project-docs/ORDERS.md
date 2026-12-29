@@ -356,3 +356,27 @@ python3.12 -m venv "$workdir/venv"
 "$workdir/venv/bin/python" -m pip install -r integrations/drf_orders/requirements.txt
 "$workdir/venv/bin/python" -IB integrations/drf_orders/run.py --check
 ```
+
+## 缓存命中后还会检查权限吗
+
+账单看板只显示最新订单的金额。买家 A 先查，买家 B 再查。如果两人金额相同，B 即使拿到了 A 的结果，状态码和 JSON 仍然完全正确。先看[同价换人](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal)，再把命中时的来源隐藏。全部 52 次串单从确认错误变成待核实。把第二列买家轮换 13 位，每位买家在两列出现的次数不变，金额全部不同。此时只核对回复就能发现 52 次错误。
+
+| 缓存键和权限检查 | 同价换人时串单 | 撤权后返回 200 | 未预热且无权时的 SELECT |
+| --- | ---: | ---: | ---: |
+| 共用缓存键，读到对象后检查 | 52 / 52 | 176 / 176 | 176 |
+| [只按买家隔离](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=scoped&scenario=revoked) | 0 / 52 | 176 / 176 | 176 |
+| [只提前检查授权](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=guarded&scenario=equal) | 52 / 52 | 0 / 176 | 0 |
+| [两项同时启用](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=fixed&scenario=repeat) | 0 / 52 | 0 / 176 | 0 |
+
+**为什么隔离了买家，撤权后还是能查到金额？** 本人撤权前后使用同一个缓存键。这个测试接口只在查询到订单后检查对象权限。热缓存直接返回旧结果，绕开了那次检查。把当前授权放到 DRF 的 `has_permission` 中，每次先检查再读缓存，可以挡住这组撤权访问。对于有权的本人复查，四组都保留 176 次正常命中。
+
+**为什么 403 还要看读取次数？** 冷缓存没有预热，四组都会拒绝。等拿到对象再拒绝的两个版本各执行 176 次 SELECT。回复与来源通过，只能说明没有把金额发出去，读取范围仍需单独核对。
+
+本地接口使用 DRF、Django LocMemCache 和内存 SQLite。登录态与授权由测试预置。926 单中有 176 位买家，49 人形成 26 对最新订单同价的组合，双向切换得到 52 次请求。各组使用的买家有重叠。观察时将序列化字段实际读取的订单编号随金额写入测试缓存，命中后再取出比对，响应和公开汇总中不含编号。关闭与开启观察共 4,352 对 GET，含每侧 1,824 次预热。实验没有验证真实登录、分布式缓存或并发撤权。
+
+第一条命令仅用标准库核对结果。第二条在上一节已安装依赖的独立环境中执行原生请求。详见[配对方法与证据边界](../integrations/drf_orders/latest/README.md)。
+
+```sh
+python3 -ISB integrations/drf_orders/latest/audit.py --check
+python -IB integrations/drf_orders/latest/run.py --check
+```
