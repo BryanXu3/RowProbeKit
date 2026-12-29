@@ -19,6 +19,7 @@ from integrations.oscar_orders.conditional import decimal, expected, lengths, me
 from integrations.oscar_orders.regression import ARMS, BUDGET, REQUIRED, retained
 from integrations.oscar_orders.study import score
 from integrations.oscar_orders.traces import collect
+from integrations.oscar_page.amounts.coverage_audit import validate as verify_coverage
 from integrations.oscar_page.amounts.verify import validate as verify_amounts
 from integrations.oscar_page.fields import FORMAT as FIELD_FORMAT
 from integrations.oscar_page.fields import FULL, NEEDED, validate_comparison
@@ -459,8 +460,10 @@ def shop_pages():
     synthetic = load(PAGES / "amounts/results.json")
     aggregate = load(PAGES / "amounts/aggregate.json")
     verify_amounts(synthetic, aggregate)
+    coverage = load(PAGES / "amounts/coverage.json")
+    verify_coverage(coverage)
     return {
-        "amounts": {"synthetic": synthetic, "aggregate": aggregate},
+        "amounts": {"synthetic": synthetic, "aggregate": aggregate, "coverage": coverage},
         "source": sample.stats,
         "focus": _traces(sample),
         "reads": reads,

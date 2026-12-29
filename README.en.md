@@ -30,6 +30,16 @@ The [v0.5.0 portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v
 
 [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
 
+## How much does tracing one row per pair catch?
+
+[Monitor seven rows](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&lang=en) across the seven equal-price pairs. All eight page-local swaps trigger an alert. The traces directly identify only **9 of 18** misplaced totals.
+
+Allow one source to serve both rows and the same plan detects 22 of 30 variants. [Remove one event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&model=reuse&loss=one&scope=all&lang=en). Even watching all 14 rows guarantees an alert in only 16 of 30. The [Django Oscar replay](integrations/oscar_page/amounts/COVERAGE.md) uses controlled changes to 181 original pages. Check the saved results on `main` with Python 3.11+.
+
+```sh
+python -ISB integrations/oscar_page/amounts/coverage_audit.py --check
+```
+
 ## A support agent looks up two £75.60 orders
 
 A new customer asks for their latest invoice. The reply matches, but a rank-only cache serves the previous customer’s order. Switch between [amount and origin checks](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en), then try [order updates](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time&lang=en), [overlapping reads and commits](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit&lang=en), [detection](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&lang=en) and [cost](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost&lang=en).

@@ -1,0 +1,170 @@
+{
+  "format": "oscar-source-coverage-v1",
+  "django": "5.2.20",
+  "django_oscar": "4.2.1",
+  "passes": 2,
+  "ledger": {
+    "pages": 181,
+    "orders": 926,
+    "pages_by_repeated_groups": {
+      "0": 175,
+      "1": 5,
+      "2": 1
+    },
+    "largest_group": 2
+  },
+  "replay": {
+    "tables_matching_ledger": 211,
+    "bound_cells": 1127,
+    "single_event_erasures": 104,
+    "unknown_cells_after_erasures": 104,
+    "requests_each": 422,
+    "plain_selects": 7318,
+    "observed_selects": 7318,
+    "pairs_with_delta": 0
+  },
+  "models": {
+    "permutation": {
+      "variants": 8,
+      "whole_ledger_combinations": 127,
+      "rows_rendered": 57,
+      "wrong_cells": 18,
+      "by_wrong_cells": {
+        "2": 7,
+        "4": 1
+      },
+      "plans": {
+        "first": {
+          "rows": 6,
+          "detected": 7,
+          "located_cells": 7,
+          "loss_trials": 8,
+          "loss_unknown": 8,
+          "robust": 0
+        },
+        "group": {
+          "rows": 7,
+          "detected": 8,
+          "located_cells": 9,
+          "loss_trials": 11,
+          "loss_unknown": 7,
+          "robust": 1
+        },
+        "all": {
+          "rows": 14,
+          "detected": 8,
+          "located_cells": 18,
+          "loss_trials": 22,
+          "loss_unknown": 0,
+          "robust": 8
+        }
+      },
+      "best": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "best_after_loss": [
+        0,
+        0,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8
+      ]
+    },
+    "reuse": {
+      "variants": 30,
+      "whole_ledger_combinations": 16383,
+      "rows_rendered": 201,
+      "wrong_cells": 52,
+      "by_wrong_cells": {
+        "1": 14,
+        "2": 11,
+        "3": 4,
+        "4": 1
+      },
+      "plans": {
+        "first": {
+          "rows": 6,
+          "detected": 18,
+          "located_cells": 18,
+          "loss_trials": 30,
+          "loss_unknown": 30,
+          "robust": 0
+        },
+        "group": {
+          "rows": 7,
+          "detected": 22,
+          "located_cells": 26,
+          "loss_trials": 45,
+          "loss_unknown": 29,
+          "robust": 4
+        },
+        "all": {
+          "rows": 14,
+          "detected": 30,
+          "located_cells": 52,
+          "loss_trials": 90,
+          "loss_unknown": 14,
+          "robust": 16
+        }
+      },
+      "best": [
+        0,
+        8,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "best_after_loss": [
+        0,
+        0,
+        4,
+        8,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        16
+      ]
+    }
+  }
+}

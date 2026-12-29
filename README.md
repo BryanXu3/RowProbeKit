@@ -23,6 +23,16 @@ Use the `main` checkout for this experiment. The v0.5.0 download predates it. Th
 python3 -ISB integrations/oscar_page/amounts/verify.py --check
 ```
 
+## How much does tracing one row per pair catch?
+
+[Monitor seven rows](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&lang=en) across the seven equal-price pairs. All eight page-local swaps trigger an alert. The traces directly identify only **9 of 18** misplaced totals.
+
+Allow one source to serve both rows and the same plan detects 22 of 30 variants. [Remove one event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&model=reuse&loss=one&scope=all&lang=en). Even watching all 14 rows guarantees an alert in only 16 of 30. The [Django Oscar replay](integrations/oscar_page/amounts/COVERAGE.md) uses controlled changes to 181 original pages. Check the saved results on `main` with Python 3.11+.
+
+```sh
+python -ISB integrations/oscar_page/amounts/coverage_audit.py --check
+```
+
 ## Same amount, wrong expense
 
 North and South each have an expense `R17` marked `posted` for ¥4,200. Look up North first, then South. The [example cache](src/rowprobekit/history_demo.py) keys entries by expense number and view. South gets North’s record `n17` instead of `s17`. Every field in the reply still matches.

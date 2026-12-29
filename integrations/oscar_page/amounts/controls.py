@@ -16,7 +16,7 @@ def cached(context):
 
 
 @contextmanager
-def inject(mode, pair=(0, 1)):
+def inject(mode, pair=(0, 1), *, source_map=None):
     if mode == "reorder":
         original = ForNode.render
 
@@ -31,7 +31,7 @@ def inject(mode, pair=(0, 1)):
             yield
         return
 
-    if mode not in ("exchange", "different", "detached", "input_only"):
+    if mode not in ("exchange", "different", "detached", "input_only", "mapping"):
         yield
         return
 
@@ -45,6 +45,16 @@ def inject(mode, pair=(0, 1)):
         ):
             return original(node, context)
         slot = context.get("forloop")["counter0"]
+        if mode == "mapping":
+            rows = cached(context)
+            if len(source_map) != len(rows) or any(
+                type(i) is not int or not 0 <= i < len(rows) for i in source_map
+            ):
+                raise ValueError("Invalid page source map")
+            if source_map[slot] == slot:
+                return original(node, context)
+            with context.push(order=rows[source_map[slot]]):
+                return original(node, context)
         if slot not in (pair if mode == "exchange" else (0,)):
             return original(node, context)
         rows = cached(context)

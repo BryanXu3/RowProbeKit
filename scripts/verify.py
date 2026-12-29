@@ -244,7 +244,8 @@ def main():
     count += suite("integrations/oscar_stdio", modules=() if args.oscar and args.mcp else ("projections",))
     count += suite("integrations/oscar_reads", modules=() if args.oscar else ("monitor", "evidence"))
     count += suite("integrations/oscar_commits", modules=() if args.oscar else ("slots", "study"))
-    count += suite("integrations/oscar_page/amounts", modules=("verify",))
+    count += suite("integrations/oscar_page/amounts", modules=("verify", "coverage"))
+    run("-I", "-S", "integrations/oscar_page/amounts/coverage_audit.py", "--check")
     if args.oscar:
         run("-I", "research/trigger_sets/visibility/run.py", "--check")
         count += suite("research/trigger_sets/visibility", modules=("visibility",))
@@ -254,10 +255,11 @@ def main():
         count += suite("integrations/oscar_visibility/selection")
         count += suite("integrations/oscar_visibility/selection/single")
         count += suite("integrations/oscar_visibility/selection/cost")
-        for module in ("native", "ledger"):
+        for module in ("native", "ledger", "coverage_native"):
             count += suite("integrations/oscar_page/amounts", modules=(module,))
         run("-I", "integrations/oscar_page/amounts/run.py", "--check")
         run("-I", "integrations/oscar_page/amounts/ledger_study.py", "--check")
+        run("-I", "integrations/oscar_page/amounts/coverage_study.py", "--check")
         run("-I", "integrations/oscar_visibility/selection/single/run.py", "--check")
         run("-I", "integrations/oscar_visibility/selection/run.py", "--check")
         run("-I", "integrations/oscar_visibility/run.py", "--with-rows", "--check")

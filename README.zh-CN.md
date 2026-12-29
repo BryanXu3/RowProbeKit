@@ -30,6 +30,16 @@ python3 -ISB integrations/oscar_page/amounts/verify.py --check
 
 [订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
 
+## 每对同价订单只查一行，能发现多少错误？
+
+[从七对同价订单里各查一行](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&lang=zh)，八种页内互换都能报警。直接定位的只有 **18 个错格中的 9 个**。
+
+如果两行能复用同一个来源，同样的七行只能发现 30 种变体中的 22 种。[再拿掉一条观测](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&study=coverage&model=reuse&loss=one&scope=all&lang=zh)，即使 14 行全查，也只有 16 种保证报警。[Django Oscar 回放](integrations/oscar_page/amounts/COVERAGE.md)基于 181 个原始页面构造受控变体。在 `main` 分支用 Python 3.11+ 核对保存的结果。
+
+```sh
+python -ISB integrations/oscar_page/amounts/coverage_audit.py --check
+```
+
 ## 两位顾客各花 £75.60，缓存能分得清吗？
 
 [同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [真实列表与列范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交与回滚](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [漏检分析](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)

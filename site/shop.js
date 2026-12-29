@@ -47,6 +47,7 @@ function createShop(data, initial) {
     state.flow=choose(flows,q.get("flow"));
     state.surface=choose(surfaces,q.get("surface"));
     state.sheet=choose(sheets,q.get("sheet"));
+    readOscarCoverage(state,q);
     state.amountRow=state.page==="reads"&&state.surface==="amounts"?oscarAmountRow(data.amounts,state.sheet,q.get("row")):1;
     state.binding=choose(bindings,q.get("binding"),"exchange");
     if(state.sheet==="2"&&state.binding==="different")state.binding="exchange";
@@ -81,8 +82,11 @@ function createShop(data, initial) {
         q.set("surface",state.surface);
         if(state.surface==="list")q.set("contract",state.contract);
         else if(state.surface==="amounts"){
-          q.set("sheet",state.sheet);q.set("binding",state.binding);
-          if(state.amountRow>1)q.set("row",state.amountRow);
+          if(state.study==="coverage")writeOscarCoverage(state,q);
+          else {
+            q.set("sheet",state.sheet);q.set("binding",state.binding);
+            if(state.amountRow>1)q.set("row",state.amountRow);
+          }
         }
         else if(state.surface==="totals")q.set("aggregate",state.aggregate);
         else q.set("method",state.method);
@@ -126,7 +130,9 @@ function createShop(data, initial) {
     return ({
       pair:[tr("同样的金额，查的是谁的订单？","Whose order is behind the amount?"),
         tr("客服先查顾客 A 的最新订单，再为顾客 B 做同样的查询。切换核对方式，看看第二次查询能否通过。","An agent looks up the latest order for A, then B. Check whether the second call passes.")],
-      reads:state.surface==="amounts"?[tr("两单同价，页面能看出金额取错了吗？","Can a correct total come from the wrong order?"),
+      reads:state.surface==="amounts"&&state.study==="coverage"?[tr("同价订单，最少查几行能发现错位？","How many rows expose a wrong price source?"),
+          tr("926 笔订单共 181 页。5 页各有一对同价订单，另 1 页有两对。逐页重放所有不改变显示内容的同价错位。","Across 926 orders on 181 pages, five pages have one equal-price pair and one has two. We replayed every within-page mix-up that preserves order labels, sequence and totals.")]:
+        state.surface==="amounts"?[tr("两单同价，页面能看出金额取错了吗？","Can a correct total come from the wrong order?"),
           tr("在 Oscar 原生订单页，对照从数据库取回的对象和模板实际用来显示金额的对象。","Compare the objects loaded for an Oscar order page with the objects its installed template used to render each total.")]:
         state.surface==="totals"?[tr("只显示总件数，还要取回每行明细吗？","Does an item total need every line?"),
           tr("把求和交给数据库。在同一张订单列表上，分别检查件数算得对不对、应用收到了哪些订单的汇总。","Let the database sum the quantities. Check both the displayed item counts and which orders the application received.")]:
@@ -151,6 +157,7 @@ function createShop(data, initial) {
   function page(){
     document.title="RowProbeKit · "+tr("订单实测","Retail replay")+" · "+tileName(state.page);
     const [heading,sub]=pagetitle();
+    const targets=menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["amounts",tr("金额来源","Price source")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces");
     return `<main class="wrap studio osShop" id="osMain">
       <div class="osIntro"><div><div class="osEyebrow">${xicon("cart",16)} ${tr("客服查单","Order support")} <span>/</span> Django Oscar <span>×</span> UCI Online Retail</div>
       <h1 id="osHeadline">${heading}</h1><p>${sub}</p></div>
@@ -160,7 +167,7 @@ function createShop(data, initial) {
       </div></div>
       <nav class="osBar" aria-label="${tr('实测内容','Replay sections')}">${sections.map(k=>`<button data-os="page" data-val="${k}" aria-current="${state.page===k?'page':'false'}">${xicon(k)}${tileName(k)}</button>`).join("")}</nav>
       ${state.page==="cost"?menu("channel",[["local",tr("接入与计时","Local integration")],["stdio",tr("跨进程 MCP","MCP over stdio")]],tr("运行方式","Transport"),"osChannels"):""}
-      ${state.page==="reads"?menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["amounts",tr("金额来源","Price source")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces"):""}
+      ${state.page==="reads"?(state.surface==="amounts"?oscarSourceTabs(targets,menu):targets):""}
       ${({pair:pairPage,reads:({service:readPage,list:listPage,amounts:()=>showOscarSources(data.amounts,state,menu),fields:fieldPage,totals:totalPage})[state.surface],time:timePage,commit:commitPage,plans:planPage,cost:state.channel==="stdio"?wirePage:costPage})[state.page]()}
       <div class="osFoot"><div><span>${tr("数据来源","Data")}</span> <a href="https://doi.org/10.24432/C5BW33" target="_blank" rel="noreferrer">Chen, D. · Online Retail</a> <span>·</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
       <div>${tr("发票经筛选和重新编号。订单查询在本地执行，错误加入自有适配器。","Filtered, relabelled invoices. Local queries with faults seeded in our own adapter.")}</div></div>
@@ -829,6 +836,8 @@ ${run}oscar_orders ${args} --out "$result"`]);
       if(strategy==="pinned"&&code==="v13")rows.push([tr("补两步","Add two steps"),tr("同时换顾客与顺位，按来源复核。预期退出 1，原 29 次的分数保持不变。","Change buyer and rank together. Check origins and expect exit 1. The 29-call score stays unchanged."),run+"oscar_orders "+args.replace(" --outputs-only","")+" --require-path A2F B1F"]);
       if(!pair)rows.push([tr("对照复算","Controls"),tr("用内存账单复查 64 种排列和两类随机期望。","Check the original 64 orders and both exact controls on the in-memory ledger."),run+"oscar_orders.conditional --check"]);
       if(!pair&&code==="v06")rows.push([tr("追查漏检","Revisit"),tr("独立复测，穷举第一对的短路径，不进入原分数。","Enumerate short paths for regular pair 1 separately. The first score is unchanged."),run+"oscar_orders.revisit --check"]);
+    }else if(state.page==="reads"&&state.surface==="amounts"&&state.study==="coverage"){
+      rows.push(...oscarCoverageCommands());
     }else if(state.page==="reads"&&state.surface==="amounts"){
       const base="python -IB integrations/oscar_page/amounts/";
       const choice=data.amounts.synthetic.rows.find(r=>String(r.page)===state.sheet&&r.mode===state.binding);
@@ -880,6 +889,7 @@ ${run}oscar_orders ${args} --out "$result"`]);
     const {os:key,val:x}=b.dataset;
     if(key==null)return false;
     if(key==="amountRow")return inspectOscarAmount(b,state,data.amounts);
+    if(changeOscarCoverage(b,state))return true;
     if(key==="save"||key==="saveReads"||key==="saveColumns"||key==="saveTotals"){
       const reads=key==="saveReads",columns=key==="saveColumns",totals=key==="saveTotals";
       const url=URL.createObjectURL(new Blob([JSON.stringify(totals?totalReceipt():columns?columnReceipt():reads?readReceipt():receipt(),null,2)+"\n"],{type:"application/json"}));

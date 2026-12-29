@@ -17,7 +17,17 @@ function inspectOscarAmount(button,state,data){
   return true;
 }
 
-function showOscarSources({synthetic,aggregate},state,menu){
+function oscarSourceTabs(targets,menu){
+  const tabs=menu("study",[["rows",tr("逐行核对","Inspect rows")],["coverage",tr("最少查几行？","Minimum checks")]],
+    tr("金额来源实验","Price source studies"),"srcStudy");
+  return `<div class="srcRoute">${targets}${tabs}</div>`;
+}
+
+function showOscarSources(data,state,menu){
+  return state.study==="coverage"?showOscarCoverage(data.coverage,state,menu):showOscarRows(data,state,menu);
+}
+
+function showOscarRows({synthetic,aggregate},state,menu){
   const current=synthetic.rows.find(r=>String(r.page)===state.sheet&&r.mode===state.binding);
   const choices={
     native:[tr("原生页面","Native page"),tr("每一行的顺序、金额和来源都与账本相符。","Every order appears in the expected position with its own total.")],
@@ -150,4 +160,141 @@ function showOscarSources({synthetic,aggregate},state,menu){
       <p class="srcNote">${tr("三组分别统计。页面与订单各计一次，查询数累计两轮。两侧都保留游标记录。查询数相同不能说明耗时相同。错位由实验注入，未在原生页面发现这类错误。","Each arm is counted separately. Pages and orders count once. SELECTs span two passes with cursor logging on both sides. Equal query counts do not imply equal latency. Swaps were injected only in the controls.")}</p>
       <a href="https://github.com/BryanXu3/RowProbeKit/tree/main/integrations/oscar_page/amounts" target="_blank" rel="noreferrer">${tr("选择规则与复现脚本","Selection rules and scripts")} ↗</a>
     </section>`;
+}
+
+// Only the coverage branch has these options. Retain the original row links verbatim.
+function oscarCoverageOptions(model){
+  return {study:["rows","coverage"],model:["permutation","reuse"],loss:["none","one"],
+    scope:["group","first","all"],pattern:model==="reuse"?["borrow","single","both"]:["single","both"]};
+}
+function readOscarCoverage(state,q){
+  const options=oscarCoverageOptions(q.get("model"));
+  for(const [key,choices] of Object.entries(options)){
+    state[key]=choices.includes(q.get(key))?q.get(key):choices[0];
+  }
+}
+function writeOscarCoverage(state,q){
+  for(const [key,choices] of Object.entries(oscarCoverageOptions(state.model))){
+    if(state[key]!==choices[0])q.set(key,state[key]);
+  }
+}
+function changeOscarCoverage(button,state){
+  const {os:key,val}=button.dataset,options=oscarCoverageOptions(state.model);
+  if(!Object.hasOwn(options,key))return false;
+  if(!options[key].includes(val)||state[key]===val)return true;
+  if(key==="study")pushCurrentRoute();
+  if(key==="model")state.pattern=oscarCoverageOptions(val).pattern[0];
+  state[key]=val;
+  render(`[data-os="${key}"][data-val="${val}"]`);
+  return true;
+}
+function oscarCoverageCommands(){
+  const path="integrations/oscar_page/amounts/";
+  return [
+    [tr("独立复算","Audit"),tr("仅用标准库穷举两种模型各 16,384 种选行方案，核对每个预算的上限。","Enumerate 16,384 monitoring sets per model using the standard library. Check the best result at every budget."),
+      "python -ISB "+path+"coverage_audit.py --check"],
+    [tr("模板重放","Oscar replay"),tr("重放 181 个原页和 30 个变体，再从模板记录中逐条移除金额事件。","Render 181 native pages and 30 controls, then remove recorded price events one at a time."),
+      "python -IB "+path+"coverage_study.py --check"]
+  ];
+}
+
+function oscarCoverageExample(state,menu){
+  // An invented page, unrelated to any buyer. Ground truth stays separate from the visible evidence.
+  const {scope,pattern,loss,model}=state, letters="ABCD";
+  const mapping={borrow:"ABCC",single:"ABDC",both:"BADC"}[pattern];
+  const watched={first:"A",group:"AC",all:letters}[scope];
+  const wrong=[...watched].filter(k=>mapping[letters.indexOf(k)]!==k);
+  const lost=loss==="one"?(wrong[0]||watched[0]):null;
+  const found=wrong.filter(k=>k!==lost);
+  const choices={borrow:tr("D 借用 C","D borrows C"),single:tr("交换 C、D","Swap C/D"),both:tr("两对都换","Swap both")};
+  const rows=[...letters].map((k,i)=>{
+    const src=mapping[i],changed=src!==k;
+    const status=!watched.includes(k)?"skipped":k===lost?"lost":changed?"wrong":"ok";
+    const mark={
+      skipped:tr("未查","Unchecked"),lost:tr("未知","Unknown"),
+      wrong:tr(`取错 · ${src}`,`Wrong · ${src}`),ok:tr(`符合 · ${src}`,`OK · ${src}`)
+    };
+    return `<tr data-evidence="${status}"><th scope="row">${k} <span>£${i<2?"10":"20"}</span></th>
+      <td data-changed="${changed}">${src}</td><td>${mark[status]}</td></tr>`;
+  }).join("");
+  const result=found.length?tr(`发现错位 · ${found.join("、")}`,`Mismatch · ${found.join(", ")}`):
+    lost?tr("证据不足","Unknown"):tr("未发现错位","No mismatch observed");
+  const why=lost?tr(`${lost} 行丢失了金额记录，来源未知。${found.length?"其余证据仍能确认有错。":"剩余证据无法证明这一页正确。"}`,
+    `Row ${lost} lost its event. Its source stays unknown. ${found.length?"Another row still proves a mismatch.":"The remaining checks cannot clear this page."}`):
+    found.length?tr("只有核对到来源不同的行才能直接定位。金额一栏始终不变。","Only checked rows with a different source are located. The visible prices never change."):
+    tr("取错金额的行都没有被查到。只看已查行，这一页与正确页面无法区分。","Every wrong cell is outside the plan. The checked rows look exactly as they would on a correct page.");
+  return `<section class="osPanel covExample" aria-labelledby="covExampleTitle">
+    <h2 id="covExampleTitle">${tr("试一张合成订单页","Try a synthetic page")}</h2>
+    <p class="srcNote">${tr("A、B 同价，C、D 同价。中列揭示实验安排，右列只用所选证据。","A and B share a price, as do C and D. Compare the injected sources with what the checks can see.")}</p>
+    ${menu("pattern",oscarCoverageOptions(model).pattern.map(key=>[key,choices[key]]),tr("注入的错位","Injected fault"),"covPattern")}
+    <table aria-label="${tr("合成错位与实际可查证据","Injected sources and available evidence")}">
+      <thead><tr><th scope="col">${tr("页面显示","Display")}</th><th scope="col">${tr("注入来源","Injected")}</th><th scope="col">${tr("核验结果","Evidence")}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="srcOutcome ${found.length?"fail":"unknown"}" role="status">
+      <b>${result}</b><p>${why}</p>
+    </div>
+  </section>`;
+}
+
+function showOscarCoverage(data,state,menu){
+  const {model,loss,scope}=state, study=data.models[model], reuse=model==="reuse", missing=loss==="one";
+  const selected=study.plans[scope], total=study.variants, score=missing?selected.robust:selected.detected;
+  const curve=missing?study.best_after_loss:study.best, best=curve[selected.rows];
+  const minimum=curve.indexOf(total), proof=data.replay;
+  const planNames={first:tr("每页首对查一行","First pair · one"),group:tr("每对查一端","One per pair"),all:tr("同价行全查","Both per pair")};
+  const label=tr("同预算最优","Best at this budget");
+  const explanation=missing?
+    (reuse?tr("单行借用只留下一个错格。丢掉这一条后，即使全查也不能保证发现。","Borrowing can change a single cell. Losing that one event can defeat even a complete check."):
+      tr("一次交换至少错两行。两端都查，少一条仍能确认有错，但缺证那行仍未知。","A swap changes at least two rows. Check both to retain proof of a fault after either event is lost. The lost source stays unknown.")):
+    (reuse?tr("只要漏查一行，这一行就可以单独借用另一笔同价金额。","Any unchecked row can borrow its partner’s price without changing the checked row."):
+      tr("交换会同时改动两端。每对任选一端就能报警，另一端的具体来源仍未直接核实。","A swap changes both ends. Checking either end detects it. The other source has not been directly verified."));
+  const cases=reuse?tr("30 种包含 8 种交换，另外 22 种会重复使用来源。","The 30 cases include 8 permutations and 22 mappings with repeated sources."):
+    tr("共 8 种。7 种只交换一对，另 1 种在同一页同时交换两对。","Of 8 variants, 7 swap one pair each and 1 swaps two pairs on the same page.");
+  const better=missing?
+    tr("查完含两对的那一页共 4 行，再查另一页的一整对。若还有名额则任选一行。","Check all four on the two-pair page and both ends of another pair. Any remaining check can go elsewhere."):
+    tr("在有两对同价订单的页面每对查一行，剩下四行分给不同页面。","Check one row in each pair on the two-pair page. Spend the other four checks on four separate pages.");
+  const scoreLabel=missing?tr("任失一条仍可发现","Guaranteed after one loss"):tr("能发现的错位","Detected variants");
+  const note=missing?tr(`${selected.loss_trials} 次逐条删证中，${selected.loss_unknown} 次无法定论。只有任意删一条仍能确认有错，才算可靠发现。`,
+      `${selected.loss_unknown} of ${selected.loss_trials} deletions left the decision unknown. A variant counts only if every deletion leaves a mismatch.`):
+    tr(`直接定位 ${selected.located_cells} / ${study.wrong_cells} 个错格。发现一处即可报警。`,`${selected.located_cells} of ${study.wrong_cells} wrong cells located directly. One is enough to flag a variant.`);
+  const columns=curve.map((v,i)=>`<div data-picked="${i===selected.rows}"><b>${v}</b>
+    <i style="height:${Math.max(2,100*v/total)}%"></i><span>${i}</span></div>`).join("");
+  return `<div class="covStudy">
+    <section class="osPanel covPlan" aria-labelledby="covPlanTitle">
+      <div class="osHead"><h2 id="covPlanTitle">${tr("整份账本查哪些行？","Which rows should we check?")}</h2></div>
+      <div class="covMenus">
+        ${menu("model",[["permutation",tr("只允许交换","Swaps only")],["reuse",tr("允许复用","Allow reuse")]],tr("来源规则","Source rule"))}
+        ${menu("loss",[["none",tr("证据完整","Intact")],["one",tr("缺一条","Lose one")]],tr("证据是否完整","Event loss"))}
+      </div>
+      <p class="srcNote">${cases}</p>
+      <div class="covPicks" role="group" aria-label="${tr("整份账本的观察行数","Rows monitored across the ledger")}">
+        ${Object.entries(study.plans).map(([key,row])=>`<button type="button" data-os="scope" data-val="${key}" aria-pressed="${key===scope}">
+          <b>${row.rows} ${tr("行","rows")}</b><span>${planNames[key]}</span></button>`).join("")}
+      </div>
+      <div class="covResults" role="status"><div><span>${scoreLabel}</span><b data-coverage-score>${score} <small>/ ${total}</small></b></div>
+        <div><span>${label}</span><b data-coverage-best>${best} <small>/ ${total}</small></b></div>
+      </div>
+      <p class="srcNote covDetails">${note}</p>
+      <div class="covConclusion"><b>${minimum<0?tr("全查也可能漏检","Full detection is impossible"):tr(`保证全部发现至少要查 ${minimum} 行`,`Full detection requires at least ${minimum} rows`)}</b>
+        <p>${explanation}</p></div>
+    </section>
+    ${oscarCoverageExample(state,menu)}
+    <section class="osPanel covBounds" aria-labelledby="covBudgetTitle">
+      <h2 id="covBudgetTitle">${tr("把同样的观察次数用在别处呢？","Could a different allocation do better?")}</h2>
+      <p class="srcNote">${tr("横轴是整份账本选定的行数，上方数字是该预算最多能发现的变体数。深色列对应当前预算。","Each bar shows the most variants detectable for that many rows across the ledger. The dark bar marks your budget.")}</p>
+      <div class="covChart" role="img" aria-label="${tr("按预算从 0 到 14 行的最优结果","Best scores from 0 to 14 rows")} · ${curve.join(", ")}">${columns}</div>
+      <p class="srcNote">${best>score?tr(`重新分配这 ${selected.rows} 行，最多还能多发现 ${best-score} 种。${better}`,
+        `Reallocating these ${selected.rows} checks can expose ${best-score} more variants. ${better}`):
+        tr("当前方案已达到同预算上限。每个预算独立选行，最优方案不一定沿用前一组观察点。","This plan reaches the budget’s upper bound. Each budget is optimized separately and can select different rows.")}</p>
+    </section>
+    <section class="osPanel covMethod" aria-labelledby="covMethodTitle">
+      <h2 id="covMethodTitle">${tr("怎样核对这些数字？","How were the counts checked?")}</h2>
+      <p class="srcNote">${tr(`Oscar 原生模板重放 ${data.ledger.pages} 个原页和 30 个变体，${proof.tables_matching_ledger} 张表均与账本相符。逐次移除 ${proof.single_event_erasures} 条金额事件，每次只有缺证行变为未知。`,
+        `Oscar rendered ${data.ledger.pages} native pages and 30 variants. All ${proof.tables_matching_ledger} tables matched the ledger. Each of ${proof.single_event_erasures} single-event deletions left just that row unknown.`)}</p>
+      <p class="srcNote">${tr("整页取行凭证始终保留。只对已采集的证据选行，未测采集提速。独立复算检查了全部 16,384 种选行方案。","The page receipt stays intact. Selecting evidence from a full trace measures coverage, not speed. A separate audit checked all 16,384 monitoring sets.")}</p>
+      <div class="osBottom"><button class="osAction" data-open="run">${tr("在本机复现","Run locally")}</button>
+        <a href="https://github.com/BryanXu3/RowProbeKit/blob/main/integrations/oscar_page/amounts/COVERAGE.md" target="_blank" rel="noreferrer">${tr("实验设计和边界","Methods and limits")} ↗</a></div>
+    </section>
+  </div>`;
 }

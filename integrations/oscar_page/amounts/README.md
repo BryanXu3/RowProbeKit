@@ -4,6 +4,8 @@ A currency string alone cannot identify an order. In this isolated test, two ord
 
 This example uses synthetic orders. A [separate replay on the frozen ledger](LEDGER.md) checks all 181 planned pages and reports only aggregate results.
 
+[How many rows need checking?](COVERAGE.md) A further study replays every within-page mapping of equal-price sources. Seven selected rows detect all eight permutations, but only 22 of 30 mappings when reuse is allowed. It also checks what remains provable after one amount event goes missing.
+
 ## Run locally
 
 From the repository root, check both archived summaries with Python 3.11 or later and the standard library alone.

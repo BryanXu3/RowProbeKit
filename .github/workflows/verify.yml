@@ -95,6 +95,8 @@ jobs:
           python -IB integrations/oscar_page/amounts/test_ledger.py
           python -IB integrations/oscar_page/amounts/run.py --check
           python -IB integrations/oscar_page/amounts/ledger_study.py --check
+          python -IB integrations/oscar_page/amounts/test_coverage_native.py
+          python -IB integrations/oscar_page/amounts/coverage_study.py --check
           cp examples/django_selection.py integrations/oscar_visibility/selection/single/test_example.py "$RUNNER_TEMP/"
           python -IB "$RUNNER_TEMP/test_example.py"
           python -IB integrations/oscar_visibility/selection/single/run.py --check

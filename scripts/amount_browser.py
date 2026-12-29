@@ -1,4 +1,4 @@
-"""Check the offline Oscar amount view against the two independently validated local reports."""
+"""Check the offline Oscar amount view against the independently validated local reports."""
 
 import argparse
 import json
@@ -9,11 +9,12 @@ from playwright.sync_api import expect, sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from integrations.oscar_page.amounts.coverage_audit import validate as validate_coverage
 from integrations.oscar_page.amounts.verify import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "integrations/oscar_page/amounts"
-WIDTHS = (1440, 1360, 981, 810, 390, 320)
+WIDTHS = (1440, 1360, 981, 871, 810, 390, 320)
 ROUTE = "#view=shop&page=reads&surface=amounts"
 COMMAND = "python -IB integrations/oscar_page/amounts/"
 
@@ -36,10 +37,10 @@ def layout(page, case):
         page.set_viewport_size({"width": width, "height": 900})
         issue = page.evaluate("""() => {
           if (document.documentElement.scrollWidth > innerWidth + 1) return "viewport";
-          const scopes = ".srcGrid,.srcLedger,.srcSlots,.srcChecks,.osSurfaces";
+          const scopes = ".srcGrid,.srcLedger,.srcSlots,.srcChecks,.osSurfaces,.srcRoute,.covStudy";
           for (const node of document.querySelectorAll(scopes)) {
             for (const el of [node, ...node.querySelectorAll(
-              'button,h2,summary,li,dd,td,th,table,.srcDiagram,.sourceBox,.srcOutcome,.srcFlag,.srcRecord,.srcReason'
+              'button,h2,summary,li,dd,td,th,table,.covChart b,.covChart span,.srcDiagram,.sourceBox,.srcOutcome,.srcFlag,.srcRecord,.srcReason'
             )]) {
               if (!el.clientWidth) continue;
               const b=el.getBoundingClientRect();
@@ -265,11 +266,83 @@ def ledger(page, aggregate):
         )
 
 
+def coverage(page, url, zh, report):
+    suffix = "" if zh else "&lang=en"
+    route = url + "&study=coverage"
+    choose(page, "study", "coverage")
+    expect(page).to_have_url(route + suffix)
+    for model, study in report["models"].items():
+        choose(page, "model", model)
+        for loss in ("none", "one"):
+            choose(page, "loss", loss)
+            curve = study["best_after_loss" if loss == "one" else "best"]
+            expect(page.locator(".covChart b")).to_have_text(list(map(str, curve)))
+            for scope, plan in study["plans"].items():
+                choose(page, "scope", scope)
+                score = plan["robust" if loss == "one" else "detected"]
+                for name, count in (("score", score), ("best", curve[plan["rows"]])):
+                    expect(page.locator(f"[data-coverage-{name}]")).to_have_text(
+                        f"{count} / {study['variants']}"
+                    )
+                expect(page.locator(".covChart [data-picked=true] span")).to_have_text(str(plan["rows"]))
+                watched = {"first": "A", "group": "AC", "all": "ABCD"}[scope]
+                for pattern, wrong in (("single", "CD"), ("both", "ABCD"), ("borrow", "D")):
+                    if pattern == "borrow" and model != "reuse":
+                        continue
+                    choose(page, "pattern", pattern)
+                    lost = next((k for k in watched if k in wrong), watched[0]) if loss == "one" else None
+                    states = [
+                        "skipped"
+                        if k not in watched
+                        else "lost"
+                        if k == lost
+                        else "wrong"
+                        if k in wrong
+                        else "ok"
+                        for k in "ABCD"
+                    ]
+                    actual = page.locator(".covExample tbody tr").evaluate_all(
+                        "els=>els.map(e=>e.dataset.evidence)"
+                    )
+                    check(actual == states, (model, loss, scope, pattern, actual))
+                    expect(page.locator(".covExample .srcOutcome")).to_have_class(
+                        "srcOutcome " + ("fail" if "wrong" in states else "unknown")
+                    )
+                layout(page, (model, loss, scope))
+    link = route + "&model=reuse&loss=one&scope=all" + suffix
+    expect(page).to_have_url(link)
+    page.reload()
+    expect(page.locator(".covExample [data-evidence=lost] th")).to_have_text("D £20")
+    both = page.locator('[data-os="pattern"][data-val="both"]')
+    both.press("Enter")
+    expect(both).to_be_focused()
+    detail = route + "&model=reuse&loss=one&scope=all&pattern=both"
+    expect(page).to_have_url(detail + suffix)
+    page.locator("#lang").click()
+    expect(page).to_have_url(detail + ("&lang=en" if zh else ""))
+    page.locator("#lang").click()
+    choose(page, "study", "rows")
+    page.go_back()
+    expect(page).to_have_url(detail + suffix)
+    expect(page.locator(".covExample [data-evidence=wrong]")).to_have_count(3)
+    page.locator(".covMethod [data-open=run]").click()
+    for index, script in enumerate(("coverage_audit", "coverage_study"), 1):
+        page.locator(f"#run [data-command='{index}']").click()
+        base = COMMAND.replace("-IB", "-ISB") if index == 1 else COMMAND
+        expect(page.locator("#cmdText")).to_have_text(base + script + ".py --check")
+    page.keyboard.press("Escape")
+    page.goto(route + "&model=invalid&loss=bad&scope=__proto__&pattern=borrow" + suffix)
+    expect(page).to_have_url(route + suffix)
+    expect(page.locator('[data-os="pattern"][aria-pressed=true]')).to_have_attribute("data-val", "single")
+
+
 def run(page, site):
     synthetic, aggregate = (
         json.loads((EVIDENCE / name).read_bytes()) for name in ("results.json", "aggregate.json")
     )
     validate(synthetic, aggregate)
+    report = json.loads((EVIDENCE / "coverage.json").read_bytes())
+    validate_coverage(report)
     url = (site / "index.html").as_uri() + ROUTE
     for lang in ("zh", "en"):
         zh = lang == "zh"
@@ -301,6 +374,7 @@ def run(page, site):
             "data-val", "missing_receipt"
         )
         row_links(page, url, zh)
+        coverage(page, url, zh, report)
 
 
 def main():
@@ -328,7 +402,7 @@ def main():
     check(not errors, errors)
     print(
         f"{args.browser} passed 15 controls at {len(WIDTHS)} widths, "
-        "plus every amount row and deep links in both languages offline."
+        "plus all amount rows, 30 coverage conditions and deep links in both languages offline."
     )
 
 

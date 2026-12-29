@@ -114,7 +114,7 @@ def assess(response, table, page_no, ledger, receipt, trace):
     return decisions
 
 
-def request(client, ledger, page, mode, instrument, *, pair=(0, 1)):
+def request(client, ledger, page, mode, instrument, *, pair=(0, 1), source_map=None, assessor=assess):
     from django.db import connection
     from django.urls import reverse
 
@@ -124,7 +124,7 @@ def request(client, ledger, page, mode, instrument, *, pair=(0, 1)):
 
     reads = _Reads()
     with connection.execute_wrapper(reads):
-        with observe() if instrument else nullcontext() as trace, inject(mode, pair):
+        with observe() if instrument else nullcontext() as trace, inject(mode, pair, source_map=source_map):
             response = client.get(reverse("customer:order-list"), {"page": page})
         count = reads.selects
         table = table_of(response)
@@ -133,15 +133,19 @@ def request(client, ledger, page, mode, instrument, *, pair=(0, 1)):
             if mode == "missing_event":
                 trace.cells.pop((0, "amount"), None)
             receipt = None if mode == "missing_receipt" else tuple(reads.delivered)
-            decisions = assess(response, table, page, ledger, receipt, trace)
+            decisions = assessor(response, table, page, ledger, receipt, trace)
         check(count == reads.selects, "Verification executed SQL")
     return table, reads, decisions
 
 
-def paired(clients, ledger, page, mode, *, pair=(0, 1), observed_first=False):
+def paired(
+    clients, ledger, page, mode, *, pair=(0, 1), observed_first=False, source_map=None, assessor=assess
+):
     visits = {}
     for active in (observed_first, not observed_first):
-        visits[active] = request(clients[active], ledger, page, mode, active, pair=pair)
+        visits[active] = request(
+            clients[active], ledger, page, mode, active, pair=pair, source_map=source_map, assessor=assessor
+        )
     before, baseline, _ = visits[False]
     after, reads, decisions = visits[True]
     check((before is None) == (after is None), "Observation changed table availability")
