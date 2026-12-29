@@ -2829,42 +2829,79 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
 }
 @media print{.osRelated{display:none}}
 
-.srcGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(316px,1fr);gap:20px;align-items:start}
+.srcGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:20px;align-items:start}
 .srcGrid .osHead{gap:10px;flex-wrap:wrap}
 .srcNote{font-size:14px;margin-top:11px}
 .srcExample,.srcConditions,.srcLedger{min-width:0}
-.srcDiagram{margin:18px 0;padding:17px;background:var(--faint);border:1px solid var(--stroke);border-radius:14px}
+.srcDiagram{margin:16px 0;padding:17px;background:var(--faint);border:1px solid var(--stroke);border-radius:14px}
 .srcCap,.srcFlows{display:grid;grid-template-columns:1fr minmax(50px,20%) 1fr;align-items:center}
-.srcCap{margin-bottom:5px;font-size:13px;line-height:1.35;color:var(--body)}
+.srcCap{margin-bottom:6px;font-size:13px;line-height:1.35;color:var(--body)}
 .srcCap b{font-weight:520}
 .srcCap b:last-child{grid-column:3}
-.srcFlows svg{display:block;width:100%;max-width:none;fill:none;stroke-width:2;stroke:#629985}
+.srcFlows svg{display:block;width:100%;max-width:none;fill:none;stroke-width:1.5;stroke:#41806b}
 .srcFlows svg .fail{stroke:#b86236}
-.srcFlows svg .unknown{stroke:#8a98a8;stroke-dasharray:5 4}
-.srcFlows .sourceBox{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:6px 13px;height:58px;align-items:center;align-content:center;line-height:1.45;border-radius:9px;border:1px solid var(--stroke);background:white;font-variant-numeric:tabular-nums;margin:4px 0;font-size:13px}
+.srcFlows svg .unknown{stroke:#637898;stroke-dasharray:5 4}
+.srcFlows path[data-active=false]{opacity:.47}
+.srcFlows path[data-active=true]{stroke-width:2.5}
+.srcFlows .sourceBox{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:6px 13px;width:100%;height:58px;align-items:center;align-content:center;text-align:left;line-height:1.45;border-radius:9px;border:1px solid var(--stroke);background:white;font-variant-numeric:tabular-nums;margin:4px 0;font-size:13px}
 .srcFlows .sourceBox+.sourceBox{margin-top:8px}
-.srcFlows .sourceBox span{color:var(--body);font:12px var(--mono)}
+.srcFlows .sourceBox span{color:var(--body);font:13px var(--mono)}
 .srcFlows .sourceBox b{font-size:16px;font-weight:590}
 .srcFlows .sourceBox small{grid-column:1/-1;color:var(--os)}
-.srcFlows .sourceBox.fail{border-color:#e6b897;background:#fffaf4}
-.srcFlows .sourceBox.fail small{color:var(--rust)}
+.srcFlows .sourceBox.fail small[data-mismatch=true]{color:var(--rust)}
 .srcFlows .sourceBox.unknown small{color:#526988}
-.srcOutcome{padding:15px 17px;border-radius:10px;background:var(--pale);color:var(--os);font-size:15px}
-.srcOutcome p{font-size:14px;color:inherit;margin:5px 0 0}
-.srcOutcome.fail{background:var(--salt);color:#803810}
-.srcOutcome.unknown{background:#f1f5fb;color:#455978}
-.srcStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 17px;gap:5px;text-align:center}
+.srcFlows .sourceBox[data-active=true]{border-color:#89aea1;background:#f2f9f6}
+.srcFlows button.sourceBox{--line:#328263;--tint:#f2faf6}
+.srcFlows button.fail{--line:#b86236;--tint:#fff8f2}
+.srcFlows button.unknown{--line:#637898;--tint:#f3f6fb}
+.srcFlows button.sourceBox:hover,.srcFlows button.sourceBox[aria-pressed=true]{background:var(--tint);border-color:var(--line)}
+.srcFlows button.sourceBox[aria-pressed=true]{box-shadow:inset 0 0 0 .6px var(--line)}
+.srcInspection{scroll-margin:18px;border-radius:10px}
+.srcInspection:focus-visible{outline:2px solid #14685488;outline-offset:5px}
+.srcInspection table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.srcInspection tr+tr{border-top:1px solid #e9eeeb}
+.srcInspection th,.srcInspection td{padding:10px 4px;line-height:1.5}
+.srcInspection th{width:27%;font-weight:510;color:var(--body)}
+.srcInspection td:last-child{text-align:right}
+.srcInspection code{display:inline-block;min-width:clamp(54px,6vw,85px);font-size:13px;color:var(--body)}
+.srcInspection tr:first-child :is(th,td,code){font-weight:620;color:var(--ink)}
+.srcInspection tr:first-child :is(th,td){padding-block:1px 11px}
+.srcPager,.srcPager button,.srcFlag{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle}
+.srcPager button{height:33px;width:35px;border-radius:8px;border:1px solid var(--stroke);color:var(--os)}
+.srcPager button:hover,.srcSlots button:hover,.srcSlots button[aria-pressed=true]{background:var(--pale)}
+.srcFlag{font-size:13px;font-weight:570;gap:5px}
+.srcFlag.pass,.srcSlots .pass{color:var(--os)}
+.srcFlag.fail,.srcSlots .fail{color:var(--rust)}
+.srcFlag.unknown,.srcSlots .unknown{color:#455978}
+.osShop .srcReason{font-size:14px;line-height:1.65;padding:11px 14px;border-radius:9px;background:var(--pale);color:var(--os);margin-top:5px}
+.osShop .srcReason.fail,.srcOutcome.fail{background:var(--salt);color:#803810}
+.osShop .srcReason.unknown,.srcOutcome.unknown{background:#f1f5fb;color:#455978}
+.srcOutcome{padding:13px 16px;border-radius:10px;background:var(--pale);color:var(--os);font-size:15px}
+.srcOutcome p{font-size:14px;color:inherit;margin:4px 0 0;line-height:1.65}
+.srcStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0;gap:5px;text-align:center}
 .srcStats div+div{border-left:1px solid var(--stroke)}
 .srcStats dt,.srcChecks dt{font-size:13px;color:var(--body)}
 .srcStats dd,.srcChecks dd{margin:0;font-size:22px;line-height:1.5;font-weight:560}
-.srcSlots{border-top:1px solid var(--stroke);padding-top:15px}
-.srcSlots summary{font-size:14px;cursor:pointer;color:var(--os);font-weight:580}
-.srcSlots ol{list-style:none;padding:0;margin:13px 0 0}
-.srcSlots li,.srcChecks>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;font-size:13px}
-.srcSlots li+li,.srcChecks>div+div{border-top:1px solid var(--stroke)}
-.srcChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;padding:0;margin:18px 0}
-.srcChoices button{border:1px solid var(--stroke);min-height:40px;padding:8px 5px}
+.srcSlots{margin-top:18px;border-top:1px solid var(--stroke)}
+.srcSlots summary{font-size:14px;cursor:pointer;color:var(--os);font-weight:580;padding-top:15px;justify-content:space-between}
+.srcSlots[open] summary svg{transform:rotate(180deg)}
+.srcRecord{margin-top:10px;line-height:1.7;border-radius:8px;padding:8px 12px;background:var(--faint);font-size:13px;color:var(--body)}
+.srcSlots ol{list-style:none;padding:0;margin:12px 0 0}
+.srcSlots button,.srcChecks>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;font-size:13px}
+.srcSlots button{width:100%;padding:11px 9px;border-radius:7px;min-height:44px}
+.srcSlots button b{margin-left:auto;font-weight:570}
+.srcSlots button svg{color:var(--muted)}
+@media(min-width:971px){
+ .srcChecks{display:grid;grid-template-columns:1fr 1fr 1.18fr}
+ .srcChecks>div{display:block;text-align:center;padding:12px 0}
+ .srcChecks>div+div{border-left:1px solid var(--stroke)}
+ .srcChecks dt{font-size:12px}
+ .srcChecks dd{padding-top:4px}
+}
+.srcChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;padding:0;margin:16px 0}
+.srcChoices button{border:1px solid var(--stroke);min-height:39px;padding:8px 5px}
 .srcChoices button[aria-pressed=true]{background:var(--pale);border-color:#94bdb1;box-shadow:none}
+.srcChoices button:nth-child(odd):last-child{grid-column:1/-1}
 .srcChecks{margin:16px 0;border-block:1px solid var(--stroke)}
 .srcChecks dd{font-size:14px}
 .srcConditions .osAction{width:100%;justify-content:center}
@@ -2876,11 +2913,17 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
 .srcLedger tr[data-amount-arm=equal_swap]>*{color:var(--os);font-weight:630;background:#f2faf7}
 .srcLedger>a{display:inline-block;font-size:14px;font-weight:570;margin-top:12px}
 @media(max-width:970px){
- .srcGrid{grid-template-columns:1fr;gap:14px}
- .srcConditions{grid-row:1}
- .srcChoices{grid-template-columns:repeat(4,1fr);margin:13px 0}
- .srcChecks{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 16px;margin:12px 0}
+ .srcGrid{display:flex;flex-direction:column;gap:14px}
+ .srcExample,.srcConditions,.srcOutcome,.srcStats{width:100%}
+ .srcConditions{display:contents}
+ .srcConditions h2{display:none}
+ .srcConditions .srcNote{order:-2;margin:0}
+ .srcConditions .srcChoices{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:0}
+ .srcChoices button{background:#fff}
+ .srcChoices button:nth-child(odd):last-child{grid-column:span 2}
+ .srcChecks{display:flex;align-items:stretch;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0;width:100%}
  .srcChecks>div+div{border:0}
+ .srcStats{margin:0}
 }
 @media(max-width:740px){
  .srcLedger table{font-size:13px;white-space:normal}
@@ -2890,23 +2933,24 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
  .osSurfaces button{padding-inline:4px}
 }
 @media(max-width:580px){
- .srcConditions{grid-row:auto}
- .srcGrid{display:flex;flex-direction:column;gap:14px}
- .srcExample,.srcConditions{width:100%}
- .srcConditions{display:contents}
- .srcConditions h2{display:none}
- .srcConditions .srcNote{order:-2;margin:0}
- .srcChecks{display:grid;margin:0;padding:3px 14px;grid-template-columns:1fr;width:100%;gap:0}
+ .srcChecks{display:grid;padding:3px 14px;grid-template-columns:1fr;gap:0}
  .srcChecks>div+div{border-top:1px solid var(--stroke)}
- .srcConditions .srcChoices{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;margin:0}
- .srcChoices button{min-height:39px;font-size:12px;line-height:1.35;padding:4px;background:#fff}
- .srcDiagram{padding:10px;margin-block:15px}
+ .srcChoices button{min-height:40px;font-size:12px;line-height:1.35;padding:4px}
+ .srcExample .osChoice button{padding:6px 9px;font-size:12px}
+ .srcDiagram{padding:11px;margin-block:14px}
  .srcFlows .sourceBox{padding:5px 8px;grid-template-columns:1fr;gap:1px}
  .srcFlows .sourceBox b{font-size:14px}
  .srcFlows .sourceBox span,.srcFlows .sourceBox small{font-size:11px}
  .srcFlows .sourceBox small{line-height:1.1}
  .srcCap,.srcStats dt{font-size:12px}
  .srcCap,.srcFlows{grid-template-columns:1fr minmax(32px,14%) 1.15fr}
+ .srcInspection table,.srcInspection code{font-size:13px}
+ .srcInspection th,.srcInspection td{padding:10px 1px}
+ .srcInspection th{width:24%}
+ .srcInspection code{min-width:46px}
+ .srcFlag{font-size:12px;gap:3px}
+ .srcPager{gap:5px}
+ .srcPager button{height:36px;width:36px}
  .srcStats dd{font-size:19px}
  .srcLedger table{table-layout:fixed;font-size:12px}
  .srcLedger tr th:nth-child(2){width:20%}
@@ -2918,7 +2962,7 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
  .srcLedger td:last-child{font-size:11px}
  .srcLedger [scope=row]{font-weight:610}
  .osSurfaces button{font-size:12px;white-space:normal}
- .srcNote,.srcOutcome p{font-size:13px}
+ .srcNote,.srcOutcome p,.osShop .srcReason{font-size:13px}
 }
 @media(max-width:480px){
  .osChannels.osSurfaces{grid-template-columns:repeat(6,1fr)}
@@ -2926,13 +2970,16 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
  .osChannels.osSurfaces button:nth-child(n+4){grid-column:span 3}
  .srcChoices button{font-size:11.5px}
  .srcStats dt{font-size:11px}
- .srcExample .osHead{flex-direction:column;align-items:stretch}
 }
-@media(max-width:350px){
+@media(max-width:360px){
  .srcChoices button{font-size:11px}
  .srcLedger thead th{font-size:10.5px}
  .srcFlows .sourceBox{padding-inline:5px}
  .srcFlows .sourceBox small{font-size:10px}
+ .srcInspection table,.srcInspection code{font-size:12px}
+ .srcInspection code{min-width:40px}
+ .srcFlag{font-size:11.5px}
+ .srcExample .osChoice button{padding-inline:7px}
 }
 </style>
 </head><body>
@@ -7175,36 +7222,94 @@ function createKeyLab(data,initial,glyph){
 
 'use strict';
 
-// The interactive rows belong to the 22-order synthetic fixture only.
-// The separate ledger check deliberately retains counts without buyer or order keys.
+// An amount row is relative to the selected synthetic page. The retail run
+// below it has aggregate counts only, with no buyer or order identifiers.
+function oscarAmountRow({synthetic},sheet,value){
+  const limit=synthetic.rows.find(row=>String(row.page)===sheet).rows;
+  return /^[1-9]\d*$/.test(value)&&Number(value)<=limit?Number(value):1;
+}
+
+function inspectOscarAmount(button,state,data){
+  const fromList=button.closest(".srcSlots");
+  const {val,step}=button.dataset;
+  state.amountRow=oscarAmountRow(data,state.sheet,val);
+  const focus=step?`[data-os="amountRow"][data-step="${step}"]`:`.srcFlows [data-slot="${state.amountRow}"]`;
+  render(fromList?".srcInspection":focus);
+  if(!step)document.querySelector(".srcInspection").scrollIntoView({block:"nearest"});
+  return true;
+}
+
 function showOscarSources({synthetic,aggregate},state,menu){
   const current=synthetic.rows.find(r=>String(r.page)===state.sheet&&r.mode===state.binding);
   const choices={
-    native:[tr("原生页面","Native page"),tr("订单编号、金额和币种都能绑定到本页对应的同一个对象。","The label, amount and currency resolve to the same loaded order in every row.")],
-    exchange:[tr("同价交换","Equal swap"),tr("前两行仍各显示 £42。编号和链接也没变，但两个金额对象正好互换，单看页面会漏掉。","Both totals still show £42. Order labels and links also agree with the ledger. The template used the other order for each price.")],
-    reorder:[tr("整行调序","Move rows"),tr("前两行连同订单编号一起移动。每行内部的金额来源仍匹配该订单，列表顺序已经变了。","Labels moved with their prices. Each row keeps its own total, but the list no longer follows the expected order.")],
-    detached:[tr("同号副本","Copied order"),tr("第一行使用了同号同价的副本。观察器没有证据把它认作数据库本次交付的原对象。","The first row uses a copy with the same number and price. Its identity cannot be tied to the loaded instance.")],
-    input_only:[tr("金额替换","Filter input"),tr("第一行价格过滤器收到的金额与所选对象的原始金额对象不一致。仅凭数值相等无法核实来源。","The first currency filter took a different amount object. The numeric value alone cannot establish its source.")],
-    missing_event:[tr("漏记一次","Lost event"),tr("第一行缺少模板事件。这行留待核实，其他证据完整的行仍可独立判断。","One template event is absent. The first row remains unresolved. Other rows retain their evidence.")],
-    missing_receipt:[tr("缺少取行记录","Missing rows"),tr("本页没有可信的取行凭证，整页的来源都无法确认。","Without the cursor receipt, the observer cannot confirm any of the displayed sources.")],
-    different:[tr("借用异价单","Different total"),tr("第一行借用了第三行的 £57。编号没变，金额和来源都已经改变。","The first row uses £57 from order three. The label remained unchanged while both the amount and the source changed.")]
+    native:[tr("原生页面","Native page"),tr("每一行的顺序、金额和来源都与账本相符。","Every order appears in the expected position with its own total.")],
+    exchange:[tr("同价交换","Equal swap"),tr("前两单都是 £42.00。只交换金额来源，页面上的编号和价格一字不变。","Both orders cost £42.00. Swapping their price sources leaves every order number and total unchanged.")],
+    reorder:[tr("整行调序","Move rows"),tr("前两行连同编号和金额一起移动。每笔金额仍属于页面上那一单，错的是顺序。","The first two rows traded places. Each price still belongs to the order beside it, but the list is out of order.")],
+    detached:[tr("同号副本","Copied order"),tr("第一行用了同号同价的副本。仅凭编号和价格无法确认它就是本次取回的对象。","A copy supplied the first price. An identical order number and price cannot establish object identity.")],
+    input_only:[tr("替换输入","Input swap"),tr("第一行的货币过滤器收到了另一个金额对象。价格相等，来源仍有疑问。","The first currency filter received a different amount object with the same value.")],
+    missing_event:[tr("漏记一次","Lost event"),tr("只有第一行缺少金额渲染记录。其余行的证据仍然完整。","Only the first row lost a price event. The remaining rows can still be verified.")],
+    missing_receipt:[tr("缺少取行凭证","No receipt"),tr("缺少本页的数据库取行凭证。整页都无法确认来源，即使画面与账本一致。","The database receipt for this page is missing. No price source can be confirmed, even though the table matches the ledger.")],
+    different:[tr("借用异价单","Other total"),tr("第一行借用第三单的 £57.00。订单编号没变，页面金额和实际来源都不符。","The first row uses £57.00 from the third order. Its label stayed in place, but both its price and source changed.")]
   };
   const verdict={pass:tr("核对通过","Matched"),fail:tr("发现偏差","Mismatch"),unknown:tr("证据不足","Unknown")};
   const first=20*(current.page-1);
   const order=slot=>'R'+String(first+slot).padStart(3,"0");
-  const visible=i=>current.mode==='reorder'&&i<3?3-i:i;
   const amount=slot=>first+slot===3?'£57.00':'£42.00';
   const sourceTitle=i=>i===null?tr("待核实","Unknown"):order(i);
-  const sample=current.source_slots.slice(0,current.mode==='different'?3:2);
-  const rowClass=(i,s)=>s===null?'unknown':s!==i?'fail':'pass';
+  const sourceCaption=i=>i===null?tr("来源待核实","Source unknown"):tr("金额来自 ","Source ")+order(i);
+  const rowTitle=i=>tr(`第 ${i} 行`,`Row ${i}`);
+
+  // Reconstruct the visible cells from the documented 22-order controls.
+  // Never infer identity from equal prices. Only source_slots names a source.
+  // Each validated control introduces at most one issue type.
+  const [problem]=Object.keys(current.issues);
+  const rows=current.source_slots.map((source,k)=>{
+    const slot=k+1;
+    const label=current.mode==="reorder"&&slot<=2?3-slot:slot;
+    const price=amount(current.mode==="different"&&slot===1?3:slot);
+    const matches=slot===label&&price===amount(slot);
+    const status=source===null?"unknown":source===slot?"pass":"fail";
+    const issue=status==="pass"?"bound":problem;
+    return {slot,label,price,source,matches,status,issue};
+  });
+  const selected=rows[state.amountRow-1];
+  const {slot,label,price,source,issue}=selected;
+  const reason={
+    bound:()=>tr(`编号和金额都来自本次取回的 ${order(label)}，行序也正确。`,`The label and price both resolve to the loaded ${order(label)} in its expected position.`),
+    wrong_source:()=>tr(`模板显示 ${order(label)} 的编号，却用了 ${order(source)} 的金额。`,`The template shows ${order(label)} but takes its price from ${order(source)}.`),
+    row_order:()=>tr(`${order(label)} 的金额跟着编号一起移动了。账本在这个位置应为 ${order(slot)}。`,`${order(label)} moved with its own price. The ledger expects ${order(slot)} here.`),
+    unbound_object:()=>tr("副本与原订单同号同价，但无法绑定到本次取回的原对象。","The copy has the same number and price, but cannot be tied to the loaded order."),
+    filter_input:()=>tr("货币过滤器收到另一个同价金额对象，无法确认它属于这笔订单。","The filter input is a different object from the loaded amount. Its source is unconfirmed."),
+    event_count:()=>tr("这一格缺少金额渲染记录，无法确认模板用了哪一单。","The price event for this cell is missing. Its source cannot be confirmed."),
+    receipt:()=>tr("没有本页取行凭证，无法把这一格绑定到数据库交付的订单。","Without the page receipt, this cell cannot be tied to an order delivered by the database.")
+  };
+  const size=current.mode==="different"?3:2;
+  const start=Math.min(Math.floor((slot-1)/size)*size,current.rows-size);
+  const sample=rows.slice(start,start+size);
   const h=sample.length*66;
-  const lines=sample.map((s,k)=>{
-    const y=33+k*66,other=s?33+(s-1)*66:y;
-    const path=s?`M0 ${other} C49 ${other} 51 ${y} 100 ${y}`:`M65 ${y} H100`;
-    return `<path d="${path}" class="${rowClass(k+1,s)}" vector-effect="non-scaling-stroke"/>`;
+  const lines=sample.map(r=>{
+    const y=33+(r.slot-start-1)*66,other=33+(r.source-start-1)*66;
+    const path=r.source===null?`M65 ${y} H100`:`M0 ${other} C49 ${other} 51 ${y} 100 ${y}`;
+    return `<path d="${path}" class="${r.status}" data-active="${r.slot===slot}" vector-effect="non-scaling-stroke"/>`;
   }).join("");
-  const excerpt=sample.map((s,k)=>`<div class="sourceBox ${rowClass(k+1,s)}" data-slot="${k+1}" data-origin="${s??''}">
-    <span>${order(visible(k+1))}</span><b>${amount(s??k+1)}</b><small>${tr('金额来自','Source')} ${sourceTitle(s)}</small></div>`).join("");
+  const rowButton=i=>`type="button" data-os="amountRow" data-val="${i}" aria-pressed="${i===slot}" aria-controls="srcInspection"`;
+  const excerpt=sample.map(r=>`<button ${rowButton(r.slot)} class="sourceBox ${r.status}" data-slot="${r.slot}" data-origin="${r.source??''}"
+    aria-label="${rowTitle(r.slot)} · ${order(r.label)} · ${r.price} · ${sourceCaption(r.source)}" ${r.slot===slot?'aria-describedby="srcReason"':''}>
+    <span>${order(r.label)}</span><b>${r.price}</b><small data-mismatch="${r.source!==null&&r.source!==r.label}">${sourceCaption(r.source)}</small></button>`).join("");
+  const step=(by,name,arrow)=>`<button type="button" data-os="amountRow" data-val="${1+(slot-1+by+current.rows)%current.rows}"
+    data-step="${by}" aria-label="${name}" aria-controls="srcInspection" aria-describedby="srcReason">${icon(arrow,16)}</button>`;
+  const gap={
+    unbound_object:tr("同号副本","Copy"),
+    filter_input:tr("输入冲突","Input conflict"),
+    event_count:tr("漏记事件","Lost event"),
+    receipt:tr("缺少凭证","No receipt")
+  };
+  const value=(id,total)=>`<code>${order(id)}</code><span>${total}</span>`;
+  const flag=(kind,text)=>`<strong class="srcFlag ${kind}">${icon({pass:"ok",fail:"cross",unknown:"help"}[kind],14)}${text}</strong>`;
+  const screen=selected.matches?flag("pass",tr("显示一致","Matches")):
+    flag("fail",slot!==label?tr("顺序不符","Moved"):tr("金额不符","Wrong total"));
+  const origin=source===null?flag("unknown",tr("证据不足","Unknown")):
+    source===label?flag("pass",tr("同一订单","Same order")):flag("fail",tr("取错订单","Wrong order"));
   const stat=(k,n)=>`<div><dt>${k}</dt><dd>${Number(n).toLocaleString("en-GB")}</dd></div>`;
   const proof=aggregate.arms;
   const armLabels={native:tr("原生页面","Native"),equal_swap:tr("同价交换","Equal swap"),different_swap:tr("异价交换","Unequal swap")};
@@ -7216,29 +7321,41 @@ function showOscarSources({synthetic,aggregate},state,menu){
   }).join('');
   return `<div class="srcGrid" data-observation="${current.verdict}">
     <section class="osPanel srcExample" aria-label="${tr("合成订单页","Synthetic orders")}">
-      <div class="osHead"><h2>${tr("从取回订单到显示金额","From loaded order to price")}</h2>
+      <div class="osHead"><h2>${tr("逐行核对金额","Inspect a total")}</h2>
         ${menu("sheet",[["1",tr("第 1 页","Page 1")],["2",tr("第 2 页","Page 2")]],tr("选择模拟页面","Test page"))}</div>
-      <p class="srcNote">${tr("22 笔合成订单，每页最多 20 笔。","22 synthetic orders, up to 20 per page.")}
-        ${current.page===1?tr(`图中展示前 ${sample.length} 行。`,`Showing the first ${sample.length} rows.`):tr("图中展示第 21、22 笔。","Showing orders 21 and 22.")}</p>
+      <p class="srcNote">${tr(`合成订单 ${first+start+1}–${first+start+size} / 22 · 点选右侧行核对来源`,
+        `Synthetic orders ${first+start+1}–${first+start+size} of 22. Select a row on the right.`)}</p>
       <div class="srcDiagram">
-        <div class="srcCap"><b>${tr("数据库对象","Loaded object")}</b><b>${tr("模板输出","Rendered row")}</b></div>
+        <div class="srcCap"><b>${current.mode==="missing_receipt"?tr("账本预期","Ledger"):tr("取回的订单","Loaded orders")}</b><b>${tr("页面显示","On screen")}</b></div>
         <div class="srcFlows">
-          <div>${sample.map((_,i)=>`<div class="sourceBox left"><span>${order(i+1)}</span><b>${amount(i+1)}</b></div>`).join("")}</div>
+          <div>${sample.map(r=>`<div class="sourceBox left" data-active="${r.slot===source}"><span>${order(r.slot)}</span><b>${amount(r.slot)}</b></div>`).join("")}</div>
           <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 ${h}" style="height:${h}px">${lines}</svg>
           <div>${excerpt}</div>
         </div>
       </div>
-      <div class="srcOutcome ${current.verdict}" role="status"><b>${verdict[current.verdict]}</b><p>${choices[current.mode][1]}</p></div>
-      <dl class="srcStats">${stat(tr('本页行数','Page rows'),current.rows)}${stat(tr('通过','Pass'),current.counts.pass||0)}
-        ${stat(tr('不符','Failed'),current.counts.fail||0)}${stat(tr('待核实','Unknown'),current.counts.unknown||0)}</dl>
-      <details class="srcSlots"><summary>${tr("查看本页每行来源","Inspect all source slots")}</summary>
-        <ol>${current.source_slots.map((s,k)=>`<li data-source-slot="${s??''}"><span>${tr('第 '+(k+1)+' 行','Row '+(k+1))} · ${order(visible(k+1))}</span><b>${sourceTitle(s)}</b></li>`).join('')}</ol>
+      <section class="srcInspection" id="srcInspection" tabindex="-1" aria-label="${tr("本行证据","Row evidence")}" data-row="${slot}" data-issue="${issue}">
+        <table aria-label="${tr("对照账本和实际来源","Compare the ledger and source")}"><tbody>
+          <tr><th scope="row">${rowTitle(slot)}</th><td>${value(label,price)}</td>
+            <td><div class="srcPager">${step(-1,tr("上一行","Previous row"),"back")}${step(1,tr("下一行","Next row"),"forward")}</div></td></tr>
+          <tr data-check="screen"><th scope="row">${tr("对照账本","Ledger")}</th><td>${value(slot,amount(slot))}</td><td>${screen}</td></tr>
+          <tr data-check="source"><th scope="row">${tr("核对来源","Source")}</th><td>${source===null?gap[issue]:value(source,amount(source))}</td><td>${origin}</td></tr>
+        </tbody></table>
+        <p id="srcReason" class="srcReason ${selected.status}">${reason[issue]()}</p>
+      </section>
+      <details class="srcSlots"><summary>${tr(`查看本页全部 ${current.rows} 行`,`Inspect all ${current.rows} rows`)}${icon("select",16)}</summary>
+        <p class="srcNote">${tr("左侧是页面行和订单号，右侧是金额来源。来源位置按取回顺序从 1 计，null 表示无法确认。","Each screen row links to its price source. Slots count from 1 in load order. A null slot means the source is unknown.")}</p>
+        <div class="srcRecord"><code>source_slots = [${current.source_slots.map(i=>i??'null').join(', ')}]</code></div>
+        <ol>${rows.map(r=>`<li data-source-slot="${r.source??''}"><button ${rowButton(r.slot)}>
+          <span>${rowTitle(r.slot)} · ${order(r.label)}</span><b class="${r.status}">${sourceTitle(r.source)}</b>${icon("forward",15)}</button></li>`).join('')}</ol>
       </details>
     </section>
     <aside class="osPanel srcConditions">
-      <h2>${tr("替换一次渲染条件","Change one render")}</h2>
-      <p class="srcNote">${tr("使用已安装的 Oscar 模板。除原生页面外均为本地测试对照。","Uses the installed Oscar template. All variations are local test controls.")}</p>
+      <h2>${tr("切换渲染条件","Compare renderings")}</h2>
+      <p class="srcNote">${tr("采用 Oscar 原生模板，其余条件为本地实验对照。","Uses the installed Oscar template. All changes are local controls.")}</p>
       ${menu("binding",Object.entries(choices).filter(([k])=>current.page===1||k!=='different').map(([k,[name]])=>[k,name]),tr("模板对照","Rendering control"),"srcChoices")}
+      <div class="srcOutcome ${current.verdict}" role="status"><b>${verdict[current.verdict]}</b><p>${choices[current.mode][1]}</p></div>
+      <dl class="srcStats">${stat(tr('本页行数','Page rows'),current.rows)}${stat(tr('通过','Pass'),current.counts.pass||0)}
+        ${stat(tr('不符','Failed'),current.counts.fail||0)}${stat(tr('待核实','Unknown'),current.counts.unknown||0)}</dl>
       <dl class="srcChecks">
         <div><dt>${tr("表格与账本","Table vs ledger")}</dt><dd data-visible="${current.visible_match}">${current.visible_match?tr("一致","Matches"):tr("不一致","Differs")}</dd></div>
         <div><dt>${tr("整页核验","Page check")}</dt><dd>${verdict[current.verdict]}</dd></div>
@@ -7306,6 +7423,7 @@ function createShop(data, initial) {
     state.flow=choose(flows,q.get("flow"));
     state.surface=choose(surfaces,q.get("surface"));
     state.sheet=choose(sheets,q.get("sheet"));
+    state.amountRow=state.page==="reads"&&state.surface==="amounts"?oscarAmountRow(data.amounts,state.sheet,q.get("row")):1;
     state.binding=choose(bindings,q.get("binding"),"exchange");
     if(state.sheet==="2"&&state.binding==="different")state.binding="exchange";
     state.contract=choose(contracts,q.get("contract"));
@@ -7338,7 +7456,10 @@ function createShop(data, initial) {
       else{
         q.set("surface",state.surface);
         if(state.surface==="list")q.set("contract",state.contract);
-        else if(state.surface==="amounts"){q.set("sheet",state.sheet);q.set("binding",state.binding);}
+        else if(state.surface==="amounts"){
+          q.set("sheet",state.sheet);q.set("binding",state.binding);
+          if(state.amountRow>1)q.set("row",state.amountRow);
+        }
         else if(state.surface==="totals")q.set("aggregate",state.aggregate);
         else q.set("method",state.method);
       }
@@ -8134,6 +8255,7 @@ ${run}oscar_orders ${args} --out "$result"`]);
   function handle(b){
     const {os:key,val:x}=b.dataset;
     if(key==null)return false;
+    if(key==="amountRow")return inspectOscarAmount(b,state,data.amounts);
     if(key==="save"||key==="saveReads"||key==="saveColumns"||key==="saveTotals"){
       const reads=key==="saveReads",columns=key==="saveColumns",totals=key==="saveTotals";
       const url=URL.createObjectURL(new Blob([JSON.stringify(totals?totalReceipt():columns?columnReceipt():reads?readReceipt():receipt(),null,2)+"\n"],{type:"application/json"}));
@@ -8154,7 +8276,10 @@ ${run}oscar_orders ${args} --out "$result"`]);
         state.group=x==="plans"?"regular":"matched";state.n=1;
       }
       if(key==="group")state.n=1;
-      if(key==="sheet"&&x==="2"&&state.binding==="different")state.binding="exchange";
+      if(key==="sheet"){
+        state.amountRow=oscarAmountRow(data.amounts,x,state.amountRow);
+        if(x==="2"&&state.binding==="different")state.binding="exchange";
+      }
       state[key]=x;
     }
     render(`[data-os="${key}"][data-val="${x}"]`);
