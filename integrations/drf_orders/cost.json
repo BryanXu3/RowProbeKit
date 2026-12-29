@@ -1,0 +1,112 @@
+{
+  "format": "order-api-cost-v1",
+  "observer_nonblank_noncomment": 82,
+  "terminal_nonblank_noncomment": 40,
+  "python": "3.12.14",
+  "order": [
+    "plain",
+    "observed",
+    "plain",
+    "observed",
+    "plain",
+    "observed"
+  ],
+  "endpoints": {
+    "list": {
+      "requests_per_batch": 181,
+      "samples_ns": [
+        [
+          58467959,
+          65653291
+        ],
+        [
+          57348292,
+          65892625
+        ],
+        [
+          56109500,
+          65645625
+        ],
+        [
+          56299250,
+          64838291
+        ],
+        [
+          55595458,
+          65170709
+        ],
+        [
+          56252250,
+          63572500
+        ]
+      ],
+      "median_plain_ns": 56275750,
+      "median_observed_ns": 65408167,
+      "median_paired_delta_ns": 8541687
+    },
+    "detail": {
+      "requests_per_batch": 926,
+      "samples_ns": [
+        [
+          186265584,
+          209036125
+        ],
+        [
+          189877917,
+          210515958
+        ],
+        [
+          185573791,
+          212510875
+        ],
+        [
+          197548334,
+          215865917
+        ],
+        [
+          191112125,
+          215703958
+        ],
+        [
+          186943667,
+          213273709
+        ]
+      ],
+      "median_plain_ns": 188410792,
+      "median_observed_ns": 212892292,
+      "median_paired_delta_ns": 23681187
+    }
+  },
+  "rewrite": {
+    "requests_per_batch": 120,
+    "samples_ns": [
+      [
+        47913708,
+        51665625
+      ],
+      [
+        48444917,
+        51703458
+      ],
+      [
+        48336250,
+        50847750
+      ],
+      [
+        47146042,
+        51098250
+      ],
+      [
+        49571125,
+        52937875
+      ],
+      [
+        49078875,
+        51463000
+      ]
+    ],
+    "median_plain_ns": 48390584,
+    "median_observed_ns": 51564312,
+    "median_paired_delta_ns": 3312646
+  }
+}

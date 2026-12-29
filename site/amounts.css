@@ -98,7 +98,7 @@
  .srcLedger table{font-size:13px;white-space:normal}
  .srcLedger th,.srcLedger td{padding:9px 4px}
  .srcLedger thead th{font-size:12px}
- .osChannels.osSurfaces{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .osChannels.osSurfaces{display:grid;width:100%;grid-template-columns:repeat(6,minmax(0,1fr))}
  .osSurfaces button{padding-inline:4px}
 }
 @media(max-width:580px){
@@ -134,9 +134,7 @@
  .srcNote,.srcOutcome p,.osShop .srcReason{font-size:13px}
 }
 @media(max-width:480px){
- .osChannels.osSurfaces{grid-template-columns:repeat(6,1fr)}
- .osChannels.osSurfaces button{grid-column:span 2}
- .osChannels.osSurfaces button:nth-child(n+4){grid-column:span 3}
+ .osChannels.osSurfaces{grid-template-columns:repeat(3,minmax(0,1fr))}
  .srcChoices button{font-size:11.5px}
  .srcStats dt{font-size:11px}
 }

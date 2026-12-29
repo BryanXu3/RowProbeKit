@@ -1,0 +1,101 @@
+/* Order API replay. All charts have text equivalents and all controls use native buttons. */
+.drfStudy{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(352px,1fr);gap:20px;align-items:start;font-variant-numeric:tabular-nums}
+.drfStudy .osHead code{font:12px var(--mono);color:var(--os);padding:6px 9px;border-radius:7px;background:var(--faint)}
+.drfStudy p{font-size:14px;margin-top:11px}
+.drfTreatment strong{display:inline;font-weight:600;color:var(--ink);margin-right:.35em}
+.drfChecks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.drfChecks button{display:grid;align-content:center;gap:7px;padding:16px 4px;color:var(--body);font-size:13px;line-height:1.36;border:1px solid var(--stroke);border-radius:12px;text-align:center}
+.drfChecks strong{font-size:33px;line-height:1.13;letter-spacing:-.035em;font-weight:620;color:var(--ink)}
+.drfChecks small{font-size:18px;letter-spacing:0}
+.drfChecks button:hover,.drfChecks [aria-pressed=true],.drfCases button[aria-pressed=true]{color:var(--os);background:var(--pale);border-color:#80ac9a;box-shadow:none}
+.drfChecks [aria-pressed=true]{box-shadow:inset 0 0 0 .5px #64927f}
+.drfChecks [aria-pressed=true] strong{color:var(--os)}
+.drfFinding{padding:15px 17px;border-radius:11px;background:var(--pale);color:var(--os);font-size:15px;line-height:1.5}
+.drfFinding p{color:inherit;margin-top:4px;line-height:1.65}
+.drfFinding.fail{background:var(--salt);color:#873e18}
+.drfFinding.miss{background:#fcf5e5;color:#755012}
+.drfFinding.review{background:#f0f4fa;color:#455978}
+.drfStudy table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px;text-align:right}
+.drfStudy th,.drfStudy td{font-weight:550;border-bottom:1px solid #e7eeea;padding:11px 7px;line-height:1.42}
+.drfStudy tr>:first-child{text-align:left;padding-left:1px}
+.drfStudy tr>:last-child{padding-right:1px}
+.drfStudy thead th{font-weight:500;color:var(--body);font-size:13px}
+.drfBreakdown{margin-top:21px}
+.drfBar{display:flex;gap:3px;height:10px}
+.drfBar i{border-radius:3px;min-width:2px}
+.drfBreakdown table{margin-top:4px}
+.drfBar i.pass{background:#3e876c}
+.drfBar i.fail{background:#d5834e}
+.drfBar i.review{background:#7a8eac}
+.drfBreakdown th.pass{color:var(--os)}
+.drfBreakdown th.fail{color:var(--rust)}
+.drfBreakdown th.review{color:#455978}
+.drfActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.drfActions button{flex:1 0 auto;display:flex}
+.drfActions button:first-child{background:var(--os);color:white;border-color:var(--os)}
+.drfActions button:first-child:hover{background:#134737}
+#drfExport:empty{display:none}
+.drfOptions h3{font-size:13px;letter-spacing:0;color:var(--body);font-weight:540;margin:18px 0 7px}
+.drfCases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:none;padding:0}
+.drfCases button{border:1px solid var(--stroke);padding:8px 6px;min-height:39px}
+.drfCases button:nth-child(odd):last-child{grid-column:1/-1}
+.drfOptions p{margin-top:18px;color:var(--muted);font-size:13px}
+.drfTransfer .osCardStudy{margin-top:17px}
+.drfTransfer tbody tr:nth-child(2)>*{color:var(--os);font-weight:625}
+.drfCost dl{margin:14px 0 19px}
+.drfCost dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e7eeea;color:var(--body);line-height:1.4;font-size:13px}
+.drfCost dd{font-size:14px;margin:0;font-weight:600;color:var(--ink);text-align:right}
+.drfTime{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:13px 15px;border-radius:10px;color:var(--os);background:var(--pale);font-size:13px;font-weight:560}
+.drfTime b{font-size:21px;letter-spacing:-.025em;line-height:1.3;white-space:nowrap}
+.drfTime small{grid-column:1/-1;color:#446456}
+.drfStudy summary{margin-top:15px;font-size:13px;color:var(--os);font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:11px}
+.drfStudy details[open] summary svg{transform:rotate(180deg)}
+.drfCost details small{display:block;margin-top:12px}
+.drfCost details table,.drfCost details p{font-size:13px}
+.drfCompact,.drfCost .drfReads{display:none}
+.drfReads h3{margin-top:20px}
+.drfReads table{margin-top:6px;font-size:13px}
+.drfReads table :is(th,td){padding-block:9px}
+.drfEnd{margin-top:17px;padding-top:15px;border-top:1px solid var(--stroke)}
+.drfEnd summary{margin:0;gap:8px}
+.drfEnd button{font-size:inherit;color:var(--os);text-align:left;text-decoration:underline;text-underline-offset:3px}
+.drfEnd button:hover{text-decoration-thickness:2px}
+.drfFindings{scroll-margin-top:14px}
+@media(max-width:1020px){
+ .drfStudy{gap:14px}
+ .drfChecks button{font-size:12px}
+ .drfChecks strong{font-size:30px}
+}
+@media(max-width:900px){
+ .drfStudy{grid-template-columns:minmax(0,1fr)}
+ .drfOptions{display:none}
+ .drfCost .drfReads{display:block}
+ .drfCompact{display:flex;align-items:center;gap:12px;color:var(--body);font-size:13px;line-height:1.4;margin-bottom:19px}
+ .drfCompact select{flex:1;min-width:0;max-width:100%;font:inherit;font-weight:580;color:var(--os);background:var(--pale);padding:10px 9px;border:1px solid #c6dbcf;border-radius:9px}
+ .drfTransfer{order:1}
+ .drfCases button{font-size:12px}
+}
+@media(max-width:625px){
+ .osChannels.osSurfaces{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .osChannels.osSurfaces button{white-space:normal;min-height:36px;padding-inline:4px}
+ .drfStudy p,.drfStudy table{font-size:13px}
+ .drfStudy thead th{font-size:12px}
+ .drfStudy th,.drfStudy td{padding:10px 3px}
+ .drfFinding{padding:13px;font-size:14px}
+ .drfChecks{gap:6px;margin:15px 0}
+ .drfChecks button{padding:13px 2px;gap:5px}
+ .drfChecks strong{font-size:26px}
+ .drfChecks small{font-size:15px}
+ .drfActions{gap:7px}
+ .drfActions button{padding-inline:6px;font-size:12px;min-height:40px}
+}
+@media(max-width:390px){
+ .drfStudy table,.drfCost details table,.drfCases button{font-size:12px}
+ .drfStudy thead th,.drfChecks button{font-size:11.5px}
+ .drfChecks strong{font-size:22px}
+ .drfChecks small{font-size:13px}
+ .drfTime b{font-size:18px}
+ .drfTime{padding:12px}
+ .drfCost dd{font-size:13px}
+}
+@media print{.drfActions,.drfOptions{display:none}.drfStudy{display:block}.drfBar i{print-color-adjust:exact}}

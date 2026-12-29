@@ -7,6 +7,7 @@ from hashlib import sha256
 from math import isfinite
 from statistics import median
 
+from integrations.drf_orders.audit import checked as check_order_api
 from integrations.oscar_commits.outbox import check_rows as check_outbox
 from integrations.oscar_commits.study import ROOT as TX_FOLDER
 from integrations.oscar_commits.study import check_rows
@@ -464,6 +465,7 @@ def shop_pages():
     verify_coverage(coverage)
     return {
         "amounts": {"synthetic": synthetic, "aggregate": aggregate, "coverage": coverage},
+        "api": check_order_api(),
         "source": sample.stats,
         "focus": _traces(sample),
         "reads": reads,

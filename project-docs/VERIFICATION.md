@@ -43,6 +43,16 @@ python3.12 -m venv .venv
 
 完整模式包含基础测试，二者的测试数不能相加。单独运行某个实验可查阅[模块与对照表](../integrations/oscar_orders/README.md)。需要下载原始数据的取样复核、计时基准、浏览器测试和安装包测试分别运行。它们不属于以上命令。
 
+[订单接口对照](../integrations/drf_orders/README.md)单独安装 Django REST framework。基础测试会离线复算汇总。要核对真实路由、序列化字段和渲染后回调，请另开一个 Python 3.12 环境执行以下命令。两轮请求应复现全部预置结果，包括无末端记录时的漏检。
+
+```sh
+workdir=$(mktemp -d)
+python3.12 -m venv "$workdir/venv"
+"$workdir/venv/bin/python" -m pip install -r integrations/drf_orders/requirements.txt
+"$workdir/venv/bin/python" -IB integrations/drf_orders/test_native.py
+"$workdir/venv/bin/python" -IB integrations/drf_orders/run.py --check
+```
+
 ## 把浏览器中的判定和实际查询对上
 
 ```sh

@@ -2,7 +2,24 @@
 
 RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归测试库。它改变数据和调用顺序，核对回复、拒绝和记录来源。SQLite 适配器还可检查应用实际收到了哪些行。核心只需 Python 3.11+ 标准库，MCP 支持可选。
 
-[追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
+[回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
+
+## 序列化结束以后，谁还在改金额？
+
+在本地 Django REST Framework 订单接口中，用同样六页、47 个金额做对照。12 个金额换成了另一张同价订单的值，返回的 JSON 连一个字节都没变。把改写位置往后移，判定就会变。
+
+| 观察位置 | 12 个被换来源的金额 |
+| --- | --- |
+| [序列化字段](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=equal_swap&check=combined&lang=zh) | 检出 12 个 |
+| [观察结束后再改写](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) | 漏掉 12 个 |
+| [把对象身份跟到最后的回调](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tagged_swap&check=combined&lang=zh) | 检出 12 个 |
+| [回调丢失标记](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tag_loss&check=combined&lang=zh) | 12 个转人工复核 |
+
+[接入方法和实测开销](integrations/drf_orders/README.md)采用与 Oscar 相同的 926 笔订单。3,846 对 GET 两侧各执行 5,792 次 SELECT。标记会改变测试中的 Python 值类型，要求能控制最后的写入点，观察结束后的同价替换仍可能漏掉。本实验使用当前仓库代码。
+
+```sh
+python3 -ISB integrations/drf_orders/audit.py --check
+```
 
 ## 两笔订单都是 £42，金额拿反了能看出来吗？
 

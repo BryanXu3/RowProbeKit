@@ -2,7 +2,24 @@
 
 RowProbeKit tests deterministic, read-only Python functions and agent tools. It changes records one at a time, replays call sequences and compares two builds against independent expectations. The core uses only the Python 3.11+ standard library.
 
-[Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
+[Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
+
+## What can change after the serializer finishes?
+
+Six pages, 47 prices, 12 equal-price substitutions. The final JSON is byte-for-byte identical in each pair. Move the rewrite across the response pipeline of a local Django REST Framework service.
+
+| Observation point | Result for the 12 displaced prices |
+| --- | --- |
+| [Serializer field](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=equal_swap&check=combined&lang=en) | 12 detected |
+| [Later callback outside the observer](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) | 12 missed |
+| [Follow object identity into the callback](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tagged_swap&check=combined&lang=en) | 12 detected |
+| [Drop the tags](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tag_loss&check=combined&lang=en) | 12 held for review |
+
+The [native integration and measured overhead](integrations/drf_orders/README.md) reuse the Oscar ledger of 926 orders. Across 3,846 paired GETs, both sides made 5,792 SELECTs. The optional tags change the test value type and require control of the final writer. A later unseen writer can still swap equal values. Use the current checkout for this experiment.
+
+```sh
+python3 -ISB integrations/drf_orders/audit.py --check
+```
 
 ## Can two identical prices trade places undetected?
 

@@ -233,6 +233,7 @@ def site() -> str:
                 "tenant-sample.css",
                 "shop.css",
                 "amounts.css",
+                "drf.css",
             )
         ),
         site_js=js
@@ -252,6 +253,7 @@ def site() -> str:
                 "query-lab.js",
                 "key-lab.js",
                 "amounts.js",
+                "drf.js",
                 "shop.js",
             )
         ),

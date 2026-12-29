@@ -1,0 +1,1153 @@
+{
+  "buyers": 176,
+  "django": "5.2.20",
+  "drf": "3.18.3",
+  "endpoints": {
+    "detail": {
+      "detached": {
+        "cells": 12,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 12,
+        "rebound": 0,
+        "recorded_prices": 12,
+        "requests": 12,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 24,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "different_swap": {
+        "cells": 360,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 360,
+        "loaded_models": 720,
+        "rebound": 360,
+        "recorded_prices": 360,
+        "requests": 360,
+        "sql": {
+          "observed_selects": 1440,
+          "pairs": 720,
+          "pairs_with_delta": 0,
+          "plain_selects": 1440
+        }
+      },
+      "equal_swap": {
+        "cells": 12,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 12,
+        "loaded_models": 24,
+        "rebound": 12,
+        "recorded_prices": 12,
+        "requests": 12,
+        "sql": {
+          "observed_selects": 48,
+          "pairs": 24,
+          "pairs_with_delta": 0,
+          "plain_selects": 48
+        }
+      },
+      "extra_read": {
+        "cells": 12,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 12,
+        "loaded_models": 24,
+        "rebound": 0,
+        "recorded_prices": 12,
+        "requests": 12,
+        "sql": {
+          "observed_selects": 48,
+          "pairs": 24,
+          "pairs_with_delta": 0,
+          "plain_selects": 48
+        }
+      },
+      "missing_event": {
+        "cells": 12,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 12,
+        "rebound": 0,
+        "recorded_prices": 0,
+        "requests": 12,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 24,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "native": {
+        "cells": 926,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 926,
+        "rebound": 0,
+        "recorded_prices": 926,
+        "requests": 926,
+        "sql": {
+          "observed_selects": 1852,
+          "pairs": 1852,
+          "pairs_with_delta": 0,
+          "plain_selects": 1852
+        }
+      }
+    },
+    "list": {
+      "after_render": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "different_swap": {
+        "cells": 925,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 360,
+              "pass": 565,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 180,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 360,
+              "pass": 565,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 180,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 360,
+              "pass": 565,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 180,
+              "pass": 0,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 925,
+        "rebound": 360,
+        "recorded_prices": 925,
+        "requests": 180,
+        "sql": {
+          "observed_selects": 720,
+          "pairs": 360,
+          "pairs_with_delta": 0,
+          "plain_selects": 720
+        }
+      },
+      "equal_swap": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 12,
+              "pass": 35,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 6,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 12,
+              "pass": 35,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 6,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "missing_event": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 41,
+              "review": 6
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 6
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 41,
+              "review": 6
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 6
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 0,
+        "recorded_prices": 41,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "native": {
+        "cells": 926,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 181,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 181,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 926,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 181,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 926,
+        "rebound": 0,
+        "recorded_prices": 926,
+        "requests": 181,
+        "sql": {
+          "observed_selects": 724,
+          "pairs": 362,
+          "pairs_with_delta": 0,
+          "plain_selects": 724
+        }
+      },
+      "partial_swap": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 6,
+              "pass": 35,
+              "review": 6
+            },
+            "rebound": {
+              "fail": 6,
+              "pass": 0,
+              "review": 6
+            },
+            "requests": {
+              "fail": 6,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 6,
+              "pass": 35,
+              "review": 6
+            },
+            "rebound": {
+              "fail": 6,
+              "pass": 0,
+              "review": 6
+            },
+            "requests": {
+              "fail": 6,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 41,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "renderer_different": {
+        "cells": 925,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 360,
+              "pass": 0,
+              "review": 565
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 180,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 925,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 360,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 180,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 360,
+              "pass": 565,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 360,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 180,
+              "pass": 0,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 925,
+        "rebound": 360,
+        "recorded_prices": 925,
+        "requests": 180,
+        "sql": {
+          "observed_selects": 720,
+          "pairs": 360,
+          "pairs_with_delta": 0,
+          "plain_selects": 720
+        }
+      },
+      "renderer_equal": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 0,
+              "review": 47
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 6
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "tag_identity": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 0,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "tag_loss": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 0,
+              "pass": 35,
+              "review": 12
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 0,
+              "review": 12
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 0,
+              "review": 6
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      },
+      "tagged_swap": {
+        "cells": 47,
+        "checks": {
+          "combined": {
+            "cells": {
+              "fail": 12,
+              "pass": 35,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 12,
+              "pass": 0,
+              "review": 0
+            },
+            "requests": {
+              "fail": 6,
+              "pass": 0,
+              "review": 0
+            }
+          },
+          "field": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          },
+          "json": {
+            "cells": {
+              "fail": 0,
+              "pass": 47,
+              "review": 0
+            },
+            "rebound": {
+              "fail": 0,
+              "pass": 12,
+              "review": 0
+            },
+            "requests": {
+              "fail": 0,
+              "pass": 6,
+              "review": 0
+            }
+          }
+        },
+        "extra_models": 0,
+        "loaded_models": 47,
+        "rebound": 12,
+        "recorded_prices": 47,
+        "requests": 6,
+        "sql": {
+          "observed_selects": 24,
+          "pairs": 12,
+          "pairs_with_delta": 0,
+          "plain_selects": 24
+        }
+      }
+    }
+  },
+  "format": "order-api-sources-v1",
+  "orders": 926,
+  "passes": 2
+}

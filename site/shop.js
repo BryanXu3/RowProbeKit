@@ -4,7 +4,7 @@
 // view only chooses a verified receipt. It cannot open a database or call a server.
 function createShop(data, initial) {
   const sections = ["pair","reads","time","commit","plans","cost"];
-  const surfaces = ["service","list","amounts","fields","totals"];
+  const surfaces = ["service","list","amounts","api","fields","totals"];
   const sheets=["2","1"];
   const bindings=["native","exchange","reorder","detached","input_only","missing_event","missing_receipt","different"];
   const aggregates = ["sum","count","history"];
@@ -37,6 +37,7 @@ function createShop(data, initial) {
   const signalName=k=>({immediate:tr("即时送达","On time"),delayed:tr("延迟 5 分钟","5 min late"),
     absent:tr("未收到","No notice"),direct:tr("不缓存","No cache")})[k];
   const state={};
+  const api=createOrderApi(data.api,data.amounts.aggregate,state);
   function parse(q){
     state.page=choose(sections,q.get("page"));
     state.group=choose(groups,q.get("group"),state.page==="plans"?"regular":"matched");
@@ -46,6 +47,7 @@ function createShop(data, initial) {
     state.n=Number.isInteger(n)&&n>0&&n<=data.focus.groups[state.group].length?n:1;
     state.flow=choose(flows,q.get("flow"));
     state.surface=choose(surfaces,q.get("surface"));
+    api.parse(q);
     state.sheet=choose(sheets,q.get("sheet"));
     readOscarCoverage(state,q);
     state.amountRow=state.page==="reads"&&state.surface==="amounts"?oscarAmountRow(data.amounts,state.sheet,q.get("row")):1;
@@ -80,7 +82,8 @@ function createShop(data, initial) {
       if(state.surface==="service"){q.set("group",state.group);q.set("flow",state.flow);}
       else{
         q.set("surface",state.surface);
-        if(state.surface==="list")q.set("contract",state.contract);
+        if(state.surface==="api")api.params(q);
+        else if(state.surface==="list")q.set("contract",state.contract);
         else if(state.surface==="amounts"){
           if(state.study==="coverage")writeOscarCoverage(state,q);
           else {
@@ -130,7 +133,9 @@ function createShop(data, initial) {
     return ({
       pair:[tr("同样的金额，查的是谁的订单？","Whose order is behind the amount?"),
         tr("客服先查顾客 A 的最新订单，再为顾客 B 做同样的查询。切换核对方式，看看第二次查询能否通过。","An agent looks up the latest order for A, then B. Check whether the second call passes.")],
-      reads:state.surface==="amounts"&&state.study==="coverage"?[tr("同价订单，最少查几行能发现错位？","How many rows expose a wrong price source?"),
+      reads:state.surface==="api"?[tr("接口金额来自哪一单？","Which order supplied the API total?"),
+        tr("用同一份 926 单账本，检查列表和详情。比较金额、字段来源与渲染后的改写。","Replay 926 invoices. Compare the final JSON with the order read by the serializer, then test a later rewrite.")]:
+        state.surface==="amounts"&&state.study==="coverage"?[tr("同价订单，最少查几行能发现错位？","How many rows expose a wrong price source?"),
           tr("926 笔订单共 181 页。5 页各有一对同价订单，另 1 页有两对。逐页重放所有不改变显示内容的同价错位。","Across 926 orders on 181 pages, five pages have one equal-price pair and one has two. We replayed every within-page mix-up that preserves order labels, sequence and totals.")]:
         state.surface==="amounts"?[tr("两单同价，页面能看出金额取错了吗？","Can a correct total come from the wrong order?"),
           tr("在 Oscar 原生订单页，对照从数据库取回的对象和模板实际用来显示金额的对象。","Compare the objects loaded for an Oscar order page with the objects its installed template used to render each total.")]:
@@ -157,18 +162,20 @@ function createShop(data, initial) {
   function page(){
     document.title="RowProbeKit · "+tr("订单实测","Retail replay")+" · "+tileName(state.page);
     const [heading,sub]=pagetitle();
-    const targets=menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["amounts",tr("金额来源","Price source")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces");
+    const apiOpen=state.page==="reads"&&state.surface==="api";
+    const targets=menu("surface",[["service",tr("客服工具","Support tool")],["list",tr("原生列表","Storefront")],["amounts",tr("金额来源","Price source")],["api",tr("订单接口","REST API")],["fields",tr("明细字段","Line fields")],["totals",tr("订单汇总","Order totals")]],tr("取证场景","Audit target"),"osChannels osSurfaces");
     return `<main class="wrap studio osShop" id="osMain">
-      <div class="osIntro"><div><div class="osEyebrow">${xicon("cart",16)} ${tr("客服查单","Order support")} <span>/</span> Django Oscar <span>×</span> UCI Online Retail</div>
+      <div class="osIntro"><div><div class="osEyebrow">${xicon("cart",16)} ${tr("客服查单","Order support")} <span>/</span> ${apiOpen?"Django REST framework":"Django Oscar"} <span>×</span> UCI Online Retail</div>
       <h1 id="osHeadline">${heading}</h1><p>${sub}</p></div>
       <div class="osRelated">
-        <a class="osLink" href="project-docs/index.html#orders">${icon("book",16)}${tr("读接入手册","Read the guide")} ${xicon("launch",14)}</a>
-        <a class="osCardStudy" href="research/trigger_sets/index.html#display${tr("-zh","")}-equal-wrong_display">${tr("核对模板显示的订单","Check the order card")} ${xicon("launch",14)}</a>
+        <a class="osLink" href="project-docs/index.html#orders${apiOpen?"-s18":""}">${icon("book",16)}${tr("读接入手册",apiOpen?"Guide (中文)":"Read the guide")} ${xicon("launch",14)}</a>
+        ${apiOpen?`<a class="osCardStudy" href="#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange${en?"&lang=en":""}">${tr("对照 Oscar 页面","Compare the Oscar page")} ${xicon("launch",14)}</a>`:
+        `<a class="osCardStudy" href="research/trigger_sets/index.html#display${tr("-zh","")}-equal-wrong_display">${tr("核对模板显示的订单","Check the order card")} ${xicon("launch",14)}</a>`}
       </div></div>
       <nav class="osBar" aria-label="${tr('实测内容','Replay sections')}">${sections.map(k=>`<button data-os="page" data-val="${k}" aria-current="${state.page===k?'page':'false'}">${xicon(k)}${tileName(k)}</button>`).join("")}</nav>
       ${state.page==="cost"?menu("channel",[["local",tr("接入与计时","Local integration")],["stdio",tr("跨进程 MCP","MCP over stdio")]],tr("运行方式","Transport"),"osChannels"):""}
-      ${state.page==="reads"?(state.surface==="amounts"?oscarSourceTabs(targets,menu):targets):""}
-      ${({pair:pairPage,reads:({service:readPage,list:listPage,amounts:()=>showOscarSources(data.amounts,state,menu),fields:fieldPage,totals:totalPage})[state.surface],time:timePage,commit:commitPage,plans:planPage,cost:state.channel==="stdio"?wirePage:costPage})[state.page]()}
+      ${state.page==="reads"?(apiOpen?api.tabs(targets,menu):state.surface==="amounts"?oscarSourceTabs(targets,menu):targets):""}
+      ${({pair:pairPage,reads:({service:readPage,list:listPage,amounts:()=>showOscarSources(data.amounts,state,menu),api:()=>api.page(menu),fields:fieldPage,totals:totalPage})[state.surface],time:timePage,commit:commitPage,plans:planPage,cost:state.channel==="stdio"?wirePage:costPage})[state.page]()}
       <div class="osFoot"><div><span>${tr("数据来源","Data")}</span> <a href="https://doi.org/10.24432/C5BW33" target="_blank" rel="noreferrer">Chen, D. · Online Retail</a> <span>·</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
       <div>${tr("发票经筛选和重新编号。订单查询在本地执行，错误加入自有适配器。","Filtered, relabelled invoices. Local queries with faults seeded in our own adapter.")}</div></div>
     </main>`;
@@ -813,6 +820,7 @@ function createShop(data, initial) {
      </aside></div>`;
   }
   function commands(){
+    if(state.page==="reads"&&state.surface==="api")return api.commands();
     const run="PYTHONPATH=src python3 -B -m integrations.";
     const rows=[[tr("准备环境","Set up"),tr("首次安装需要联网。已有项目专用环境可直接激活，在同一个终端执行后面的命令。","Install once with network access, or activate an existing shop environment. Continue in this shell."),
 `workdir=$(mktemp -d)
@@ -888,6 +896,7 @@ ${run}oscar_orders ${args} --out "$result"`]);
   function handle(b){
     const {os:key,val:x}=b.dataset;
     if(key==null)return false;
+    if(state.page==="reads"&&state.surface==="api"&&api.handle(b))return true;
     if(key==="amountRow")return inspectOscarAmount(b,state,data.amounts);
     if(changeOscarCoverage(b,state))return true;
     if(key==="save"||key==="saveReads"||key==="saveColumns"||key==="saveTotals"){

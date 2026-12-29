@@ -324,3 +324,35 @@ python3 -B run.py pairs examples/reply-pool.json --lang zh
 **怎样接到一条已有查询？** 先和业务确认一条只读查询的作用域、拒绝条件和允许延迟。用可公开的别名挑一对同额和一对不同额，在隔离环境重建预期。先跑独立单步，再跑 A → B、B → A 和切换后返回。用实际漏检补回归路径，保留旧计划。先让报告进入人工复核，覆盖稳定后再决定哪些明确回归需要阻止发布。
 
 本地实验可复测业务结果和受控环境下的读取行为。线上误报率、真实接入工时和分布式一致性仍待验证。参阅[复算命令](DECISIONS_AND_COMMANDS.md)、[候选与证据边界](../integrations/oscar_orders/PROTOCOL.md)和[结果复核](VERIFICATION.md)。
+
+## 接口金额来自哪一单
+
+同一位顾客在同一页有两笔金额相同的订单。把金额来源交换，订单号和数字都不会变。原来用 Oscar 模板检查网页，现在把同一份 926 单账本放到独立的 [Django REST framework 订单接口](../integrations/drf_orders/service.py)。原生列表 181 页、单笔详情 926 次，金额和来源全部通过。两个入口共用同一批订单，不能把它们相加当作样本量。
+
+打开[同价交换](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=equal_swap&check=combined)。6 页共有 47 行、7 对同价订单，每页只交换第一对，共 12 笔错位。先看 JSON，6 页都与原账本一致。再看字段取值时实际传入的订单对象，12 笔全部能定位。如果[每页漏记一笔](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=partial_swap&check=combined)，6 页仍都有告警，但只能确认 6 笔，剩下 6 笔待核实。
+
+**关键是最后还有谁能改写金额。** 接口先把订单转成字段，再由渲染器生成 JSON。再往后，应用回调仍然可以重新编码整份响应。下表只统计这 12 笔错位。每行都用同一批订单单独重放。
+
+| 同价交换点 | 定位 | 待核实 | 漏掉 |
+| --- | ---: | ---: | ---: |
+| 序列化字段取错订单 | 12 | 0 | 0 |
+| 自定义渲染器改写 | 0 | 12 | 0 |
+| [原生渲染结束后，无回调记录](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined) | 0 | 0 | 12 |
+| [给最终回调中的金额加独立标记](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tagged_swap&check=combined) | 12 | 0 | 0 |
+| [把交换过的金额转回普通整数](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=tag_loss&check=combined) | 0 | 12 | 0 |
+
+自定义渲染器超出了原观察器信任的范围，整页都要核实，实际是 47 行。原生渲染后的回调更容易漏掉，原始字段和最终字节都完全相同。能控制最后一次改写时，可以让每个金额暂时使用独立的整数子类实例，检查最终编码器实际收到的对象。重新转成整数会丢失标记，这时只有 12 行待核实，其余 35 行可通过。标记只在本地测试过程中存在。依赖精确类型判断、跨进程传值或后续还有其他改写时，不能照搬这个办法。
+
+再看[单笔详情中的额外读取](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=detail&control=extra_read&check=combined)。每次都查两单。一组用了正确对象，另一组取了同价的另一单。两组的 SQL 次数和金额相同。前者仍需单独核对读取权限，后者 12 次都能定位错单。
+
+本地测试走真实路由、ORM、分页、序列化与 JSON 渲染，登录态预置。业务接口和错误均为实验设置。17 组对照、两轮共 3,846 对请求，开关观察各执行 5,792 次 SELECT。另测六轮，原生列表每批 181 次请求的配对耗时差中位数为 +8.54 毫秒，原生详情每批 926 次为 +23.68 毫秒。已开启字段观察后，给末端回调加标记，每批 120 次另增 +3.31 毫秒。以上是单机批次结果，不能推算生产接口的延迟。
+
+在源码根目录执行第一条命令即可离线复核账本分母和计时算术。要重跑接口，再用单独的 Python 3.12 环境执行后四条。详见[接口接入与证据边界](../integrations/drf_orders/README.md)。
+
+```sh
+python3 -ISB integrations/drf_orders/audit.py --check
+workdir=$(mktemp -d)
+python3.12 -m venv "$workdir/venv"
+"$workdir/venv/bin/python" -m pip install -r integrations/drf_orders/requirements.txt
+"$workdir/venv/bin/python" -IB integrations/drf_orders/run.py --check
+```
