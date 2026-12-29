@@ -1,8 +1,20 @@
 # RowProbeKit
 
-Regression tests for read-only Python lookups and agent tools. Catch a reply that comes from the wrong record, a cache that mixes tenants, or a query that fetches extra rows.
+Regression tests for read-only Python lookups and agent tools. Check which records supplied a reply, whether a cache mixes tenants and which rows reached the application.
 
-[Interactive demo](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md) · [English guide](README.en.md) · [Offline demo and source · v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)
+[Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md) · [English guide](README.en.md) · [Offline demo · v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)
+
+## Which order supplied the price?
+
+In this Django Oscar replay, the test swaps the sources of two prices. Orders `R021` and `R022` still show **£42** each. Switch to [Native page](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=native&lang=en) to see the sources line up. With a [lost template event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=en), the first row stays unresolved.
+
+In a [separate replay of 926 orders](integrations/oscar_page/amounts/LEDGER.md), all 181 unmodified pages matched the ledger. The test swapped one equal-price pair on each of six pages. The tables still matched. [Tracing the template](integrations/oscar_page/amounts/README.md) located **all 12 misplaced totals**.
+
+Use the `main` checkout for this experiment. The v0.5.0 download predates it. This Python 3.11+ command checks both saved summaries without running Django.
+
+```sh
+python3 -ISB integrations/oscar_page/amounts/verify.py --check
+```
 
 ## Same amount, wrong expense
 
@@ -69,10 +81,6 @@ The [18 configurations](research/trigger_sets/visibility/README.md) test a lates
 [Check both in a single lookup](integrations/oscar_visibility/selection/single/README.md). The 18 verdicts matched the paired reference. Two passes used 200 SELECTs across 36 sessions, down from 392 across 72. [Try the Django example](examples/django_selection.py) from the current checkout with `python -m pip install . Django==5.2.20`, then `python -IB examples/django_selection.py wrong-display`. The expected exit is 1 with `wrong_selection`.
 
 [Measure the extra work](integrations/oscar_visibility/selection/cost/README.md). On the two-order card, checking the claim and the selected object together used the same three post-commit SELECTs as checking the claim alone. Replaying both checks separately used six. The five process estimates vary in both directions for the small extra time of checking the object.
-
-### Would you notice two identical prices trading places?
-
-[Follow the two £42 cells](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en). In a [separate replay of 926 orders](integrations/oscar_page/amounts/LEDGER.md), all 181 unmodified Django Oscar pages matched the ledger. Six pages had an equal-price pair. When the test exchanged one pair of amount sources on each, all six tables still matched. Following each rendered amount back to its order located all 12 substitutions. The test introduced the swaps.
 
 ## Evidence and scope
 

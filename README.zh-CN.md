@@ -1,18 +1,34 @@
 # RowProbeKit
 
-[项目演示](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
+RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归测试库。它改变数据和调用顺序，核对回复、拒绝和记录来源。SQLite 适配器还可检查应用实际收到了哪些行。核心只需 Python 3.11+ 标准库，MCP 支持可选。
 
-**查甲的订单，系统却取了乙的记录。两笔订单都是“已送达”，常规快照能看出来吗？**
+[追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
-RowProbeKit 是一个面向 Python 查询函数和只读 Agent 工具的本地回归测试库。它在不同数据快照和调用顺序下运行同一请求，核对回复、拒绝和记录来源。使用 SQLite 适配器还可确认应用实际收到了哪些行。核心只使用 Python 3.11+ 标准库。MCP 支持可选。
+## 两笔订单都是 £42，金额拿反了能看出来吗？
+
+在 Django Oscar 的合成订单回放中，对照 `R021` 和 `R022`。每次都能看到两个 £42，跟着连线可以查清模板实际用了哪笔订单。
+
+| 模板对照 | 页面与账本 | 逐行核对金额来源 |
+| --- | --- | --- |
+| [原生页面](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=native&lang=zh) | 一致 | 两行金额都来自各自的订单。 |
+| [同价交换](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) | 一致 | 两行金额都取自对方的订单。 |
+| [漏记一次](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=zh) | 一致 | 第一行来源待核实，第二行仍可确认。 |
+
+另一次[固定账本回放](integrations/oscar_page/amounts/LEDGER.md)覆盖 926 笔订单，原生列表的 181 页都与账本一致。6 页含有同价订单。测试在每页人为交换第一对同价订单的金额来源，表格显示不变。[追踪模板取值](integrations/oscar_page/amounts/README.md)定位了全部 12 个错位单元格。
+
+在 `main` 分支（`0.6.0.dev1`）的仓库根目录运行以下命令，离线核对两份结果。重新渲染页面需要另行准备 [Oscar 环境](integrations/oscar_orders/README.md)。
+
+```sh
+python3 -ISB integrations/oscar_page/amounts/verify.py --check
+```
+
+[便携版 v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) 尚未包含这项模板实验。解压后可打开 `index.html` 使用离线工作台，配套手册在 `project-docs/index.html`。
 
 [会话对照实验](https://bryanxu3.github.io/RowProbeKit/research/session_boundaries/#equal-count-zh) · [图文手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#history) · [生成自己的测试](https://bryanxu3.github.io/RowProbeKit/#view=builder) · [示例报告](https://bryanxu3.github.io/RowProbeKit/demo/) · [开发与研究指南](project-docs/README.md)
 
-**发布版 0.5.0 · 主分支 0.6.0.dev1**　[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
+[订单实测](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [接入手册](https://bryanxu3.github.io/RowProbeKit/project-docs/#orders) · [查询验证](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite) · [同一查询的 MCP 复核](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter) · [把已有函数接进来](project-docs/HANDLERS.md)
 
-离线使用时，解压[便携版](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)，直接打开 `index.html`。配套手册在 `project-docs/index.html`，可以从章节跳回对应实验。
-
-## 追踪两笔同额订单
+## 两位顾客各花 £75.60，缓存能分得清吗？
 
 [同额错单](https://bryanxu3.github.io/RowProbeKit/#view=shop) · [真实列表与列范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=fields) · [缓存更新](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=time) · [提交与回滚](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=commit) · [漏检分析](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=plans&plan=88&inspect=v06) · [成本对照](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=cost)
 
@@ -141,10 +157,6 @@ python -IB examples/django_selection.py wrong-display
 正常情况退出码为 0。最后一条命令故意显示同价旧单，退出码为 1，原因是 `wrong_selection`。换成 `wrong-claim`，页面正确，控制器却记录了旧单。换成 `hidden`，无法确定格式化函数是否提供了最终内容，退出码为 3，留待复核。
 
 [多核对一个对象，实际要花多少代价？](integrations/oscar_visibility/selection/cost/README.md) 在两笔同为 £42 的本地订单上，只查声明、同次核对声明与展示对象，都执行了 3 次 SELECT，包括一次独立复查。分两轮核对用了 6 次。5 个进程内分别配对计时，正常展示和显示旧单时，同次核对相对只查声明的耗时差中位数分别为 +7.9 和 +3.9 微秒。两组都有快有慢，不能据此承诺线上延迟。
-
-### 两笔订单都是 £42，金额拿反了能看出来吗？
-
-[切换原生页面和同价互换](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh)，看每一格金额来自哪笔订单。另一次[固定账本回放](integrations/oscar_page/amounts/LEDGER.md)覆盖 926 笔订单，原生 Django Oscar 的 181 页全部与账本一致。6 页含有同价订单。实验在每页人为交换一对金额来源，6 页的显示仍完全正确，[追踪模板取值](integrations/oscar_page/amounts/README.md)则定位了全部 12 个错位单元格。
 
 ## 看见一条没有出现在回复里的记录
 

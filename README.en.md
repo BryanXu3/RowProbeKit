@@ -1,16 +1,32 @@
 # RowProbeKit
 
-[Project overview](README.md) · [Interactive demo](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md)
+RowProbeKit tests deterministic, read-only Python functions and agent tools. It changes records one at a time, replays call sequences and compares two builds against independent expectations. The core uses only the Python 3.11+ standard library.
 
-**Can your regression test spot a lookup that returns the right answer from the wrong record?**
+[Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
 
-A small Python library for deterministic, read-only functions and agent tools. Give it controlled records and independent expectations. It edits the target and unrelated records separately, repeats every condition, and compares two builds. If the test harness can observe the selected rows, it can check those too. Python 3.11+, no mandatory dependencies.
+## Can two identical prices trade places undetected?
+
+Follow orders `R021` and `R022` in the saved Django Oscar replay. The prices stay at £42 in all three controls.
+
+| Rendering control | Visible table | Source check |
+| --- | --- | --- |
+| [Native page](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=native&lang=en) | Matches | Each total comes from its own order. |
+| [Equal swap](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) | Matches | Both totals come from the other order. |
+| [Lost event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=en) | Matches | The first source is unknown. The second still matches. |
+
+A [separate ledger replay](integrations/oscar_page/amounts/LEDGER.md) covered 926 orders. All 181 unmodified pages matched. The test swapped the first equal-price pair on each of six eligible pages. Every table still matched, but the [template observer](integrations/oscar_page/amounts/README.md) located all 12 misplaced totals.
+
+Run this from `main` (`0.6.0.dev1`) to check both saved summaries. Rendering the pages again requires the [Oscar environment](integrations/oscar_orders/README.md).
+
+```sh
+python3 -ISB integrations/oscar_page/amounts/verify.py --check
+```
+
+The [v0.5.0 portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) predates the template experiment. Open `index.html` for the offline workbench and `project-docs/index.html` for its guide.
 
 [Data lab](https://bryanxu3.github.io/RowProbeKit/#view=lab&lang=en) · [Build a test](https://bryanxu3.github.io/RowProbeKit/#view=builder&lang=en) · [Sample report](https://bryanxu3.github.io/RowProbeKit/demo/#lang=en) · [MCP example](integrations/mcp_sdk/README.md)
 
-**Release 0.5.0 · main 0.6.0.dev1** · [Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
-
-For offline use, extract the [portable ZIP](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) and open `index.html`. The accompanying guide in `project-docs/index.html` links to local examples.
+[Retail replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&lang=en) · [SQLite workbench](https://bryanxu3.github.io/RowProbeKit/#view=builder&mode=sqlite&lang=en) · [Matching MCP review](https://bryanxu3.github.io/RowProbeKit/#view=release&pickup=filter&lang=en) · [Python example](examples/sqlite_service.py)
 
 ## A support agent looks up two £75.60 orders
 
@@ -130,8 +146,6 @@ python -IB examples/django_selection.py wrong-display
 The last command intentionally exits 1 with `wrong_selection`. The two prices match. The observed model is the earlier order.
 
 [Measure the second read](integrations/oscar_visibility/selection/cost/README.md). Across the two £42 controls the declared and joint checks used three SELECTs each, including one independent reader probe. A second session raised this to six. Five process launches show why the small timing differences deserve caution.
-
-[Trace two identical £42 amounts](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) through the installed Oscar order-list template. All 181 unmodified pages in a [frozen ledger replay](integrations/oscar_page/amounts/LEDGER.md) matched the ledger. The test swapped equal-price sources on six pages. All six tables still matched, but the [observer](integrations/oscar_page/amounts/README.md) located all 12 switched cells.
 
 ## See the row that never appeared in the reply
 
