@@ -1,0 +1,393 @@
+{
+  "adjacent": 750,
+  "buyers": 176,
+  "equal": 4,
+  "format": "grant-windows-v1",
+  "orders": 926,
+  "policies": {
+    "buyer": {
+      "expand": {
+        "bumped": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 4
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 0,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 750
+        },
+        "held": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 4
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 0,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 750
+        }
+      },
+      "narrow": {
+        "bumped": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 0
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 0
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 0
+        }
+      },
+      "repeat": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 0,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 0,
+          "stale": 0
+        }
+      }
+    },
+    "cutoff": {
+      "expand": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        }
+      },
+      "narrow": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        }
+      },
+      "repeat": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 0,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 0,
+          "stale": 0
+        }
+      }
+    },
+    "revision": {
+      "expand": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 4
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 0,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 750
+        }
+      },
+      "narrow": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 0,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "outside": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 4,
+            "stale": 0
+          },
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "selects": 750,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 750,
+          "combined_review": 0,
+          "equal_prices": {
+            "combined_fail": 4,
+            "combined_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "outside": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "selects": 0,
+            "stale": 0
+          },
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "outside": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "selects": 0,
+          "stale": 0
+        }
+      },
+      "repeat": {
+        "bumped": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 176,
+          "stale": 0
+        },
+        "held": {
+          "combined_fail": 0,
+          "combined_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "outside": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "selects": 0,
+          "stale": 0
+        }
+      }
+    }
+  }
+}

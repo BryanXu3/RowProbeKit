@@ -4,6 +4,26 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 
 [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
+## 买家仍然有权限，能看的订单变了怎么办？
+
+同一位买家两次都通过鉴权。若按买家和授权版本分键，范围已经改变，版本号却没跟上，[收窄范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held)会返回 **750 笔已无权查看的订单**。[放宽范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held)会返回 **750 笔仍可见、但已过期的订单**。只看回复，两种方向各能发现 746 次错误。另 [4 对同价订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal)要靠实际来源分辨。
+
+在这份固定账本上，按买家和可见截止时间分键能处理全部测试变化。只有版本号改变时，按截止时间分键仍保留 176 次复查命中，按版本分键则多查 176 次。用 Python 3.11+ 可独立核对[本地 DRF 实验的 18 组结果](project-docs/ORDERS.md#同一位买家的可见范围变了怎么办)。也可以直接运行[同价缓存示例](examples/visible_orders.py)，依次看到超出授权、仍可见但过期、缺少来源和修复后的结果。
+
+```sh
+python3 -ISB integrations/drf_orders/windows/audit.py --check
+PYTHONPATH=src python3 -B examples/visible_orders.py
+```
+
+测试自己的查询时，用独立账本提供按时间从新到旧的全部可见订单，用实际写入缓存的记录提供 `source`。来源或范围不明时传 `None`，金额相符也需复核。示例使用当前源码包。
+
+```python
+from rowprobekit import check_latest
+
+assert check_latest(visible=["A"], source="B", expected=4200, reply=4200)["source"] == "outside"
+assert check_latest(visible=["B", "A"], source="A", expected=4200, reply=4200)["source"] == "stale"
+```
+
 ## 缓存按买家隔离，撤权后还能查到金额吗？
 
 在本地 DRF 账单接口[切换同价买家](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal)。共用缓存键时，**52 次都取错了订单**，状态码和响应字节却完全吻合。改成异价对照，只看回复就能发现全部 52 次错误。

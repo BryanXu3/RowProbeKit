@@ -380,3 +380,33 @@ python3.12 -m venv "$workdir/venv"
 python3 -ISB integrations/drf_orders/latest/audit.py --check
 python -IB integrations/drf_orders/latest/run.py --check
 ```
+
+## 同一位买家的可见范围变了怎么办
+
+在上一组实验中，按买家分键、提前鉴权能挡住换人和撤权。现在买家仍然有权进入账单看板，只有可查订单的截止时间变了。取同一位买家按时间相邻的两单 A、B，B 较晚。在[收窄范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held)时，先查到 B，再把可见范围收窄到 A，继续返回 B 就超出了授权。[放宽范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held)时，先查到 A，再把范围放宽到 B。A 仍然可见，作为最新一单已经过期。
+
+| 缓存键 | 收窄且版本未更新，超出授权 | 放宽且版本未更新，结果过期 | 收窄且版本更新，超出授权 | 仅更新版本，额外查询 |
+| --- | ---: | ---: | ---: | ---: |
+| 买家 | 750 / 750 | 750 / 750 | 750 / 750 | 0 / 176 |
+| 买家加授权版本 | 750 / 750 | 750 / 750 | 0 / 750 | 176 / 176 |
+| 买家加截止时间 | 0 / 750 | 0 / 750 | 0 / 750 | 0 / 176 |
+
+926 笔订单按买家分成 176 组。每组除第一单外，每单都能与上一单配对，共 750 对。两种方向各查一次。复用错误缓存时，只比金额各发现 746 次错误。打开[仅同价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal)，四次回复字节相同。保留写入时的实际来源，四次都能识别。隐藏命中来源，四次都要复核。同价子集不能再加到总数上。范围不变时，每位买家只复查本人最新一单。
+
+**接入自己的回归测试。** 从独立账本得到当前完整可见列表，最新一单排在首位。把实际写入缓存或最终生成回复的记录别名交给 `check_latest`。别名要能跨租户区分订单。缺少来源或不清楚范围时传 `None`，回复一致仍需复核。空列表明确表示任何成功取单都不允许。此函数只核对一次成功返回，拒绝和实际取行次数另查。
+
+```python
+from rowprobekit import check_latest
+
+check_latest(visible=["A"], source="B", expected=4200, reply=4200)
+# {"verdict": "fail", "reply": "match", "source": "outside"}
+check_latest(visible=["B", "A"], source="A", expected=4200, reply=4200)
+# {"verdict": "fail", "reply": "match", "source": "stale"}
+```
+
+本地 DRF 重放共 18 组，开关观察各跑 10,056 次预热和 10,056 次复查。账本静态、授权范围只由买家和截止时间决定。真实业务还有其他权限维度、新订单、并发和分布式失效，需要另外验证。第一条命令只核对汇总，第二条在已安装 DRF 依赖的环境中重跑请求。见[实验与复现说明](../integrations/drf_orders/windows/README.md)。
+
+```sh
+python3 -ISB integrations/drf_orders/windows/audit.py --check
+python -IB integrations/drf_orders/windows/run.py --check
+```

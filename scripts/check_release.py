@@ -35,6 +35,10 @@ if not Path(django_visibility.__file__).resolve().is_relative_to(root) or "djang
     raise SystemExit("Visibility module must load from the wheel without Django")
 if not callable(django_visibility.check_visibility):
     raise SystemExit("Missing visibility checker")
+if rowprobekit.check_latest(visible=["a"], source="b", expected=7, reply=7) != {
+    "verdict": "fail", "source": "outside", "reply": "match"
+}:
+    raise SystemExit("Missing latest-record scope check")
 if rowprobekit.__version__ != version("rowprobekit"):
     raise SystemExit("Package and distribution versions disagree")
 print("RowProbeKit", rowprobekit.__version__)

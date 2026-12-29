@@ -27,12 +27,17 @@ class Latest(GenericAPIView):
     scoped = True
     early = True
 
+    def cache_key(self, user):
+        return f"latest:{user.buyer}" if self.scoped else "latest"
+
+    def get_queryset(self):
+        return Order.objects.filter(buyer=self.request.user.buyer).order_by("-minute")
+
     def get(self, request):
-        buyer = request.user.buyer
-        key = f"latest:{buyer}" if self.scoped else "latest"
+        key = self.cache_key(request.user)
         result = store.get(key)
         if result is None:
-            order = Order.objects.filter(buyer=buyer).order_by("-minute")[0]
+            order = self.get_queryset()[0]
             self.check_object_permissions(request, order)
             result = {"pence": self.get_serializer(order).data["pence"]}
             store.set(key, result, timeout=None)

@@ -11,6 +11,8 @@ A billing dashboard requests the latest order total. A warm cache can return the
 
 The shared-key responses for all 52 equal-price switches matched the expected status and JSON bytes. Withholding the origin of each hit moves all 52 from failure to review. In the unequal-price control the response alone detects every mix-up. On cold denial all four versions return 403. Checking the grant only after loading an object still reads one order per request.
 
+If the same buyer keeps access but the allowed dates change, see the [grant-window replay](../windows/README.md). It separates out-of-scope orders from older orders that remain visible.
+
 ## Reproduce locally
 
 Use a fresh checkout of `main`. The standard-library audit checks the exact [archive](results.json) against the frozen invoice digest, latest-price frequencies, buyer rotation and expected counts. It cannot prove that Django ran.

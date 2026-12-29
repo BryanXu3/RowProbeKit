@@ -4,6 +4,17 @@ Regression tests for read-only Python lookups and agent tools. Check which recor
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md) · [English guide](README.en.md) · [Offline demo · v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)
 
+## What if access changes without a revocation?
+
+A buyer still passes the access check, but the latest order they may see has changed. If a versioned key keeps its old revision, [narrowing access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&lang=en) serves **750 out-of-scope orders**. [Expanding access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held&lang=en) serves **750 stale orders** that are still permitted. Checking the reply catches 746 in either direction. The [four equal totals](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal&lang=en) need the actual source.
+
+Keying by buyer and the inclusive cutoff handles every tested change in this fixed ledger. When only the revision changes, this key preserves all 176 repeat hits. A versioned key makes 176 extra queries. The [18 local DRF controls](integrations/drf_orders/windows/README.md) use staged grants. Verify the archive with Python 3.11+. The [two-order example](examples/visible_orders.py) shows all four source outcomes without Django.
+
+```sh
+python3 -ISB integrations/drf_orders/windows/audit.py --check
+PYTHONPATH=src python3 -B examples/visible_orders.py
+```
+
 ## Does a buyer-specific cache key handle revocation?
 
 [Switch buyers](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal&lang=en) on a local DRF billing endpoint. All **52 equal-price switches** return the expected bytes while serving the other buyer’s order. With different prices, checking the response catches all 52.

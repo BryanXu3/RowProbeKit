@@ -98,16 +98,22 @@ class Capture:
 
 
 def call(row, granted, watched):
+    principal = SimpleNamespace(buyer=row.buyer, granted=granted, is_authenticated=True)
+    return capture(service.Latest, "/latest/", principal, watched)
+
+
+def capture(view, path, principal, watched):
+    """Run a single request against a Latest view and its private cache."""
     client = APIClient()
-    client.force_authenticate(user=SimpleNamespace(buyer=row.buyer, granted=granted, is_authenticated=True))
+    client.force_authenticate(user=principal)
     counter = Selects()
-    wrap = observe(service.Latest, service.Order) if watched else nullcontext()
+    wrap = observe(view, service.Order) if watched else nullcontext()
     with wrap as trace:
         tape = Tape(service.store, trace)
         connection.connection.set_trace_callback(counter.trace)
         try:
             with connection.execute_wrapper(counter), patch.object(service, "store", tape):
-                response = client.get("/latest/", HTTP_ACCEPT="application/json")
+                response = client.get(path, HTTP_ACCEPT="application/json")
         finally:
             connection.connection.set_trace_callback(None)
     require(counter.driver == counter.orm and not counter.unrecognized, "Unexpected SQL")

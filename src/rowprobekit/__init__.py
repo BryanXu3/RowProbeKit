@@ -11,6 +11,7 @@ from .history_coverage import extend_history, history_coverage
 from .history_report import history_findings, validate_history
 from .isolate import Reproduction, isolate_history, isolate_history_async
 from .key_audit import audit_keys
+from .latest import check_latest
 from .lookup_sequence import LookupSequence
 from .pairing import match_replies
 from .query import QueryExample
@@ -63,6 +64,7 @@ __all__ = [
     "capture",
     "capture_async",
     "check_grants",
+    "check_latest",
     "check_pair",
     "check_read_scope",
     "check_records",

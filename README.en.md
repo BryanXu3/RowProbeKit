@@ -4,6 +4,26 @@ RowProbeKit tests deterministic, read-only Python functions and agent tools. It 
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
 
+## What if access changes without a revocation?
+
+A buyer still passes the access check, but the latest order they may see has changed. If a versioned key keeps its old revision, [narrowing access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&lang=en) serves **750 out-of-scope orders**. [Expanding access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held&lang=en) serves **750 stale orders** that are still permitted. Checking the reply catches 746 in either direction. The [four equal totals](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal&lang=en) need the actual source.
+
+Keying by buyer and the inclusive cutoff handles every tested change in this fixed ledger. When only the revision changes, this key preserves all 176 repeat hits. A versioned key makes 176 extra queries. The [18 local DRF controls](integrations/drf_orders/windows/README.md) use staged grants. Verify the archive with Python 3.11+. The [two-order example](examples/visible_orders.py) shows all four source outcomes without Django.
+
+```sh
+python3 -ISB integrations/drf_orders/windows/audit.py --check
+PYTHONPATH=src python3 -B examples/visible_orders.py
+```
+
+For your own successful lookup, supply all visible record aliases newest first from an independent fixture. Read `source` from the actual writer or cache entry. A missing source or unknown scope uses `None` and needs review when the reply matches. Use the current checkout for this API.
+
+```python
+from rowprobekit import check_latest
+
+assert check_latest(visible=["A"], source="B", expected=4200, reply=4200)["source"] == "outside"
+assert check_latest(visible=["B", "A"], source="A", expected=4200, reply=4200)["source"] == "stale"
+```
+
 ## Does a buyer-specific cache key handle revocation?
 
 [Switch buyers](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&policy=shared&scenario=equal&lang=en) on a local DRF billing endpoint. All **52 equal-price switches** return the expected bytes while serving the other buyer’s order. With different prices, checking the response catches all 52.

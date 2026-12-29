@@ -1,0 +1,53 @@
+/* Both rows illustrate the same two adjacent purchases and an inclusive cutoff. */
+.windowStudy .windowChanges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 12px}
+.windowStudy .windowHint,.windowStudy .windowKeys p,.windowStudy #windowExport{font-size:13px;color:#50675c}
+.windowDiagram{padding:17px 20px;margin:10px 0 16px;border-radius:13px;background:radial-gradient(circle,#32654916 .9px,transparent 1px) 0 0/12px 12px,#f0f6f2;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.windowStep{background:#fff;border:1px solid #d8e5dd;padding:13px 16px;border-radius:10px;box-shadow:0 2px 4px #24463508}
+.windowStep>div,.windowTrace,.windowModes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.windowStep b,.windowTrace span{font-size:13px;font-weight:540}
+.windowStep small{font:12px var(--mono);color:#4a6758;background:var(--pale);padding:3px 6px;border-radius:5px}
+.windowStep strong{display:block;font-size:14px;color:var(--os);text-align:center;font-weight:600}
+.windowStep .windowRail{gap:0;margin:13px 7%}
+.windowRail span{font:600 15px var(--mono);width:31px;height:31px;display:grid;place-items:center;background:var(--os);color:white;border-radius:50%}
+.windowRail .blocked{background:white;border:1px dashed #8c9b94;color:#67756e;text-decoration:line-through}
+.windowRail i{flex:1;background:var(--os);height:2px}
+.windowRail:has(.blocked) i{background:none;border-top:2px dashed #aabbb3}
+.windowTrace{grid-column:1/-1;background:white;border-radius:9px;border:1px solid #d8e5dd;padding:10px 16px;color:var(--os)}
+.windowTrace strong{font-size:16px;font-weight:630}
+.windowTrace.bad{background:var(--salt);color:var(--rust);border-color:#edcba9}
+.windowTrace.unseen{background:#f5f8fd;color:#455978;border-color:#dbe3f0}
+.windowModes{flex-wrap:wrap}
+.windowModes .osChoice{flex:1 1 auto}
+.windowModes button,.windowChanges button{padding-inline:7px}
+.windowStudy .windowKeys{display:block}
+.windowKeys>.osChoice{margin:16px 0}
+.windowKeys table{margin:0 0 19px}
+.windowKeys .windowKey{background:var(--faint);padding:14px 16px;border-radius:10px}
+.windowKeys .windowKey p{margin-top:6px}
+.windowKey code{color:var(--os);font:13px var(--mono);overflow-wrap:anywhere}
+.windowMethod{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+.windowMethod h2{grid-column:1/-1}
+#windowExport:empty{display:none}
+@media(max-width:900px){
+ .windowStudy .windowKeys{grid-row:2}
+ .windowModes .osChoice{flex:1 1 42%}
+}
+@media(max-width:600px){
+ .windowRoute .srcStudy{gap:15px;flex-wrap:wrap}
+ .windowRoute .srcStudy button{font-size:12px}
+ .windowDiagram{padding:10px;gap:8px}
+ .windowStep,.windowTrace{padding:11px 9px}
+ .windowStep .windowRail{margin:10px 0}
+ .windowRail span{width:26px;height:26px;font-size:13px}
+ .windowStudy .windowHint,.windowStep b,.windowTrace span{font-size:12px}
+ .windowStep strong,.windowTrace strong{font-size:13px}
+ .windowModes .osChoice{flex:1 1 100%}
+ .windowStudy .windowChanges button{padding-inline:2px}
+ .windowMethod{display:block}
+}
+@media(max-width:380px){
+ .windowDiagram{padding:8px;gap:6px}
+ .windowStep,.windowTrace{padding:9px 6px}
+ .windowTrace span{font-size:11px}
+ .windowStudy .osChoice button{font-size:11.5px}
+}

@@ -29,6 +29,8 @@ jobs:
           python -IB integrations/drf_orders/run.py --check
           python -IB integrations/drf_orders/latest/test_native.py
           python -IB integrations/drf_orders/latest/run.py --check
+          python -IB integrations/drf_orders/windows/test_native.py
+          python -IB integrations/drf_orders/windows/run.py --check
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
