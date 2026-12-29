@@ -14,6 +14,8 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 | [同价交换](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) | 一致 | 两行金额都取自对方的订单。 |
 | [漏记一次](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=zh) | 一致 | 第一行来源待核实，第二行仍可确认。 |
 
+单看第二行的金额来源，还不能区分两种问题。[只换金额](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&row=2&lang=zh)时，标签是 `R022`，取值来自 `R021`。改成[整行调序](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=reorder&row=2&lang=zh)，标签和取值都属于 `R021`，错的是它在列表中的位置。
+
 另一次[固定账本回放](integrations/oscar_page/amounts/LEDGER.md)覆盖 926 笔订单，原生列表的 181 页都与账本一致。6 页含有同价订单。测试在每页人为交换第一对同价订单的金额来源，表格显示不变。[追踪模板取值](integrations/oscar_page/amounts/README.md)定位了全部 12 个错位单元格。
 
 在 `main` 分支（`0.6.0.dev1`）的仓库根目录运行以下命令，离线核对两份结果。重新渲染页面需要另行准备 [Oscar 环境](integrations/oscar_orders/README.md)。

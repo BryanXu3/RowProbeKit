@@ -47,6 +47,7 @@ function createShop(data, initial) {
     state.flow=choose(flows,q.get("flow"));
     state.surface=choose(surfaces,q.get("surface"));
     state.sheet=choose(sheets,q.get("sheet"));
+    state.amountRow=state.page==="reads"&&state.surface==="amounts"?oscarAmountRow(data.amounts,state.sheet,q.get("row")):1;
     state.binding=choose(bindings,q.get("binding"),"exchange");
     if(state.sheet==="2"&&state.binding==="different")state.binding="exchange";
     state.contract=choose(contracts,q.get("contract"));
@@ -79,7 +80,10 @@ function createShop(data, initial) {
       else{
         q.set("surface",state.surface);
         if(state.surface==="list")q.set("contract",state.contract);
-        else if(state.surface==="amounts"){q.set("sheet",state.sheet);q.set("binding",state.binding);}
+        else if(state.surface==="amounts"){
+          q.set("sheet",state.sheet);q.set("binding",state.binding);
+          if(state.amountRow>1)q.set("row",state.amountRow);
+        }
         else if(state.surface==="totals")q.set("aggregate",state.aggregate);
         else q.set("method",state.method);
       }
@@ -875,6 +879,7 @@ ${run}oscar_orders ${args} --out "$result"`]);
   function handle(b){
     const {os:key,val:x}=b.dataset;
     if(key==null)return false;
+    if(key==="amountRow")return inspectOscarAmount(b,state,data.amounts);
     if(key==="save"||key==="saveReads"||key==="saveColumns"||key==="saveTotals"){
       const reads=key==="saveReads",columns=key==="saveColumns",totals=key==="saveTotals";
       const url=URL.createObjectURL(new Blob([JSON.stringify(totals?totalReceipt():columns?columnReceipt():reads?readReceipt():receipt(),null,2)+"\n"],{type:"application/json"}));
@@ -895,7 +900,10 @@ ${run}oscar_orders ${args} --out "$result"`]);
         state.group=x==="plans"?"regular":"matched";state.n=1;
       }
       if(key==="group")state.n=1;
-      if(key==="sheet"&&x==="2"&&state.binding==="different")state.binding="exchange";
+      if(key==="sheet"){
+        state.amountRow=oscarAmountRow(data.amounts,x,state.amountRow);
+        if(x==="2"&&state.binding==="different")state.binding="exchange";
+      }
       state[key]=x;
     }
     render(`[data-os="${key}"][data-val="${x}"]`);

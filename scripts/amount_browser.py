@@ -13,7 +13,7 @@ from integrations.oscar_page.amounts.verify import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "integrations/oscar_page/amounts"
-WIDTHS = (1440, 981, 810, 390, 320)
+WIDTHS = (1440, 1360, 981, 810, 390, 320)
 ROUTE = "#view=shop&page=reads&surface=amounts"
 COMMAND = "python -IB integrations/oscar_page/amounts/"
 
@@ -39,7 +39,7 @@ def layout(page, case):
           const scopes = ".srcGrid,.srcLedger,.srcSlots,.srcChecks,.osSurfaces";
           for (const node of document.querySelectorAll(scopes)) {
             for (const el of [node, ...node.querySelectorAll(
-              'button,h2,summary,li,dd,td,th,table,.srcDiagram,.sourceBox,.srcOutcome'
+              'button,h2,summary,li,dd,td,th,table,.srcDiagram,.sourceBox,.srcOutcome,.srcFlag,.srcRecord,.srcReason'
             )]) {
               if (!el.clientWidth) continue;
               const b=el.getBoundingClientRect();
@@ -120,7 +120,12 @@ def sources(page, row, zh):
     expect(boxes.locator("span")).to_have_text(labels[:n])
     expect(boxes.locator("b")).to_have_text([total(x or i) for i, x in enumerate(expected, 1)])
     expect(boxes.locator("small")).to_have_text(
-        [("金额来自 " if zh else "Source ") + order(x) for x in expected]
+        [
+            ("金额来自 " if zh else "Source ") + order(x)
+            if x
+            else ("来源待核实" if zh else "Source unknown")
+            for x in expected
+        ]
     )
     expect(page.locator(".srcFlows .left span")).to_have_text([order(i) for i in range(1, n + 1)])
     expect(page.locator(".srcFlows .left b")).to_have_text([total(i) for i in range(1, n + 1)])
@@ -130,6 +135,119 @@ def sources(page, row, zh):
         == ["unknown" if x is None else "pass" if x == i else "fail" for i, x in enumerate(expected, 1)],
         (sheet, mode, "diagram"),
     )
+
+
+def inspect_rows(page, row, zh):
+    """Compare every selectable row with the fixture, including rows outside the initial diagram."""
+    sheet, mode = row["page"], row["mode"]
+    slots = row["source_slots"]
+    expect(page.locator(".srcRecord code")).to_have_text("source_slots = " + json.dumps(slots))
+
+    def order(slot):
+        return f"R{20 * (sheet - 1) + slot:03}"
+
+    def price(slot):
+        return "£57.00" if sheet == 1 and slot == 3 else "£42.00"
+
+    for slot, source in enumerate(slots, 1):
+        actual = page.locator(".srcInspection").evaluate("""node => {
+          const pressed = document.querySelector(".srcFlows [aria-pressed=true]");
+          return {
+            row: node.dataset.row, issue: node.dataset.issue,
+            selected: pressed.dataset.slot, origin: pressed.dataset.origin,
+            orders: [...node.querySelectorAll("td code")].map(el => el.textContent),
+            prices: [...node.querySelectorAll("td span")].map(el => el.textContent),
+            marks: [...node.querySelectorAll(".srcFlag")].map(el => el.textContent),
+            highlighted: document.querySelector(".srcFlows .left[data-active=true] span")?.textContent ?? null
+          };
+        }""")
+        moved = mode == "reorder" and slot <= 2
+        changed = mode == "different" and slot == 1
+        label = 3 - slot if moved else slot
+        screen = ("Matches", "显示一致")
+        if moved:
+            screen = ("Moved", "顺序不符")
+        elif changed:
+            screen = ("Wrong total", "金额不符")
+        if source is None:
+            origin = ("Unknown", "证据不足")
+        elif source == label:
+            origin = ("Same order", "同一订单")
+        else:
+            origin = ("Wrong order", "取错订单")
+        expected = {
+            "row": str(slot),
+            "issue": "bound" if slot == source else next(iter(row["issues"])),
+            "selected": str(slot),
+            "origin": str(source or ""),
+            "orders": [order(label), order(slot)] + ([order(source)] if source else []),
+            "prices": [price(3 if changed else slot), price(slot)] + ([price(source)] if source else []),
+            "marks": [screen[zh], origin[zh]],
+            "highlighted": order(source) if source else None,
+        }
+        check(actual == expected, (sheet, mode, slot, expected, actual))
+        page.locator('.srcPager [data-step="1"]').click()
+    expect(page.locator(".srcInspection")).to_have_attribute("data-row", "1")
+    expect(page.locator('.srcPager [data-step="1"]')).to_be_focused()
+
+
+def row_links(page, url, zh):
+    """Deep links, browser history and input bounds use the same page-relative row."""
+    suffix = "" if zh else "&lang=en"
+    second = url + "&sheet=2&binding=exchange&row=2"
+    page.goto(second + ("&lang=zh" if zh else suffix))
+    detail = page.locator(".srcInspection")
+    expect(detail).to_have_attribute("data-row", "2")
+    expect(detail.locator("td code")).to_have_text(["R022", "R022", "R021"])
+    expect(page).to_have_url(second + suffix)
+    page.reload()
+    expect(detail).to_have_attribute("data-row", "2")
+    page.locator("#lang").click()
+    expect(page).to_have_url(second + ("&lang=en" if zh else ""))
+    expect(detail).to_have_attribute("data-row", "2")
+    page.locator("#lang").click()
+    choose(page, "binding", "reorder")
+    expect(detail.locator("td code")).to_have_text(["R021", "R022", "R021"])
+    expect(detail).to_have_attribute("data-issue", "row_order")
+    moved = second.replace("exchange", "reorder") + suffix
+    expect(page).to_have_url(moved)
+    choose(page, "surface", "fields")
+    expect(detail).to_have_count(0)
+    page.go_back()
+    expect(page).to_have_url(moved)
+    expect(detail).to_have_attribute("data-row", "2")
+    choose(page, "binding", "missing_event")
+    expect(detail).to_have_attribute("data-issue", "bound")
+    previous = page.locator('.srcPager [data-step="-1"]')
+    previous.press("Enter")
+    expect(previous).to_be_focused()
+    expect(detail).to_have_attribute("data-issue", "event_count")
+    previous.click()
+    expect(detail).to_have_attribute("data-issue", "bound")
+    first = page.locator('.srcFlows [data-slot="1"]')
+    first.click()
+    expect(first).to_be_focused()
+    expect(detail).to_have_attribute("data-issue", "event_count")
+    expect(page).to_have_url(url + "&sheet=2&binding=missing_event" + suffix)
+    page.locator('.srcFlows [data-slot="2"]').press("Enter")
+    expect(detail).to_have_attribute("data-issue", "bound")
+    choose(page, "binding", "missing_receipt")
+    expect(detail).to_have_attribute("data-issue", "receipt")
+    choose(page, "sheet", "1")
+    expect(detail).to_have_attribute("data-row", "2")
+    page.locator(".srcSlots summary").click()
+    page.locator(".srcSlots button").last.click()
+    expect(detail).to_be_focused()
+    expect(detail).to_have_attribute("data-row", "20")
+    expect(page).to_have_url(url + "&sheet=1&binding=missing_receipt&row=20" + suffix)
+    choose(page, "sheet", "2")
+    expect(detail).to_have_attribute("data-row", "1")
+    expect(page).to_have_url(url + "&sheet=2&binding=missing_receipt" + suffix)
+    for invalid in ("0", "3", "-1", "1.5", "02", "2e0", "%3Cbad%3E"):
+        base = url + "&sheet=2&binding=exchange"
+        page.goto(base + "&row=" + invalid + suffix)
+        expect(detail).to_have_attribute("data-row", "1")
+        expect(page).to_have_url(base + suffix)
 
 
 def ledger(page, aggregate):
@@ -174,6 +292,7 @@ def run(page, site):
             sources(page, row, zh)
             ledger(page, aggregate)
             layout(page, (lang, sheet, mode))
+            inspect_rows(page, row, zh)
             commands(page, row, zh)
             expect(page).to_have_url(url + f"&sheet={sheet}&binding={mode}" + suffix)
         page.reload()
@@ -181,6 +300,7 @@ def run(page, site):
         expect(page.locator('[data-os="binding"][aria-pressed=true]')).to_have_attribute(
             "data-val", "missing_receipt"
         )
+        row_links(page, url, zh)
 
 
 def main():
@@ -206,7 +326,10 @@ def main():
         finally:
             browser.close()
     check(not errors, errors)
-    print(f"{args.browser} passed 15 amount controls in both languages at {len(WIDTHS)} widths offline.")
+    print(
+        f"{args.browser} passed 15 controls at {len(WIDTHS)} widths, "
+        "plus every amount row and deep links in both languages offline."
+    )
 
 
 if __name__ == "__main__":

@@ -14,6 +14,8 @@ Follow orders `R021` and `R022` in the saved Django Oscar replay. The prices sta
 | [Equal swap](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) | Matches | Both totals come from the other order. |
 | [Lost event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=en) | Matches | The first source is unknown. The second still matches. |
 
+Inspect the second row. When [only prices move](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&row=2&lang=en), the label is `R022` and the price comes from `R021`. When [whole rows move](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=reorder&row=2&lang=en), both belong to `R021`. That row is internally consistent but out of order.
+
 A [separate ledger replay](integrations/oscar_page/amounts/LEDGER.md) covered 926 orders. All 181 unmodified pages matched. The test swapped the first equal-price pair on each of six eligible pages. Every table still matched, but the [template observer](integrations/oscar_page/amounts/README.md) located all 12 misplaced totals.
 
 Run this from `main` (`0.6.0.dev1`) to check both saved summaries. Rendering the pages again requires the [Oscar environment](integrations/oscar_orders/README.md).

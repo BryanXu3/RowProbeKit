@@ -6,7 +6,14 @@ Regression tests for read-only Python lookups and agent tools. Check which recor
 
 ## Which order supplied the price?
 
-In this Django Oscar replay, the test swaps the sources of two prices. Orders `R021` and `R022` still show **£42** each. Switch to [Native page](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=native&lang=en) to see the sources line up. With a [lost template event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=en), the first row stays unresolved.
+In this Django Oscar replay, orders `R021` and `R022` both cost **£42**. Compare the second row of the [original page](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=native&row=2&lang=en) with two controlled changes.
+
+| Second row | Order label | Amount came from | Finding |
+| --- | --- | --- | --- |
+| [Swap prices](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&row=2&lang=en) | `R022` | `R021` | The price looks right but belongs to another order. |
+| [Move whole rows](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=reorder&row=2&lang=en) | `R021` | `R021` | The price belongs to the displayed order. The order is in the wrong position. |
+
+With a [lost template event](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=missing_event&lang=en), the first row stays unresolved. The second still has enough evidence to pass.
 
 In a [separate replay of 926 orders](integrations/oscar_page/amounts/LEDGER.md), all 181 unmodified pages matched the ledger. The test swapped one equal-price pair on each of six pages. The tables still matched. [Tracing the template](integrations/oscar_page/amounts/README.md) located **all 12 misplaced totals**.
 
