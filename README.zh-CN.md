@@ -4,6 +4,16 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 
 [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
+## 两张报价都对，哪一行算错了？
+
+Odoo Community 18 在两次独立建库后都返回了正确的 11 张报价、33 条明细。本地客户端将每对同额报价的[第 3 行互换](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=zh&case=mix&mode=kept&page=1&row=Q01&slot=3)，11 个总额仍然全对。保留来源能定位 6 张错配，只留总额则 11 张都需复核。
+
+给[第 1 行加一美分](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=zh&case=mix&mode=kept&page=1&row=Q01&slot=1)，6 处错配全部漏过。改测第 3 行，6 处全部暴露。每次改价、重读和恢复都由普通销售账号在本机完成。错配是客户端设置的对照。[查看合成账本、实验协议和复算命令](integrations/odoo_sales/README.md)。
+
+```sh
+python3 -ISB integrations/odoo_sales/audit.py --check
+```
+
 ## 单号和金额都对，还可能读到旧版本吗？
 
 试试[改回原价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced)。第一笔订单从 £99.00 调到 £99.01，提交后再改回 £99.00。按最新单号分键，176 次复查的单号和金额都正确。若业务要求取自当前行版本，缓存里的 v1 已经落后于账本的 v3，**176 次全部失败**。[只保留单号](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&evidence=id)后，这 176 次都需要复核。

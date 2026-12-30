@@ -1,8 +1,8 @@
 /* Keep the evidence and the cost of obtaining it visible together. */
-.ledgerShortcut{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:18px;font-size:14px;font-weight:560;line-height:1.55;color:#165f4c;text-decoration:none}
-.ledgerShortcut svg{flex:none}
-.ledgerShortcut:hover{text-decoration:underline;text-underline-offset:4px}
-.ledgerShortcut:focus-visible,.ledgerStudy summary:focus-visible{outline:3px solid #246c54;outline-offset:4px}
+.ledgerShortcut,.salesShortcut{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:18px;font-size:14px;font-weight:560;line-height:1.55;color:#165f4c;text-decoration:none}
+.ledgerShortcut svg,.salesShortcut svg{flex:none}
+.ledgerShortcut:hover,.salesShortcut:hover{text-decoration:underline;text-underline-offset:4px}
+.ledgerShortcut:focus-visible,.salesShortcut:focus-visible,.ledgerStudy summary:focus-visible{outline:3px solid #246c54;outline-offset:4px}
 .windowRoute .srcStudy{justify-content:flex-start;flex-wrap:wrap;gap:6px 22px}
 .ledgerStudy{grid-template-columns:minmax(0,1.46fr) minmax(395px,1fr)}
 .ledgerChanges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0}
@@ -93,7 +93,7 @@
 }
 @media(max-width:520px){
  .windowRoute .srcStudy{gap:5px 13px}
- .ledgerShortcut{font-size:13px}
+ .ledgerShortcut,.salesShortcut{font-size:13px}
  .ledgerStudy .ledgerChanges button{padding:7px 2px;font-size:12px}
  .ledgerStudy .osHead code{font-size:11px}
  .ledgerCards{gap:5px}
@@ -123,4 +123,4 @@
  .ledgerCompare :is(th,td){padding-inline:2px}
  .ledgerCompare .picked th{padding-left:6px}
 }
-@media print{.ledgerShortcut,.ledgerChoice,.ledgerChanges,.ledgerSubset,.ledgerClock{display:none}.ledgerStudy{display:block}}
+@media print{.ledgerShortcut,.salesShortcut,.ledgerChoice,.ledgerChanges,.ledgerSubset,.ledgerClock{display:none}.ledgerStudy{display:block}}

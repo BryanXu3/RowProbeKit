@@ -4,6 +4,16 @@ RowProbeKit tests deterministic, read-only Python functions and agent tools. It 
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
 
+## Which line supplied a $42 quotation?
+
+Odoo Community 18 returned all 11 expected quotations and 33 lines in two fresh databases. Our local client [exchanged the third lines](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=en&case=mix&mode=kept&page=1&row=Q01&slot=3) of three equal-price pairs. Every total still matched. Keeping line IDs located six substitutions. Keeping only the totals left all 11 for review.
+
+[Editing line 1 by a cent](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=en&case=mix&mode=kept&page=1&row=Q01&slot=1) missed all six substitutions. Editing line 3 exposed every one. A regular salesperson changed each price, reread the page and restored the price through local Odoo. [Inspect the synthetic ledger, protocol and replay commands](integrations/odoo_sales/README.md).
+
+```sh
+python3 -ISB integrations/odoo_sales/audit.py --check
+```
+
 ## Same order, same price, different revision
 
 [Restore a price](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&lang=en) after two committed writes. In the first example, £99.00 becomes £99.01 and then £99.00 again. Keying the cache by the latest order ID passes all 176 order-and-price checks. If the contract requires the **current row revision**, every reused entry fails. [Withhold the version](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&evidence=id&lang=en) and all 176 need review.
