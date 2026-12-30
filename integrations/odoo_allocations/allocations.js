@@ -222,9 +222,11 @@
     document.documentElement.lang = t("en","zh-CN");
     document.title = t("Cost allocation","费用分摊") + " · RowProbeKit";
     id("home").href = "../../index.html#view=lab&lang=" + state.lang;
+    id("snapshots").href = "../odoo_snapshots/index.html#lang=" + state.lang + "&case=mixed";
     id("sales").href = "../odoo_sales/index.html#lang=" + state.lang + "&case=mix&mode=kept&page=1&row=Q01&slot=3";
     id("language").lang = t("zh-CN","en");
     for (const [key,en,zh] of [
+      ["snapshots","Compare editions →","比较报价版本 →"],
       ["section","Cost allocation","费用分摊"],["sales","Quotation lines","报价明细"],["language","中文","English"],
       ["guide","Reproduce","复现实验"],["protocol","Protocol","实验协议"],["fixture","Ledger","合成账本"],
       ["observations","Sales reads","报价观测"],["results","Results","判定结果"]

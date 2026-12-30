@@ -1,0 +1,5496 @@
+{
+  "format": "rowprobekit/odoo-snapshots-v1",
+  "policies": {
+    "either": [
+      {
+        "active": true,
+        "facts": {
+          "A": {
+            "quantity": 2,
+            "unit_cents": 1250,
+            "discount_pct": 20
+          },
+          "B": {
+            "quantity": 1,
+            "unit_cents": 2000,
+            "discount_pct": 0
+          },
+          "C": {
+            "quantity": 1,
+            "unit_cents": 1001,
+            "discount_pct": 0
+          }
+        },
+        "expected": [
+          {
+            "source": "A",
+            "target": "North",
+            "amount": 1320
+          },
+          {
+            "source": "A",
+            "target": "South",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "North",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "South",
+            "amount": 1320
+          },
+          {
+            "source": "C",
+            "target": "North",
+            "amount": 551
+          },
+          {
+            "source": "C",
+            "target": "South",
+            "amount": 550
+          }
+        ]
+      },
+      {
+        "active": true,
+        "facts": {
+          "A": {
+            "quantity": 1,
+            "unit_cents": 2500,
+            "discount_pct": 20
+          },
+          "B": {
+            "quantity": 2,
+            "unit_cents": 1000,
+            "discount_pct": 0
+          },
+          "C": {
+            "quantity": 1,
+            "unit_cents": 2002,
+            "discount_pct": 50
+          }
+        },
+        "expected": [
+          {
+            "source": "A",
+            "target": "North",
+            "amount": 1320
+          },
+          {
+            "source": "A",
+            "target": "South",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "North",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "South",
+            "amount": 1320
+          },
+          {
+            "source": "C",
+            "target": "North",
+            "amount": 551
+          },
+          {
+            "source": "C",
+            "target": "South",
+            "amount": 550
+          }
+        ]
+      }
+    ],
+    "edited": [
+      {
+        "active": false,
+        "facts": {
+          "A": {
+            "quantity": 2,
+            "unit_cents": 1250,
+            "discount_pct": 20
+          },
+          "B": {
+            "quantity": 1,
+            "unit_cents": 2000,
+            "discount_pct": 0
+          },
+          "C": {
+            "quantity": 1,
+            "unit_cents": 1001,
+            "discount_pct": 0
+          }
+        },
+        "expected": [
+          {
+            "source": "A",
+            "target": "North",
+            "amount": 1320
+          },
+          {
+            "source": "A",
+            "target": "South",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "North",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "South",
+            "amount": 1320
+          },
+          {
+            "source": "C",
+            "target": "North",
+            "amount": 551
+          },
+          {
+            "source": "C",
+            "target": "South",
+            "amount": 550
+          }
+        ]
+      },
+      {
+        "active": true,
+        "facts": {
+          "A": {
+            "quantity": 1,
+            "unit_cents": 2500,
+            "discount_pct": 20
+          },
+          "B": {
+            "quantity": 2,
+            "unit_cents": 1000,
+            "discount_pct": 0
+          },
+          "C": {
+            "quantity": 1,
+            "unit_cents": 2002,
+            "discount_pct": 50
+          }
+        },
+        "expected": [
+          {
+            "source": "A",
+            "target": "North",
+            "amount": 1320
+          },
+          {
+            "source": "A",
+            "target": "South",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "North",
+            "amount": 880
+          },
+          {
+            "source": "B",
+            "target": "South",
+            "amount": 1320
+          },
+          {
+            "source": "C",
+            "target": "North",
+            "amount": 551
+          },
+          {
+            "source": "C",
+            "target": "South",
+            "amount": 550
+          }
+        ]
+      }
+    ]
+  },
+  "cases": {
+    "before": {
+      "reads": [
+        1
+      ],
+      "units": 4,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "pass",
+            "reason": "SUPPORTED",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mixed": {
+      "reads": [
+        2,
+        5
+      ],
+      "units": 5,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "balanced": {
+      "reads": [
+        3,
+        6
+      ],
+      "units": 4,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "retry": {
+      "reads": [
+        8
+      ],
+      "units": 4,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2002,
+                "discount_pct": 50
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "pass",
+            "reason": "SUPPORTED",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "pass",
+            "reason": "SUPPORTED",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reverse": {
+      "reads": [
+        9,
+        12
+      ],
+      "units": 3,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "return": {
+      "reads": [
+        10,
+        13
+      ],
+      "units": 4,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2500,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_COMMON_SNAPSHOT",
+            "compatible": [],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "restored": {
+      "reads": [
+        15
+      ],
+      "units": 4,
+      "outputs": [
+        {
+          "target": "North",
+          "amount": 2751,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 1320,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 880,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 551,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        },
+        {
+          "target": "South",
+          "amount": 2750,
+          "parts": [
+            {
+              "source": "A",
+              "amount": 880,
+              "facts": {
+                "quantity": 2,
+                "unit_cents": 1250,
+                "discount_pct": 20
+              }
+            },
+            {
+              "source": "B",
+              "amount": 1320,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 2000,
+                "discount_pct": 0
+              }
+            },
+            {
+              "source": "C",
+              "amount": 550,
+              "facts": {
+                "quantity": 1,
+                "unit_cents": 1001,
+                "discount_pct": 0
+              }
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "format": "rowprobekit/allocations-v1",
+        "verdict": "pass",
+        "codes": [],
+        "pairs": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "unexpected": [],
+        "unbalanced": [],
+        "untraced": []
+      },
+      "reports": {
+        "either": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "pass",
+            "reason": "SUPPORTED",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0
+            ],
+            "eligible": [
+              0
+            ],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              0,
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        },
+        "edited": {
+          "none": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "A": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "B": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "C": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "AB": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          "AC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "BC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "fail",
+            "reason": "NO_ACTIVE_MATCH",
+            "compatible": [
+              0
+            ],
+            "eligible": [],
+            "gaps": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "ABC": {
+            "format": "rowprobekit/allocation-snapshots-v1",
+            "verdict": "review",
+            "reason": "UNKNOWN_EVIDENCE",
+            "compatible": [
+              0,
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "gaps": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "candidates": [
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              },
+              {
+                "allocation": "pass",
+                "codes": [],
+                "cell": null,
+                "conflict": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
