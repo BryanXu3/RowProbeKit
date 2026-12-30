@@ -1,0 +1,1601 @@
+{
+  "format": "rowprobekit/odoo-allocations-v1",
+  "prices": {
+    "1250": {
+      "quote": {
+        "quote": "R01",
+        "net": 5001,
+        "tax": 500,
+        "total": 5501,
+        "lines": [
+          {
+            "source": "A",
+            "quantity": 2,
+            "unit": 1250,
+            "discount": 20,
+            "net": 2000,
+            "total": 2200
+          },
+          {
+            "source": "B",
+            "quantity": 1,
+            "unit": 2000,
+            "discount": 0,
+            "net": 2000,
+            "total": 2200
+          },
+          {
+            "source": "C",
+            "quantity": 1,
+            "unit": 1001,
+            "discount": 0,
+            "net": 1001,
+            "total": 1101
+          }
+        ]
+      },
+      "expected": [
+        {
+          "source": "A",
+          "target": "North",
+          "amount": 1320
+        },
+        {
+          "source": "A",
+          "target": "South",
+          "amount": 880
+        },
+        {
+          "source": "B",
+          "target": "North",
+          "amount": 880
+        },
+        {
+          "source": "B",
+          "target": "South",
+          "amount": 1320
+        },
+        {
+          "source": "C",
+          "target": "North",
+          "amount": 551
+        },
+        {
+          "source": "C",
+          "target": "South",
+          "amount": 550
+        }
+      ],
+      "cases": {
+        "split": {
+          "outputs": [
+            {
+              "target": "South",
+              "amount": 550,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 551,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 1320,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 1320
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 880,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 880
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 880,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 880
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 1320,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1320
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "merge": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1320
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2750,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 880
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "swap": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 880
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2750,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1320
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "missing": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 880
+                },
+                {
+                  "source": null,
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2750,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 1320
+                },
+                {
+                  "source": null,
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "review",
+            "sources": "review"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "review",
+            "codes": [
+              "UNKNOWN_SOURCE"
+            ],
+            "pairs": [
+              "unknown",
+              "unknown",
+              "unknown",
+              "unknown",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": [
+              0,
+              1
+            ]
+          }
+        },
+        "round": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1320
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 880
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "pass",
+            "sources": "fail"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH",
+              "TARGET_TOTAL"
+            ],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "different"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "late": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 880
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2750,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1320
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          },
+          "before": {
+            "outputs": [
+              {
+                "target": "North",
+                "amount": 2751,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 1320
+                  },
+                  {
+                    "source": "B",
+                    "amount": 880
+                  },
+                  {
+                    "source": "C",
+                    "amount": 551
+                  }
+                ]
+              },
+              {
+                "target": "South",
+                "amount": 2750,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 880
+                  },
+                  {
+                    "source": "B",
+                    "amount": 1320
+                  },
+                  {
+                    "source": "C",
+                    "amount": 550
+                  }
+                ]
+              }
+            ],
+            "checks": {
+              "centers": "pass",
+              "membership": "pass",
+              "sources": "pass"
+            },
+            "report": {
+              "format": "rowprobekit/allocations-v1",
+              "verdict": "pass",
+              "codes": [],
+              "pairs": [
+                "match",
+                "match",
+                "match",
+                "match",
+                "match",
+                "match"
+              ],
+              "unexpected": [],
+              "unbalanced": [],
+              "untraced": []
+            }
+          }
+        }
+      }
+    },
+    "1251": {
+      "quote": {
+        "quote": "R01",
+        "net": 5003,
+        "tax": 500,
+        "total": 5503,
+        "lines": [
+          {
+            "source": "A",
+            "quantity": 2,
+            "unit": 1251,
+            "discount": 20,
+            "net": 2002,
+            "total": 2202
+          },
+          {
+            "source": "B",
+            "quantity": 1,
+            "unit": 2000,
+            "discount": 0,
+            "net": 2000,
+            "total": 2200
+          },
+          {
+            "source": "C",
+            "quantity": 1,
+            "unit": 1001,
+            "discount": 0,
+            "net": 1001,
+            "total": 1101
+          }
+        ]
+      },
+      "expected": [
+        {
+          "source": "A",
+          "target": "North",
+          "amount": 1321
+        },
+        {
+          "source": "A",
+          "target": "South",
+          "amount": 881
+        },
+        {
+          "source": "B",
+          "target": "North",
+          "amount": 880
+        },
+        {
+          "source": "B",
+          "target": "South",
+          "amount": 1320
+        },
+        {
+          "source": "C",
+          "target": "North",
+          "amount": 551
+        },
+        {
+          "source": "C",
+          "target": "South",
+          "amount": 550
+        }
+      ],
+      "cases": {
+        "split": {
+          "outputs": [
+            {
+              "target": "South",
+              "amount": 550,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 551,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 1320,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 1320
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 880,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 880
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 881,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 1321,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1321
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "merge": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1321
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "swap": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1321
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "missing": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 881
+                },
+                {
+                  "source": null,
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 1321
+                },
+                {
+                  "source": null,
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "review",
+            "sources": "review"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "review",
+            "codes": [
+              "UNKNOWN_SOURCE"
+            ],
+            "pairs": [
+              "unknown",
+              "unknown",
+              "unknown",
+              "unknown",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": [
+              0,
+              1
+            ]
+          }
+        },
+        "round": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1321
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "pass",
+            "sources": "fail"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH",
+              "TARGET_TOTAL"
+            ],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "different"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "late": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1321
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          },
+          "before": {
+            "outputs": [
+              {
+                "target": "North",
+                "amount": 2752,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 1321
+                  },
+                  {
+                    "source": "B",
+                    "amount": 880
+                  },
+                  {
+                    "source": "C",
+                    "amount": 551
+                  }
+                ]
+              },
+              {
+                "target": "South",
+                "amount": 2751,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 881
+                  },
+                  {
+                    "source": "B",
+                    "amount": 1320
+                  },
+                  {
+                    "source": "C",
+                    "amount": 550
+                  }
+                ]
+              }
+            ],
+            "checks": {
+              "centers": "pass",
+              "membership": "pass",
+              "sources": "pass"
+            },
+            "report": {
+              "format": "rowprobekit/allocations-v1",
+              "verdict": "pass",
+              "codes": [],
+              "pairs": [
+                "match",
+                "match",
+                "match",
+                "match",
+                "match",
+                "match"
+              ],
+              "unexpected": [],
+              "unbalanced": [],
+              "untraced": []
+            }
+          }
+        }
+      }
+    },
+    "1252": {
+      "quote": {
+        "quote": "R01",
+        "net": 5004,
+        "tax": 500,
+        "total": 5504,
+        "lines": [
+          {
+            "source": "A",
+            "quantity": 2,
+            "unit": 1252,
+            "discount": 20,
+            "net": 2003,
+            "total": 2203
+          },
+          {
+            "source": "B",
+            "quantity": 1,
+            "unit": 2000,
+            "discount": 0,
+            "net": 2000,
+            "total": 2200
+          },
+          {
+            "source": "C",
+            "quantity": 1,
+            "unit": 1001,
+            "discount": 0,
+            "net": 1001,
+            "total": 1101
+          }
+        ]
+      },
+      "expected": [
+        {
+          "source": "A",
+          "target": "North",
+          "amount": 1322
+        },
+        {
+          "source": "A",
+          "target": "South",
+          "amount": 881
+        },
+        {
+          "source": "B",
+          "target": "North",
+          "amount": 880
+        },
+        {
+          "source": "B",
+          "target": "South",
+          "amount": 1320
+        },
+        {
+          "source": "C",
+          "target": "North",
+          "amount": 551
+        },
+        {
+          "source": "C",
+          "target": "South",
+          "amount": 550
+        }
+      ],
+      "cases": {
+        "split": {
+          "outputs": [
+            {
+              "target": "South",
+              "amount": 550,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 551,
+              "parts": [
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 1320,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 1320
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 880,
+              "parts": [
+                {
+                  "source": "B",
+                  "amount": 880
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 881,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                }
+              ]
+            },
+            {
+              "target": "North",
+              "amount": 1322,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1322
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "merge": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2753,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1322
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2751,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "pass",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "pass",
+            "codes": [],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "swap": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1322
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH",
+              "TARGET_TOTAL"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "missing": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 881
+                },
+                {
+                  "source": null,
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": null,
+                  "amount": 1322
+                },
+                {
+                  "source": null,
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "review",
+            "sources": "review"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "TARGET_TOTAL",
+              "UNKNOWN_SOURCE"
+            ],
+            "pairs": [
+              "unknown",
+              "unknown",
+              "unknown",
+              "unknown",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": [
+              0,
+              1
+            ]
+          }
+        },
+        "round": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2753,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1322
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "pass",
+            "sources": "fail"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH",
+              "TARGET_TOTAL"
+            ],
+            "pairs": [
+              "match",
+              "match",
+              "match",
+              "match",
+              "match",
+              "different"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          }
+        },
+        "late": {
+          "outputs": [
+            {
+              "target": "North",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 881
+                },
+                {
+                  "source": "B",
+                  "amount": 1320
+                },
+                {
+                  "source": "C",
+                  "amount": 551
+                }
+              ]
+            },
+            {
+              "target": "South",
+              "amount": 2752,
+              "parts": [
+                {
+                  "source": "A",
+                  "amount": 1322
+                },
+                {
+                  "source": "B",
+                  "amount": 880
+                },
+                {
+                  "source": "C",
+                  "amount": 550
+                }
+              ]
+            }
+          ],
+          "checks": {
+            "centers": "fail",
+            "membership": "pass",
+            "sources": "pass"
+          },
+          "report": {
+            "format": "rowprobekit/allocations-v1",
+            "verdict": "fail",
+            "codes": [
+              "ALLOCATION_MISMATCH",
+              "TARGET_TOTAL"
+            ],
+            "pairs": [
+              "different",
+              "different",
+              "different",
+              "different",
+              "match",
+              "match"
+            ],
+            "unexpected": [],
+            "unbalanced": [],
+            "untraced": []
+          },
+          "before": {
+            "outputs": [
+              {
+                "target": "North",
+                "amount": 2753,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 1322
+                  },
+                  {
+                    "source": "B",
+                    "amount": 880
+                  },
+                  {
+                    "source": "C",
+                    "amount": 551
+                  }
+                ]
+              },
+              {
+                "target": "South",
+                "amount": 2751,
+                "parts": [
+                  {
+                    "source": "A",
+                    "amount": 881
+                  },
+                  {
+                    "source": "B",
+                    "amount": 1320
+                  },
+                  {
+                    "source": "C",
+                    "amount": 550
+                  }
+                ]
+              }
+            ],
+            "checks": {
+              "centers": "pass",
+              "membership": "pass",
+              "sources": "pass"
+            },
+            "report": {
+              "format": "rowprobekit/allocations-v1",
+              "verdict": "pass",
+              "codes": [],
+              "pairs": [
+                "match",
+                "match",
+                "match",
+                "match",
+                "match",
+                "match"
+              ],
+              "unexpected": [],
+              "unbalanced": [],
+              "untraced": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

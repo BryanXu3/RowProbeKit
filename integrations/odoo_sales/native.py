@@ -268,7 +268,7 @@ def observe(odoo, registry, backwards):
     }
 
 
-def measure(source, folder, home, backwards):
+def measure(source, folder, home, backwards, observer=observe):
     sys.path.insert(0, str(source))
     import odoo
     from odoo.service.server import load_server_wide_modules
@@ -293,12 +293,13 @@ def measure(source, folder, home, backwards):
     odoo.netsvc.init_logger()
     load_server_wide_modules()
     try:
-        return observe(odoo, odoo.modules.registry.Registry(DATABASE), backwards)
+        return observer(odoo, odoo.modules.registry.Registry(DATABASE), backwards)
     finally:
         odoo.sql_db.close_all()
 
 
-def launch(source, work, backwards):
+def launch(source, work, backwards, *, observer=observe):
+    """Run one Sales fixture against a new local cluster and stop it after observation."""
     verify(source / "odoo", FILES)
     require(
         subprocess.check_output(["postgres", "-V"], text=True).strip() == "postgres (PostgreSQL) 17.12",
@@ -359,7 +360,7 @@ def launch(source, work, backwards):
                 check=True,
                 stdout=subprocess.DEVNULL,
             )
-            return measure(source, folder, home, backwards)
+            return measure(source, folder, home, backwards, observer)
         finally:
             if (db / "postmaster.pid").exists():
                 command("pg_ctl", "-D", db, "-m", "fast", "-w", "stop")

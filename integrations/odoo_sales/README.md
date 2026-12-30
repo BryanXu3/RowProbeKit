@@ -25,6 +25,9 @@ local calculations over the same returned lines. No source changes, rule overrid
 or substitutions run inside Odoo. These results describe synthetic draft quotations
 and a controlled consumer. They provide no evidence of a product vulnerability.
 
+[Compare the discounted, taxed quotation](../odoo_allocations/README.md) to see
+how an export can use every right source and still assign the wrong amounts.
+
 ## What the denominators mean
 
 - Each of two fresh databases contained **14 quotations with 42 lines**. The ordinary
@@ -117,7 +120,8 @@ can be installed separately in an isolated environment. The example omits LDAP a
 uses the binary psycopg2 distribution. Only provisioning needs network access.
 
 ```sh
-work=$(mktemp -d /tmp/row-sales.XXXXXXXX)
+base=/tmp
+work=$(mktemp -d "$base/row-sales.XXXXXXXX")
 archive=/path/to/odoo_18.0.20261229.tar.gz
 echo "aef48e6a33aba55e9bc58b3787e98b7e1cdeede340ccd214f616aa7097d2ba55  $archive" | shasum -a 256 -c - || exit 1
 tar -xzf "$archive" -C "$work"

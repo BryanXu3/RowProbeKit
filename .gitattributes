@@ -7,3 +7,11 @@
 
 # The trace viewer bundles the measured examples for use without a server.
 /research/session_boundaries/evidence.js linguist-generated
+
+# Rebuild and verify these public Sales replay artifacts with each study's runner.
+/integrations/odoo_sales/evidence.js linguist-generated
+/integrations/odoo_sales/observations.json linguist-generated
+/integrations/odoo_sales/results.json linguist-generated
+/integrations/odoo_allocations/evidence.js linguist-generated
+/integrations/odoo_allocations/observations.json linguist-generated
+/integrations/odoo_allocations/results.json linguist-generated

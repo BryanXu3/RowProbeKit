@@ -4,6 +4,36 @@ RowProbeKit tests deterministic, read-only Python functions and agent tools. It 
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
 
+## Can the split be wrong when totals and source IDs match?
+
+Odoo Sales returned a **$55.01** quotation after discount and tax. Our local export [swapped two allocation rates](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=swap). North still received $27.51 and South $27.50. Each center used the right three lines. **Four of six shares were wrong.**
+
+`check_allocations` accepts [six reordered pieces](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=split) or [two merged rows](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=merge) when each source contributes the approved amount to each center. [Lose the source bindings](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=missing) and this swap needs review. Raising one unit price by a cent still hides the swap in both totals. [Two cents expose it](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=missing&price=1252).
+
+Try the [Python example](examples/allocations.py) or [replay the synthetic quote and inspect the limits](integrations/odoo_allocations/README.md) from this checkout. The published v0.5.0 archive predates this API.
+
+```sh
+PYTHONPATH=src python3 -SB examples/allocations.py
+python3 -ISB integrations/odoo_allocations/audit.py --check
+```
+
+Supply an independent table of approved amounts in one unit, such as positive integer cents. Record the actual parts at the final writer. In this smaller example, North gets all 100 cents from the expected sources, but the split is reversed.
+
+```python
+from rowprobekit import check_allocations
+
+approved = [
+    {"source": "A", "target": "North", "amount": 60},
+    {"source": "B", "target": "North", "amount": 40},
+]
+row = {"target": "North", "amount": 100,
+       "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}]}
+assert check_allocations(expected=approved, outputs=[row])["verdict"] == "fail"
+assert check_allocations(expected=approved, outputs=[{**row, "parts": None}])["verdict"] == "review"
+```
+
+Use `source=None` for one unidentified part or `parts=None` for an entire unobserved row. A supplied list must account for its displayed amount. The redacted `pairs` list follows approval order. A proven discrepancy takes precedence over missing evidence. An [early check](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=late&stage=before) missed all three later rewrites of this same synthetic quotation. The API trusts the observed boundary.
+
 ## Which line supplied a $42 quotation?
 
 Odoo Community 18 returned all 11 expected quotations and 33 lines in two fresh databases. Our local client [exchanged the third lines](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=en&case=mix&mode=kept&page=1&row=Q01&slot=3) of three equal-price pairs. Every total still matched. Keeping line IDs located six substitutions. Keeping only the totals left all 11 for review.

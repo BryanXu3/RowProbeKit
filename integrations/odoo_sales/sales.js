@@ -240,6 +240,8 @@
     byId("language").textContent = t("中文","English");
     byId("language").lang = t("zh-CN","en");
     byId("section").textContent = t("Odoo Sales","Odoo 销售");
+    byId("allocations").textContent = t("Compare cost allocations","核对费用分摊");
+    byId("allocations").href = "../odoo_allocations/index.html#lang="+state.lang+"&case=swap";
     byId("home").href = "../../index.html#view=shop&page=reads&surface=api&lang="+state.lang;
     for (const [id,en,zh] of [["protocol","Study protocol","实验协议"],["fixture","Synthetic ledger","合成账本"],
       ["observations","Observations","原始观测"],["results","Results","判定结果"],["guide","Reproduce","复现实验"]]) {

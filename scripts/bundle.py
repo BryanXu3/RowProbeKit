@@ -72,6 +72,32 @@ REPLAY_FILES = {
     "research/trigger_sets/visibility/postgres/results.json",
     "research/trigger_sets/visibility/postgres/requirements.txt",
 }
+# Keep the static replay allowlist narrow. The other integration folders
+# still accept only source, documentation and checked public JSON.
+SALES_FILES = {
+    name: {
+        f"integrations/{name}/{filename}"
+        for filename in (
+            "index.html",
+            "evidence.js",
+            "ledger.csv",
+            "README.md",
+            "PROTOCOL.md",
+            "observations.json",
+            "results.json",
+            "audit.py",
+            "native.py",
+            "design.py",
+            "run.py",
+            "test_audit.py",
+            *assets,
+        )
+    }
+    for name, assets in (
+        ("odoo_sales", ("sales.js", "sales.css", "writer.py", "score.py")),
+        ("odoo_allocations", ("allocations.js", "allocations.css", "consumer.py")),
+    )
+}
 TYPES = {
     "demo": (".json", ".xml", ".html"),
     "examples": (".py", ".md", ".csv", ".json"),
@@ -162,6 +188,8 @@ def split_root(files):
 
 # Only these fixed public examples and public derivatives may contain fixture inputs.
 PUBLIC_FIXTURES = {
+    "integrations/odoo_sales/ledger.csv": "967c757230bac35acb92eaa2fc87c6d8c1aa115769e7408af930cfb2aea58f53",
+    "integrations/odoo_allocations/ledger.csv": "cf2439c800099bb277b5ed501c08aac42ce66ce867ae4bd87378ab233510f391",
     "experiments/histories/plan.json": "08c8d6bfa5b0a45cb9bc80678da83ae8fbe28fb766112236d1447e7cb65f48ac",
     "examples/reply-pool.json": "f2c4c20d1135d9b512fc390dfe7f5d3a2a2cfef73051c34c5d35a911c1e101aa",
     "integrations/oscar_page/units.json": "6601b9f8a4d3ff11ffe25cf1da5a349e4486ec7f7fffe7360859555139e3b2a5",
@@ -196,6 +224,7 @@ def check_source(files, root):
         allowed = (
             name in ROOT_FILES
             or name in REPLAY_FILES
+            or any(name in paths for paths in SALES_FILES.values())
             or name == "project-docs/index.html"
             or PREVIEW.fullmatch(name)
         )
@@ -210,16 +239,23 @@ def check_source(files, root):
             not name.endswith(".png") and re.search(rb"(?<![a-z])[a-z]:[/\\]", data, re.I)
         ):
             raise ValueError(f"Machine-local path in {name}")
-        if name.endswith(".json"):
-            if name in PUBLIC_FIXTURES:
-                if hashlib.sha256(data).hexdigest() != PUBLIC_FIXTURES[name]:
-                    raise ValueError(f"Changed public fixture: {name}")
-            else:
-                json.loads(data.decode(), object_hook=public_json)
+        if name in PUBLIC_FIXTURES:
+            if hashlib.sha256(data).hexdigest() != PUBLIC_FIXTURES[name]:
+                raise ValueError(f"Changed public fixture: {name}")
+        elif name.endswith(".json"):
+            json.loads(data.decode(), object_hook=public_json)
     required = ROOT_FILES - {".gitignore"} | {"scripts/bundle.py", "scripts/verify.py", "demo/index.html"}
     # Earlier bundles predate the interactive study and remain verifiable.
     if b"research/trigger_sets/index.html" in files.get("index.html", b"") or REPLAY_FILES & files.keys():
         required |= REPLAY_FILES
+    for name, paths in SALES_FILES.items():
+        if (
+            f"integrations/{name}/index.html".encode() in files.get("index.html", b"")
+            or paths & files.keys()
+        ):
+            required |= paths
+            if name == "odoo_allocations":
+                required |= SALES_FILES["odoo_sales"]
     if not (
         required <= files.keys()
         and any(name.startswith("tests/test_") for name in files)

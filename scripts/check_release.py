@@ -390,6 +390,11 @@ def verify(wheel, work):
     if sample.splitlines() != ["same row pass", "lost version review", "cached fail", "refreshed pass"]:
         raise SystemExit("Unexpected installed ledger check")
 
+    allocation = run(*python, ROOT / "examples/allocations.py")
+    if allocation.splitlines() != ["split pass", "merge pass", "swap fail", "missing review"]:
+        raise SystemExit("Unexpected installed allocation checks")
+    print("  Split, merged, exchanged and unobserved allocation examples verified")
+
     starter = work / "starter"
     run(cli, "init", "--out", starter)
     for folder in (starter, ROOT / "tests"):

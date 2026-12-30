@@ -1,0 +1,4 @@
+source,quantity,unit_cents,discount_pct,tax_pct,north_pct
+A,2,1250,20,10,60
+B,1,2000,0,10,40
+C,1,1001,0,10,50

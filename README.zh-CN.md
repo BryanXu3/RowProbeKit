@@ -4,6 +4,41 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 
 [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
+## 总额和来源名单都对，费用分对了吗？
+
+Odoo Sales 算出折扣和税费后，整张报价是 **55.01 美元**。按约定，北区应拿 A 的 60%、B 的 40%、C 的 50%，余数归南区。本地客户端[调换了 A 和 B 的比例](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=swap)。北区仍是 27.51 美元，南区仍是 27.50 美元。两区用到的来源也都是 A、B、C，可六笔分摊中有 **四笔金额错了**。
+
+| 操作 | 结果 | 原因 |
+| --- | --- | --- |
+| [倒序拆成六行](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=split)或[按区合成两行](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=merge) | 通过 | 每条来源分给每个区的金额仍符合约定。 |
+| [互换比例后丢失来源](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=missing&price=1251) | 复核 | A 的单价加一美分，含税总额多两美分。两种比例舍入后都让两区各多一分，仅看合计无法区分。 |
+| [单价改为比原价高两美分](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=missing&price=1252) | 失败 | 含税总额多三分，互换后北区少拿一分、南区多拿一分。来源不全也足以判错。 |
+| [两边分别舍入](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=round) | 失败 | C 共 11.01 美元，两边各拿 5.51 美元会多出一分。 |
+
+使用当前源码中的 [`check_allocations`](src/rowprobekit/allocations.py) 时，先由独立业务规则给出每条来源分给每个目标的金额，统一用正整数表示最小单位。下面的小例子里，北区拿到 100 分，来源名单也对，但 A 和 B 的贡献金额调反了。
+
+```python
+from rowprobekit import check_allocations
+
+approved = [
+    {"source": "A", "target": "North", "amount": 60},
+    {"source": "B", "target": "North", "amount": 40},
+]
+row = {"target": "North", "amount": 100,
+       "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}]}
+assert check_allocations(expected=approved, outputs=[row])["verdict"] == "fail"
+assert check_allocations(expected=approved, outputs=[{**row, "parts": None}])["verdict"] == "review"
+```
+
+从最终写入步骤记录实际贡献。单笔来源未知用 `source=None`，整行缺少证据用 `parts=None`。明确给出贡献列表时，合计必须等于该行金额。返回的 `pairs` 按约定顺序标记各笔是否相符。请同时看整体 `verdict`。如果只在[第一次合并后检查](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=zh&case=late&stage=before)，三种价格下都漏掉了后续改写。
+
+两次新建数据库都用普通销售账号改价、重读并恢复同一份合成报价。分摊错误来自本地导出程序。查看[实验方法、适用边界和原生复跑步骤](integrations/odoo_allocations/README.md)，或在仓库根目录直接运行[小例子](examples/allocations.py)和独立审计。v0.5.0 下载包尚无该接口。
+
+```sh
+PYTHONPATH=src python3 -SB examples/allocations.py
+python3 -ISB integrations/odoo_allocations/audit.py --check
+```
+
 ## 两张报价都对，哪一行算错了？
 
 Odoo Community 18 在两次独立建库后都返回了正确的 11 张报价、33 条明细。本地客户端将每对同额报价的[第 3 行互换](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_sales/index.html#lang=zh&case=mix&mode=kept&page=1&row=Q01&slot=3)，11 个总额仍然全对。保留来源能定位 6 张错配，只留总额则 11 张都需复核。

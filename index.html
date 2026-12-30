@@ -3321,10 +3321,10 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
 }
 
 /* Keep the evidence and the cost of obtaining it visible together. */
-.ledgerShortcut,.salesShortcut{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:18px;font-size:14px;font-weight:560;line-height:1.55;color:#165f4c;text-decoration:none}
-.ledgerShortcut svg,.salesShortcut svg{flex:none}
-.ledgerShortcut:hover,.salesShortcut:hover{text-decoration:underline;text-underline-offset:4px}
-.ledgerShortcut:focus-visible,.salesShortcut:focus-visible,.ledgerStudy summary:focus-visible{outline:3px solid #246c54;outline-offset:4px}
+.ledgerShortcut,.salesShortcut,.allocShortcut{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:18px;font-size:14px;font-weight:560;line-height:1.55;color:#165f4c;text-decoration:none}
+.ledgerShortcut svg,.salesShortcut svg,.allocShortcut svg{flex:none}
+.ledgerShortcut:hover,.salesShortcut:hover,.allocShortcut:hover{text-decoration:underline;text-underline-offset:4px}
+.ledgerShortcut:focus-visible,.salesShortcut:focus-visible,.allocShortcut:focus-visible,.ledgerStudy summary:focus-visible{outline:3px solid #246c54;outline-offset:4px}
 .windowRoute .srcStudy{justify-content:flex-start;flex-wrap:wrap;gap:6px 22px}
 .ledgerStudy{grid-template-columns:minmax(0,1.46fr) minmax(395px,1fr)}
 .ledgerChanges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0}
@@ -3415,7 +3415,7 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
 }
 @media(max-width:520px){
  .windowRoute .srcStudy{gap:5px 13px}
- .ledgerShortcut,.salesShortcut{font-size:13px}
+ .ledgerShortcut,.salesShortcut,.allocShortcut{font-size:13px}
  .ledgerStudy .ledgerChanges button{padding:7px 2px;font-size:12px}
  .ledgerStudy .osHead code{font-size:11px}
  .ledgerCards{gap:5px}
@@ -3445,7 +3445,10 @@ button.osListRow[aria-pressed=true]{background:#f2f8f4;border-color:#bbd4c6;box-
  .ledgerCompare :is(th,td){padding-inline:2px}
  .ledgerCompare .picked th{padding-left:6px}
 }
-@media print{.ledgerShortcut,.salesShortcut,.ledgerChoice,.ledgerChanges,.ledgerSubset,.ledgerClock{display:none}.ledgerStudy{display:block}}
+@media print{.ledgerShortcut,.salesShortcut,.allocShortcut,.ledgerChoice,.ledgerChanges,.ledgerSubset,.ledgerClock{display:none}.ledgerStudy{display:block}}
+
+.labReplays{display:grid;justify-items:start;gap:6px;margin-top:19px}
+.labReplays a{margin-top:0;min-height:26px}
 </style>
 </head><body>
 <div id="app"></div><noscript>离线交互报告需要 JavaScript。也可直接阅读报告目录中的 JSON 文件。 Enable JavaScript or read the JSON file in the report directory.</noscript>
@@ -5221,8 +5224,11 @@ function createStudio(study, initial) {
             <button class="solid" data-trial="${next}">${next==="base"?tr("恢复原始数据","Reset records"):next==="other"?tr("只改乙的状态","Edit Bo’s status"):tr("只改甲的状态","Edit Ava’s status")} ${localIcon(next==="base"?"swap":"arrow",17)}</button>
             <button class="outline" data-lab-report>${tr("查看回归报告","View report")} ${localIcon("north",16)}</button>${gallery.hasLocal()?`<span class="labFileNote">${icon("file",14)}${tr("已保留打开的本地报告","Your local report stays open")}</span>`:""}
           </div>
-          <a class="salesShortcut" href="integrations/odoo_sales/index.html#lang=${en?"en":"zh"}&case=mix&mode=kept&page=1&row=Q01&slot=3">${localIcon("rows",16)}${tr("报价没变，第三行来自哪张单？","Which quotation supplied line 3?")}${localIcon("arrow",15)}</a><br>
+          <div class="labReplays">
+          <a class="allocShortcut" href="integrations/odoo_allocations/index.html#lang=${en?"en":"zh"}&case=swap">${localIcon("rows",16)}${tr("总额对了，费用分对了吗？","Did each team get the right share?")}${localIcon("arrow",15)}</a>
+          <a class="salesShortcut" href="integrations/odoo_sales/index.html#lang=${en?"en":"zh"}&case=mix&mode=kept&page=1&row=Q01&slot=3">${localIcon("rows",16)}${tr("报价没变，第三行来自哪张单？","Which quotation supplied line 3?")}${localIcon("arrow",15)}</a>
           <a class="ledgerShortcut" href="#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced${en?"&lang=en":""}">${localIcon("rows",16)}${tr("改回原价后，缓存还是最新的吗？","Try a price change that was reversed")}${localIcon("arrow",15)}</a>
+          </div>
         </div>
         ${diagram(current)}
       </section>
@@ -5417,6 +5423,7 @@ ${study.digest}</pre>
   }
   const body = ()=>view==="shop"?shop.page()+dialogs():view==="history"?sequences.page()+dialogs():["access","release"].includes(view)?desk.page(view)+dialogs():`${view==="lab"?lab():view==="builder"?(keys.active()?keys.page(!desk.releaseState().local):builder.page(keys.modes())):studyPage()}<footer class="wrap siteFoot">
     <span>RowProbeKit <code>v${study.version}</code></span>
+    <a class="allocRoute" href="integrations/odoo_allocations/index.html#lang=${en?"en":"zh"}&case=swap">${tr("费用分摊","Cost allocation")} ${icon("next",13)}</a>
     <a class="salesRoute" href="integrations/odoo_sales/index.html#lang=${en?"en":"zh"}&case=mix&mode=kept&page=1&row=Q01&slot=3">${tr("Odoo 报价明细","Odoo quotation lines")} ${icon("next",13)}</a>
     <a href="project-docs/index.html#overview">${tr("项目手册","Guide (中文)")} ${icon("next",13)}</a>
     <span>${view==="builder"?tr("本地生成","Generated locally")+" <em>·</em> Python + unittest":tr("本地回放","Local replay")+" <em>·</em> Python + SQLite"}</span>

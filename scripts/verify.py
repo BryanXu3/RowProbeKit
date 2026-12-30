@@ -247,6 +247,9 @@ def main():
     count += suite("integrations/odoo_sales", modules=("audit",))
     run("-I", "-S", "integrations/odoo_sales/audit.py", "--check")
     run("-I", "-S", "integrations/odoo_sales/run.py", "--check")
+    count += suite("integrations/odoo_allocations", modules=("audit",))
+    run("-I", "-S", "integrations/odoo_allocations/audit.py", "--check")
+    run("-I", "-S", "integrations/odoo_allocations/run.py", "--check")
     count += suite("integrations/drf_orders", modules=("audit",))
     run("-I", "-S", "integrations/drf_orders/audit.py", "--check")
     count += suite("integrations/drf_orders/latest", modules=("audit",))
@@ -308,6 +311,7 @@ def main():
         "examples/grants.py",
         "examples/visible_orders.py",
         "examples/revised_orders.py",
+        "examples/allocations.py",
         "examples/order_sweep.py",
         "experiments/retail/replay.py",
     ):

@@ -1,6 +1,7 @@
 """RowProbeKit — paired data checks for tool releases."""
 
 from .aliasing import alias_pair
+from .allocations import check_allocations
 from .brief import format_brief
 from .django_visibility import check_visibility, selected_row
 from .engine import EXIT, compare
@@ -63,6 +64,7 @@ __all__ = [
     "canonical",
     "capture",
     "capture_async",
+    "check_allocations",
     "check_grants",
     "check_latest",
     "check_latest_version",

@@ -115,6 +115,33 @@ class PortableBundleTests(TestCase):
             with self.assertRaises(ValueError):
                 bundle.split_root({"rowprobekit-" + version + "/a": b"a"})
 
+    def test_sales_replays_are_complete_and_only_pinned_ledgers_are_allowed(self):
+        files = dict(self.source)
+        files.pop("PKG-INFO")
+        files["index.html"] = b'<a href="integrations/odoo_allocations/index.html">Cost centers</a>'
+        with self.assertRaisesRegex(ValueError, "Incomplete offline"):
+            bundle.check_source(files, ROOT)
+        for names in bundle.SALES_FILES.values():
+            for name in names:
+                files[name] = (
+                    (SCRIPT.parents[1] / name).read_bytes()
+                    if name.endswith(".csv")
+                    else b"{}"
+                    if name.endswith(".json")
+                    else b"ok"
+                )
+        bundle.check_source(files, ROOT)
+        for names in bundle.SALES_FILES.values():
+            for name in names:
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Incomplete offline"):
+                    bundle.check_source({k: v for k, v in files.items() if k != name}, ROOT)
+                if name.endswith(".csv"):
+                    with self.assertRaisesRegex(ValueError, "Changed public fixture"):
+                        bundle.check_source({**files, name: b"edited"}, ROOT)
+        for filename in ("extra.js", "another.csv", "index2.html"):
+            with self.assertRaisesRegex(ValueError, "Unexpected source file"):
+                bundle.check_source({**files, "integrations/odoo_sales/" + filename: b"extra"}, ROOT)
+
     def test_linked_study_is_complete_and_explicitly_bounded(self):
         files = dict(self.source)
         files.pop("PKG-INFO", None)
