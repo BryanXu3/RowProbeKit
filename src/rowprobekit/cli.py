@@ -25,6 +25,7 @@ from .query import METHODS, SAMPLES, QueryExample, pickup_fixture
 from .release_cli import add_commands, execute
 from .schedule_cli import add_schedule, execute_schedule
 from .showcase import demo
+from .snapshots_cli import add_snapshots, execute_snapshots
 from .spec import InputError, Obj, load, require
 
 
@@ -60,7 +61,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rowprobekit",
         description="Paired record checks for read-only tools.",
-        epilog="check, query, history, review and explain exit 0 pass, 1 failure, 2 invalid input, 3 evidence needs review.",
+        epilog="check, snapshots, query, history, review and explain exit 0 pass, 1 failure, 2 invalid input, 3 evidence needs review.",
         allow_abbrev=False,
     )
     parser.add_argument("--version", action="version", version=f"RowProbeKit {__version__}")
@@ -90,6 +91,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Start an editable sequence test with a deliberate shared-cache error.",
     )
+    add_snapshots(subs)
     add_history(subs)
     add_coverage(subs)
     add_pairs(subs)
@@ -237,6 +239,8 @@ def _query(args) -> int:
 def main(argv=None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "snapshots":
+            return execute_snapshots(args)
         if args.command == "explain":
             document = load(args.document)
             print(format_brief(document, language=args.lang, limit=args.limit), end="")

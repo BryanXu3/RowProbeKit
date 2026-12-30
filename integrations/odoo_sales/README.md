@@ -27,6 +27,8 @@ and a controlled consumer. They provide no evidence of a product vulnerability.
 
 [Compare the discounted, taxed quotation](../odoo_allocations/README.md) to see
 how an export can use every right source and still assign the wrong amounts.
+Then [move a page break across a save](../odoo_snapshots/README.md) to see
+correct lines and shares form a quotation that was never approved.
 
 ## What the denominators mean
 

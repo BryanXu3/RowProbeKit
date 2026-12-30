@@ -24,6 +24,7 @@ from .release import fingerprint, pin, review, validate_review
 from .schedule import schedule_history
 from .schedule_cli import extend_schedule
 from .scope import diff_grants, parse_grants
+from .snapshots import check_allocation_snapshots
 from .spec import InputError, bind_fixture, canonical, load, loads, validate
 from .sqlite_handler import LookupRefused, LookupUnavailable, SQLiteTrial, check_sqlite_handler
 from .sqlite_lookup import check_sqlite
@@ -64,6 +65,7 @@ __all__ = [
     "canonical",
     "capture",
     "capture_async",
+    "check_allocation_snapshots",
     "check_allocations",
     "check_grants",
     "check_latest",

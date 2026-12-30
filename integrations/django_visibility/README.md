@@ -75,15 +75,20 @@ The [standalone example](../../examples/django_selection.py) renders two orders 
 from rowprobekit import check_visibility, selected_row
 
 result = check_visibility(
-    connection, previous=previous, expected=expected, committed=committed,
-    lookup=lookup, probe=probe, fetched_keys=trace.sealed_keys,
-    selected=lambda: selected_row(
-        trace.page, trace.events, rendered=trace.output, direct=trace.terminal
-    ),
+    connection,
+    previous=previous,
+    expected=expected,
+    committed=committed,
+    lookup=lookup,
+    probe=probe,
+    fetched_keys=trace.sealed_keys,
+    selected=lambda: selected_row(trace.page, trace.events, rendered=trace.output, direct=trace.terminal),
 )
 ```
 
 Save `trace.page` as a tuple of (loaded object, original key) pairs. Capture `trace.events` as a tuple of (formatted object, normalized reply) pairs. Materialize the page once. Seal the cursor log by the end of `lookup`. Only set `terminal` to true when the formatter supplies the entire result. The helper requires a unique identity match and a single event whose value equals the output. Re-evaluating a lazy page could issue SQL and create new objects.
+
+The [quotation replay](../odoo_snapshots/README.md) also uses `selected_row` outside Django. It binds each contribution to a materialized line before checking whether the entire export fits one approved quotation.
 
 Inspect `declared` and `selected` separately. A correct claim paired with a wrong object yields `wrong_selection`. The inverse yields `wrong_claim`. Hidden output or an unbound copy cannot pass. Omitting `selected` preserves the original contract. Explicit `selected=None` requests a check with missing evidence. A requested check requires a complete fetched-key log.
 

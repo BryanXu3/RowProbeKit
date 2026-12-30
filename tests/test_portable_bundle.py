@@ -215,6 +215,8 @@ class PortableBundleTests(TestCase):
             ("experiments/history/data.json", b'{"nested":{"format":"rowprobekit/history-log-v1"}}'),
             ("experiments/histories/plan.json", b'{"format":"rowprobekit/history-plan-v1"}'),
             ("experiments/study/results.json", b'{"runs":[{"events":[]}]}'),
+            ("examples/export.json", b'{"format":"rowprobekit/snapshot-output-v1"}'),
+            ("examples/policy.json", b'{"format":"rowprobekit/snapshot-policy-v1"}'),
             ("demo/v1.json", b'{"format":"rowprobekit/capture-v1"}'),
             ("project-docs/note.md", b"/" + b"Users/" + b"someone/work"),
             ("project-docs/work.md", b"D" + b":/work/someone"),

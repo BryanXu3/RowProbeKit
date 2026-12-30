@@ -197,6 +197,7 @@ function createStudio(study, initial) {
             <button class="outline" data-lab-report>${tr("查看回归报告","View report")} ${localIcon("north",16)}</button>${gallery.hasLocal()?`<span class="labFileNote">${icon("file",14)}${tr("已保留打开的本地报告","Your local report stays open")}</span>`:""}
           </div>
           <div class="labReplays">
+          <a class="snapshotShortcut" href="integrations/odoo_snapshots/index.html#lang=${en?"en":"zh"}&case=mixed">${localIcon("rows",16)}${tr("报价只有四件，怎么导出了五件？","How did four units become five?")}${localIcon("arrow",15)}</a>
           <a class="allocShortcut" href="integrations/odoo_allocations/index.html#lang=${en?"en":"zh"}&case=swap">${localIcon("rows",16)}${tr("总额对了，费用分对了吗？","Did each team get the right share?")}${localIcon("arrow",15)}</a>
           <a class="salesShortcut" href="integrations/odoo_sales/index.html#lang=${en?"en":"zh"}&case=mix&mode=kept&page=1&row=Q01&slot=3">${localIcon("rows",16)}${tr("报价没变，第三行来自哪张单？","Which quotation supplied line 3?")}${localIcon("arrow",15)}</a>
           <a class="ledgerShortcut" href="#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced${en?"&lang=en":""}">${localIcon("rows",16)}${tr("改回原价后，缓存还是最新的吗？","Try a price change that was reversed")}${localIcon("arrow",15)}</a>
@@ -395,6 +396,7 @@ ${study.digest}</pre>
   }
   const body = ()=>view==="shop"?shop.page()+dialogs():view==="history"?sequences.page()+dialogs():["access","release"].includes(view)?desk.page(view)+dialogs():`${view==="lab"?lab():view==="builder"?(keys.active()?keys.page(!desk.releaseState().local):builder.page(keys.modes())):studyPage()}<footer class="wrap siteFoot">
     <span>RowProbeKit <code>v${study.version}</code></span>
+    <a class="snapshotRoute" href="integrations/odoo_snapshots/index.html#lang=${en?"en":"zh"}&case=mixed">${tr("报价版本","Quote editions")} ${icon("next",13)}</a>
     <a class="allocRoute" href="integrations/odoo_allocations/index.html#lang=${en?"en":"zh"}&case=swap">${tr("费用分摊","Cost allocation")} ${icon("next",13)}</a>
     <a class="salesRoute" href="integrations/odoo_sales/index.html#lang=${en?"en":"zh"}&case=mix&mode=kept&page=1&row=Q01&slot=3">${tr("Odoo 报价明细","Odoo quotation lines")} ${icon("next",13)}</a>
     <a href="project-docs/index.html#overview">${tr("项目手册","Guide (中文)")} ${icon("next",13)}</a>

@@ -2,7 +2,30 @@
 
 RowProbeKit tests deterministic, read-only Python functions and agent tools. It changes records one at a time, replays call sequences and compares two builds against independent expectations. The core uses only the Python 3.11+ standard library.
 
-[Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
+[Trace the fifth unit](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=mixed) · [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [Project overview](README.md) · [中文指南](README.zh-CN.md)
+
+## How did a four-unit quote turn into five?
+
+Both editions of one Odoo Sales quotation contain **four units for $55.01**. Our client [reads A before an edit and B and C afterwards](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=mixed). The export now lists two units of A, two of B and one of C. **All six cost-center shares still match.** Move the [page break to after B](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=balanced) and even the count returns to four. C’s new discount still belongs to a different edition.
+
+[![Both approved editions have four units. The export combines the original A with the edited B and C for five, so RowProbeKit holds it.](site/preview.snapshots.en.png)](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=mixed)
+
+On `main`, [`check_allocation_snapshots`](src/rowprobekit/snapshots.py) requires one active approval to explain the entire export. [Hide A](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=mixed&hide=A) and the five-unit mix needs review. [Hide C](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=mixed&hide=C) and the remaining lines still rule out both editions. [Read all three together](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=en&case=retry) to see a passing control. Odoo returned the correct rows in both fresh databases. The local client combined the pages.
+
+**Use the current checkout.** The [v0.5.0 release](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0) predates this API and the `snapshots` command. [Inspect the seven selections, policies and evidence](integrations/odoo_snapshots/README.md) or run the independent audit with Python 3.11+.
+
+```sh
+python3 -ISB integrations/odoo_snapshots/audit.py --check
+```
+
+To reproduce the four-unit conflict, use a new directory. The second command exits 1 and locates the first contradiction in each candidate using zero-based `[output row, contribution]` positions. Try `--export retry` for exit 0 or `--export mixed --hide A` for exit 3 with a fresh directory each time. Malformed files exit 2.
+
+```sh
+python3 -ISB integrations/odoo_snapshots/audit.py --export balanced --out example-batch
+python3 -ISB run.py snapshots example-batch/policy.json example-batch/writer.json
+```
+
+Supply approvals independently of the export. Capture source fields at the final writer. Matching one permitted set of terms answers a content question. If the same terms were restored later, `--require-unique` asks whether the observed fields distinguish one listed edition. Bind a trusted revision field if you need the exact transaction.
 
 ## Can the split be wrong when totals and source IDs match?
 
@@ -26,8 +49,11 @@ approved = [
     {"source": "A", "target": "North", "amount": 60},
     {"source": "B", "target": "North", "amount": 40},
 ]
-row = {"target": "North", "amount": 100,
-       "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}]}
+row = {
+    "target": "North",
+    "amount": 100,
+    "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}],
+}
 assert check_allocations(expected=approved, outputs=[row])["verdict"] == "fail"
 assert check_allocations(expected=approved, outputs=[{**row, "parts": None}])["verdict"] == "review"
 ```

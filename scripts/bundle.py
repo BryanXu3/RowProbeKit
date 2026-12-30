@@ -96,6 +96,7 @@ SALES_FILES = {
     for name, assets in (
         ("odoo_sales", ("sales.js", "sales.css", "writer.py", "score.py")),
         ("odoo_allocations", ("allocations.js", "allocations.css", "consumer.py")),
+        ("odoo_snapshots", ("snapshots.js", "snapshots.css", "consumer.py")),
     )
 }
 TYPES = {
@@ -189,6 +190,7 @@ def split_root(files):
 # Only these fixed public examples and public derivatives may contain fixture inputs.
 PUBLIC_FIXTURES = {
     "integrations/odoo_sales/ledger.csv": "967c757230bac35acb92eaa2fc87c6d8c1aa115769e7408af930cfb2aea58f53",
+    "integrations/odoo_snapshots/ledger.csv": "5d26f947a8e03c433e7470c2ce546d8228c2de4f223b279f660c60cb647bc2f4",
     "integrations/odoo_allocations/ledger.csv": "cf2439c800099bb277b5ed501c08aac42ce66ce867ae4bd87378ab233510f391",
     "experiments/histories/plan.json": "08c8d6bfa5b0a45cb9bc80678da83ae8fbe28fb766112236d1447e7cb65f48ac",
     "examples/reply-pool.json": "f2c4c20d1135d9b512fc390dfe7f5d3a2a2cfef73051c34c5d35a911c1e101aa",
@@ -200,6 +202,8 @@ PUBLIC_FIXTURES = {
 
 def public_json(obj):
     if "events" in obj or obj.get("format") in (
+        "rowprobekit/snapshot-policy-v1",
+        "rowprobekit/snapshot-output-v1",
         "rowprobekit/capture-v1",
         "rowprobekit/v1",
         "rowprobekit/history-log-v1",
@@ -254,6 +258,8 @@ def check_source(files, root):
             or paths & files.keys()
         ):
             required |= paths
+            if name == "odoo_snapshots":
+                required |= SALES_FILES["odoo_allocations"] | SALES_FILES["odoo_sales"]
             if name == "odoo_allocations":
                 required |= SALES_FILES["odoo_sales"]
     if not (

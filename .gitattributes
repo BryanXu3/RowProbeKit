@@ -15,3 +15,6 @@
 /integrations/odoo_allocations/evidence.js linguist-generated
 /integrations/odoo_allocations/observations.json linguist-generated
 /integrations/odoo_allocations/results.json linguist-generated
+/integrations/odoo_snapshots/evidence.js linguist-generated
+/integrations/odoo_snapshots/observations.json linguist-generated
+/integrations/odoo_snapshots/results.json linguist-generated

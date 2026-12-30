@@ -59,3 +59,6 @@ lookup-report/
 /test_history_short.py
 /extended.plan.json
 /private-history/
+/example-batch/
+/policy.json
+/writer.json

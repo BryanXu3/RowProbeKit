@@ -395,6 +395,17 @@ def verify(wheel, work):
         raise SystemExit("Unexpected installed allocation checks")
     print("  Split, merged, exchanged and unobserved allocation examples verified")
 
+    audit = ROOT / "integrations/odoo_snapshots/audit.py"
+    for case, mask, code in (("balanced", "none", 1), ("mixed", "A", 3), ("retry", "none", 0)):
+        folder = work / case
+        run(*host, "-S", audit, "--export", case, "--hide", mask, "--out", folder)
+        docs = [folder / "policy.json", folder / "writer.json"]
+        run(*host, "-S", audit, "--verify", *docs, expected=code)
+        from_wheel = run(cli, "snapshots", *docs, "--json", expected=code)
+        if from_wheel != run(*source, "snapshots", *docs, "--json", expected=code):
+            raise SystemExit("Installed snapshot checker disagrees with checkout")
+    print("  Edited, mixed and incomplete quotation exports verified (exits 0/1/3)")
+
     starter = work / "starter"
     run(cli, "init", "--out", starter)
     for folder in (starter, ROOT / "tests"):

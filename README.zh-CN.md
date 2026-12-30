@@ -2,7 +2,25 @@
 
 RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归测试库。它改变数据和调用顺序，核对回复、拒绝和记录来源。SQLite 适配器还可检查应用实际收到了哪些行。核心只需 Python 3.11+ 标准库，MCP 支持可选。
 
-[回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
+[从 4 件到 5 件](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed) · [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
+
+## 两版报价各有 4 件，为什么导出了 5 件？
+
+Odoo Sales 的一张合成报价，编辑前后都是 **4 件、含税 55.01 美元**。销售员一次改完三行。本地客户端[先读 A，等保存后再读 B、C](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed)，取到了原来的 2 件 A、修改后的 2 件 B，再加 1 件 C。**六笔费用分摊全部正确，数量却多了 1 件。** 把[分页位置移到 B 后面](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=balanced)，件数也对了，但 C 的新折扣仍然和 A、B 的旧条款拼不到同一版里。
+
+[![编辑前后都是 4 件。导出沿用旧版 A，再拼入新版 B 和 C，合计 5 件，找不到相符的完整报价。](site/preview.snapshots.zh.png)](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed)
+
+`main` 新增的 [`check_allocation_snapshots`](src/rowprobekit/snapshots.py) 要求整批导出符合一个仍然有效的完整版本。切到[隐藏 A 的条款](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed&hide=A)，编辑后版本仍有可能，需复核。[只隐藏 C](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed&hide=C)，A 和 B 仍足以排除两个版本。[整批重取](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=retry)则通过。两个独立数据库中，Odoo 都返回了正确的明细，混用版本发生在本地客户端。
+
+**请用当前源码复现。** [v0.5.0 下载包](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)尚无该接口及 `snapshots` 命令。以下示例仅需 Python 3.11+，输出目录须为新目录。最后一条命令预期退出 1，分别指出旧版与第 0 行第 2 项冲突，新版与第 0 行第 0 项冲突。行号和项号从 0 开始。
+
+```sh
+python3 -ISB integrations/odoo_snapshots/audit.py --check
+python3 -ISB integrations/odoo_snapshots/audit.py --export balanced --out example-batch
+python3 -ISB run.py snapshots example-batch/policy.json example-batch/writer.json
+```
+
+批准清单应由业务方独立提供，导出字段应在实际写入时记录。恢复原报价后，内容可能与编辑前完全相同。若还要确定具体用了哪一版，加入可信版本字段，并用 `--require-unique` 检查证据是否能在候选版本间唯一定位。详见[中文手册](project-docs/ORDERS.md#一张报价的三行能否同时成立)和[原生复跑说明](integrations/odoo_snapshots/README.md)。
 
 ## 总额和来源名单都对，费用分对了吗？
 
@@ -24,8 +42,11 @@ approved = [
     {"source": "A", "target": "North", "amount": 60},
     {"source": "B", "target": "North", "amount": 40},
 ]
-row = {"target": "North", "amount": 100,
-       "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}]}
+row = {
+    "target": "North",
+    "amount": 100,
+    "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}],
+}
 assert check_allocations(expected=approved, outputs=[row])["verdict"] == "fail"
 assert check_allocations(expected=approved, outputs=[{**row, "parts": None}])["verdict"] == "review"
 ```

@@ -22,6 +22,10 @@ Here even a separate `check_read_scope` on each center passes the swap.
 Use [`check_allocations`](../../src/rowprobekit/allocations.py) when the
 contract also specifies **how much** each source contributes to each target.
 
+In the [next experiment](../odoo_snapshots/README.md), even all six shares
+match. A client reads two pages across one save and exports five service
+units from a quotation that only ever lists four in its approved editions.
+
 ## What a one-cent edit misses
 
 A has two units at $12.50 with a 20% discount. Odoo rounds the discounted
@@ -59,7 +63,8 @@ approved = [
     {"source": "B", "target": "North", "amount": 40},
 ]
 row = {
-    "target": "North", "amount": 100,
+    "target": "North",
+    "amount": 100,
     "parts": [{"source": "A", "amount": 40}, {"source": "B", "amount": 60}],
 }
 report = check_allocations(expected=approved, outputs=[row])

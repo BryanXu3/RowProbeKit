@@ -1,0 +1,565 @@
+{
+  "format": "rowprobekit/odoo-snapshot-reads-v1",
+  "odoo": "18.0-20261229",
+  "postgres": "17.12",
+  "runs": [
+    {
+      "direction": "forward",
+      "calls": {
+        "authenticate": 1,
+        "sale.order.search_read": 3,
+        "sale.order.line.search_read": 11,
+        "sale.order.write": 2
+      },
+      "steps": [
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "write": "after",
+          "lines": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "offset": 1,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "write": "before",
+          "lines": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "offset": 1,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "calls": {
+        "authenticate": 1,
+        "sale.order.search_read": 3,
+        "sale.order.line.search_read": 11,
+        "sale.order.write": 2
+      },
+      "steps": [
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "write": "after",
+          "lines": [
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "offset": 1,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 2002,
+              "discount_pct": 50,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "offset": 0,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 1,
+              "unit_cents": 2500,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 2,
+              "unit_cents": 1000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            }
+          ]
+        },
+        {
+          "write": "before",
+          "lines": [
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "offset": 1,
+          "limit": 2,
+          "lines": [
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "limit": 1,
+          "lines": [
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        },
+        {
+          "quote": "R01",
+          "net": 5001,
+          "tax": 500,
+          "total": 5501
+        },
+        {
+          "offset": 0,
+          "limit": null,
+          "lines": [
+            {
+              "source": "A",
+              "quantity": 2,
+              "unit_cents": 1250,
+              "discount_pct": 20,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "B",
+              "quantity": 1,
+              "unit_cents": 2000,
+              "discount_pct": 0,
+              "net": 2000,
+              "total": 2200
+            },
+            {
+              "source": "C",
+              "quantity": 1,
+              "unit_cents": 1001,
+              "discount_pct": 0,
+              "net": 1001,
+              "total": 1101
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

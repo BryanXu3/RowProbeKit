@@ -61,6 +61,8 @@ def _link(url: str) -> str:
         url = "../index.html" + mark + fragment
     elif page == site + "project-docs/":
         url = "index.html" + mark + fragment
+    elif page == site + "integrations/odoo_snapshots/index.html":
+        url = "../" + url.removeprefix(site)
     if url in LINKS:
         return LINKS[url]
     if url.startswith("index.html#"):

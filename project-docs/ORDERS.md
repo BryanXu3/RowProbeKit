@@ -455,3 +455,28 @@ python -IB integrations/drf_orders/ledger/run.py --case row restore advanced --e
 ```
 
 [原生实验与接入说明](../integrations/drf_orders/ledger/README.md)列出全部 112 组。每侧各 27,748 次预热与 27,748 次复查，开关观察共 110,992 次 GET。新单覆盖全部 750 对相邻订单，其他场景每位买家一次。各组复用了样本。行版本每次改价都递增，若实际写入绕过该约定，按行版本分键也可能出错。实验只用本地内存库、预设授权和单进程缓存，没有测并发写入、跨进程失效或后续响应改写。
+
+## 一张报价的三行能否同时成立
+
+前面的行版本实验只核对一笔订单。跨页读取还要问，几条分别正确的记录能否同时成立？看这张合成报价。销售员一次保存了 A、B、C 三行修改，A 和 B 调整数量和单价，C 的单价翻倍，同时打五折。每行加收 10% 税费，两版都是四件服务，合计 55.01 美元。
+
+| 服务 | 编辑前 | 编辑后 | 含税合计 | 北区分摊 | 南区分摊 |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | 2 × $12.50，八折 | 1 × $25.00，八折 | $22.00 | $13.20 | $8.80 |
+| B | 1 × $20.00 | 2 × $10.00 | $22.00 | $8.80 | $13.20 |
+| C | 1 × $10.01 | 1 × $20.02，五折 | $11.01 | $5.51 | $5.50 |
+
+让本地客户端[读完 A 再保存整单](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed)。第一张明细页有两件 A，第二张有两件 B 和一件 C。结果是五件。把[分页位置改到 B 后](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=balanced)，件数恢复为四，C 却已经是五折，而 A、B 仍保留旧的数量和单价。两个组合在每个费用中心用到的来源都正确，每条来源的贡献金额也全部相符。
+
+**先列出整批导出允许采用的完整版本。** 假设交接期间两个版本都能用。五件的例子里，A 的数量排除了新版，B 的数量排除了旧版，没有一个版本能解释全单。[只隐藏 C 的条款](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed&hide=C)仍能判错。如果[改为隐藏 A 的条款](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=mixed&hide=A)，剩下两行仍有可能出自新版。此时应查原始写入记录，不能把下次读取的结果当作上次的证据。
+
+使用 `check_allocation_snapshots` 时，把批准版本、每笔应分金额和每条来源应有的字段独立交给 `snapshots`。把实际写入时用到的来源、贡献金额和字段交给 `outputs`。报告中的 `compatible` 包括尚未排除的版本，`eligible` 再排除已撤回的版本。若只有旧版相符而[批准范围只允许新版](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_snapshots/index.html#lang=zh&case=before&policy=edited)，应暂停导出，核实有效批准后再整批重取。
+
+在源码根目录运行下面的命令，输出目录须为新目录。最后一条命令预期退出 1。旧版与第一行的 C 冲突，报告位置是 `[0, 2]`。新版与第一行的 A 冲突，报告位置是 `[0, 0]`。
+
+```sh
+python3 -ISB integrations/odoo_snapshots/audit.py --export balanced --out example-batch
+python3 -ISB run.py snapshots example-batch/policy.json example-batch/writer.json --json
+```
+
+整批内容符合一个有效版本，并不能证明它来自哪一次读取。把单价和数量全部恢复后，条款和编辑前相同。若指定 `--require-unique`，多个已列版本内容相同会触发复核。需要证明具体修订号时，应在实际写入时绑定可信的版本信息。两次独立建库都使用普通销售员账号重放了同一份合成报价。Odoo 按顺序返回正确明细，错配出现在客户端拼接的两页里。[原生观测](../integrations/odoo_snapshots/observations.json)与[独立审计](../integrations/odoo_snapshots/README.md)均可离线检查。
