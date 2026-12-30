@@ -410,3 +410,48 @@ check_latest(visible=["B", "A"], source="A", expected=4200, reply=4200)
 python3 -ISB integrations/drf_orders/windows/audit.py --check
 python -IB integrations/drf_orders/windows/run.py --check
 ```
+
+## 账本变了，缓存还算新吗
+
+上一个实验只改授权，订单本身不动。现在固定买家和授权，在两次查询之间提交订单变动。先看[改回原价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced)。订单 B 原价 £99.00，先调高 1 便士，再改回 £99.00。两次改动分别提交。复查时，账本里 B 已到 v3，缓存里还是 v1。两边的订单号、金额和 HTTP 响应字节完全一致。
+
+**先确定业务需要什么。** 如果只要求最新有效订单的金额正确，这组查询都能通过。若还要求金额取自该行的最新版本，按单号分键的 176 次复查全部失败。把证据改成[仅单号](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&evidence=id)，就无法判断缓存写入时读的是哪个版本，176 次都要复核。
+
+**三个数字各管什么。** 授权版本由服务端提供，跟随可见范围变化。账本版本保存在数据库中，写入该买家的订单时可一同推进。行版本只随这一单变化。回补较早的 A 会更新账本版本，最新订单 B 的行版本保持不变。页面上的版本开关在收窄权限时控制授权版本，其他场景控制账本版本。原样复查时也可单独更新账本版本，观察额外查询。
+
+| 复查方式 | 新单后过期 | 改回原价后版本错误 | 收窄后超出授权 | 回补旧单时查版本或单号 + 查金额 |
+| --- | ---: | ---: | ---: | ---: |
+| 按实际截止时间或授权版本 | 750 / 750 | 176 / 176 | 0 / 176 | 0 + 0 |
+| 只按账本版本 | 0 / 750 | 0 / 176 | 176 / 176 | 176 + 176 |
+| 授权和账本双版本 | 0 / 750 | 0 / 176 | 0 / 176 | 176 + 176 |
+| 每次先取最新有效单号 | 0 / 750 | 176 / 176 | 0 / 176 | 176 + 0 |
+| 每次先取单号和行版本 | 0 / 750 | 0 / 176 | 0 / 176 | 176 + 0 |
+| 直接查订单 | 0 / 750 | 0 / 176 | 0 / 176 | 0 + 176 |
+
+表中相应版本都同步推进。试试[账本版本漏更](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=both&change=append&signal=held)。双版本键会继续交出 750 笔旧订单，其中 [4 笔同价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=both&change=append&signal=held&price=equal)只看回复发现不了。若撤销授权内唯一一单，预期变成 404。此时即使完全不记录来源，返回 200 和金额也能确认错误。
+
+**把检查接入自己的测试。** 先用独立的写入计划确定可见且有效的订单，按从新到旧的顺序提供完整别名列表。其首行的预期版本来自这份计划。实际版本要与订单号、金额一起在生成回复或填充缓存时记录。命中后再查数据库会把最新版本错贴到旧金额上。缺失的证据传 `None`。结果只保留判定，不回显订单、金额或版本号。
+
+```python
+from rowprobekit import check_latest, check_latest_version
+
+bill = {"visible": ["B", "A"], "source": "B", "expected": 9900, "reply": 9900}
+assert check_latest(**bill)["verdict"] == "pass"
+assert check_latest_version(**bill, expected_version=3, source_version=1)["verdict"] == "fail"
+assert check_latest_version(**bill, expected_version=3, source_version=None)["verdict"] == "review"
+```
+
+版本是同一行内部的标记。可以使用非负 JSON 安全整数或以英文字母开头的短别名。不同订单之间不比较版本。若来源不属于当前有效集合，先按订单核对失败，版本标为 `unrelated`。空列表表示不允许任何成功查单，范围未知则传 `None`。拒绝、404 和实际读取范围要另外验证。
+
+**实测成本。** [回补旧单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=version&change=backfill&signal=advanced)后，核对单号和行版本可保留 176 次命中，但仍要查 176 次元数据。本机单独关闭追踪计时，回补时这种方式每次约 196 微秒，直接查单约 227 微秒。纠正金额后需要再次查询，分别约 278 和 220 微秒。每种场景按三种策略的六种排列轮换顺序，每批 176 次，取批均值的中位数。只计本机 DRF 测试客户端复查，不含写入、预热和网络，不能据此推算线上延迟。
+
+在当前源码目录运行前两条命令只需 Python 3.11+。后两条在已安装 DRF 依赖的独立 Python 3.12 环境运行。最后一条按严格契约缺少证据，预期退出 3。
+
+```sh
+PYTHONPATH=src python3 -B examples/revised_orders.py
+python3 -ISB integrations/drf_orders/ledger/audit.py --check
+python -IB integrations/drf_orders/ledger/run.py --check
+python -IB integrations/drf_orders/ledger/run.py --case row restore advanced --evidence id
+```
+
+[原生实验与接入说明](../integrations/drf_orders/ledger/README.md)列出全部 112 组。每侧各 27,748 次预热与 27,748 次复查，开关观察共 110,992 次 GET。新单覆盖全部 750 对相邻订单，其他场景每位买家一次。各组复用了样本。行版本每次改价都递增，若实际写入绕过该约定，按行版本分键也可能出错。实验只用本地内存库、预设授权和单进程缓存，没有测并发写入、跨进程失效或后续响应改写。

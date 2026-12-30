@@ -9,6 +9,8 @@ from statistics import median
 
 from integrations.drf_orders.audit import checked as check_order_api
 from integrations.drf_orders.latest.audit import checked as check_latest
+from integrations.drf_orders.ledger.audit import checked as check_ledger
+from integrations.drf_orders.ledger.audit import checked_timing as check_ledger_timing
 from integrations.drf_orders.windows.audit import checked as check_windows
 from integrations.oscar_commits.outbox import check_rows as check_outbox
 from integrations.oscar_commits.study import ROOT as TX_FOLDER
@@ -470,6 +472,7 @@ def shop_pages():
         "api": check_order_api(),
         "latest": check_latest(),
         "windows": check_windows(),
+        "ledger": {"results": check_ledger(), "timing": check_ledger_timing()},
         "source": sample.stats,
         "focus": _traces(sample),
         "reads": reads,

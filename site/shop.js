@@ -38,7 +38,7 @@ function createShop(data, initial) {
     absent:tr("未收到","No notice"),direct:tr("不缓存","No cache")})[k];
   const state={};
   const api=createOrderApi(data.api,data.amounts.aggregate,state);
-  const latest=createWindowStudy(data.windows,state,createLatestOrder(data.latest,state));
+  const latest=createWindowStudy(data.windows,state,createLatestOrder(data.latest,state),data.ledger);
   function parse(q){
     state.page=choose(sections,q.get("page"));
     state.group=choose(groups,q.get("group"),state.page==="plans"?"regular":"matched");
@@ -136,7 +136,9 @@ function createShop(data, initial) {
     return ({
       pair:[tr("同样的金额，查的是谁的订单？","Whose order is behind the amount?"),
         tr("客服先查顾客 A 的最新订单，再为顾客 B 做同样的查询。切换核对方式，看看第二次查询能否通过。","An agent looks up the latest order for A, then B. Check whether the second call passes.")],
-      reads:state.surface==="cache"&&state.cacheStudy==="window"?[tr("还是同一位买家，哪些订单现在可见？","Which orders can the same buyer see now?"),
+      reads:state.surface==="cache"&&state.cacheStudy==="ledger"?[state.ledgerChange==="restore"?tr("金额改回原值，缓存还算新吗？","Same total. Still the latest revision?"):tr("账本变了，缓存还算新吗？","Is the cached order still current?"),
+        tr("同一位买家查两次账单。改动两次请求之间的记录，对照回复、实际订单和行版本。","One buyer checks the latest bill twice. Change the ledger between requests and compare the reply, order ID and row revision.")]:
+        state.surface==="cache"&&state.cacheStudy==="window"?[tr("还是同一位买家，哪些订单现在可见？","Which orders can the same buyer see now?"),
         tr("买家始终通过登录与授权检查。改变订单的可见截止时间，再查一次最新金额，看看缓存会交出哪一单。","The buyer passes the access check on both requests. Move the last date they can see, then check which order supplied the total.")]:
         state.surface==="cache"?[tr("换了买家，缓存还在用谁的订单？","Whose order survives a cache hit?"),
         tr("先查最新订单，再切换买家或撤回授权。分别调整缓存键和权限检查时点，对照回复、来源与查询次数。","Look up the latest total, then switch buyers or revoke access. Vary the cache key and the timing of the permission check.")]:
@@ -176,7 +178,7 @@ function createShop(data, initial) {
       <div class="osIntro"><div><div class="osEyebrow">${xicon("cart",16)} ${tr("客服查单","Order support")} <span>/</span> ${apiOpen||cacheOpen?"Django REST framework":"Django Oscar"} <span>×</span> UCI Online Retail</div>
       <h1 id="osHeadline">${heading}</h1><p>${sub}</p></div>
       <div class="osRelated">
-        <a class="osLink" href="project-docs/index.html#orders${cacheOpen?(state.cacheStudy==="window"?"-s20":"-s19"):apiOpen?"-s18":""}">${icon("book",16)}${tr("读接入手册",apiOpen||cacheOpen?"Guide (中文)":"Read the guide")} ${xicon("launch",14)}</a>
+        <a class="osLink" href="project-docs/index.html#orders${cacheOpen?(state.cacheStudy==="ledger"?"-s21":state.cacheStudy==="window"?"-s20":"-s19"):apiOpen?"-s18":""}">${icon("book",16)}${tr("读接入手册",apiOpen||cacheOpen?"Guide (中文)":"Read the guide")} ${xicon("launch",14)}</a>
         ${cacheOpen?`<a class="osCardStudy" href="#view=shop&page=reads&surface=api&endpoint=list&control=equal_swap&check=combined${en?"&lang=en":""}">${tr("回看接口字段来源","Inspect the serializer")} ${xicon("launch",14)}</a>`:
         apiOpen?`<a class="osCardStudy" href="#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange${en?"&lang=en":""}">${tr("对照 Oscar 页面","Compare the Oscar page")} ${xicon("launch",14)}</a>`:
         `<a class="osCardStudy" href="research/trigger_sets/index.html#display${tr("-zh","")}-equal-wrong_display">${tr("核对模板显示的订单","Check the order card")} ${xicon("launch",14)}</a>`}

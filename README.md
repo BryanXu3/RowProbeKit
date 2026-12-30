@@ -4,6 +4,17 @@ Regression tests for read-only Python lookups and agent tools. Check which recor
 
 [Test the API response](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=en) · [Trace two £42 orders](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=en) · [Replay a cache hit](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=en) · [中文指南](README.zh-CN.md) · [English guide](README.en.md) · [Offline demo · v0.5.0](https://github.com/BryanXu3/RowProbeKit/releases/tag/v0.5.0)
 
+## Same order, same price, different revision
+
+[Restore a price](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&lang=en) after two committed writes. In the first example, £99.00 becomes £99.01 and then £99.00 again. Keying the cache by the latest order ID passes all 176 order-and-price checks. If the contract requires the **current row revision**, every reused entry fails. [Withhold the version](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&evidence=id&lang=en) and all 176 need review.
+
+A grant-only key misses 750 new orders, including [four equal totals](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=grant&change=append&signal=advanced&price=equal&lang=en). A ledger-only key misses 176 narrower grants. The [112 local DRF controls](integrations/drf_orders/ledger/README.md) also cover cancellations, late inserts, missing version updates and the queries spent revalidating a hit. Use the current checkout for the [SQLite example](examples/revised_orders.py) and independent audit.
+
+```sh
+PYTHONPATH=src python3 -B examples/revised_orders.py
+python3 -ISB integrations/drf_orders/ledger/audit.py --check
+```
+
 ## What if access changes without a revocation?
 
 A buyer still passes the access check, but the latest order they may see has changed. If a versioned key keeps its old revision, [narrowing access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&lang=en) serves **750 out-of-scope orders**. [Expanding access](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held&lang=en) serves **750 stale orders** that are still permitted. Checking the reply catches 746 in either direction. The [four equal totals](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal&lang=en) need the actual source.

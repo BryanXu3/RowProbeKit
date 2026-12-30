@@ -1,0 +1,126 @@
+/* Keep the evidence and the cost of obtaining it visible together. */
+.ledgerShortcut{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:18px;font-size:14px;font-weight:560;line-height:1.55;color:#165f4c;text-decoration:none}
+.ledgerShortcut svg{flex:none}
+.ledgerShortcut:hover{text-decoration:underline;text-underline-offset:4px}
+.ledgerShortcut:focus-visible,.ledgerStudy summary:focus-visible{outline:3px solid #246c54;outline-offset:4px}
+.windowRoute .srcStudy{justify-content:flex-start;flex-wrap:wrap;gap:6px 22px}
+.ledgerStudy{grid-template-columns:minmax(0,1.46fr) minmax(395px,1fr)}
+.ledgerChanges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0}
+.ledgerStudy .ledgerChanges button{padding:9px 3px;min-height:36px}
+.ledgerChanges button[aria-pressed=true]{background:var(--os);color:white}
+.ledgerSubset{width:fit-content;margin:-5px 0 12px auto}
+.ledgerSample{border:1px solid #dce7e1;border-radius:13px;padding:15px;background:radial-gradient(circle,#32654917 .8px,transparent 1px) 0 0/12px 12px,#f1f7f3}
+.ledgerEdit,.ledgerChoice,.ledgerClock,.ledgerReads h3,.ledgerCharts h3{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.ledgerEdit{justify-content:flex-start;font-size:13px;line-height:1.55;margin-bottom:12px;color:#344f44}
+.ledgerEdit b{border-radius:5px;padding:2px 7px;color:var(--os);font-size:12px;white-space:nowrap;font-weight:610;background:#dceee4}
+.ledgerCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ledgerCard{display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center;min-width:0;border-radius:10px;border:1px solid #d8e6df;padding:14px 5px;background:white;box-shadow:0 2px 4px #213e3207;color:#38594a}
+.ledgerCard strong{font-weight:650;letter-spacing:-.04em;line-height:1.2;font-size:clamp(19px,1.85vw,27px)}
+.ledgerCard span{font-size:13px;line-height:1.4;text-align:center}
+.ledgerCard code{font:600 13px var(--mono);padding:3px 7px;border-radius:5px;background:#203b2909}
+.ledgerCard.wrong{background:#fff6ed;border-color:#eab995;color:#913f19}
+.ledgerCard.unseen{background:#f4f8ff;border-color:#c6d5ed;color:#375581}
+.ledgerCard.right{background:#e3f5eb;border-color:#aacebb;color:var(--os)}
+.ledgerChoice{flex-wrap:wrap;margin:15px 0 10px}
+.ledgerChoice>span,.ledgerClock b{font-size:13px;line-height:1.5;color:#445e52;font-weight:560}
+.ledgerStudy .osChoice button{min-width:0}
+.ledgerMetrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0 18px}
+.ledgerMetrics span{font-size:12px}
+.ledgerMetrics strong{font-size:27px}
+.ledgerMetrics small{font-size:14px}
+.ledgerCompare.latestSettings{display:block}
+.ledgerStudy :is(.ledgerHint,#ledgerExport),.ledgerTiming p,.ledgerNotes p{margin-top:12px;font-size:13px;line-height:1.72;color:#4d6458}
+.ledgerProbe .drfFinding p{font-size:13px}
+.ledgerProbe .drfActions{margin-top:14px}
+#ledgerExport:empty{display:none}
+.ledgerClock{margin:15px 0 8px;flex-wrap:wrap;gap:7px 6px}
+.ledgerClock .osChoice{flex:1 0 auto;min-width:0}
+.ledgerClock .osChoice button{padding-inline:6px}
+.ledgerCompare table{margin:12px 0 18px;font-variant-numeric:tabular-nums}
+.ledgerCompare :is(th,td){padding:7px 5px}
+.ledgerCompare .pending{color:#3e5788}
+.ledgerCompare .warn{color:var(--rust)}
+.ledgerReads{padding:16px;border:1px solid #dfeae4;background:#f7faf8;border-radius:12px}
+.ledgerReads h3,.ledgerCharts h3{color:var(--os);font-size:15px;font-weight:630;margin-bottom:13px;flex-wrap:wrap}
+.ledgerReads h3 span,.ledgerCharts h3 small{font-size:12px;font-weight:530}
+.ledgerReads>div,.ledgerBar{display:grid;align-items:center;grid-template-columns:105px minmax(0,1fr) 32px;gap:7px;font-size:13px;line-height:1.5;color:#3d5c50;margin-top:8px}
+.ledgerBar strong,.ledgerReads strong{text-align:right;font-weight:620;color:var(--ink)}
+.ledgerReads i,.ledgerBar i{width:100%;background:#e5ece8;display:block;border-radius:5px;height:8px;overflow:hidden}
+.ledgerReads i b,.ledgerBar i b{display:block;height:100%;border-radius:inherit;background:#578577}
+.ledgerReads>div+div i b{background:#295c51}
+.ledgerTiming,.ledgerNotes{grid-column:1/-1}
+.ledgerCharts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:19px 0 16px}
+.ledgerCharts>div+div{padding-left:25px;border-left:1px solid var(--stroke)}
+.ledgerBar{grid-template-columns:92px minmax(0,1fr) 32px}
+.ledgerBar:nth-of-type(2) i b{background:#285e50}
+.ledgerBar:nth-of-type(3) i b{background:#7886a5}
+.ledgerTiming details{margin-top:13px;border-top:1px solid var(--stroke);padding-top:12px}
+.ledgerTiming summary{font-size:13px;font-weight:600;line-height:1.5;cursor:pointer;color:var(--os)}
+.ledgerNotes{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.ledgerNotes h2{grid-column:1/-1}
+@media(max-width:1100px){
+ .ledgerStudy{gap:14px;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr)}
+ .ledgerCompare :is(th,td){padding:7px 3px}
+ .ledgerCompare :is(th button,td){font-size:12px}
+ .ledgerCompare thead th{font-size:11.5px}
+ .ledgerChanges button{font-size:12px}
+ .ledgerCharts{gap:14px}
+ .ledgerCharts>div+div{padding-left:14px}
+ .ledgerMetrics strong{font-size:23px}
+ .ledgerMetrics small{font-size:13px}
+}
+@media(max-width:900px){
+ .ledgerStudy{grid-template-columns:minmax(0,1fr)}
+ .ledgerClock .osChoice{flex:0 0 auto}
+ .ledgerCompare :is(th,td){padding:8px 6px}
+ .ledgerCompare :is(th button,td){font-size:14px}
+ .ledgerCompare thead th{font-size:12px}
+ .ledgerCard strong{font-size:25px}
+ .ledgerCard code{font-size:13px}
+ .ledgerMetrics strong{font-size:26px}
+}
+@media(max-width:740px){
+ .ledgerCharts{grid-template-columns:1fr;gap:16px}
+ .ledgerCharts>div+div{padding:15px 0 0;border-top:1px solid var(--stroke);border-left:0}
+ .ledgerNotes{display:block}
+ .ledgerCards{gap:7px}
+ .ledgerSample{padding:11px}
+ .ledgerCard code{font-size:12px}
+ .ledgerCard strong{font-size:21px}
+ .ledgerChoice .osChoice{flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr 1fr}
+ .ledgerChoice .osChoice button{padding-inline:3px}
+ .ledgerChanges{margin:13px 0}
+}
+@media(max-width:520px){
+ .windowRoute .srcStudy{gap:5px 13px}
+ .ledgerShortcut{font-size:13px}
+ .ledgerStudy .ledgerChanges button{padding:7px 2px;font-size:12px}
+ .ledgerStudy .osHead code{font-size:11px}
+ .ledgerCards{gap:5px}
+ .ledgerCard{padding:11px 3px}
+ .ledgerCard code{padding:2px 3px}
+ .ledgerCard strong{font-size:17px}
+ .ledgerCard span,.ledgerEdit{font-size:12px}
+ .ledgerMetrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ .ledgerMetrics div:nth-child(3){border-left:0}
+ .ledgerMetrics strong{font-size:24px}
+ .ledgerCompare :is(th,td){padding:7px 3px}
+ .ledgerCompare :is(th button,td){font-size:12.5px}
+ .ledgerCompare thead th{font-size:11.5px}
+ .ledgerClock .osChoice{flex:1 1 auto}
+ .ledgerClock .osChoice button{padding-inline:9px}
+ .ledgerReads{padding:12px}
+ .ledgerReads>div,.ledgerBar{font-size:12.5px}
+}
+@media(max-width:385px){
+ .ledgerStudy .osPanel{padding:15px 12px}
+ .ledgerSample{padding:9px}
+ .ledgerCard strong{font-size:15px}
+ .ledgerCard code,.ledgerCard span{font-size:11.5px}
+ .ledgerStudy .ledgerChanges button{font-size:11.5px}
+ .ledgerCompare :is(th button,td){font-size:12px}
+ .ledgerCompare thead th{font-size:11px}
+ .ledgerCompare :is(th,td){padding-inline:2px}
+ .ledgerCompare .picked th{padding-left:6px}
+}
+@media print{.ledgerShortcut,.ledgerChoice,.ledgerChanges,.ledgerSubset,.ledgerClock{display:none}.ledgerStudy{display:block}}

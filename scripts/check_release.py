@@ -39,6 +39,10 @@ if rowprobekit.check_latest(visible=["a"], source="b", expected=7, reply=7) != {
     "verdict": "fail", "source": "outside", "reply": "match"
 }:
     raise SystemExit("Missing latest-record scope check")
+if rowprobekit.check_latest_version(
+    visible=["a"], source="a", expected=7, reply=7, expected_version=3, source_version=1
+) != {"verdict": "fail", "source": "current", "version": "different", "reply": "match"}:
+    raise SystemExit("Missing row revision check")
 if rowprobekit.__version__ != version("rowprobekit"):
     raise SystemExit("Package and distribution versions disagree")
 print("RowProbeKit", rowprobekit.__version__)
@@ -381,6 +385,10 @@ def verify(wheel, work):
         if actual != version:
             raise SystemExit(f"Expected {version!r}, got {actual!r}")
     print(f"{version} · isolated wheel import, module and command verified")
+
+    sample = run(*python, ROOT / "examples/revised_orders.py")
+    if sample.splitlines() != ["same row pass", "lost version review", "cached fail", "refreshed pass"]:
+        raise SystemExit("Unexpected installed ledger check")
 
     starter = work / "starter"
     run(cli, "init", "--out", starter)

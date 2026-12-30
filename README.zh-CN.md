@@ -4,6 +4,27 @@ RowProbeKit 是一个面向 Python 只读查询和 Agent 工具的本地回归�
 
 [回放接口响应](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=api&endpoint=list&control=after_render&check=combined&lang=zh) · [追踪两笔 £42 订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=amounts&sheet=2&binding=exchange&lang=zh) · [回放跨租户缓存串单](https://bryanxu3.github.io/RowProbeKit/#view=history&lang=zh) · [项目首页](README.md) · [English guide](README.en.md)
 
+## 单号和金额都对，还可能读到旧版本吗？
+
+试试[改回原价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced)。第一笔订单从 £99.00 调到 £99.01，提交后再改回 £99.00。按最新单号分键，176 次复查的单号和金额都正确。若业务要求取自当前行版本，缓存里的 v1 已经落后于账本的 v3，**176 次全部失败**。[只保留单号](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced&evidence=id)后，这 176 次都需要复核。
+
+只看授权版本会漏掉 750 次新单，其中 [4 对同价](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=grant&change=append&signal=advanced&price=equal)连回复字节也相同。只看账本版本会漏掉 176 次权限收窄。[回补旧单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=ledger&key=version&change=backfill&signal=advanced)后，先查最新单号和行版本可保留 176 次命中，但仍要查 176 次元数据。直接查单也是 176 次查询。[112 组本地 DRF 对照](project-docs/ORDERS.md#账本变了缓存还算新吗)还覆盖撤单、版本漏更和单机计时。
+
+在当前源码目录用 Python 3.11+ 运行 [SQLite 示例](examples/revised_orders.py)并独立复算。实际版本应在填充缓存时与金额一起保存。命中后重新查版本，会把最新版本错贴到旧金额上。
+
+```sh
+PYTHONPATH=src python3 -B examples/revised_orders.py
+python3 -ISB integrations/drf_orders/ledger/audit.py --check
+```
+
+```python
+from rowprobekit import check_latest_version
+
+bill = {"visible": ["B", "A"], "source": "B", "expected": 9900, "reply": 9900}
+assert check_latest_version(**bill, expected_version=3, source_version=1)["verdict"] == "fail"
+assert check_latest_version(**bill, expected_version=3, source_version=None)["verdict"] == "review"
+```
+
 ## 买家仍然有权限，能看的订单变了怎么办？
 
 同一位买家两次都通过鉴权。若按买家和授权版本分键，范围已经改变，版本号却没跟上，[收窄范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held)会返回 **750 笔已无权查看的订单**。[放宽范围](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=expand&revision=held)会返回 **750 笔仍可见、但已过期的订单**。只看回复，两种方向各能发现 746 次错误。另 [4 对同价订单](https://bryanxu3.github.io/RowProbeKit/#view=shop&page=reads&surface=cache&study=window&key=revision&change=narrow&revision=held&price=equal)要靠实际来源分辨。

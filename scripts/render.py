@@ -236,6 +236,7 @@ def site() -> str:
                 "drf.css",
                 "latest.css",
                 "windows.css",
+                "ledger.css",
             )
         ),
         site_js=js
@@ -258,6 +259,7 @@ def site() -> str:
                 "drf.js",
                 "latest.js",
                 "windows.js",
+                "ledger.js",
                 "shop.js",
             )
         ),

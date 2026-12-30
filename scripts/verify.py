@@ -250,6 +250,8 @@ def main():
     run("-I", "-S", "integrations/drf_orders/latest/audit.py", "--check")
     count += suite("integrations/drf_orders/windows", modules=("audit",))
     run("-I", "-S", "integrations/drf_orders/windows/audit.py", "--check")
+    count += suite("integrations/drf_orders/ledger", modules=("audit",))
+    run("-I", "-S", "integrations/drf_orders/ledger/audit.py", "--check")
     count += suite("integrations/oscar_page/amounts", modules=("verify", "coverage"))
     run("-I", "-S", "integrations/oscar_page/amounts/coverage_audit.py", "--check")
     if args.oscar:
@@ -302,6 +304,7 @@ def main():
         "examples/sqlite_service.py",
         "examples/grants.py",
         "examples/visible_orders.py",
+        "examples/revised_orders.py",
         "examples/order_sweep.py",
         "experiments/retail/replay.py",
     ):

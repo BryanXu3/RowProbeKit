@@ -12,6 +12,8 @@ In the [interactive replay](https://bryanxu3.github.io/RowProbeKit/#view=shop&pa
 
 When the wrong entry survives, the response alone detects 746 of 750 mistakes in each direction. The other four pairs have equal totals and identical HTTP bytes. Tracking the order used for the fill detects all four. Withhold the source on hits and all four need review. The equal-price counts are a subset of the same requests. A repeated request with an unchanged cutoff and revision hits all 176 times for every key.
 
+The [changing-ledger study](../ledger/README.md) keeps access fixed while new invoices, corrections and cancellations commit between GETs.
+
 ## Test another lookup
 
 The [check_latest](../../../src/rowprobekit/latest.py) function ships in wheels built from this checkout and needs only the standard library. See the [two-order cache example](../../../examples/visible_orders.py) for a complete writer and reader. Supply a complete list of visible aliases ordered newest first from a trusted fixture. Obtain the source directly from the final writer or cache entry. The reply contract uses type-strict JSON. The result contains no aliases or values.

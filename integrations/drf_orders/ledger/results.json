@@ -1,0 +1,4457 @@
+{
+  "adjacent": 750,
+  "buyers": 176,
+  "equal": 4,
+  "format": "ledger-edits-v1",
+  "orders": 926,
+  "policies": {
+    "both": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 176,
+          "amount_selects": 176,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      }
+    },
+    "cutoff": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      }
+    },
+    "direct": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 176,
+          "amount_selects": 176,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 176,
+          "amount_selects": 176,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      }
+    },
+    "grant": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 0,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 0,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 0,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      }
+    },
+    "ledger": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 0,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 4,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 4,
+            "hits": 4,
+            "id_fail": 4,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 4,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 4,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 750,
+          "full_review": 0,
+          "hidden_fail": 746,
+          "hidden_review": 4,
+          "hits": 750,
+          "id_fail": 750,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 750,
+          "reply_fail": 746,
+          "requests": 750,
+          "stale": 750,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 176,
+          "amount_selects": 176,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 174,
+          "hidden_review": 2,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 176,
+          "record_fail": 176,
+          "reply_fail": 174,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      }
+    },
+    "row": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 176,
+          "hidden_review": 0,
+          "hits": 176,
+          "id_fail": 176,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 176,
+          "reply_fail": 176,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 176,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 176,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 176,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 176
+        }
+      }
+    },
+    "version": {
+      "append": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 750,
+          "equal_prices": {
+            "absent": 0,
+            "amount_selects": 4,
+            "example": {
+              "expected": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "observed": {
+                "pence": 6795,
+                "row": "B",
+                "version": 1
+              },
+              "warm": {
+                "pence": 6795,
+                "row": "A",
+                "version": 1
+              }
+            },
+            "full_fail": 0,
+            "full_review": 0,
+            "hidden_fail": 0,
+            "hidden_review": 0,
+            "hits": 0,
+            "id_fail": 0,
+            "id_review": 0,
+            "meta_selects": 4,
+            "outside": 0,
+            "record_fail": 0,
+            "reply_fail": 0,
+            "requests": 4,
+            "stale": 0,
+            "version_diff": 0
+          },
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 750,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 750,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "backfill": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "cancel": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "correct": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "observed": {
+              "pence": 9901,
+              "row": "B",
+              "version": 2
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "empty": {
+        "advanced": {
+          "absent": 176,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 176,
+          "amount_selects": 0,
+          "example": {
+            "expected": null,
+            "observed": null,
+            "warm": {
+              "pence": 56041,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "narrow": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "observed": {
+              "pence": 56041,
+              "row": "A",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "repeat": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 0,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 176,
+          "hits": 176,
+          "id_fail": 0,
+          "id_review": 176,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      },
+      "restore": {
+        "advanced": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        },
+        "held": {
+          "absent": 0,
+          "amount_selects": 176,
+          "example": {
+            "expected": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "observed": {
+              "pence": 9900,
+              "row": "B",
+              "version": 3
+            },
+            "warm": {
+              "pence": 9900,
+              "row": "B",
+              "version": 1
+            }
+          },
+          "full_fail": 0,
+          "full_review": 0,
+          "hidden_fail": 0,
+          "hidden_review": 0,
+          "hits": 0,
+          "id_fail": 0,
+          "id_review": 0,
+          "meta_selects": 176,
+          "outside": 0,
+          "record_fail": 0,
+          "reply_fail": 0,
+          "requests": 176,
+          "stale": 0,
+          "version_diff": 0
+        }
+      }
+    }
+  }
+}

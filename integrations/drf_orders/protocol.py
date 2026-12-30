@@ -94,8 +94,8 @@ def schedule():
     return tuple(row for group in ledger.values() for row in group), jobs
 
 
-def configure(invoices):
-    """Start a disposable, single-threaded store. No installed Oscar app or external services."""
+def setup_django(urlconf="integrations.drf_orders.service"):
+    """Configure only a private in-memory database, never an application setting."""
     import django
     import rest_framework
     from django.conf import settings
@@ -103,7 +103,7 @@ def configure(invoices):
     require(django.get_version() == "5.2.20", "Unexpected Django version")
     require(rest_framework.VERSION == "3.18.3", "Unexpected DRF version")
     settings.configure(
-        ROOT_URLCONF="integrations.drf_orders.service",
+        ROOT_URLCONF=urlconf,
         SECRET_KEY=secrets.token_hex(32),
         ALLOWED_HOSTS=["testserver"],
         DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
@@ -111,6 +111,11 @@ def configure(invoices):
         USE_I18N=False,
     )
     django.setup()
+
+
+def configure(invoices):
+    """Start the read-only fixture used by the fixed-ledger studies."""
+    setup_django()
     from django.db import connection
 
     from .service import Order

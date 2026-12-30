@@ -14,7 +14,7 @@ This table counts only the displaced prices. With an unrecognized renderer the c
 
 The service, identities, access scope and injected controls belong to this test. This is a local integration with unmodified upstream packages. There is no customer deployment, live authentication test or finding against either framework. [中文解读](../../project-docs/ORDERS.md#接口金额来自哪一单)
 
-See the [latest-order cache replay](latest/README.md) for the separate case where a hit skips serialization entirely. It tests buyer changes and revoked grants.
+See the [latest-order cache replay](latest/README.md) for the separate case where a hit skips serialization entirely. It tests buyer changes and revoked grants. Then vary the [visible cutoff](windows/README.md) or [commit order edits between GETs](ledger/README.md).
 
 ## Reproduce from the checkout
 

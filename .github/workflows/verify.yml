@@ -31,6 +31,13 @@ jobs:
           python -IB integrations/drf_orders/latest/run.py --check
           python -IB integrations/drf_orders/windows/test_native.py
           python -IB integrations/drf_orders/windows/run.py --check
+      - name: Replay committed edits and missing revisions on temporary SQLite
+        run: |
+          python -IB integrations/drf_orders/ledger/test_native.py
+          python -IB integrations/drf_orders/ledger/run.py --check
+          python -IB examples/revised_orders.py
+          node --check site/ledger.js
+          node scripts/check_ledger_routes.mjs
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

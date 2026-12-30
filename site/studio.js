@@ -196,6 +196,7 @@ function createStudio(study, initial) {
             <button class="solid" data-trial="${next}">${next==="base"?tr("恢复原始数据","Reset records"):next==="other"?tr("只改乙的状态","Edit Bo’s status"):tr("只改甲的状态","Edit Ava’s status")} ${localIcon(next==="base"?"swap":"arrow",17)}</button>
             <button class="outline" data-lab-report>${tr("查看回归报告","View report")} ${localIcon("north",16)}</button>${gallery.hasLocal()?`<span class="labFileNote">${icon("file",14)}${tr("已保留打开的本地报告","Your local report stays open")}</span>`:""}
           </div>
+          <a class="ledgerShortcut" href="#view=shop&page=reads&surface=cache&study=ledger&key=row&change=restore&signal=advanced${en?"&lang=en":""}">${localIcon("rows",16)}${tr("改回原价后，缓存还是最新的吗？","Try a price change that was reversed")}${localIcon("arrow",15)}</a>
         </div>
         ${diagram(current)}
       </section>

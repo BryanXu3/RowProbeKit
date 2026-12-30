@@ -2,9 +2,10 @@
 
 // Preserve the original cache routes. The second tab projects the same matched
 // buyers in both directions, including a nested stratum of equal-price pairs.
-function createWindowStudy(archive,state,original){
+function createWindowStudy(archive,state,original,edits){
+  const ledger=createLedgerStudy(edits,state);
   const keys=["buyer","revision","cutoff"],changes=["narrow","expand","repeat"],revisions=["held","bumped"];
-  const options={cacheStudy:["access","window"],keyBy:keys,change:changes,revision:revisions,
+  const options={cacheStudy:["access","window","ledger"],keyBy:keys,change:changes,revision:revisions,
     price:["all","equal"],evidence:["full","hidden"]};
   const active=()=>state.cacheStudy==="window";
   const cell=(key=state.keyBy)=>archive.policies[key][state.change][state.revision];
@@ -12,13 +13,15 @@ function createWindowStudy(archive,state,original){
   const filename=()=>`window-${state.keyBy}-${state.change}-${state.revision}.json`;
   function parse(q){
     original.parse(q);
-    state.cacheStudy=q.get("study")==="window"?"window":"access";
+    state.cacheStudy=options.cacheStudy.includes(q.get("study"))?q.get("study"):"access";
+    ledger.parse(q);
     state.keyBy=keys.includes(q.get("key"))?q.get("key"):"revision";
     state.change=changes.includes(q.get("change"))?q.get("change"):"narrow";
     state.revision=q.get("revision")==="bumped"?"bumped":"held";
     state.price=state.change!=="repeat"&&q.get("price")==="equal"?"equal":"all";
   }
   function params(q){
+    if(ledger.active())return ledger.params(q);
     if(!active())return original.params(q);
     q.set("study","window");q.set("key",state.keyBy);q.set("change",state.change);q.set("revision",state.revision);
     if(state.price==="equal")q.set("price","equal");
@@ -26,11 +29,12 @@ function createWindowStudy(archive,state,original){
   }
   function tabs(targets,menu){
     return `<div class="srcRoute windowRoute">${targets}${menu("cacheStudy",
-      [["access",tr("换人和撤权","Buyers & revocation")],["window",tr("可见范围变化","Changing scope")]],
+      [["access",tr("换人和撤权","Buyers & revocation")],["window",tr("可见范围变化","Changing scope")],["ledger",tr("账本变动","Ledger edits")]],
       tr("缓存实验","Cache studies"),"srcStudy")}</div>`;
   }
   function handle(button){
     const {os:key,val}=button.dataset;
+    if(ledger.active()&&key!=="cacheStudy")return ledger.handle(button);
     if(!active()&&key!=="cacheStudy")return original.handle(button);
     if(key==="saveWindow"){
       const status=document.getElementById("windowExport");
@@ -117,6 +121,7 @@ function createWindowStudy(archive,state,original){
     </aside>`;
   }
   function page(menu){
+    if(ledger.active())return ledger.page(menu);
     if(!active())return original.page(menu);
     const row=counts(),prefix=state.evidence==="hidden"?"hidden":"combined";
     const [title,reason,status]=finding(row);
@@ -144,6 +149,7 @@ function createWindowStudy(archive,state,original){
       </section></div>`;
   }
   function commands(){
+    if(ledger.active())return ledger.commands(original.commands()[0]);
     if(!active())return original.commands();
     const dir="integrations/drf_orders/windows/",run="python -IB "+dir+"run.py";
     const cmd=run+" --case "+[state.keyBy,state.change,state.revision].join(" "),code=cell().combined_fail?1:0;
