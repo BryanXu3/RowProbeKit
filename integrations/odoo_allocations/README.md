@@ -112,8 +112,9 @@ evidence or derives its approvals from the output can produce a misleading pass.
 
 ## Reproduce from the checkout
 
-Open [index.html](index.html) locally without a server. From the repository root,
-run the following offline.
+[Open the interactive example](https://bryanxu3.github.io/RowProbeKit/integrations/odoo_allocations/index.html#lang=en&case=swap)
+or open `integrations/odoo_allocations/index.html` directly from the checkout.
+Run the following offline from the repository root.
 
 ```sh
 PYTHONPATH=src python3 -SB examples/allocations.py
